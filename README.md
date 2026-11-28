@@ -4,7 +4,7 @@
 
 | 경로 | 내용 | 라이브 URL |
 | --- | --- | --- |
-| `/` | **오후 2시(Owhoo 2) v2.0** — 성수·을지로·마포 낮술집 98곳 지도 + 낮술패스 | https://dinegroupcorp-star.github.io/dain-crafted-journeys/ |
+| `/` | **오후 2시(Owhoo 2) v2.1** — 성수·을지로·마포·안양·수원 낮술집 124곳 지도 + 낮술패스 + KO/EN/JA/ZH | https://dinegroupcorp-star.github.io/dain-crafted-journeys/ |
 | `/senior/` | **이음선배** 시니어 멘토링 하이브리드 프로토타입 | https://dinegroupcorp-star.github.io/dain-crafted-journeys/senior/ |
 
 ## 구조 (v2)
@@ -13,11 +13,12 @@
 index.html          앱 셸
 assets/styles.css   스타일
 src/config.js       런타임 설정 (키 미설정 시 데모 모드)
-src/data.js         매장 98곳 데이터
+src/data.js         매장 124곳 데이터
 src/hours.js        영업시간 파싱 · 상태 계산
 src/map.js          지도 엔진 어댑터(Leaflet ↔ 카카오)
 src/backend.js      백엔드 어댑터(Supabase ↔ 데모 localStorage)
-src/app.js          화면 · 상태 · 쿠폰/PIN 플로우
+src/app.js          화면 · 상태 · 쿠폰/PIN 플로우 · 사장님 입점
+src/i18n.js         ko/en/ja/zh 다국어 사전·언어 감지
 sw.js, manifest.json  PWA
 ```
 

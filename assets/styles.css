@@ -748,3 +748,78 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
+
+/* ───────── 다국어 전환 (2026-11-28) ───────── */
+.brandText { flex: 1 1 auto; min-width: 0; }
+.brandSlogan { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.langWrap { position: relative; flex: 0 0 auto; }
+.langBtn {
+  height: 34px; min-width: 34px; padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 10px; font-weight: 900; letter-spacing: .2px;
+  box-shadow: var(--shadow-s);
+}
+.langBtn[aria-expanded="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.langMenu {
+  position: absolute; top: 40px; right: 0;
+  min-width: 134px; padding: 5px;
+  background: #fff; border: 1px solid var(--line);
+  border-radius: 13px; box-shadow: var(--shadow-m);
+  z-index: 900;
+}
+.langOpt {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; padding: 8px 9px; border-radius: 9px;
+  text-align: left; color: var(--ink-2);
+}
+.langOpt b { font-size: 10.5px; font-weight: 900; color: var(--ink-3); width: 20px; }
+.langOpt span { font-size: 12px; font-weight: 700; }
+.langOpt.isOn { background: var(--cream-2); color: var(--ink); }
+.langOpt.isOn b { color: var(--amber-deep); }
+
+/* ───────── 사장님 입점 · 비어스택스 ──────── */
+.iconBtn--partner { color: var(--amber-deep); }
+.partnerBanner {
+  display: flex; align-items: center; gap: 10px;
+  width: calc(100% - 32px); margin: 2px 16px 10px;
+  padding: 10px 11px;
+  background: linear-gradient(135deg, #FFF3E6 0%, #FFE7D1 100%);
+  border: 1px solid #F8D2B4; border-radius: 13px;
+  text-align: left;
+}
+.partnerBannerIcon { font-size: 18px; line-height: 1; }
+.partnerBannerText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.partnerBannerText b { font-size: 12px; font-weight: 900; color: var(--ink); letter-spacing: -.3px; }
+.partnerBannerText em { font-size: 10px; font-weight: 700; font-style: normal; color: var(--amber-deep); }
+.partnerBannerChev { font-size: 17px; color: var(--amber-deep); font-weight: 900; }
+.partnerHead { text-align: center; }
+.partnerEmoji { font-size: 30px; line-height: 1.1; }
+.partnerCard {
+  margin-top: 12px; padding: 12px;
+  border: 1px solid var(--line); border-radius: 13px; background: var(--cream);
+}
+.partnerCard--brand { background: linear-gradient(150deg, #FFF6EC 0%, #FFEAD6 100%); border-color: #F8D2B4; }
+.partnerCardTitle { font-size: 13px; font-weight: 900; color: var(--ink); letter-spacing: -.3px; }
+.partnerCardDesc { margin-top: 5px; font-size: 11px; font-weight: 600; color: var(--ink-3); line-height: 1.62; letter-spacing: -.2px; }
+.partnerList { margin: 6px 0 0; padding-left: 15px; }
+.partnerList li { font-size: 11px; font-weight: 600; color: var(--ink-3); line-height: 1.6; margin-bottom: 2px; letter-spacing: -.2px; }
+.partnerCta { display: block; width: 100%; margin-top: 10px; text-align: center; text-decoration: none; line-height: 44px; height: 44px; border-radius: 12px; font-size: 12.5px; font-weight: 900; }
+.partnerContact {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 12px; padding: 10px 12px;
+  border: 1px dashed var(--line-2); border-radius: 12px;
+}
+.partnerContact div { display: flex; flex-direction: column; gap: 2px; }
+.partnerContact b { font-size: 11px; font-weight: 900; color: var(--ink-2); }
+.partnerContact span { font-size: 12px; font-weight: 800; color: var(--amber-deep); }
+.partnerContact .btn { flex: 0 0 auto; width: 40px; height: 36px; padding: 0; }
+.cardZone { font-style: normal; margin-left: 3px; color: #A79C8D; font-weight: 700; }
+/* 권역 칩은 390px에서 두 줄로 자연스럽게 감싼다 (수원까지 한눈에) */
+.areaRow { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; }
+@media (max-width: 430px) {
+  .areaRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .areaRow .chip { justify-content: center; padding: 0 6px; min-width: 0; }
+}

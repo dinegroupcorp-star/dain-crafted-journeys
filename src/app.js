@@ -6,6 +6,10 @@ import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLin
 import { createBackend, REASON_TEXT } from './backend.js';
 import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js';
 import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js';
+import {
+  t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
+  translateArea, translateZone, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
+} from './i18n.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -61,9 +65,9 @@ function fmtDist(m) {
 function dday(iso) {
   const ms = new Date(iso).getTime() - Date.now();
   const d = Math.ceil(ms / 86400000);
-  if (d < 0) return '만료';
-  if (d === 0) return '오늘까지';
-  return 'D-' + d;
+  if (d < 0) return t('pass.expired');
+  if (d === 0) return t('pass.today');
+  return t('pass.dday', { n: d });
 }
 function fmtDate(iso) {
   const d = new Date(iso);
@@ -86,11 +90,30 @@ function simDate() {
 }
 function basisLabel() {
   const d = basisDate();
-  const DAY = ['일', '월', '화', '수', '목', '금', '토'];
+  const DAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  const DAY_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const DAY_JA = ['日', '月', '火', '水', '木', '金', '土'];
+  const DAY_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+  const lang = getLang();
+  const dn = (lang === 'en' ? DAY_EN : lang === 'ja' ? DAY_JA : lang === 'zh' ? DAY_ZH : DAY_KO)[d.getDay()];
   return (
-    d.getMonth() + 1 + '/' + d.getDate() + ' (' + DAY[d.getDay()] + ') ' +
+    d.getMonth() + 1 + '/' + d.getDate() + ' (' + dn + ') ' +
     (S.mode === 'sim' ? '14:00' : String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'))
   );
+}
+function areaName(a) {
+  return a === 'all' ? t('area.all') : translateArea(a);
+}
+function placeLabel(s) {
+  const area = translateArea(s.area);
+  return s.zone ? area + ' · ' + translateZone(s.zone) : area;
+}
+function hoursSummary(s) {
+  // 카드·상세에서 쓰는 한 줄 요약 (비한국어에서 설명문 대신)
+  const wd = s.hoursWeekday || s.hoursWeekend || '';
+  const we = s.hoursWeekend || wd;
+  const brk = s.breakRaw && s.breakRaw !== '없음' ? ' · ' + t('detail.breakSummary', { time: s.breakWeekday || s.breakWeekend }) : ' · ' + t('detail.noBreak');
+  return t('hours.weekday') + ' ' + wd + ' / ' + t('hours.weekend') + ' ' + we + brk;
 }
 function storeById(id) {
   return S.stores.find((s) => s.id === id);
@@ -145,7 +168,8 @@ function applyFilters() {
     if (!textMatch(s)) return false;
     return true;
   });
-  const areaOrder = { 성수: 0, 을지로: 1, 마포: 2 };
+  const areaOrder = {};
+  DATA.areas.forEach((a, i) => { areaOrder[a.key] = i; });
   out.forEach((s) => {
     s.dist = S.me ? haversine(S.me, [s.lat, s.lng]) : null;
   });
@@ -178,26 +202,50 @@ const QUICK = [
 const DRINK_LABEL = { 요리주점: '요리주점' };
 
 function renderRail() {
-  const map = { '성수': 'railSeongsu', '을지로': 'railEuljiro', '마포': 'railMapo' };
+  const rail = $('#quickRail');
+  if (!rail) return;
+  rail.setAttribute('aria-label', t('rail.aria'));
+  let html =
+    '<button class="railBtn' + (S.area === 'all' ? ' isActive' : '') + '" data-jump="all" aria-label="' + esc(t('rail.all')) + '">' +
+    '<span class="railIcon" aria-hidden="true">⤢</span><span class="railTxt">' + esc(t('rail.all')) + '</span></button>';
   DATA.areas.forEach((a) => {
-    const el = document.getElementById(map[a.key]);
-    if (el) el.textContent = a.count;
+    html +=
+      '<button class="railBtn' + (S.area === a.key ? ' isActive' : '') + '" data-jump="' + esc(a.key) + '" aria-label="' + esc(t('rail.moveTo', { area: translateArea(a.key) })) + '">' +
+      '<span class="railIcon railIcon--num">' + a.count + '</span><span class="railTxt">' + esc(translateArea(a.key)) + '</span></button>';
   });
+  html +=
+    '<button class="railBtn railBtn--loc" id="locBtn" aria-label="' + esc(t('rail.current')) + '">' +
+    '<span class="railIcon" aria-hidden="true">◎</span><span class="railTxt">' + esc(t('rail.loc')) + '</span></button>';
+  rail.innerHTML = html;
+  $$('#quickRail .railBtn[data-jump]').forEach((b) => {
+    b.onclick = () => {
+      const a = b.getAttribute('data-jump');
+      S.area = a;
+      renderAreaRow();
+      renderRail();
+      refreshAll();
+      jumpToArea(a);
+    };
+  });
+  const loc = $('#locBtn');
+  if (loc) loc.onclick = locate;
 }
 
 function renderAreaRow() {
   const total = S.stores.length;
-  let html = '<button class="chip' + (S.area === 'all' ? ' isActive' : '') + '" data-area="all">전체 <b>' + total + '</b></button>';
+  let html = '<button class="chip' + (S.area === 'all' ? ' isActive' : '') + '" data-area="all">' + esc(t('area.all')) + ' <b>' + total + '</b></button>';
   DATA.areas.forEach((a) => {
     html +=
-      '<button class="chip' + (S.area === a.key ? ' isActive' : '') + '" data-area="' + a.key + '">' +
-      a.key + ' <b>' + a.count + '</b></button>';
+      '<button class="chip' + (S.area === a.key ? ' isActive' : '') + '" data-area="' + esc(a.key) + '">' +
+      esc(translateArea(a.key)) + ' <b>' + a.count + '</b></button>';
   });
   $('#areaRow').innerHTML = html;
+  $('#areaRow').setAttribute('aria-label', t('chip.areaAria'));
   $$('#areaRow .chip').forEach((b) => {
     b.onclick = () => {
       S.area = b.getAttribute('data-area');
       renderAreaRow();
+      renderRail();
       refreshAll({ fit: true });
     };
   });
@@ -206,19 +254,20 @@ function renderAreaRow() {
 function renderQuickChips() {
   let html = QUICK.map(
     (f) =>
-      '<button class="chip' + (S.filters[f.key] ? ' isActive' : '') + '" data-quick="' + f.key + '">' + f.label + '</button>'
+      '<button class="chip' + (S.filters[f.key] ? ' isActive' : '') + '" data-quick="' + f.key + '">' + esc(t('chip.' + f.key)) + '</button>'
   ).join('');
   html += DATA.drinks
     .map(
       (d) =>
-        '<button class="chip' + (S.drinks.has(d) ? ' isActive' : '') + '" data-drink="' + d + '">' +
-        (DRINK_LABEL[d] || d) + '</button>'
+        '<button class="chip' + (S.drinks.has(d) ? ' isActive' : '') + '" data-drink="' + esc(d) + '">' +
+        esc(translateDrink(d)) + '</button>'
     )
     .join('');
   if (activeFilterCount() > 0) {
-    html += '<button class="chip chip--filter isActive" data-quick="clear">전체 해제 <span class="chipX">✕</span></button>';
+    html += '<button class="chip chip--filter isActive" data-quick="clear">' + esc(t('chip.clear')) + ' <span class="chipX">✕</span></button>';
   }
   $('#quickChips').innerHTML = html;
+  $('#quickChips').setAttribute('aria-label', t('chip.quickAria'));
   $$('#quickChips [data-quick]').forEach((b) => {
     b.onclick = () => {
       const k = b.getAttribute('data-quick');
@@ -247,24 +296,24 @@ function renderQuickChips() {
 function renderFilterPanel() {
   const d = basisDate().getDay();
   const base = S.stores.filter((s) => S.area === 'all' || s.area === S.area);
-  $('#fOpenCount').textContent = base.filter((s) => s.st.code === 'open').length + '곳';
-  $('#fNoBreakCount').textContent = base.filter((s) => !hasBreakToday(s, d)).length + '곳';
-  $('#fTerraceCount').textContent = base.filter((s) => s.terrace === 'O').length + '곳';
+  $('#fOpenCount').textContent = t('unit.places', { n: base.filter((s) => s.st.code === 'open').length });
+  $('#fNoBreakCount').textContent = t('unit.places', { n: base.filter((s) => !hasBreakToday(s, d)).length });
+  $('#fTerraceCount').textContent = t('unit.places', { n: base.filter((s) => s.terrace === 'O').length });
   const counts = {};
   base.forEach((s) => s.drinks.forEach((x) => (counts[x] = (counts[x] || 0) + 1)));
   $('#drinkGrid').innerHTML = DATA.drinks
     .map(
       (x) =>
-        '<button class="drinkBtn' + (S.drinks.has(x) ? ' isOn' : '') + '" data-fdrink="' + x + '">' +
-        (DRINK_LABEL[x] || x) + ' <em>' + (counts[x] || 0) + '</em></button>'
+        '<button class="drinkBtn' + (S.drinks.has(x) ? ' isOn' : '') + '" data-fdrink="' + esc(x) + '">' +
+        esc(translateDrink(x)) + ' <em>' + (counts[x] || 0) + '</em></button>'
     )
     .join('');
   $('#areaGrid').innerHTML =
-    '<button class="drinkBtn' + (S.area === 'all' ? ' isOn' : '') + '" data-farea="all">전체 <em>' + S.stores.length + '</em></button>' +
+    '<button class="drinkBtn' + (S.area === 'all' ? ' isOn' : '') + '" data-farea="all">' + esc(t('area.all')) + ' <em>' + S.stores.length + '</em></button>' +
     DATA.areas
       .map(
         (a) =>
-          '<button class="drinkBtn' + (S.area === a.key ? ' isOn' : '') + '" data-farea="' + a.key + '">' + a.key + ' <em>' + a.count + '</em></button>'
+          '<button class="drinkBtn' + (S.area === a.key ? ' isOn' : '') + '" data-farea="' + esc(a.key) + '">' + esc(translateArea(a.key)) + ' <em>' + a.count + '</em></button>'
       )
       .join('');
   $$('#drinkGrid [data-fdrink]').forEach((b) => {
@@ -301,39 +350,43 @@ function syncFilterInputs() {
 
 /* ───────────── 목록 ───────────── */
 function shortStatus(st) {
-  if (st.code === 'open') return '영업중';
-  if (st.code === 'break') return '브레이크';
-  if (st.code === 'after') return '영업종료';
-  if (st.code === 'dayoff') return '휴무';
-  return st.label; // 12:00 오픈
+  if (st.code === 'open') return t('status.open');
+  if (st.code === 'break') return t('status.break');
+  if (st.code === 'after') return t('status.after');
+  if (st.code === 'dayoff') return t('status.dayoff');
+  if (st.code === 'before') return t('status.before', { time: hm(st.open) });
+  return st.label;
 }
 
 function badgeHtml(s) {
   let h = '';
-  if (s.pilot) h += '<span class="tag tag--gold">★ 오후2시 추천</span>';
-  if (s.pilot) h += '<span class="tag tag--amber">낮술패스</span>';
-  if (s.terrace === 'O') h += '<span class="tag tag--green">테라스</span>';
+  if (s.pilot) h += '<span class="tag tag--gold">' + esc(t('detail.recommended')) + '</span>';
+  if (s.pilot) h += '<span class="tag tag--amber">' + esc(t('detail.passPartner')) + '</span>';
+  if (s.terrace === 'O') h += '<span class="tag tag--green">' + esc(t('chip.terrace')) + '</span>';
   return h;
 }
 function renderList() {
-  const sub = (S.area === 'all' ? '전체' : S.area) + ' ' + S.view.length + '곳';
+  const sub = areaName(S.area) + ' ' + t('unit.places', { n: S.view.length });
   $('#listSub').textContent = sub + ' · ' + basisLabel();
   if (!S.view.length) {
     $('#listBody').innerHTML =
-      '<div class="empty">조건에 맞는 낮술집이 없어요.<br><b>필터를 줄이거나 다른 권역</b>을 골라보세요.</div>';
+      '<div class="empty">' + esc(t('list.empty')) + '<br><b>' + esc(t('list.emptyHint')) + '</b></div>';
     return;
   }
   $('#listBody').innerHTML = S.view
     .map((s, i) => {
-      const tags = s.drinks.map((d) => '<span class="tag">' + esc(d) + '</span>').join('');
-      const br = s.breakRaw && s.breakRaw !== '없음' ? '<span class="tag">브레이크 ' + esc(s.breakRaw.replace(/평일 |주말 /g, '').split('/')[0].trim()) + '</span>' : '';
+      const tags = s.drinks.map((d) => '<span class="tag">' + esc(translateDrink(d)) + '</span>').join('');
+      const brTxt = s.breakRaw && s.breakRaw !== '없음'
+        ? s.breakWeekday || s.breakWeekend || s.breakRaw
+        : '';
+      const br = brTxt ? '<span class="tag">' + esc(t('status.breakRange', { from: brTxt.split('~')[0].trim(), to: (brTxt.split('~')[1] || '').trim() })) + '</span>' : '';
       return (
         '<article class="card' + (s.pilot ? ' card--pilot' : '') + '" data-store="' + s.id + '">' +
         '<div class="cardRank">' + (i + 1) + '</div>' +
         '<div class="cardMain">' +
-        '<div class="cardTop"><span class="cardName">' + esc(s.name) + '</span><span class="cardArea">' + esc(s.area) + '</span></div>' +
+        '<div class="cardTop"><span class="cardName">' + esc(s.name) + '</span><span class="cardArea">' + esc(translateArea(s.area)) + (s.zone ? '<i class="cardZone">' + esc(translateZone(s.zone)) + '</i>' : '') + '</span></div>' +
         '<div class="cardMeta">' + badgeHtml(s) + tags + br + '</div>' +
-        '<div class="cardPoint">' + esc(s.point) + '</div>' +
+        '<div class="cardPoint">' + esc(isKo() ? s.point : hoursSummary(s)) + '</div>' +
         '</div>' +
         '<div class="cardRight">' +
         '<span class="statusPill statusPill--' + s.st.code + '">' + esc(shortStatus(s.st)) + '</span>' +
@@ -378,18 +431,18 @@ function jumpToArea(area, opts = {}) {
 
 /* ───────────── 상세 ───────────── */
 function statusLine(st, mode) {
-  const when = mode === 'sim' ? '오후 2시' : '지금';
+  const when = mode === 'sim' ? t('mode.sim') : t('mode.now');
   switch (st.code) {
     case 'open':
-      return { dot: 'open', label: when + ' 영업중', detail: hm(st.close) + '까지' };
+      return { dot: 'open', label: t('status.openNow', { when }), detail: t('status.until', { time: hm(st.close) }) };
     case 'break':
-      return { dot: 'break', label: '브레이크타임', detail: '브레이크 ' + hm(st.brk.open) + '~' + hm(st.brk.close) };
+      return { dot: 'break', label: t('status.break'), detail: t('status.breakRange', { from: hm(st.brk.open), to: hm(st.brk.close) }) };
     case 'before':
-      return { dot: 'before', label: hm(st.open) + ' 오픈', detail: hm(st.open) + ' ~ ' + hm(st.close) };
+      return { dot: 'before', label: t('status.before', { time: hm(st.open) }), detail: hm(st.open) + ' ~ ' + hm(st.close) };
     case 'after':
-      return { dot: 'after', label: '오늘 영업 종료', detail: hm(st.close) + '까지였어요' };
+      return { dot: 'after', label: t('status.closedToday'), detail: t('status.until', { time: hm(st.close) }) };
     default:
-      return { dot: 'dayoff', label: '오늘 휴무', detail: '정기휴무' };
+      return { dot: 'dayoff', label: t('status.dayoff'), detail: t('status.regClosed') };
   }
 }
 
@@ -417,17 +470,17 @@ function ensureVisible(s) {
 function renderDetail(s) {
   const now = statusLine(s.st, S.mode);
   const sim = S.mode === 'sim' ? s.stNow : s.stSim;
-  const altLabel = S.mode === 'sim' ? '지금' : '오후 2시';
+  const altLabel = S.mode === 'sim' ? t('mode.now') : t('mode.sim');
   const simTxt =
     sim.code === 'open'
-      ? '영업중 · ' + hm(sim.close) + '까지' + (sim.brk ? ' (브레이크 ' + hm(sim.brk.open) + '~' + hm(sim.brk.close) + ')' : ' · 브레이크 없음')
+      ? t('status.open') + ' · ' + t('status.until', { time: hm(sim.close) }) + (sim.brk ? ' (' + t('status.breakRange', { from: hm(sim.brk.open), to: hm(sim.brk.close) }) + ')' : ' · ' + t('detail.noBreak'))
       : sim.code === 'break'
-      ? '브레이크 (' + hm(sim.brk.open) + '~' + hm(sim.brk.close) + ')'
+      ? t('status.breakRange', { from: hm(sim.brk.open), to: hm(sim.brk.close) })
       : sim.code === 'dayoff'
-      ? '휴무'
+      ? t('status.dayoff')
       : sim.code === 'before'
-      ? hm(sim.open) + ' 오픈'
-      : '영업 종료';
+      ? t('status.before', { time: hm(sim.open) })
+      : t('status.after');
   const cp = activeCouponFor(s.id);
   const tel = telHref(s);
   const ig = s.instagram && s.instagram !== '-' ? s.instagram : '';
@@ -436,31 +489,32 @@ function renderDetail(s) {
   if (cp) {
     passBlock =
       '<div class="passCard">' +
-      '<div class="passCardTop"><span class="passCardLabel">낮술패스 발급됨</span>' +
+      '<div class="passCardTop"><span class="passCardLabel">' + esc(t('pass.issued')) + '</span>' +
       '<span class="passDday">' + dday(cp.expiresAt) + '</span></div>' +
-      '<div class="passCardTitle">' + esc(cp.benefitTitle) + '</div>' +
-      '<div class="passCardNote">' + esc(cp.benefitNote) + '</div>' +
+      '<div class="passCardTitle">' + esc(benefitTitle(cp.benefitTitle)) + '</div>' +
+      '<div class="passCardNote">' + esc(benefitNote(cp.benefitNote)) + '</div>' +
       '<div class="passCodeRow"><div class="passCode">' + esc(cp.code) + '</div>' +
-      '<div class="passCodeHint">점주님께 이 번호를 보여주고 사용 처리를 눌러주세요</div></div>' +
-      '<button class="passCardBtn" data-use="' + esc(cp.code) + '">사용 처리</button>' +
+      '<div class="passCodeHint">' + esc(t('pass.showCode')) + '</div></div>' +
+      '<button class="passCardBtn" data-use="' + esc(cp.code) + '">' + esc(t('pass.use')) + '</button>' +
       '</div>';
   } else {
     passBlock =
       '<div class="passCard">' +
-      '<div class="passCardTop"><span class="passCardLabel">낮술패스</span></div>' +
-      '<div class="passCardTitle">' + esc(s.passBenefit.title) + '</div>' +
-      '<div class="passCardNote">' + esc(s.passBenefit.note) + ' · 오후 2시 앱 전용</div>' +
-      '<button class="passCardBtn" data-get-pass="' + s.id + '">이 매장 낮술패스 받기</button>' +
+      '<div class="passCardTop"><span class="passCardLabel">' + esc(t('pass.title')) + '</span></div>' +
+      '<div class="passCardTitle">' + esc(benefitTitle(s.passBenefit.title)) + '</div>' +
+      '<div class="passCardNote">' + esc(benefitNote(s.passBenefit.note)) + ' · Owhoo 2' + '</div>' +
+      '<button class="passCardBtn" data-get-pass="' + s.id + '">' + esc(t('pass.getBtn')) + '</button>' +
       '</div>';
   }
 
+  const brkRaw = s.breakWeekday || s.breakWeekend || '';
   $('#detailBody').innerHTML =
     '<div class="detailTop">' +
     '<div class="badgeRow">' +
-    (s.pilot ? '<span class="badge badge--pilot">★ 오후2시 추천 매장</span><span class="badge badge--pass">낮술패스 제휴</span>' + (s.verifiedAt ? '<span class="badge badge--muted">영업시간 실사 확인</span>' : '') : '<span class="badge badge--muted">' + esc(s.category) + '</span>') +
+    (s.pilot ? '<span class="badge badge--pilot">' + esc(t('detail.recommended')) + '</span><span class="badge badge--pass">' + esc(t('detail.passPartner')) + '</span>' + (s.verifiedAt ? '<span class="badge badge--muted">' + esc(t('detail.verified', { date: s.verifiedAt })) + '</span>' : '') : '<span class="badge badge--muted">' + esc(translateCategory(s.category)) + '</span>') +
     '</div>' +
     '<h2 class="detailName">' + esc(s.name) + '</h2>' +
-    '<div class="detailCat">' + esc(s.category) + ' · ' + esc(s.area) + (s.dist != null ? ' · ' + fmtDist(s.dist) : '') + '</div>' +
+    '<div class="detailCat">' + esc(translateCategory(s.category)) + ' · ' + esc(placeLabel(s)) + (s.dist != null ? ' · ' + fmtDist(s.dist) : '') + '</div>' +
     '<div class="statusCard">' +
     '<div class="statusHead"><span class="statusDot statusDot--' + now.dot + '"></span>' +
     '<span class="statusLabel">' + esc(now.label) + '</span>' +
@@ -468,28 +522,28 @@ function renderDetail(s) {
     '<div class="statusRow2"><span>' + esc(altLabel) + '</span><span class="statusRow2v">' + esc(simTxt) + '</span></div>' +
     '</div>' +
     '<div class="infoGrid">' +
-    '<div class="infoRow"><div class="infoKey">영업시간</div><div class="infoVal">' +
-      hoursLines(s).map((l) => '<div><b>' + esc(l.days) + '</b> ' + esc(l.time) + '</div>').join('') +
-      (s.verifiedAt ? '<div class="infoSub">' + esc(s.verifiedAt) + ' 실사 확인</div>' : '') +
+    '<div class="infoRow"><div class="infoKey">' + esc(t('detail.hours')) + '</div><div class="infoVal">' +
+      hoursLines(s).map((l) => '<div><b>' + esc(localizeDays(l.days)) + '</b> ' + esc(l.time === '휴무' ? t('hours.closed') : l.time) + '</div>').join('') +
+      (s.verifiedAt ? '<div class="infoSub">' + esc(t('detail.verified', { date: s.verifiedAt })) + '</div>' : '') +
       '</div></div>' +
-    '<div class="infoRow"><div class="infoKey">브레이크</div><div class="infoVal">' + (s.breakRaw && s.breakRaw !== '없음' ? esc(s.breakRaw) : '<span class="muted">없음 · 낮술 내내 이용 가능</span>') + '</div></div>' +
-    '<div class="infoRow"><div class="infoKey">테라스</div><div class="infoVal">' + (s.terrace === 'O' ? '<b>있음</b> · 야외석 운영' : s.terrace === '△' ? '일부·조건부' : '<span class="muted">없음</span>') + '</div></div>' +
-    '<div class="infoRow"><div class="infoKey">주소</div><div class="infoVal">' + esc(s.address) + '<button class="copyBtn" data-copy="' + esc(s.address) + '">복사</button></div></div>' +
-    '<div class="infoRow"><div class="infoKey">연락</div><div class="infoVal">' +
-    (tel ? '<a href="' + tel + '" style="color:inherit;font-weight:900">' + esc(s.phone) + '</a>' : '<span class="muted">전화번호 없음</span>') +
+    '<div class="infoRow"><div class="infoKey">' + esc(t('detail.break')) + '</div><div class="infoVal">' + (brkRaw ? esc(isKo() ? s.breakRaw : brkRaw.split('~')[0].trim() + '–' + (brkRaw.split('~')[1] || '').trim()) : '<span class="muted">' + esc(t('detail.breakNone')) + '</span>') + '</div></div>' +
+    '<div class="infoRow"><div class="infoKey">' + esc(t('detail.terrace')) + '</div><div class="infoVal">' + (s.terrace === 'O' ? '<b>' + esc(t('detail.terraceYes')) + '</b>' : s.terrace === '△' ? esc(t('detail.terraceSome')) : '<span class="muted">' + esc(t('detail.terraceNo')) + '</span>') + '</div></div>' +
+    '<div class="infoRow"><div class="infoKey">' + esc(t('detail.address')) + '</div><div class="infoVal">' + esc(s.address) + '<button class="copyBtn" data-copy="' + esc(s.address) + '">' + esc(t('detail.copy')) + '</button></div></div>' +
+    '<div class="infoRow"><div class="infoKey">' + esc(t('detail.contact')) + '</div><div class="infoVal">' +
+    (tel ? '<a href="' + tel + '" style="color:inherit;font-weight:900">' + esc(s.phone) + '</a>' : '<span class="muted">' + esc(t('detail.noPhone')) + '</span>') +
     (ig ? '<div class="infoSub">' + esc(ig) + '</div>' : '') +
     '</div></div>' +
-    '<div class="infoRow"><div class="infoKey">시그니처</div><div class="infoVal">' + esc(s.signature || '—') + '</div></div>' +
+    '<div class="infoRow"><div class="infoKey">' + esc(t('detail.signature')) + '</div><div class="infoVal">' + esc(s.signature || '—') + '</div></div>' +
     '</div>' +
     passBlock +
-    '<div class="pointBox"><b>낮술 포인트</b><br>' + esc(s.point) + '</div>' +
+    '<div class="pointBox"><b>' + esc(t('detail.point')) + '</b><br>' + esc(isKo() ? s.point : hoursSummary(s)) + '</div>' +
     '<div class="dirRow">' +
-    '<button class="dirBtn dirBtn--kakao" data-dir="kakao"><span class="dirIcon">🟡</span>카카오맵</button>' +
-    '<button class="dirBtn dirBtn--naver" data-dir="naver"><span class="dirIcon">🟢</span>네이버맵</button>' +
-    (tel ? '<a class="dirBtn dirBtn--plain" href="' + tel + '"><span class="dirIcon">📞</span>전화</a>' : '') +
-    '<button class="dirBtn dirBtn--plain" data-dir="share"><span class="dirIcon">↗</span>공유</button>' +
+    '<button class="dirBtn dirBtn--kakao" data-dir="kakao"><span class="dirIcon">🟡</span>' + esc(t('detail.dir.kakao')) + '</button>' +
+    '<button class="dirBtn dirBtn--naver" data-dir="naver"><span class="dirIcon">🟢</span>' + esc(t('detail.dir.naver')) + '</button>' +
+    (tel ? '<a class="dirBtn dirBtn--plain" href="' + tel + '"><span class="dirIcon">📞</span>' + esc(t('detail.dir.call')) + '</a>' : '') +
+    '<button class="dirBtn dirBtn--plain" data-dir="share"><span class="dirIcon">↗</span>' + esc(t('detail.dir.share')) + '</button>' +
     '</div>' +
-    '<div class="detailFoot">영업시간·브레이크는 매장 사정에 따라 달라질 수 있어요. 방문 전 전화 확인을 권합니다.<br>낮술패스는 1인 1매, 매장당 1장이며 발급 후 ' + CONFIG.COUPON_DAYS + '일간 사용할 수 있습니다.</div>' +
+    '<div class="detailFoot">' + esc(t('detail.foot')) + '<br>' + esc(t('detail.passFoot', { days: CONFIG.COUPON_DAYS })) + '</div>' +
     '</div>';
 
   $$('#detailBody [data-get-pass]').forEach((b) => {
@@ -505,9 +559,9 @@ function renderDetail(s) {
     b.onclick = async () => {
       try {
         await navigator.clipboard.writeText(b.getAttribute('data-copy'));
-        toast('주소를 복사했어요');
+        toast(t('detail.copied'));
       } catch (e) {
-        toast('주소: ' + b.getAttribute('data-copy'));
+        toast(t('detail.address') + ': ' + b.getAttribute('data-copy'));
       }
     };
   });
@@ -523,7 +577,7 @@ function renderDetail(s) {
 
 async function shareStore(s) {
   const url = location.origin + location.pathname + '#store=' + s.id;
-  const text = '오후 2시 · ' + s.name + ' (' + s.area + ') — ' + s.passBenefit.title;
+  const text = 'Owhoo 2 · ' + s.name + ' (' + placeLabel(s) + ') — ' + benefitTitle(s.passBenefit.title);
   if (navigator.share) {
     try {
       await navigator.share({ title: s.name, text, url });
@@ -532,9 +586,9 @@ async function shareStore(s) {
   }
   try {
     await navigator.clipboard.writeText(text + ' ' + url);
-    toast('매장 정보를 복사했어요');
+    toast(t('toast.shareCopied'));
   } catch (e) {
-    toast('공유 링크: ' + url);
+    toast(t('toast.shareLink', { url }));
   }
 }
 
@@ -619,7 +673,7 @@ async function loadCoupons() {
   } catch (e) {
     console.warn('[pass] 쿠폰을 불러오지 못했습니다.', e.message);
     S.coupons = [];
-    toast('쿠폰함을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
+    toast(t('pass.loadFail'));
   }
   updatePassBadge();
 }
@@ -629,7 +683,7 @@ function setUser(user) {
   const btn = $('#meBtn');
   btn.classList.toggle('hasUser', !!user);
   $('#meDot').hidden = !user;
-  btn.setAttribute('aria-label', user ? user.nickname + ' · 내 정보' : '로그인');
+  btn.setAttribute('aria-label', user ? user.nickname + ' · ' + t('info.login') : t('info.login'));
   loadCoupons().then(() => {
     renderPass();
     if (S.selectedId) renderDetail(storeById(S.selectedId));
@@ -648,18 +702,16 @@ function openLoginModal(purpose) {
   openModal(
     '<div style="text-align:center">' +
       '<div style="font-size:32px">🍶</div>' +
-      '<h2 class="modalTitle" style="margin-top:10px">낮술패스를 받아보세요</h2>' +
-      '<p class="modalDesc">카카오로 시작하면 받은 쿠폰이 보관되고,<br>매장에서 4자리 PIN으로 바로 사용할 수 있어요.</p>' +
+      '<h2 class="modalTitle" style="margin-top:10px">' + esc(t('pass.loginTitle')) + '</h2>' +
+      '<p class="modalDesc">' + esc(t('pass.loginDesc')) + '</p>' +
       '</div>' +
       '<div style="margin-top:18px">' +
       (demo
-        ? '<button class="btn btn--amber" id="loginGo" style="width:100%">데모로 시작하기</button>' +
-          '<div class="loginNote">지금은 <b>데모 모드</b>예요. 실제 카카오 로그인·DB 대신 이 기기에만 저장되며, 매장 확인용 데모 PIN은 <b>' +
-          esc(CONFIG.DEMO_PIN) +
-          '</b> 입니다. Supabase·카카오 키를 넣으면 실제 서비스로 전환됩니다.</div>'
-        : '<button class="btn btn--kakao" id="loginGo" style="width:100%">카카오로 시작하기</button>' +
-          '<div class="loginNote">카카오 계정으로 로그인하면 닉네임만 가져옵니다.</div>') +
-      '<button class="btn btn--ghostLine modalClose" id="loginCancel">나중에 할게요</button>' +
+        ? '<button class="btn btn--amber" id="loginGo" style="width:100%">' + esc(t('pass.demoStart')) + '</button>' +
+          '<div class="loginNote">' + esc(t('pass.loginNoteDemo', { pin: CONFIG.DEMO_PIN })) + '</div>'
+        : '<button class="btn btn--kakao" id="loginGo" style="width:100%">' + esc(t('pass.kakaoStart')) + '</button>' +
+          '<div class="loginNote">' + esc(t('pass.loginNoteKakao')) + '</div>') +
+      '<button class="btn btn--ghostLine modalClose" id="loginCancel">' + esc(t('pass.later')) + '</button>' +
       '</div>'
   );
   $('#loginCancel').onclick = () => {
@@ -674,13 +726,13 @@ function openLoginModal(purpose) {
       if (S.backend.mode === 'supabase') return; // 리다이렉트
       setUser(u);
       closeModal();
-      toast('데모 계정으로 시작했어요');
+      toast(t('pass.startDemo'));
       const next = S.pendingAction;
       S.pendingAction = null;
       if (typeof next === 'function') setTimeout(next, 260);
     } catch (e) {
       btn.disabled = false;
-      toast('로그인에 실패했어요: ' + e.message);
+      toast(t('toast.loginFail', { msg: e.message }));
     }
   };
 }
@@ -692,7 +744,7 @@ async function startIssue(store) {
     await loadCoupons();
     renderDetail(store);
     renderPass();
-    toast(res.reused ? '이미 받은 낮술패스가 있어요' : '낮술패스가 발급됐어요 🎟️');
+    toast(res.reused ? t('pass.reused') : t('pass.newIssued'));
     const card = $('#detailBody .passCard');
     if (card) setTimeout(() => scrollWithin($('#detailBody'), card, 90), 120);
   } catch (e) {
@@ -701,7 +753,7 @@ async function startIssue(store) {
       openLoginModal();
       return;
     }
-    toast('쿠폰 발급에 실패했어요: ' + e.message);
+    toast(t('pass.issueFail', { msg: e.message }));
   }
 }
 
@@ -713,10 +765,10 @@ function renderPass() {
     body.innerHTML =
       '<div class="loginCard">' +
       '<div class="loginEmoji">🎟️</div>' +
-      '<div class="loginTitle">로그인하고 낮술패스를 모아보세요</div>' +
-      '<div class="loginDesc">오후 2시 제휴 매장에서 쓸 수 있는 웰컴 쿠폰을<br>매장당 1장씩 받을 수 있어요. 사용 이력도 여기에 쌓입니다.</div>' +
-      '<button class="btn btn--' + (demo ? 'amber' : 'kakao') + '" id="passLogin">' + (demo ? '데모로 시작하기' : '카카오로 시작하기') + '</button>' +
-      '<div class="loginNote">' + (demo ? '데모 모드 · 기기에만 저장됩니다 (PIN ' + esc(CONFIG.DEMO_PIN) + ')' : '카카오 계정의 닉네임만 사용합니다') + '</div>' +
+      '<div class="loginTitle">' + esc(t('pass.loginTitle2')) + '</div>' +
+      '<div class="loginDesc">' + esc(t('pass.loginDesc2')) + '</div>' +
+      '<button class="btn btn--' + (demo ? 'amber' : 'kakao') + '" id="passLogin">' + (demo ? esc(t('pass.demoStart')) : esc(t('pass.kakaoStart'))) + '</button>' +
+      '<div class="loginNote">' + (demo ? esc(t('pass.loginNoteDemo', { pin: CONFIG.DEMO_PIN })) : esc(t('pass.loginNoteKakao'))) + '</div>' +
       '</div>' +
       ownerRowHtml();
     $('#passLogin').onclick = () => openLoginModal();
@@ -725,16 +777,16 @@ function renderPass() {
   }
   const active = S.coupons.filter((c) => c.status === 'active');
   const done = S.coupons.filter((c) => c.status !== 'active');
-  $('#passSub').textContent = S.user.nickname + '님 · 사용 가능 ' + active.length + '장';
+  $('#passSub').textContent = S.user.nickname + ' · ' + t('pass.available') + ' ' + active.length;
   let html = '';
-  html += '<div class="passSectionTitle">사용 가능 <span>' + active.length + '장</span></div>';
+  html += '<div class="passSectionTitle">' + esc(t('pass.available')) + ' <span>' + active.length + '</span></div>';
   html += active.length
     ? active.map(couponHtml).join('')
     : done.length
-    ? '<div class="passEmpty">지금은 사용 가능한 낮술패스가 없어요.<br>지도에서 <b>★ 오후2시 추천</b> 매장을 열면 새 쿠폰을 받을 수 있어요.</div>'
-    : '<div class="passEmpty">아직 받은 낮술패스가 없어요.<br>지도에서 <b>★ 오후2시 추천</b> 매장을 열고<br>낮술패스를 받아보세요.</div>';
+    ? '<div class="passEmpty">' + esc(t('pass.emptyNone')) + '<br><b>' + esc(t('pass.emptyNoneHint')) + '</b></div>'
+    : '<div class="passEmpty">' + esc(t('pass.emptyNo')) + '<br><b>' + esc(t('pass.emptyNoHint')) + '</b></div>';
   if (done.length) {
-    html += '<div class="passSectionTitle">지난 쿠폰 <span>' + done.length + '장</span></div>';
+    html += '<div class="passSectionTitle">' + esc(t('pass.past')) + ' <span>' + done.length + '</span></div>';
     html += done.map(couponHtml).join('');
   }
   html += ownerRowHtml();
@@ -762,15 +814,15 @@ function couponHtml(c) {
     '<article class="coupon' + (isActive ? '' : used ? ' coupon--used' : ' coupon--expired') + '">' +
     '<div class="couponMain">' +
     '<div class="couponTop"><div><div class="couponStore">' + esc(c.storeName) + '</div>' +
-    '<div class="couponArea">' + esc(c.storeArea || '') + ' · ' + (used ? fmtDate(c.usedAt) + ' ' + fmtTime(c.usedAt) + ' 사용' : fmtDate(c.issuedAt) + ' 발급') + '</div></div>' +
-    '<span class="couponDday">' + (isActive ? dday(c.expiresAt) : used ? '사용완료' : '만료') + '</span></div>' +
-    '<div class="couponBenefit">' + esc(c.benefitTitle) + '</div>' +
-    '<div class="couponNote">' + esc(c.benefitNote || '') + '</div>' +
+    '<div class="couponArea">' + esc(translateArea(c.storeArea || '')) + ' · ' + (used ? t('pass.usedAt', { date: fmtDate(c.usedAt), time: fmtTime(c.usedAt) }) : t('pass.issuedAt', { date: fmtDate(c.issuedAt) })) + '</div></div>' +
+    '<span class="couponDday">' + (isActive ? dday(c.expiresAt) : used ? t('pass.useDone') : t('pass.expired')) + '</span></div>' +
+    '<div class="couponBenefit">' + esc(benefitTitle(c.benefitTitle)) + '</div>' +
+    '<div class="couponNote">' + esc(benefitNote(c.benefitNote || '')) + '</div>' +
     (isActive
-      ? '<div class="couponCodeBox"><div><div class="couponCodeLabel">COUPON CODE</div><div class="couponCodeVal">' + esc(c.code) + '</div></div>' +
-        '<div style="font-size:9.5px;font-weight:700;color:#9A8B74;text-align:right;line-heheight:1.4">점주님께<br>번호를 보여주세요</div></div>' +
-        '<div class="couponActions"><button class="btn btn--ghostLine" data-passstore="' + c.storeId + '">매장 보기</button>' +
-        '<button class="btn btn--amber" data-passuse="' + esc(c.code) + '">사용 처리</button></div>'
+      ? '<div class="couponCodeBox"><div><div class="couponCodeLabel">' + esc(t('pass.code')) + '</div><div class="couponCodeVal">' + esc(c.code) + '</div></div>' +
+        '<div style="font-size:9.5px;font-weight:700;color:#9A8B74;text-align:right;line-height:1.4">' + esc(t('pass.showOwner')) + '</div></div>' +
+        '<div class="couponActions"><button class="btn btn--ghostLine" data-passstore="' + c.storeId + '">' + esc(t('bottom.list')) + '</button>' +
+        '<button class="btn btn--amber" data-passuse="' + esc(c.code) + '">' + esc(t('pass.use')) + '</button></div>'
       : '') +
     '</div></article>'
   );
@@ -779,20 +831,20 @@ function couponHtml(c) {
 function passGuideHtml() {
   return (
     '<div class="passGuide">' +
-    '<div class="passGuideTitle">낮술패스 사용 방법</div>' +
+    '<div class="passGuideTitle">' + esc(t('pass.guideTitle')) + '</div>' +
     '<ol class="passGuideList">' +
-    '<li><b>쿠폰 받기</b> — 지도에서 ★ 오후2시 추천 매장을 열고 받아요.</li>' +
-    '<li><b>매장에서 코드 제시</b> — 점주님께 OW2-XXXXXX 번호를 보여주세요.</li>' +
-    '<li><b>점주 PIN 입력</b> — 점주님이 4자리 PIN을 넣으면 사용 완료로 기록됩니다.</li>' +
+    '<li>' + esc(t('pass.guide1')) + '</li>' +
+    '<li>' + esc(t('pass.guide2')) + '</li>' +
+    '<li>' + esc(t('pass.guide3')) + '</li>' +
     '</ol>' +
-    '<div class="passGuideNote">쿠폰 1장은 매장당 1회, 발급 후 ' + CONFIG.COUPON_DAYS + '일간 사용할 수 있어요.</div>' +
+    '<div class="passGuideNote">' + esc(t('pass.guideNote', { days: CONFIG.COUPON_DAYS })) + '</div>' +
     '</div>'
   );
 }
 
 function ownerRowHtml() {
   return (
-    '<div class="ownerRow"><button class="ownerLink" id="ownerMode">점주이신가요? 매장 코드로 사용 처리 →</button></div>'
+    '<div class="ownerRow"><button class="ownerLink" id="ownerMode">' + esc(t('pass.ownerLink')) + '</button></div>'
   );
 }
 function bindOwnerRow() {
@@ -802,23 +854,23 @@ function bindOwnerRow() {
 
 function openOwnerModal() {
   openModal(
-    '<h2 class="modalTitle">점주용 사용 처리</h2>' +
-      '<p class="modalDesc">손님이 보여준 쿠폰 번호와 매장 PIN을 입력하면 사용 완료로 기록됩니다.</p>' +
-      '<div class="field"><label for="ownerCode">쿠폰 번호</label>' +
+    '<h2 class="modalTitle">' + esc(t('pass.ownerTitle')) + '</h2>' +
+      '<p class="modalDesc">' + esc(t('pass.ownerDesc')) + '</p>' +
+      '<div class="field"><label for="ownerCode">' + esc(t('pass.ownerCode')) + '</label>' +
       '<input id="ownerCode" placeholder="OW2-XXXXXX" autocomplete="off" autocapitalize="characters" style="letter-spacing:1.5px;font-family:ui-monospace,monospace" /></div>' +
-      '<div class="modalActions"><button class="btn btn--ghostLine" id="ownerCancel">닫기</button>' +
-      '<button class="btn btn--primary" id="ownerNext">PIN 입력</button></div>' +
+      '<div class="modalActions"><button class="btn btn--ghostLine" id="ownerCancel">' + esc(t('detail.close')) + '</button>' +
+      '<button class="btn btn--primary" id="ownerNext">' + esc(t('pass.ownerNext')) + '</button></div>' +
       '<div class="loginNote">' +
       (S.backend && S.backend.mode === 'demo'
-        ? '데모 모드에서는 이 기기에서 발급한 쿠폰만 사용 처리할 수 있고, PIN은 <b>' + esc(CONFIG.DEMO_PIN) + '</b>입니다.'
-        : '쿠폰은 1회만 사용 처리됩니다. PIN 5회 오류 시 잠깁니다.') +
+        ? esc(t('pass.ownerNoteDemo', { pin: CONFIG.DEMO_PIN }))
+        : esc(t('pass.ownerNote'))) +
       '</div>'
   );
   $('#ownerCancel').onclick = closeModal;
   $('#ownerNext').onclick = () => {
     const code = ($('#ownerCode').value || '').trim().toUpperCase();
     if (!/^OW2-[A-Z0-9]{4,8}$/.test(code)) {
-      toast('쿠폰 번호 형식을 확인해 주세요 (예: OW2-AB12CD)');
+      toast(t('toast.pinFormat'));
       $('#ownerCode').focus();
       return;
     }
@@ -837,22 +889,22 @@ function renderPinModal() {
   const c = S.pin.coupon;
   const demoNote =
     S.backend && S.backend.mode === 'demo'
-      ? '<div class="pinFoot">데모 모드 · 매장 확인용 PIN은 <b>' + esc(CONFIG.DEMO_PIN) + '</b> 입니다.</div>'
-      : '<div class="pinFoot">PIN은 매장 점주만 알고 있습니다. ' + (CONFIG.DEMO_PIN_ATTEMPTS || 5) + '회 틀리면 잠깁니다.</div>';
+      ? '<div class="pinFoot">' + esc(t('pass.pinDemo', { pin: CONFIG.DEMO_PIN })) + '</div>'
+      : '<div class="pinFoot">' + esc(t('pass.pinFoot', { n: CONFIG.DEMO_PIN_ATTEMPTS || 5 })) + '</div>';
   openModal(
     '<div class="pinWrapBox">' +
-      '<h2 class="modalTitle">점주 확인</h2>' +
-      '<p class="modalDesc">' + (S.pin.fromOwner ? '쿠폰 번호를 확인했어요. 매장 PIN 4자리를 입력해 주세요.' : '점주님께 화면을 건네고 PIN 4자리를 입력해 주세요.') + '</p>' +
+      '<h2 class="modalTitle">' + esc(t('pass.pinTitle')) + '</h2>' +
+      '<p class="modalDesc">' + esc(S.pin.fromOwner ? t('pass.pinDescOwner') : t('pass.pinDescSelf')) + '</p>' +
       (c
         ? '<div class="pinCoupon"><div class="pinCouponCode">' + esc(c.code) + '</div>' +
-          '<div class="pinCouponBenefit">' + esc(c.storeName) + ' · ' + esc(c.benefitTitle) + '</div></div>'
+          '<div class="pinCouponBenefit">' + esc(c.storeName) + ' · ' + esc(benefitTitle(c.benefitTitle)) + '</div></div>'
         : '<div class="pinCoupon"><div class="pinCouponCode">' + esc(S.pin.code) + '</div>' +
-          '<div class="pinCouponBenefit">점주용 사용 처리</div></div>') +
+          '<div class="pinCouponBenefit">' + esc(t('pass.pinOwnerUse')) + '</div></div>') +
       '<div class="pinDots" id="pinDots">' + '<span class="pinDotItem"></span>'.repeat(4) + '</div>' +
       '<div class="pinMsg" id="pinMsg"></div>' +
       '<div class="keypad" id="keypad">' +
       [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => '<button class="key" data-key="' + n + '">' + n + '</button>').join('') +
-      '<button class="key key--fn" data-key="cancel">취소</button>' +
+      '<button class="key key--fn" data-key="cancel">' + esc(t('pass.pinCancel')) + '</button>' +
       '<button class="key" data-key="0">0</button>' +
       '<button class="key key--fn" data-key="back">⌫</button>' +
       '</div>' +
@@ -895,7 +947,7 @@ async function submitPin() {
   if (btnLock) btnLock.style.pointerEvents = 'none';
   const msg = $('#pinMsg');
   msg.className = 'pinMsg';
-  msg.textContent = '확인 중…';
+  msg.textContent = t('pass.pinChecking');
   try {
     const res = await S.backend.redeemCoupon(S.pin.code, S.pin.digits);
     if (res.ok) {
@@ -906,7 +958,7 @@ async function submitPin() {
       return;
     }
     const left = res.attemptsLeft;
-    msg.textContent = (REASON_TEXT[res.reason] || '사용 처리에 실패했어요.') + (left != null ? ' (' + left + '회 남음)' : '');
+    msg.textContent = (REASON_TEXT[res.reason] || t('toast.useFail', { msg: '' })) + (left != null ? ' ' + t('pass.attemptsLeft', { n: left }) : '');
     $('#pinDots').classList.add('shake');
     setTimeout(() => $('#pinDots').classList.remove('shake'), 340);
     S.pin.digits = '';
@@ -921,26 +973,26 @@ async function submitPin() {
       }, 1400);
     }
   } catch (e) {
-    msg.textContent = '사용 처리에 실패했어요: ' + e.message;
+    msg.textContent = t('toast.pinFail', { msg: e.message });
     if (btnLock) btnLock.style.pointerEvents = '';
   }
 }
 
 function showPinSuccess(res) {
   const c = res.coupon || S.pin.coupon;
-  const storeName = res.storeName || (c && c.storeName) || '매장';
-  const when = c && c.usedAt ? fmtDate(c.usedAt) + ' ' + fmtTime(c.usedAt) : '방금';
+  const storeName = res.storeName || (c && c.storeName) || t('detail.title');
+  const when = c && c.usedAt ? fmtDate(c.usedAt) + ' ' + fmtTime(c.usedAt) : t('pass.justNow');
   openModal(
     '<div class="pinSuccess">' +
       '<div class="successRing">✓</div>' +
-      '<div class="successTitle">사용 완료!</div>' +
-      '<div class="successDesc">' + esc(storeName) + '에서 낮술패스를 사용했어요.<br>맛있는 낮술 되세요 🍶</div>' +
+      '<div class="successTitle">' + esc(t('pass.pinSuccess')) + '</div>' +
+      '<div class="successDesc">' + esc(t('pass.pinSuccessDesc', { store: storeName })) + '</div>' +
       '<div class="successReceipt">' +
-      '<div><span>쿠폰 번호</span><b>' + esc(S.pin.code) + '</b></div>' +
-      '<div><span>혜택</span><b>' + esc((c && c.benefitTitle) || '낮술패스') + '</b></div>' +
-      '<div><span>사용 시각</span><b>' + esc(when) + '</b></div>' +
+      '<div><span>' + esc(t('pass.receiptNo')) + '</span><b>' + esc(S.pin.code) + '</b></div>' +
+      '<div><span>' + esc(t('pass.receiptBenefit')) + '</span><b>' + esc(benefitTitle((c && c.benefitTitle) || t('pass.title'))) + '</b></div>' +
+      '<div><span>' + esc(t('pass.receiptTime')) + '</span><b>' + esc(when) + '</b></div>' +
       '</div>' +
-      '<button class="btn btn--primary modalClose" id="successClose">확인</button>' +
+      '<button class="btn btn--primary modalClose" id="successClose">' + esc(t('pass.confirm')) + '</button>' +
       '</div>',
     'modalCard--center'
   );
@@ -957,24 +1009,24 @@ function openInfo() {
   openModal(
     '<div class="infoHero">' +
       '<div class="logoMark">2</div>' +
-      '<h2>오후 2시</h2>' +
-      '<p>' + esc(APP.slogan) + '<br>성수·을지로·마포 낮술집 ' + S.stores.length + '곳 · v' + APP.version + '</p>' +
+      '<h2>' + esc(t('info.title')) + '</h2>' +
+      '<p>' + esc(t('app.slogan')) + '<br>' + esc(t('info.count', { n: S.stores.length, version: APP.version })) + '</p>' +
       '</div>' +
       '<div class="infoList">' +
-      '<div class="infoListItem"><span>백엔드</span><span class="state ' + (demoBackend ? 'state--demo' : 'state--on') + '">' + (demoBackend ? '데모 (localStorage)' : 'Supabase 연결됨') + '</span></div>' +
-      '<div class="infoListItem"><span>로그인</span><span class="state ' + (demoBackend ? 'state--demo' : 'state--on') + '">' + (S.user ? esc(S.user.nickname) : demoBackend ? '데모 로그인' : '카카오 로그인') + '</span></div>' +
-      '<div class="infoListItem"><span>지도</span><span class="state state--on">' + (CONFIG.TILE_PROVIDER === 'kakao' && kakao ? '카카오 지도' : CONFIG.TILE_PROVIDER === 'osm' || !CONFIG.TILE_PROVIDER ? 'OSM (키 불필요)' : 'CartoDB') + '</span></div>' +
-      '<div class="infoListItem"><span>매장 데이터</span><span class="state state--on">' + S.stores.length + '곳 · 2026.11</span></div>' +
+      '<div class="infoListItem"><span>' + esc(t('info.backend')) + '</span><span class="state ' + (demoBackend ? 'state--demo' : 'state--on') + '">' + esc(demoBackend ? t('info.demoLocal') : t('info.supabase')) + '</span></div>' +
+      '<div class="infoListItem"><span>' + esc(t('info.login')) + '</span><span class="state ' + (demoBackend ? 'state--demo' : 'state--on') + '">' + esc(S.user ? S.user.nickname : demoBackend ? t('info.demoLogin') : t('info.kakaoLogin')) + '</span></div>' +
+      '<div class="infoListItem"><span>' + esc(t('info.map')) + '</span><span class="state state--on">' + esc(CONFIG.TILE_PROVIDER === 'kakao' && kakao ? t('info.kakaoMap') : CONFIG.TILE_PROVIDER === 'osm' || !CONFIG.TILE_PROVIDER ? t('info.osm') : t('info.carto')) + '</span></div>' +
+      '<div class="infoListItem"><span>' + esc(t('info.data')) + '</span><span class="state state--on">' + esc(t('info.dataCount', { n: S.stores.length })) + '</span></div>' +
       '</div>' +
       '<div style="display:flex;gap:8px;margin-top:12px">' +
-      '<button class="btn btn--ghostLine" id="infoOwner" style="height:42px;font-size:12px">점주용 사용 처리</button>' +
-      '<button class="btn btn--ghostLine" id="infoSettings" style="height:42px;font-size:12px">연결 설정</button>' +
+      '<button class="btn btn--ghostLine" id="infoOwner" style="height:42px;font-size:12px">' + esc(t('info.ownerBtn')) + '</button>' +
+      '<button class="btn btn--ghostLine" id="infoSettings" style="height:42px;font-size:12px">' + esc(t('info.settings')) + '</button>' +
       '</div>' +
       (S.user
-        ? '<button class="btn btn--ghostLine modalClose" id="infoLogout" style="color:var(--red)">로그아웃</button>'
+        ? '<button class="btn btn--ghostLine modalClose" id="infoLogout" style="color:var(--red)">' + esc(t('info.logout')) + '</button>'
         : '') +
-      '<button class="btn btn--primary modalClose" id="infoClose">닫기</button>' +
-      '<div class="loginNote" style="text-align:center">데이터 출처: 낮술매장 마스터DB(2026-11-07 수집) · 좌표 카카오 지오코딩</div>'
+      '<button class="btn btn--primary modalClose" id="infoClose">' + esc(t('info.close')) + '</button>' +
+      '<div class="loginNote" style="text-align:center">' + esc(t('info.source')) + '</div>'
   );
   $('#infoClose').onclick = closeModal;
   $('#infoOwner').onclick = openOwnerModal;
@@ -985,25 +1037,25 @@ function openInfo() {
       await S.backend.signOut();
       setUser(null);
       closeModal();
-      toast('로그아웃했어요');
+      toast(t('toast.loggedOut'));
     };
 }
 
 function openSettings() {
   openModal(
-    '<h2 class="modalTitle">연결 설정</h2>' +
-      '<p class="modalDesc">값을 비우면 데모 모드로 동작합니다. anon key는 공개용 키라 앱에 넣어도 됩니다.</p>' +
-      '<div class="field"><label>Supabase URL</label><input id="cfgUrl" placeholder="https://xxxx.supabase.co" value="' + esc(CONFIG.SUPABASE_URL || '') + '"></div>' +
-      '<div class="field"><label>Supabase anon key</label><input id="cfgKey" placeholder="eyJhbGciOi..." value="' + esc(CONFIG.SUPABASE_ANON_KEY || '') + '"></div>' +
-      '<div class="field"><label>카카오 JavaScript 키 (선택)</label><input id="cfgKakao" placeholder="카카오 앱 JavaScript 키" value="' + esc(CONFIG.KAKAO_JS_KEY || '') + '"></div>' +
-      '<div class="field"><label>지도 타일</label><select id="cfgTile">' +
-      [['osm', 'OpenStreetMap (키 불필요·기본)'], ['carto', 'CartoDB Voyager (키 필요)'], ['cartoLight', 'CartoDB Positron (키 필요)'], ['kakao', '카카오 지도 (JS 키 필요)']]
+    '<h2 class="modalTitle">' + esc(t('settings.title')) + '</h2>' +
+      '<p class="modalDesc">' + esc(t('settings.desc')) + '</p>' +
+      '<div class="field"><label>' + esc(t('settings.supabaseUrl')) + '</label><input id="cfgUrl" placeholder="https://xxxx.supabase.co" value="' + esc(CONFIG.SUPABASE_URL || '') + '"></div>' +
+      '<div class="field"><label>' + esc(t('settings.anonKey')) + '</label><input id="cfgKey" placeholder="eyJhbGciOi..." value="' + esc(CONFIG.SUPABASE_ANON_KEY || '') + '"></div>' +
+      '<div class="field"><label>' + esc(t('settings.kakaoKey')) + '</label><input id="cfgKakao" placeholder="Kakao JavaScript key" value="' + esc(CONFIG.KAKAO_JS_KEY || '') + '"></div>' +
+      '<div class="field"><label>' + esc(t('settings.tile')) + '</label><select id="cfgTile">' +
+      [['osm', 'OpenStreetMap (default)'], ['carto', 'CartoDB Voyager'], ['cartoLight', 'CartoDB Positron'], ['kakao', 'Kakao Map']]
         .map(([k, label]) => '<option value="' + k + '"' + (CONFIG.TILE_PROVIDER === k ? ' selected' : '') + '>' + label + '</option>')
         .join('') +
       '</select></div>' +
-      '<div class="field"><label>CartoDB API 키 (선택)</label><input id="cfgCarto" placeholder="CartoDB 베이스맵 API 키" value="' + esc(CONFIG.CARTO_API_KEY || '') + '"></div>' +
-      '<div class="fieldHint">저장하면 새로고침되며, Supabase 값이 유효하면 카카오 로그인·실제 쿠폰 DB로 전환됩니다.<br>Supabase 쪽 설정: supabase/schema.sql 실행 + Auth &gt; Providers &gt; Kakao 등록.</div>' +
-      '<div class="modalActions"><button class="btn btn--ghostLine" id="cfgCancel">닫기</button><button class="btn btn--primary" id="cfgSave">저장</button></div>'
+      '<div class="field"><label>' + esc(t('settings.cartoKey')) + '</label><input id="cfgCarto" placeholder="CartoDB API key" value="' + esc(CONFIG.CARTO_API_KEY || '') + '"></div>' +
+      '<div class="fieldHint">' + esc(t('settings.hint')) + '</div>' +
+      '<div class="modalActions"><button class="btn btn--ghostLine" id="cfgCancel">' + esc(t('settings.cancel')) + '</button><button class="btn btn--primary" id="cfgSave">' + esc(t('settings.save')) + '</button></div>'
   );
   $('#cfgCancel').onclick = closeModal;
   $('#cfgSave').onclick = () => {
@@ -1022,8 +1074,9 @@ function openSettings() {
 function updateCounts() {
   const open = S.view.filter((s) => s.st.code === 'open').length;
   $('#countNum').textContent = S.view.length;
-  const whenTxt = S.mode === 'sim' ? '오후 2시' : '지금';
-  $('#countSub').textContent = open ? whenTxt + ' 영업 ' + open + '곳' : whenTxt + ' 영업 없음';
+  $('#countUnit').textContent = t('unit.places', { n: '' }).trim();
+  const whenTxt = S.mode === 'sim' ? t('mode.sim') : t('mode.now');
+  $('#countSub').textContent = open ? t('bottom.nowOpen', { when: whenTxt, n: open }) : t('bottom.noOpen', { when: whenTxt });
   const n = activeFilterCount();
   $('#filterBadge').textContent = n;
   $('#filterBadge').hidden = !n;
@@ -1043,6 +1096,87 @@ function refreshAll(opts = {}) {
   if (opts.fit) {
     if (S.view.length) S.engine.fitPoints(pointsOf(S.view), { maxZoom: S.area === 'all' ? 12 : 15 });
   }
+}
+
+/* ───────────── 언어 전환 ───────────── */
+function renderLangMenu() {
+  const menu = $('#langMenu');
+  if (!menu) return;
+  menu.innerHTML = LANGS.map(
+    (l) =>
+      '<button class="langOpt' + (getLang() === l.code ? ' isOn' : '') + '" role="menuitem" data-lang="' + l.code + '">' +
+      '<b>' + l.label + '</b><span>' + esc(l.name) + '</span></button>'
+  ).join('');
+  $$('#langMenu [data-lang]').forEach((b) => {
+    b.onclick = () => {
+      setLanguage(b.getAttribute('data-lang'));
+      closeLangMenu();
+    };
+  });
+}
+function closeLangMenu() {
+  const menu = $('#langMenu');
+  const btn = $('#langBtn');
+  if (menu) menu.hidden = true;
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+function toggleLangMenu() {
+  const menu = $('#langMenu');
+  const btn = $('#langBtn');
+  if (!menu || !btn) return;
+  const open = menu.hidden;
+  menu.hidden = !open;
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function setLanguage(lang) {
+  setLang(lang);
+  applyStaticI18n();
+  const lb = $('#langBtn');
+  if (lb) lb.textContent = langLabel(getLang());
+  renderLangMenu();
+  renderAreaRow();
+  renderRail();
+  renderQuickChips();
+  refreshStatuses();
+  applyFilters();
+  renderPins();
+  renderList();
+  updateCounts();
+  if (S.selectedId) renderDetail(storeById(S.selectedId));
+  if ($('#filterPanel').classList.contains('isOpen')) renderFilterPanel();
+  if ($('#passPanel').classList.contains('isOpen')) renderPass();
+}
+
+/* ───────────── 사장님 입점 · 비어스택스 ───────────── */
+function openPartnerModal() {
+  openModal(
+    '<div class="partnerHead">' +
+      '<div class="partnerEmoji" aria-hidden="true">🏬</div>' +
+      '<h2 class="modalTitle">' + esc(t('partner.title')) + '</h2>' +
+      '<p class="modalDesc">' + esc(t('partner.sub')) + '</p>' +
+      '</div>' +
+      '<div class="partnerCard">' +
+      '<div class="partnerCardTitle">' + esc(t('partner.freeTitle')) + '</div>' +
+      '<ul class="partnerList">' +
+      '<li>' + esc(t('partner.free1')) + '</li>' +
+      '<li>' + esc(t('partner.free2')) + '</li>' +
+      '<li>' + esc(t('partner.free3')) + '</li>' +
+      '</ul>' +
+      '</div>' +
+      '<div class="partnerCard partnerCard--brand">' +
+      '<div class="partnerCardTitle">' + esc(t('partner.beerTitle')) + '</div>' +
+      '<p class="partnerCardDesc">' + esc(t('partner.beerDesc')) + '</p>' +
+      '<a class="btn btn--amber partnerCta" href="https://www.beerstacks.com/signup" target="_blank" rel="noopener">' + esc(t('partner.signup')) + ' ↗</a>' +
+      '</div>' +
+      '<div class="partnerContact">' +
+      '<div><b>' + esc(t('partner.contact')) + '</b><span>' + esc(t('partner.contactDesc')) + '</span></div>' +
+      '<a class="btn btn--ghostLine" href="mailto:contact@dinegroup.net">✉️</a>' +
+      '</div>' +
+      '<div class="loginNote">' + esc(t('partner.note')) + '</div>' +
+      '<button class="btn btn--ghostLine modalClose" id="partnerClose">' + esc(t('partner.close')) + '</button>'
+  );
+  const c = $('#partnerClose');
+  if (c) c.onclick = closeModal;
 }
 
 /* ───────────── 이벤트 ───────────── */
@@ -1107,17 +1241,18 @@ function bindUI() {
     refreshAll({ fit: true });
   };
 
-  // 레일
-  $$('.railBtn[data-jump]').forEach((b) => {
-    b.onclick = () => {
-      const a = b.getAttribute('data-jump');
-      S.area = a;
-      renderAreaRow();
-      refreshAll();
-      jumpToArea(a);
-    };
+  // 레일은 renderRail() 이 직접 바인딩한다.
+  // 언어 전환 · 사장님 입점
+  const langBtn = $('#langBtn');
+  if (langBtn) langBtn.onclick = (e) => { e.stopPropagation(); toggleLangMenu(); };
+  document.addEventListener('click', (e) => {
+    const menu = $('#langMenu');
+    if (menu && !menu.hidden && !e.target.closest('.langWrap')) closeLangMenu();
   });
-  $('#locBtn').onclick = locate;
+  const pb = $('#partnerBtn');
+  if (pb) pb.onclick = openPartnerModal;
+  const banner = $('#partnerBanner');
+  if (banner) banner.onclick = openPartnerModal;
 
   // 낮술패스 · 로그인
   $('#passBtn').onclick = () => {
@@ -1170,10 +1305,10 @@ function setMode(mode) {
 
 function locate() {
   if (!navigator.geolocation) {
-    toast('이 기기에서 위치를 사용할 수 없어요');
+    toast(t('toast.noGeo'));
     return;
   }
-  toast('현재 위치를 확인하는 중…', 1500);
+  toast(t('toast.locating'), 1500);
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       S.me = [pos.coords.latitude, pos.coords.longitude];
@@ -1182,9 +1317,9 @@ function locate() {
       const near = S.view.filter((s) => s.dist != null)[0];
       if (near) S.engine.setCenter(near.lat, near.lng, 15);
       else S.engine.setCenter(S.me[0], S.me[1], 14);
-      toast('가까운 낮술집부터 보여드릴게요');
+      toast(t('toast.locNear'));
     },
-    () => toast('위치 권한이 꺼져 있어요. 브라우저 설정에서 허용해 주세요.'),
+    () => toast(t('toast.locDenied')),
     { timeout: 8000, maximumAge: 60000 }
   );
 }
@@ -1196,6 +1331,10 @@ function handleHash() {
 
 /* ───────────── 부팅 ───────────── */
 async function boot() {
+  applyStaticI18n();
+  const lb = $('#langBtn');
+  if (lb) lb.textContent = langLabel(getLang());
+  renderLangMenu();
   renderAreaRow();
   renderRail();
   refreshStatuses();
@@ -1208,7 +1347,7 @@ async function boot() {
   updateCounts();
   setUser(S.backend.user || null);
   S.backend.onAuth((u) => setUser(u));
-  if (S.backend.authError) toast('로그인 오류: ' + S.backend.authError, 4000);
+  if (S.backend.authError) toast(t('toast.loginFail', { msg: S.backend.authError }), 4000);
 
   S.engine = await createMapEngine($('#map'));
   S.engine.onMoveEnd(() => renderPins());
@@ -1244,7 +1383,7 @@ async function boot() {
     fn();
   }
   if (S.user) {
-    toast(S.user.nickname + '님, 오늘도 좋은 낮술 되세요 🍶', 2000);
+    toast(t('toast.welcome', { name: S.user.nickname }), 2000);
   }
 
   // PWA
@@ -1259,5 +1398,5 @@ window.__owhoo2 = S;
 boot().catch((e) => {
   console.error('[owhoo2] boot failed', e);
   document.getElementById('app').setAttribute('aria-busy', 'false');
-  toast('앱을 불러오지 못했어요: ' + e.message, 5000);
+  toast(t('toast.bootFail', { msg: e.message }), 5000);
 });

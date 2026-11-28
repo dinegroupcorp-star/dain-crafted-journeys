@@ -5,19 +5,19 @@
 <title>오후 2시 · Owhoo 2 — 지금 열려 있는 낮술집</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
 <meta name="theme-color" content="#FFF8EF" />
-<meta name="description" content="여유, 한가, 자유의 최고 기준은 낮술. 오후 2시에 진짜 열려 있는 성수·을지로·마포 낮술집을 지도에서 확인하고, 낮술패스 쿠폰을 받아보세요." />
+<meta name="description" content="여유, 한가, 자유의 최고 기준은 낮술. 오후 2시에 진짜 열려 있는 성수·을지로·마포·안양·수원 낮술집을 지도에서 확인하고, 낮술패스 쿠폰을 받아보세요." />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="오후 2시" />
 <meta property="og:title" content="오후 2시 · 낮술 지도" />
-<meta property="og:description" content="여유, 한가, 자유의 최고 기준은 낮술 — 성수·을지로·마포 낮술집 지도" />
+<meta property="og:description" content="여유, 한가, 자유의 최고 기준은 낮술 — 성수·을지로·마포·안양·수원 낮술집 지도" />
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" href="icons/favicon-32.png" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="preconnect" href="https://unpkg.com" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="assets/styles.css?v=2" />
+<link rel="stylesheet" href="assets/styles.css?v=3" />
 </head>
 <body>
 <div id="app" aria-busy="true">
@@ -30,10 +30,17 @@
           <div class="logoMark" aria-hidden="true">2</div>
           <div class="brandText">
             <div class="brandName">오후 2시<span class="brandDot">·</span><span class="brandEn">Owhoo 2</span></div>
-            <div class="brandSlogan">여유, 한가, 자유의 최고 기준은 낮술</div>
+            <div class="brandSlogan" data-i18n="app.slogan">여유, 한가, 자유의 최고 기준은 낮술</div>
           </div>
         </div>
         <div class="brandActions">
+          <div class="langWrap">
+            <button id="langBtn" class="langBtn" aria-label="Language" aria-haspopup="true" aria-expanded="false">KO</button>
+            <div id="langMenu" class="langMenu" role="menu" hidden></div>
+          </div>
+          <button id="partnerBtn" class="iconBtn iconBtn--partner" aria-label="사장님 입점 · 비어스택스 연계" data-i18n-aria="partner.aria">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M4 10h16l-1.2 9.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8L4 10Zm2.2-5h11.6l1.4 3H4.8l1.4-3ZM9 13v4h2v-4H9Zm4 0v4h2v-4h-2Z"/></svg>
+          </button>
           <button id="passBtn" class="iconBtn iconBtn--pass" aria-label="내 낮술패스">
             <span class="iconPass" aria-hidden="true">🎟️</span>
             <span id="passBadge" class="passBadge" hidden>0</span>
@@ -49,20 +56,20 @@
         <label class="searchBox" for="searchInput">
           <svg viewBox="0 0 24 24" class="sIcon" aria-hidden="true"><path d="M11 4a7 7 0 1 0 4.2 12.6l4.1 4.1 1.4-1.4-4.1-4.1A7 7 0 0 0 11 4Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>
           <input id="searchInput" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
-                 placeholder="매장명 · 안주 · 주종으로 찾기" aria-label="매장 검색" />
-          <button id="clearSearch" class="clearBtn" type="button" aria-label="검색어 지우기" hidden>✕</button>
+                 placeholder="매장명 · 안주 · 주종으로 찾기" aria-label="매장 검색" data-i18n-ph="search.placeholder" data-i18n-aria="search.aria" />
+          <button id="clearSearch" class="clearBtn" type="button" aria-label="검색어 지우기" data-i18n-aria="search.clear" hidden>✕</button>
         </label>
       </div>
 
       <div class="timeRow">
         <div class="segmented" role="tablist" aria-label="기준 시각">
-          <button class="seg" data-mode="now" role="tab" aria-selected="false">지금</button>
-          <button class="seg" data-mode="sim" role="tab" aria-selected="true">오후 2시</button>
+          <button class="seg" data-mode="now" role="tab" aria-selected="false" data-i18n="mode.now">지금</button>
+          <button class="seg" data-mode="sim" role="tab" aria-selected="true" data-i18n="mode.sim">오후 2시</button>
           <span class="segThumb" aria-hidden="true"></span>
         </div>
         <div class="basisWrap">
           <span id="basisLabel" class="basisLabel">기준 불러오는 중</span>
-          <span id="modeChip" class="modeChip" hidden>데모</span>
+          <span id="modeChip" class="modeChip" hidden data-i18n="mode.demo">데모</span>
         </div>
       </div>
 
@@ -70,24 +77,18 @@
       <div class="chipRow" id="quickChips" aria-label="빠른 필터"></div>
     </header>
 
-    <div class="quickRail" aria-label="권역 바로가기">
-      <button class="railBtn" data-jump="all" aria-label="전체 보기"><span class="railIcon" aria-hidden="true">⤢</span><span class="railTxt">전체</span></button>
-      <button class="railBtn" data-jump="성수" aria-label="성수로 이동"><span class="railIcon railIcon--num" id="railSeongsu">35</span><span class="railTxt">성수</span></button>
-      <button class="railBtn" data-jump="을지로" aria-label="을지로로 이동"><span class="railIcon railIcon--num" id="railEuljiro">35</span><span class="railTxt">을지로</span></button>
-      <button class="railBtn" data-jump="마포" aria-label="마포로 이동"><span class="railIcon railIcon--num" id="railMapo">30</span><span class="railTxt">마포</span></button>
-      <button class="railBtn railBtn--loc" id="locBtn" aria-label="현재 위치로 이동"><span class="railIcon" aria-hidden="true">◎</span><span class="railTxt">현위치</span></button>
-    </div>
+    <div class="quickRail" id="quickRail" aria-label="권역 바로가기"></div>
 
     <div class="bottomBar">
       <button id="countPill" class="countPill" aria-label="낮술집 목록 열기">
         <span class="countDot" aria-hidden="true"></span>
-        <span class="countMain"><b id="countNum">100</b>곳</span>
+        <span class="countMain"><b id="countNum">0</b><span id="countUnit">곳</span></span>
         <span id="countSub" class="countSub">지금 영업 0</span>
         <span class="countChev" aria-hidden="true">⌃</span>
       </button>
       <button id="filterBtn" class="filterBtn" aria-label="필터 열기">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3V6Zm3 5h12v2H6v-2Zm3 5h6v2H9v-2Z"/></svg>
-        <span>필터</span>
+        <span data-i18n="bottom.filter">필터</span>
         <span id="filterBadge" class="filterBadge" hidden>0</span>
       </button>
     </div>
@@ -102,11 +103,19 @@
     <div class="panelHandle" data-close="listPanel"><span></span></div>
     <div class="panelHead">
       <div>
-        <h2 class="panelTitle">낮술집 목록</h2>
-        <p id="listSub" class="panelSub">전체 100곳</p>
+        <h2 class="panelTitle" data-i18n="list.title">낮술집 목록</h2>
+        <p id="listSub" class="panelSub">전체 0곳</p>
       </div>
       <button class="closeBtn" data-close="listPanel" aria-label="닫기">✕</button>
     </div>
+    <button class="partnerBanner" id="partnerBanner">
+      <span class="partnerBannerIcon" aria-hidden="true">🏬</span>
+      <span class="partnerBannerText">
+        <b data-i18n="partner.title">사장님 입점 · 비어스택스 연계</b>
+        <em data-i18n="partner.freeTitle">오후 2시 무료 입점</em>
+      </span>
+      <span class="partnerBannerChev" aria-hidden="true">›</span>
+    </button>
     <div id="listBody" class="listBody"></div>
   </section>
 
@@ -115,30 +124,30 @@
     <div class="panelHandle" data-close="filterPanel"><span></span></div>
     <div class="panelHead">
       <div>
-        <h2 class="panelTitle">필터</h2>
-        <p class="panelSub">지금 열려 있는 곳만 골라보세요</p>
+        <h2 class="panelTitle" data-i18n="filter.title">필터</h2>
+        <p class="panelSub" data-i18n="filter.sub">지금 열려 있는 곳만 골라보세요</p>
       </div>
       <button class="closeBtn" data-close="filterPanel" aria-label="닫기">✕</button>
     </div>
     <div class="filterBody">
       <div class="filterGroup">
-        <h3>영업 상태</h3>
-        <label class="switchRow"><input type="checkbox" data-filter="open"> <span>지금 영업중</span><em id="fOpenCount"></em></label>
-        <label class="switchRow"><input type="checkbox" data-filter="nobreak"> <span>브레이크타임 없음</span><em id="fNoBreakCount"></em></label>
-        <label class="switchRow"><input type="checkbox" data-filter="terrace"> <span>테라스·야외석</span><em id="fTerraceCount"></em></label>
+        <h3 data-i18n="filter.status">영업 상태</h3>
+        <label class="switchRow"><input type="checkbox" data-filter="open"> <span data-i18n="filter.open">지금 영업중</span><em id="fOpenCount"></em></label>
+        <label class="switchRow"><input type="checkbox" data-filter="nobreak"> <span data-i18n="filter.nobreak">브레이크타임 없음</span><em id="fNoBreakCount"></em></label>
+        <label class="switchRow"><input type="checkbox" data-filter="terrace"> <span data-i18n="filter.terrace">테라스·야외석</span><em id="fTerraceCount"></em></label>
       </div>
       <div class="filterGroup">
-        <h3>주종</h3>
+        <h3 data-i18n="filter.drinks">주종</h3>
         <div class="drinkGrid" id="drinkGrid"></div>
       </div>
       <div class="filterGroup">
-        <h3>권역</h3>
+        <h3 data-i18n="filter.areas">권역</h3>
         <div class="drinkGrid" id="areaGrid"></div>
       </div>
     </div>
     <div class="filterFoot">
-      <button id="filterReset" class="btn btn--ghost">초기화</button>
-      <button id="filterApply" class="btn btn--primary">결과 보기 <b id="filterResult">100</b>곳</button>
+      <button id="filterReset" class="btn btn--ghost" data-i18n="filter.reset">초기화</button>
+      <button id="filterApply" class="btn btn--primary"><span data-i18n="filter.view">결과 보기</span> <b id="filterResult">0</b></button>
     </div>
   </section>
 
@@ -152,8 +161,8 @@
   <section id="passPanel" class="panel passPanel" aria-hidden="true" aria-label="내 낮술패스">
     <div class="panelHead passHead">
       <div>
-        <h2 class="panelTitle">내 낮술패스</h2>
-        <p class="panelSub" id="passSub">받은 쿠폰을 매장에서 바로 사용하세요</p>
+        <h2 class="panelTitle" data-i18n="pass.title">내 낮술패스</h2>
+        <p class="panelSub" id="passSub" data-i18n="pass.sub">받은 쿠폰을 매장에서 바로 사용하세요</p>
       </div>
       <button class="closeBtn" data-close="passPanel" aria-label="닫기">✕</button>
     </div>
@@ -167,6 +176,6 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" src="src/app.js?v=2"></script>
+<script type="module" src="src/app.js?v=3"></script>
 </body>
 </html>

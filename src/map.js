@@ -7,6 +7,7 @@
  *        (미등록 상태에서는 자동으로 Leaflet으로 폴백하고 안내 로그만 남긴다)
  */
 import { CONFIG, isKakaoConfigured } from './config.js';
+import { t, getLang, translateArea } from './i18n.js';
 
 export const TILE_PROVIDERS = {
   /* 기본: OpenStreetMap 표준 타일 (API 키 불필요) + CSS 톤 보정으로 고대비·저채도 처리 */
@@ -126,7 +127,9 @@ class LeafletEngine {
   _clusterIcon(count, openCount, label) {
     const size = count > 40 ? 66 : count > 15 ? 58 : 48;
     const head = label ? '<b class="clusterName">' + label + '</b>' : '<b>' + count + '</b>';
-    const tail = label ? count + '곳 · ' + openCount + ' 영업' : openCount ? openCount + '곳 영업중' : '곳';
+    const tail = label
+      ? t('unit.places', { n: count }) + ' · ' + openCount + ' ' + t('status.open')
+      : openCount ? openCount + ' ' + t('status.open') : t('unit.places', { n: 0 });
     return L.divIcon({
       className: 'clusterWrap',
       html:
@@ -138,7 +141,7 @@ class LeafletEngine {
   }
   /** 권역 단위 묶음 (줌 ≤ 12) */
   _areaClusters(items) {
-    const AREA_CENTER = { '성수': [37.5446, 127.0526], '을지로': [37.5705, 126.9905], '마포': [37.5530, 126.9190] };
+    const AREA_CENTER = { '성수': [37.5446, 127.0526], '을지로': [37.5705, 126.9905], '마포': [37.5530, 126.9190], '안양': [37.3945, 126.9580], '수원': [37.2830, 127.0200] };
     const groups = new Map();
     items.forEach((it) => {
       const k = it.store.area || '기타';
@@ -148,7 +151,7 @@ class LeafletEngine {
     groups.forEach((g, area) => {
       const c = AREA_CENTER[area] || [g.reduce((a, b) => a + b.lat, 0) / g.length, g.reduce((a, b) => a + b.lng, 0) / g.length];
       const openCount = g.filter((x) => x.status.code === 'open').length;
-      const mk = L.marker(c, { icon: this._clusterIcon(g.length, openCount, area), zIndexOffset: 400 });
+      const mk = L.marker(c, { icon: this._clusterIcon(g.length, openCount, translateArea(area)), zIndexOffset: 400 });
       mk.on('click', () => {
         this.map.flyToBounds(L.latLngBounds(g.map((x) => [x.lat, x.lng])), {
           paddingTopLeft: [26, 250], paddingBottomRight: [70, 150], maxZoom: 15, duration: 0.7,
