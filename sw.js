@@ -1,29 +1,48 @@
-/* Owhoo 2 — 최소 서비스워커: 항상 네트워크 우선, 오프라인일 때만 캐시 */
-var CACHE = 'owhoo2-v18';
-var ASSETS = ['./', './index.html', './styles.css', './app.js', './data/stores.json', './data/stores.js', './icons/favicon-32.png', './icons/apple-touch-icon.png',
-  './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
+/* 오후 2시 v2 — 앱 셸 캐시 (지도 타일은 캐시하지 않음) */
+const CACHE = 'owhoo2-v2.0.0';
+const SHELL = [
+  './',
+  'index.html',
+  'assets/styles.css',
+  'src/app.js',
+  'src/config.js',
+  'src/data.js',
+  'src/hours.js',
+  'src/backend.js',
+  'src/map.js',
+  'manifest.json',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+];
 
-self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) {
-    return Promise.all(ASSETS.map(function (u) { return c.add(u).catch(function () {}); }));
-  }).then(function () { return self.skipWaiting(); }));
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
-self.addEventListener('activate', function (e) {
-  e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== CACHE; })
-      .map(function (k) { return caches.delete(k); }));
-  }).then(function () { return self.clients.claim(); }));
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+  );
 });
 
-self.addEventListener('fetch', function (e) {
-  var req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return; // CDN·타일·Supabase 는 그대로
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).catch(() => caches.match('index.html')));
+    return;
+  }
   e.respondWith(
-    fetch(req).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(req, copy); });
-      return res;
-    }).catch(function () { return caches.match(req); })
+    caches.match(req).then((hit) => {
+      const net = fetch(req)
+        .then((res) => {
+          if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone()));
+          return res;
+        })
+        .catch(() => hit);
+      return hit || net;
+    })
   );
 });
