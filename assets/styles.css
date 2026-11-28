@@ -818,8 +818,5 @@ h1, h2, h3, p { margin: 0; }
 .partnerContact .btn { flex: 0 0 auto; width: 40px; height: 36px; padding: 0; }
 .cardZone { font-style: normal; margin-left: 3px; color: #A79C8D; font-weight: 700; }
 /* 권역 칩은 390px에서 두 줄로 자연스럽게 감싼다 (수원까지 한눈에) */
-.areaRow { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; }
-@media (max-width: 480px) {
-  .areaRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .areaRow .chip { justify-content: center; padding: 0 6px; min-width: 0; }
-}
+.areaRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; overflow: visible; }
+.areaRow .chip { justify-content: center; padding: 0 6px; min-width: 0; }
