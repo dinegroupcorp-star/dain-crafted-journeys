@@ -30,6 +30,7 @@ const DICT = {
     'area.성수': '성수', 'area.을지로': '을지로', 'area.마포': '마포', 'area.안양': '안양', 'area.수원': '수원',
     'zone.범계': '범계', 'zone.평촌': '평촌', 'zone.인덕원': '인덕원', 'zone.안양1번가': '안양1번가', 'zone.관양': '관양',
     'zone.수원역': '수원역', 'zone.행궁동': '행궁동', 'zone.인계동': '인계동', 'zone.광교': '광교',
+    'areaShort.강남·잠실': '강남', 'areaShort.용산·종로': '용산', 'areaShort.분당·판교': '분당', 'areaShort.일산·파주': '일산', 'areaShort.인천·송도': '인천', 'areaShort.대전·세종': '대전', 'areaShort.광주·전주': '광주',
     'region.서울': '서울', 'region.수도권': '수도권', 'region.충청': '충청', 'region.영남': '영남', 'region.호남': '호남', 'region.강원': '강원', 'region.제주': '제주',
     'area.강남·잠실': '강남·잠실', 'area.용산·종로': '용산·종로', 'area.분당·판교': '분당·판교', 'area.일산·파주': '일산·파주', 'area.인천·송도': '인천·송도', 'area.동탄': '동탄', 'area.부산': '부산', 'area.대구': '대구', 'area.대전·세종': '대전·세종', 'area.광주·전주': '광주·전주', 'area.강원': '강원', 'area.제주': '제주',
     'zone.강남역': '강남역', 'zone.대치': '대치', 'zone.신사·가로수길': '신사·가로수길', 'zone.역삼': '역삼', 'zone.잠실·석촌': '잠실·석촌', 'zone.강릉': '강릉', 'zone.속초': '속초', 'zone.광주 동명동': '광주 동명동', 'zone.전주 객리단길': '전주 객리단길', 'zone.전주 한옥마을': '전주 한옥마을', 'zone.동성로': '동성로', 'zone.들안길': '들안길', 'zone.수성못': '수성못', 'zone.둔산동': '둔산동', 'zone.세종': '세종', 'zone.동탄 반송': '동탄 반송', 'zone.동탄 호수공원': '동탄 호수공원', 'zone.동탄역': '동탄역', 'zone.광안리': '광안리', 'zone.전포': '전포', 'zone.해운대': '해운대', 'zone.서현': '서현', 'zone.정자동': '정자동', 'zone.판교': '판교', 'zone.서촌': '서촌', 'zone.한남': '한남', 'zone.해방촌': '해방촌', 'zone.광장시장': '광장시장', 'zone.종로4가': '종로4가', 'zone.종로5가': '종로5가', 'zone.부평': '부평', 'zone.송도': '송도', 'zone.인천 남동': '인천 남동', 'zone.일산 대화': '일산 대화', 'zone.일산 라페스타': '일산 라페스타', 'zone.일산 장항': '일산 장항', 'zone.일산 주엽': '일산 주엽', 'zone.파주 운정': '파주 운정', 'zone.서귀포': '서귀포', 'zone.애월': '애월', 'zone.함덕': '함덕',
@@ -155,6 +156,7 @@ const DICT = {
     'area.성수': 'Seongsu', 'area.을지로': 'Euljiro', 'area.마포': 'Mapo', 'area.안양': 'Anyang', 'area.수원': 'Suwon',
     'zone.범계': 'Beomgye', 'zone.평촌': 'Pyeongchon', 'zone.인덕원': 'Indeokwon', 'zone.안양1번가': 'Anyang 1st Ave', 'zone.관양': 'Gwanyang',
     'zone.수원역': 'Suwon Stn.', 'zone.행궁동': 'Haenggung-dong', 'zone.인계동': 'Ingye-dong', 'zone.광교': 'Gwanggyo',
+    'areaShort.강남·잠실': 'Gangnam', 'areaShort.용산·종로': 'Yongsan', 'areaShort.분당·판교': 'Bundang', 'areaShort.일산·파주': 'Ilsan', 'areaShort.인천·송도': 'Incheon', 'areaShort.대전·세종': 'Daejeon', 'areaShort.광주·전주': 'Gwangju',
     'region.서울': 'Seoul', 'region.수도권': 'Greater Seoul', 'region.충청': 'Chungcheong', 'region.영남': 'Yeongnam', 'region.호남': 'Honam', 'region.강원': 'Gangwon', 'region.제주': 'Jeju',
     'area.강남·잠실': 'Gangnam·Jamsil', 'area.용산·종로': 'Yongsan·Jongno', 'area.분당·판교': 'Bundang·Pangyo', 'area.일산·파주': 'Ilsan·Paju', 'area.인천·송도': 'Incheon·Songdo', 'area.동탄': 'Dongtan', 'area.부산': 'Busan', 'area.대구': 'Daegu', 'area.대전·세종': 'Daejeon·Sejong', 'area.광주·전주': 'Gwangju·Jeonju', 'area.강원': 'Gangwon', 'area.제주': 'Jeju',
     'zone.강남역': 'Gangnam Stn.', 'zone.대치': 'Daechi', 'zone.신사·가로수길': 'Sinsa·Garosu-gil', 'zone.역삼': 'Yeoksam', 'zone.잠실·석촌': 'Jamsil·Seokchon', 'zone.강릉': 'Gangneung', 'zone.속초': 'Sokcho', 'zone.광주 동명동': 'Dongmyeong-dong, Gwangju', 'zone.전주 객리단길': 'Gaekridan-gil, Jeonju', 'zone.전주 한옥마을': 'Jeonju Hanok Village', 'zone.동성로': 'Dongseong-ro', 'zone.들안길': 'Deulan-gil', 'zone.수성못': 'Suseongmot', 'zone.둔산동': 'Dunsan-dong', 'zone.세종': 'Sejong', 'zone.동탄 반송': 'Dongtan Bansong', 'zone.동탄 호수공원': 'Dongtan Lake Park', 'zone.동탄역': 'Dongtan Stn.', 'zone.광안리': 'Gwangalli', 'zone.전포': 'Jeonpo', 'zone.해운대': 'Haeundae', 'zone.서현': 'Seohyeon', 'zone.정자동': 'Jeongja-dong', 'zone.판교': 'Pangyo', 'zone.서촌': 'Seochon', 'zone.한남': 'Hannam', 'zone.해방촌': 'Haebangchon', 'zone.광장시장': 'Gwangjang Market', 'zone.종로4가': 'Jongno 4-ga', 'zone.종로5가': 'Jongno 5-ga', 'zone.부평': 'Bupyeong', 'zone.송도': 'Songdo', 'zone.인천 남동': 'Namdong, Incheon', 'zone.일산 대화': 'Ilsan Daehwa', 'zone.일산 라페스타': 'Ilsan La Festa', 'zone.일산 장항': 'Ilsan Janghang', 'zone.일산 주엽': 'Ilsan Juyeop', 'zone.파주 운정': 'Unjeong, Paju', 'zone.서귀포': 'Seogwipo', 'zone.애월': 'Aewol', 'zone.함덕': 'Hamdeok',
@@ -280,6 +282,7 @@ const DICT = {
     'area.성수': '聖水', 'area.을지로': '乙支路', 'area.마포': '麻浦', 'area.안양': '安養', 'area.수원': '水原',
     'zone.범계': 'ポムゲ', 'zone.평촌': 'ピョンチョン', 'zone.인덕원': 'インチョクウォン', 'zone.안양1번가': '安養1番街', 'zone.관양': 'クァンヤン',
     'zone.수원역': '水原駅', 'zone.행궁동': 'ヘングンドン', 'zone.인계동': 'インゲドン', 'zone.광교': 'クァンギョ',
+    'areaShort.강남·잠실': '江南', 'areaShort.용산·종로': '龍山', 'areaShort.분당·판교': '盆唐', 'areaShort.일산·파주': '一山', 'areaShort.인천·송도': '仁川', 'areaShort.대전·세종': '大田', 'areaShort.광주·전주': '光州',
     'region.서울': 'ソウル', 'region.수도권': '首都圏', 'region.충청': '忠清', 'region.영남': '嶺南', 'region.호남': '湖南', 'region.강원': '江原', 'region.제주': '済州',
     'area.강남·잠실': '江南・蚕室', 'area.용산·종로': '龍山・鍾路', 'area.분당·판교': '盆唐・板橋', 'area.일산·파주': '一山・坡州', 'area.인천·송도': '仁川・松島', 'area.동탄': '東灘', 'area.부산': '釜山', 'area.대구': '大邱', 'area.대전·세종': '大田・世宗', 'area.광주·전주': '光州・全州', 'area.강원': '江原', 'area.제주': '済州',
     'zone.강남역': '江南駅', 'zone.대치': '大峙', 'zone.신사·가로수길': '新沙・カロスキル', 'zone.역삼': '駅三', 'zone.잠실·석촌': '蚕室・石村', 'zone.강릉': '江陵', 'zone.속초': '束草', 'zone.광주 동명동': '光州・東明洞', 'zone.전주 객리단길': '全州・客里団街', 'zone.전주 한옥마을': '全州韓屋村', 'zone.동성로': '東城路', 'zone.들안길': 'トゥランギル', 'zone.수성못': '寿城池', 'zone.둔산동': '屯山洞', 'zone.세종': '世宗', 'zone.동탄 반송': '東灘・盤松', 'zone.동탄 호수공원': '東灘湖水公園', 'zone.동탄역': '東灘駅', 'zone.광안리': '広安里', 'zone.전포': '田浦', 'zone.해운대': '海雲台', 'zone.서현': '書峴', 'zone.정자동': '亭子洞', 'zone.판교': '板橋', 'zone.서촌': '西村', 'zone.한남': '漢南', 'zone.해방촌': '解放村', 'zone.광장시장': '広蔵市場', 'zone.종로4가': '鍾路4街', 'zone.종로5가': '鍾路5街', 'zone.부평': '富平', 'zone.송도': '松島', 'zone.인천 남동': '仁川・南洞', 'zone.일산 대화': '一山・大化', 'zone.일산 라페스타': '一山ラフェスタ', 'zone.일산 장항': '一山・獐項', 'zone.일산 주엽': '一山・注葉', 'zone.파주 운정': '坡州・雲井', 'zone.서귀포': '西帰浦', 'zone.애월': '涯月', 'zone.함덕': '咸徳',
@@ -405,6 +408,7 @@ const DICT = {
     'area.성수': '圣水', 'area.을지로': '乙支路', 'area.마포': '麻浦', 'area.안양': '安养', 'area.수원': '水原',
     'zone.범계': '凡溪', 'zone.평촌': '坪村', 'zone.인덕원': '仁德院', 'zone.안양1번가': '安养1号街', 'zone.관양': '冠阳',
     'zone.수원역': '水原站', 'zone.행궁동': '行宫洞', 'zone.인계동': '仁溪洞', 'zone.광교': '光教',
+    'areaShort.강남·잠실': '江南', 'areaShort.용산·종로': '龙山', 'areaShort.분당·판교': '盆唐', 'areaShort.일산·파주': '一山', 'areaShort.인천·송도': '仁川', 'areaShort.대전·세종': '大田', 'areaShort.광주·전주': '光州',
     'region.서울': '首尔', 'region.수도권': '首都圈', 'region.충청': '忠清', 'region.영남': '岭南', 'region.호남': '湖南', 'region.강원': '江原', 'region.제주': '济州',
     'area.강남·잠실': '江南·蚕室', 'area.용산·종로': '龙山·钟路', 'area.분당·판교': '盆唐·板桥', 'area.일산·파주': '一山·坡州', 'area.인천·송도': '仁川·松岛', 'area.동탄': '东滩', 'area.부산': '釜山', 'area.대구': '大邱', 'area.대전·세종': '大田·世宗', 'area.광주·전주': '光州·全州', 'area.강원': '江原', 'area.제주': '济州',
     'zone.강남역': '江南站', 'zone.대치': '大峙', 'zone.신사·가로수길': '新沙·林荫道', 'zone.역삼': '驿三', 'zone.잠실·석촌': '蚕室·石村', 'zone.강릉': '江陵', 'zone.속초': '束草', 'zone.광주 동명동': '光州·东明洞', 'zone.전주 객리단길': '全州·客里团街', 'zone.전주 한옥마을': '全州韩屋村', 'zone.동성로': '东城路', 'zone.들안길': '德安街', 'zone.수성못': '寿城池', 'zone.둔산동': '屯山洞', 'zone.세종': '世宗', 'zone.동탄 반송': '东滩·盘松', 'zone.동탄 호수공원': '东滩湖水公园', 'zone.동탄역': '东滩站', 'zone.광안리': '广安里', 'zone.전포': '田浦', 'zone.해운대': '海云台', 'zone.서현': '书岘', 'zone.정자동': '亭子洞', 'zone.판교': '板桥', 'zone.서촌': '西村', 'zone.한남': '汉南', 'zone.해방촌': '解放村', 'zone.광장시장': '广藏市场', 'zone.종로4가': '钟路4街', 'zone.종로5가': '钟路5街', 'zone.부평': '富平', 'zone.송도': '松岛', 'zone.인천 남동': '仁川·南洞', 'zone.일산 대화': '一山·大化', 'zone.일산 라페스타': '一山La Festa', 'zone.일산 장항': '一山·獐项', 'zone.일산 주엽': '一山·注叶', 'zone.파주 운정': '坡州·云井', 'zone.서귀포': '西归浦', 'zone.애월': '涯月', 'zone.함덕': '咸德',
@@ -612,6 +616,8 @@ export const REGION_OF = {
   '안양': '수도권', '수원': '수도권', '분당·판교': '수도권', '일산·파주': '수도권', '인천·송도': '수도권', '동탄': '수도권',
   '대전·세종': '충청', '부산': '영남', '대구': '영남', '광주·전주': '호남', '강원': '강원', '제주': '제주',
 };
+
+export function shortArea(a) { const v = t('areaShort.' + a); return v === 'areaShort.' + a ? translateArea(a) : v; }
 
 export function translateRegion(r) { return t('region.' + r) === 'region.' + r ? r : t('region.' + r); }
 

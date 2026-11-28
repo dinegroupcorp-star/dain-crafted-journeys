@@ -230,7 +230,11 @@ h1, h2, h3, p { margin: 0; }
 .railIcon { font-size: 13px; line-height: 1; font-weight: 900; }
 .railIcon--num { font-size: 11px; color: var(--amber); letter-spacing: -.3px; }
 .railBtn.isActive .railIcon--num { color: #FFC79B; }
-.railTxt { font-size: 9px; font-weight: 800; letter-spacing: -.2px; }
+.railTxt {
+  font-size: 8.5px; font-weight: 800; letter-spacing: -.2px;
+  display: block; width: 42px; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center;
+}
 .railBtn--loc { margin-top: 2px; }
 .railBtn--loc .railIcon { color: var(--blue); font-size: 15px; }
 
@@ -318,8 +322,8 @@ h1, h2, h3, p { margin: 0; }
 }
 .cluster b { font-size: 14px; font-weight: 900; line-height: 1; letter-spacing: -.5px; }
 .cluster--area { background: linear-gradient(160deg, rgba(37, 30, 24, .96) 0%, rgba(18, 14, 11, .96) 100%); }
-.cluster--area b.clusterName { font-size: 12.5px; letter-spacing: -.4px; }
-.cluster--area span { font-size: 8px; color: #FFC79B; margin-top: 3px; }
+.cluster--area b.clusterName { font-size: 10.5px; letter-spacing: -.3px; line-height: 1.05; max-width: 60px; }
+.cluster--area span { font-size: 7.5px; color: #FFC79B; margin-top: 2px; line-height: 1.1; }
 .cluster span { font-size: 8px; font-weight: 700; color: #FFC79B; margin-top: 2px; letter-spacing: -.2px; }
 @keyframes popIn { from { transform: translate(-50%, -50%) scale(.7); opacity: .4; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
 

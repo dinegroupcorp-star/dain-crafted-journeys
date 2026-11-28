@@ -6,8 +6,8 @@
  * 카카오: KAKAO_JS_KEY + 도메인 등록 후 CONFIG.TILE_PROVIDER='kakao' 로 전환.
  *        (미등록 상태에서는 자동으로 Leaflet으로 폴백하고 안내 로그만 남긴다)
  */
-import { CONFIG, isKakaoConfigured } from './config.js';
-import { t, getLang, translateArea, translateRegion, REGION_OF } from './i18n.js';
+import { CONFIG, isKakaoConfigured } from './config.js?v=23';
+import { t, getLang, translateArea, translateRegion, REGION_OF } from './i18n.js?v=23';
 
 export const TILE_PROVIDERS = {
   /* 기본: OpenStreetMap 표준 타일 (API 키 불필요) + CSS 톤 보정으로 고대비·저채도 처리 */

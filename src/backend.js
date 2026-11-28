@@ -12,7 +12,7 @@
  *   issueCoupon(store)     {coupon, reused}
  *   redeemCoupon(code,pin) {ok, reason, attemptsLeft, coupon, storeName}
  */
-import { CONFIG, isSupabaseConfigured } from './config.js';
+import { CONFIG, isSupabaseConfigured } from './config.js?v=23';
 
 const SESSION_KEY = 'owhoo2.session';
 const DEMO_USER_KEY = 'owhoo2.demo.user';

@@ -1,15 +1,15 @@
 /* 오후 2시 v2.0 — 낮술 지도 + 낮술패스
  * Vanilla ES module. No build step.
  */
-import DATA from './data.js?v=22';
-import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines } from './hours.js';
-import { createBackend, REASON_TEXT } from './backend.js';
-import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js';
-import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js';
+import DATA from './data.js?v=23';
+import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines } from './hours.js?v=23';
+import { createBackend, REASON_TEXT } from './backend.js?v=23';
+import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=23';
+import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=23';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
-  translateArea, translateZone, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=22';
+  translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
+} from './i18n.js?v=23';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -211,7 +211,7 @@ function renderRail() {
   DATA.areas.forEach((a) => {
     html +=
       '<button class="railBtn' + (S.area === a.key ? ' isActive' : '') + '" data-jump="' + esc(a.key) + '" aria-label="' + esc(t('rail.moveTo', { area: translateArea(a.key) })) + '">' +
-      '<span class="railIcon railIcon--num">' + a.count + '</span><span class="railTxt">' + esc(translateArea(a.key)) + '</span></button>';
+      '<span class="railIcon railIcon--num">' + a.count + '</span><span class="railTxt">' + esc(shortArea(a.key)) + '</span></button>';
   });
   html +=
     '<button class="railBtn railBtn--loc" id="locBtn" aria-label="' + esc(t('rail.current')) + '">' +
