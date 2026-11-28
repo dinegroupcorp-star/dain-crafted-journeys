@@ -130,13 +130,16 @@ class LeafletEngine {
     const tail = label
       ? t('unit.places', { n: count }) + ' · ' + openCount + ' ' + t('status.open')
       : openCount ? openCount + ' ' + t('status.open') : t('unit.places', { n: 0 });
+    // 권역 묶음은 이름이 길어도 넘치지 않게 알약 모양으로 넓게 잡는다
+    const w = label ? Math.max(size + 30, 104) : size;
+    const h = label ? Math.max(size - 14, 52) : size;
     return L.divIcon({
       className: 'clusterWrap',
       html:
-        '<div class="cluster' + (label ? ' cluster--area' : '') + '" style="width:' + size + 'px;height:' + size + 'px">' +
+        '<div class="cluster' + (label ? ' cluster--area' : '') + '" style="width:' + w + 'px;height:' + h + 'px">' +
         head + '<span>' + tail + '</span></div>',
-      iconSize: [size, size],
-      iconAnchor: [size / 2, size / 2],
+      iconSize: [w, h],
+      iconAnchor: [w / 2, h / 2],
     });
   }
   /** 권역/지역 단위 묶음 (줌 ≤ 12) — 화면에서 겹치는 묶음은 하나로 합친다 */
