@@ -1,5 +1,5 @@
 /* 오후 2시 v2 — 앱 셸 캐시 (지도 타일은 캐시하지 않음) */
-const CACHE = 'owhoo2-v2.1.0';
+const CACHE = 'owhoo2-v2.1.1';
 const SHELL = [
   './',
   'index.html',
@@ -35,15 +35,14 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(fetch(req).catch(() => caches.match('index.html')));
     return;
   }
+  // 네트워크 우선: 배포 직후 기존 방문자도 새 데이터·코드를 바로 받는다.
+  // 오프라인일 때만 캐시로 폴백한다.
   e.respondWith(
-    caches.match(req).then((hit) => {
-      const net = fetch(req)
-        .then((res) => {
-          if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone()));
-          return res;
-        })
-        .catch(() => hit);
-      return hit || net;
-    })
+    fetch(req)
+      .then((res) => {
+        if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone()));
+        return res;
+      })
+      .catch(() => caches.match(req).then((hit) => hit || caches.match('index.html')))
   );
 });

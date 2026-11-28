@@ -1,7 +1,7 @@
 /* 오후 2시 v2.0 — 낮술 지도 + 낮술패스
  * Vanilla ES module. No build step.
  */
-import DATA from './data.js';
+import DATA from './data.js?v=21';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines } from './hours.js';
 import { createBackend, REASON_TEXT } from './backend.js';
 import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js';
