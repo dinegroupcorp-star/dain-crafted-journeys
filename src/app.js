@@ -1,7 +1,7 @@
 /* 오후 2시 v2.0 — 낮술 지도 + 낮술패스
  * Vanilla ES module. No build step.
  */
-import DATA from './data.js?v=21';
+import DATA from './data.js?v=22';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines } from './hours.js';
 import { createBackend, REASON_TEXT } from './backend.js';
 import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js';
@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js';
+} from './i18n.js?v=22';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -227,6 +227,8 @@ function renderRail() {
       jumpToArea(a);
     };
   });
+  const act = $('#quickRail .railBtn.isActive');
+  if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest' });
   const loc = $('#locBtn');
   if (loc) loc.onclick = locate;
 }
@@ -241,6 +243,8 @@ function renderAreaRow() {
   });
   $('#areaRow').innerHTML = html;
   $('#areaRow').setAttribute('aria-label', t('chip.areaAria'));
+  const active = $('#areaRow .chip.isActive');
+  if (active && active.scrollIntoView) active.scrollIntoView({ inline: 'center', block: 'nearest' });
   $$('#areaRow .chip').forEach((b) => {
     b.onclick = () => {
       S.area = b.getAttribute('data-area');
@@ -410,7 +414,8 @@ function renderPins() {
       lng: s.lng,
       status: s.st,
       onClick: (store) => openDetail(store.id),
-    }))
+    })),
+    { singleArea: S.area !== 'all' }
   );
 }
 

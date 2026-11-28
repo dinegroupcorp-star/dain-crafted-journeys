@@ -203,12 +203,21 @@ h1, h2, h3, p { margin: 0; }
 
 /* ───────── 빠른 권역 레일 ───────── */
 .quickRail {
-  position: absolute; right: 10px; top: 50%; transform: translateY(-52%);
+  position: absolute; right: 10px; top: 238px;
+  bottom: calc(96px + var(--safe-bottom));
   z-index: 600;
-  display: flex; flex-direction: column; gap: 6px;
+  display: flex; flex-direction: column; gap: 5px;
+  justify-content: flex-start;
+  overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: none; overscroll-behavior: contain;
+  padding: 2px;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
 }
+.quickRail::-webkit-scrollbar { display: none; }
 .railBtn {
-  width: 46px; height: 40px; border-radius: 13px;
+  width: 46px; height: 38px; border-radius: 12px;
+  flex: 0 0 auto;
   background: rgba(255, 255, 255, .96);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-s);
@@ -817,6 +826,24 @@ h1, h2, h3, p { margin: 0; }
 .partnerContact span { font-size: 12px; font-weight: 800; color: var(--amber-deep); }
 .partnerContact .btn { flex: 0 0 auto; width: 40px; height: 36px; padding: 0; }
 .cardZone { font-style: normal; margin-left: 3px; color: #A79C8D; font-weight: 700; }
-/* 권역 칩은 390px에서 두 줄로 자연스럽게 감싼다 (수원까지 한눈에) */
-.areaRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; overflow: visible; }
-.areaRow .chip { justify-content: center; padding: 0 6px; min-width: 0; }
+/* v2.2 — 권역이 17개로 늘어 한 줄 가로 스크롤 칩 바로 운영한다 */
+.areaRow {
+  display: flex; flex-wrap: nowrap; gap: 6px;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+  scroll-padding-left: 14px;
+  margin-right: -14px; padding-right: 14px;
+  position: relative;
+}
+.areaRow .chip { justify-content: center; padding: 0 11px; min-width: 0; white-space: nowrap; scroll-snap-align: start; }
+.areaRow {
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
+}
+
+
+/* v2.2 — 권역이 넓어져 핀이 겹칠 때는 이름 라벨을 접고 점만 보여준다 */
+#map[data-pinzoom="low"] .pinLabel,
+#map[data-pinzoom="mid"] .pinLabel { display: none; }
+#map[data-pinzoom="low"] .pin,
+#map[data-pinzoom="mid"] .pin { transform: translate(-50%, -50%); }

@@ -1,5 +1,5 @@
 /* 오후 2시 v2 — 앱 셸 캐시 (지도 타일은 캐시하지 않음) */
-const CACHE = 'owhoo2-v2.1.1';
+const CACHE = 'owhoo2-v2.2.0';
 const SHELL = [
   './',
   'index.html',

@@ -7,7 +7,7 @@
  *        (미등록 상태에서는 자동으로 Leaflet으로 폴백하고 안내 로그만 남긴다)
  */
 import { CONFIG, isKakaoConfigured } from './config.js';
-import { t, getLang, translateArea } from './i18n.js';
+import { t, getLang, translateArea, translateRegion, REGION_OF } from './i18n.js';
 
 export const TILE_PROVIDERS = {
   /* 기본: OpenStreetMap 표준 타일 (API 키 불필요) + CSS 톤 보정으로 고대비·저채도 처리 */
@@ -87,7 +87,7 @@ class LeafletEngine {
       attributionControl: true,
       preferCanvas: true,
       tap: false,
-      minZoom: 9,
+      minZoom: 6,
       maxZoom: p.maxZoom,
     }).setView([37.552, 126.988], 12);
     this.map.attributionControl.setPrefix(false);
@@ -139,42 +139,89 @@ class LeafletEngine {
       iconAnchor: [size / 2, size / 2],
     });
   }
-  /** 권역 단위 묶음 (줌 ≤ 12) */
+  /** 권역/지역 단위 묶음 (줌 ≤ 12) — 화면에서 겹치는 묶음은 하나로 합친다 */
   _areaClusters(items) {
-    const AREA_CENTER = { '성수': [37.5446, 127.0526], '을지로': [37.5705, 126.9905], '마포': [37.5530, 126.9190], '안양': [37.3945, 126.9580], '수원': [37.2830, 127.0200] };
+    const AREA_CENTER = {
+      '성수': [37.5446, 127.0526], '을지로': [37.5705, 126.9905], '마포': [37.5530, 126.9190],
+      '안양': [37.3945, 126.9580], '수원': [37.2830, 127.0200], '강남·잠실': [37.5080, 127.0600],
+      '용산·종로': [37.5450, 126.9800], '분당·판교': [37.3700, 127.1000], '일산·파주': [37.6600, 126.7700],
+      '인천·송도': [37.4300, 126.6900], '동탄': [37.1900, 127.0900], '부산': [35.1600, 129.0800],
+      '대구': [35.8600, 128.6000], '대전·세종': [36.4000, 127.3800], '광주·전주': [35.5000, 127.1000],
+      '강원': [37.7600, 128.8800], '제주': [33.4000, 126.5300],
+    };
+    const z = this.map.getZoom();
+    const byArea = z >= 9;
     const groups = new Map();
     items.forEach((it) => {
-      const k = it.store.area || '기타';
+      const k = byArea ? (it.store.area || '기타') : (REGION_OF[it.store.area] || it.store.area || '기타');
       if (!groups.has(k)) groups.set(k, []);
       groups.get(k).push(it);
     });
-    groups.forEach((g, area) => {
-      const c = AREA_CENTER[area] || [g.reduce((a, b) => a + b.lat, 0) / g.length, g.reduce((a, b) => a + b.lng, 0) / g.length];
-      const openCount = g.filter((x) => x.status.code === 'open').length;
-      const mk = L.marker(c, { icon: this._clusterIcon(g.length, openCount, translateArea(area)), zIndexOffset: 400 });
+    const entries = [];
+    groups.forEach((g, key) => {
+      const c = (byArea && AREA_CENTER[key]) || [g.reduce((a, b) => a + b.lat, 0) / g.length, g.reduce((a, b) => a + b.lng, 0) / g.length];
+      entries.push({ keys: [key], items: g, center: c, pt: this.map.project(c, z) });
+    });
+    // 화면에서 74px 이내로 겹치는 묶음 합치기
+    const merged = [];
+    entries.forEach((e) => {
+      const hit = merged.find((m) => m.pt.distanceTo(e.pt) < (byArea ? 74 : 48));
+      if (!hit) { merged.push(e); return; }
+      hit.keys = hit.keys.concat(e.keys);
+      hit.items = hit.items.concat(e.items);
+      hit.center = [hit.items.reduce((a, b) => a + b.lat, 0) / hit.items.length, hit.items.reduce((a, b) => a + b.lng, 0) / hit.items.length];
+      hit.pt = this.map.project(hit.center, z);
+    });
+    merged.forEach((m) => {
+      const regions = new Set(m.keys.map((k) => (byArea ? REGION_OF[k] : k)));
+      const regionList = [...regions];
+      let label;
+      if (regions.size === 1) {
+        label = translateRegion(regionList[0]);
+      } else if (regionList.every((r) => r === '서울' || r === '수도권')) {
+        label = translateRegion('수도권');
+      } else if (byArea) {
+        const biggest = m.keys.slice().sort((a, b) => m.items.filter((i) => i.store.area === b).length - m.items.filter((i) => i.store.area === a).length)[0];
+        label = translateArea(biggest) + ' +' + (m.keys.length - 1);
+      } else {
+        const count = (r) => m.items.filter((i) => (REGION_OF[i.store.area] || i.store.area) === r).length;
+        const top = regionList.slice().sort((a, b) => count(b) - count(a))[0];
+        label = translateRegion(top) + ' +' + (regions.size - 1);
+      }
+      const openCount = m.items.filter((x) => x.status.code === 'open').length;
+      const mk = L.marker(m.center, { icon: this._clusterIcon(m.items.length, openCount, label), zIndexOffset: 400 });
       mk.on('click', () => {
-        this.map.flyToBounds(L.latLngBounds(g.map((x) => [x.lat, x.lng])), {
-          paddingTopLeft: [26, 250], paddingBottomRight: [70, 150], maxZoom: 15, duration: 0.7,
+        this.map.flyToBounds(L.latLngBounds(m.items.map((x) => [x.lat, x.lng])), {
+          paddingTopLeft: [26, 250], paddingBottomRight: [70, 150], maxZoom: byArea ? 15 : 13, duration: 0.7,
         });
       });
       mk.addTo(this.markerLayer);
     });
   }
   /** grid clustering: 화면 좌표 기준 92px 셀 */
-  setPins(items) {
+  setPins(items, opts = {}) {
     this.markerLayer.clearLayers();
     if (!items.length) return;
     const z = this.map.getZoom();
+    if (this.container) this.container.setAttribute('data-pinzoom', z >= 15 ? 'high' : z >= 13 ? 'mid' : 'low');
+    // 한 권역만 보고 있을 때: 가까운 핀은 작은 셀로 묶어 겹침을 줄인다
+    if (opts.singleArea && z >= 11) {
+      this._gridClusters(items, z, z >= 15 ? 1 : 46);
+      return;
+    }
     if (z <= 12) {
       this._areaClusters(items);
       return;
     }
-    if (z >= 14) {
+    this._gridClusters(items, z, z >= 14 ? 1 : 92);
+  }
+  /** 화면 좌표 기준 셀 단위 묶음 (cell=1 이면 전부 개별 핀) */
+  _gridClusters(items, z, cell) {
+    if (cell <= 1) {
       items.forEach((it) => this._addPin(it));
       return;
     }
     const groups = new Map();
-    const cell = 92;
     items.filter((it) => it.store.pilot).forEach((it) => this._addPin(it));
     items.forEach((it) => {
       if (it.store.pilot) return;
@@ -213,10 +260,11 @@ class LeafletEngine {
   }
   fitPoints(points, opts = {}) {
     if (!points.length) return;
+    this.map.stop();
     const b = L.latLngBounds(points.map((p) => [p.lat, p.lng]));
     this.map.flyToBounds(b, {
-      paddingTopLeft: opts.paddingTopLeft || [24, 240],
-      paddingBottomRight: opts.paddingBottomRight || [24, 150],
+      paddingTopLeft: opts.paddingTopLeft || [46, 198],
+      paddingBottomRight: opts.paddingBottomRight || [84, 112],
       maxZoom: opts.maxZoom || 16,
       duration: 0.7,
     });
