@@ -6,7 +6,7 @@
  * 카카오: KAKAO_JS_KEY + 도메인 등록 후 CONFIG.TILE_PROVIDER='kakao' 로 전환.
  *        (미등록 상태에서는 자동으로 Leaflet으로 폴백하고 안내 로그만 남긴다)
  */
-import { CONFIG, isKakaoConfigured } from './config.js?v=23';
+import { CONFIG, isKakaoConfigured } from './config.js?v=24';
 import { t, getLang, translateArea, translateRegion, REGION_OF } from './i18n.js?v=23';
 
 export const TILE_PROVIDERS = {
@@ -300,68 +300,308 @@ class LeafletEngine {
   }
 }
 
-/* ─────────────────────────── 카카오 (스캐폴드) ───────────────────────────
- * 카카오 지도로 전환하려면: Kakao Developers > 앱 > 플랫폼 > Web 에 배포 도메인 등록,
- * JavaScript 키를 CONFIG.KAKAO_JS_KEY 에 넣고 TILE_PROVIDER='kakao' 로 바꾼다.
- * 아래 엔진은 같은 API를 카카오 SDK로 구현한 것으로, 키 등록 후 실기기에서 한 번 검증이 필요하다.
+/* ─────────────────────────── 카카오 지도 엔진 ───────────────────────────
+ * Kakao Maps JavaScript SDK 기반 엔진. Leaflet 엔진과 같은 API를 같은 UX로 구현한다.
+ *   · 카카오 레벨 ↔ Leaflet 등가 줌: level ≈ 19.9 - zoom  (390×844 실측 캘리브레이션, tools/kakao-calib.html)
+ *   · 묶음(권역 알약·격자) 계산은 Leaflet 엔진과 동일한 웹 메르카토르 픽셀 좌표로 처리
+ *   · SDK 로드/도메인 문제로 실패하면 createMapEngine 이 Leaflet+OSM 으로 자동 폴백
  */
+const KAKAO_ZOOM_OFFSET = 19.9;
+const AREA_CENTER_KAKAO = {
+  '성수': [37.5446, 127.0526], '을지로': [37.5705, 126.9905], '마포': [37.5530, 126.9190],
+  '안양': [37.3945, 126.9580], '수원': [37.2830, 127.0200], '강남·잠실': [37.5080, 127.0600],
+  '용산·종로': [37.5450, 126.9800], '분당·판교': [37.3700, 127.1000], '일산·파주': [37.6600, 126.7700],
+  '인천·송도': [37.4300, 126.6900], '동탄': [37.1900, 127.0900], '부산': [35.1600, 129.0800],
+  '대구': [35.8600, 128.6000], '대전·세종': [36.4000, 127.3800], '광주·전주': [35.5000, 127.1000],
+  '강원': [37.7600, 128.8800], '제주': [33.4000, 126.5300],
+};
+
+function levelFromZoom(zoom) {
+  return Math.min(14, Math.max(1, Math.round(KAKAO_ZOOM_OFFSET - zoom)));
+}
+function zoomFromLevel(level) {
+  return KAKAO_ZOOM_OFFSET - level;
+}
+/** 웹 메르카토르 월드 픽셀 (Leaflet map.project 와 동일 규약) */
+function worldPoint(lat, lng, zoom) {
+  const size = 256 * Math.pow(2, zoom);
+  const sin = Math.sin((lat * Math.PI) / 180);
+  return {
+    x: ((lng + 180) / 360) * size,
+    y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * size,
+  };
+}
+/** 현위치 마커 이미지 (파란 점 + 옅은 후광) */
+let meImageCache = null;
+function meMarkerImage() {
+  if (meImageCache) return meImageCache;
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">' +
+    '<circle cx="13" cy="13" r="12" fill="#3159C9" fill-opacity="0.22"/>' +
+    '<circle cx="13" cy="13" r="6.5" fill="#3159C9" stroke="#fff" stroke-width="2"/></svg>';
+  meImageCache = new kakao.maps.MarkerImage(
+    'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
+    new kakao.maps.Size(26, 26),
+    { offset: new kakao.maps.Point(13, 13) }
+  );
+  return meImageCache;
+}
+
+/** 묶음 아이콘 HTML — Leaflet _clusterIcon 과 동일한 마크업/크기 */
+function clusterHtml(count, openCount, label) {
+  const size = count > 40 ? 66 : count > 15 ? 58 : 48;
+  const head = label ? '<b class="clusterName">' + label + '</b>' : '<b>' + count + '</b>';
+  const tail = label
+    ? t('unit.places', { n: count }) + ' · ' + openCount + ' ' + t('status.open')
+    : openCount ? openCount + ' ' + t('status.open') : t('unit.places', { n: 0 });
+  const w = label ? Math.max(size + 30, 104) : size;
+  const h = label ? Math.max(size - 14, 52) : size;
+  return '<div class="cluster' + (label ? ' cluster--area' : '') + '" style="width:' + w + 'px;height:' + h + 'px">' +
+    head + '<span>' + tail + '</span></div>';
+}
+
 class KakaoEngine {
   constructor(container) {
     this.kind = 'kakao';
+    this.container = container;
     this.map = new kakao.maps.Map(container, {
       center: new kakao.maps.LatLng(37.552, 126.988),
-      level: 7,
+      level: levelFromZoom(12),
     });
     this.overlays = [];
-    this.clusterer = null;
-    this.meOverlay = null;
+    this.pins = [];
+    this.meMarker = null;
     this._moveCb = null;
-    kakao.maps.event.addListener(this.map, 'idle', () => this._moveCb && this._moveCb());
+    this._animating = false;
+    this._raf = null;
+    this._idleTimer = null;
+    kakao.maps.event.addListener(this.map, 'idle', () => {
+      if (this._animating) return;
+      clearTimeout(this._idleTimer);
+      this._idleTimer = setTimeout(() => {
+        if (this._animating) return;
+        this._reattachMe();
+        if (this._moveCb) this._moveCb();
+      }, 80);
+    });
+  }
+  /** 현재 Leaflet 등가 줌(연속값) */
+  get zoom() {
+    return zoomFromLevel(this.map.getLevel());
   }
   onMoveEnd(cb) {
     this._moveCb = cb;
   }
-  setPins(items) {
+  _clear() {
     this.overlays.forEach((o) => o.setMap(null));
     this.overlays = [];
-    if (this.clusterer) this.clusterer.clear();
+    this.pins = [];
+  }
+  _overlay(lat, lng, node, zIndex) {
+    node.style.width = '0px';
+    node.style.height = '0px';
+    const ov = new kakao.maps.CustomOverlay({
+      position: new kakao.maps.LatLng(lat, lng),
+      content: node,
+      xAnchor: 0,
+      yAnchor: 0,
+      zIndex: zIndex,
+      clickable: true,
+    });
+    ov.setMap(this.map);
+    this.overlays.push(ov);
+    return ov;
+  }
+  /* ── 묶음 표시 ── */
+  setPins(items, opts = {}) {
+    this._clear();
+    if (!items.length) return;
+    const zc = this.zoom;
+    const z = Math.round(zc);
+    if (this.container) this.container.setAttribute('data-pinzoom', z >= 15 ? 'high' : z >= 13 ? 'mid' : 'low');
+    // 문턱값은 Leaflet(정수 줌)과 같게 반올림한 z 로 판단한다
+    if (opts.singleArea && z >= 11) {
+      this._gridClusters(items, zc, z >= 15 ? 1 : 46);
+      return;
+    }
+    if (z <= 12) {
+      this._areaClusters(items, zc);
+      return;
+    }
+    this._gridClusters(items, zc, z >= 14 ? 1 : 92);
+  }
+  _areaClusters(items, zc) {
+    const z = Math.round(zc);
+    const byArea = z >= 9;
+    const groups = new Map();
     items.forEach((it) => {
+      const k = byArea ? (it.store.area || '기타') : (REGION_OF[it.store.area] || it.store.area || '기타');
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(it);
+    });
+    const entries = [];
+    groups.forEach((g, key) => {
+      const c = (byArea && AREA_CENTER_KAKAO[key]) || [g.reduce((a, b) => a + b.lat, 0) / g.length, g.reduce((a, b) => a + b.lng, 0) / g.length];
+      entries.push({ keys: [key], items: g, center: c, pt: worldPoint(c[0], c[1], zc) });
+    });
+    // 화면에서 겹치는 묶음 합치기 (Leaflet 엔진과 동일 기준: 74px / 48px)
+    const merged = [];
+    entries.forEach((e) => {
+      const hit = merged.find((m) => Math.hypot(m.pt.x - e.pt.x, m.pt.y - e.pt.y) < (byArea ? 74 : 48));
+      if (!hit) { merged.push(e); return; }
+      hit.keys = hit.keys.concat(e.keys);
+      hit.items = hit.items.concat(e.items);
+      hit.center = [hit.items.reduce((a, b) => a + b.lat, 0) / hit.items.length, hit.items.reduce((a, b) => a + b.lng, 0) / hit.items.length];
+      hit.pt = worldPoint(hit.center[0], hit.center[1], zc);
+    });
+    merged.forEach((m) => {
+      const regions = new Set(m.keys.map((k) => (byArea ? REGION_OF[k] : k)));
+      const regionList = [...regions];
+      let label;
+      if (regions.size === 1) {
+        label = translateRegion(regionList[0]);
+      } else if (regionList.every((r) => r === '서울' || r === '수도권')) {
+        label = translateRegion('수도권');
+      } else if (byArea) {
+        const biggest = m.keys.slice().sort((a, b) => m.items.filter((i) => i.store.area === b).length - m.items.filter((i) => i.store.area === a).length)[0];
+        label = translateArea(biggest) + ' +' + (m.keys.length - 1);
+      } else {
+        const count = (r) => m.items.filter((i) => (REGION_OF[i.store.area] || i.store.area) === r).length;
+        const top = regionList.slice().sort((a, b) => count(b) - count(a))[0];
+        label = translateRegion(top) + ' +' + (regions.size - 1);
+      }
+      const openCount = m.items.filter((x) => x.status.code === 'open').length;
       const node = document.createElement('div');
-      node.className = 'pinWrap';
-      node.innerHTML = pinHtml(it.store, it.status);
-      node.addEventListener('click', () => it.onClick && it.onClick(it.store));
-      const overlay = new kakao.maps.CustomOverlay({
-        position: new kakao.maps.LatLng(it.lat, it.lng),
-        content: node,
-        yAnchor: 1,
-        zIndex: it.store.pilot ? 9 : 5,
+      node.className = 'clusterWrap';
+      node.innerHTML = clusterHtml(m.items.length, openCount, label);
+      node.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this._fit(m.items.map((x) => ({ lat: x.lat, lng: x.lng })), {
+          paddingTopLeft: [26, 250],
+          paddingBottomRight: [70, 150],
+          maxZoom: byArea ? 15 : 13,
+        }, m.items);
       });
-      overlay.setMap(this.map);
-      this.overlays.push(overlay);
+      this._overlay(m.center[0], m.center[1], node, 400);
     });
   }
-  setCenter(lat, lng, zoom) {
-    const level = zoom ? Math.max(1, 18 - zoom) : this.map.getLevel();
-    this.map.panTo(new kakao.maps.LatLng(lat, lng));
-    if (zoom) this.map.setLevel(level, { animate: true });
+  _gridClusters(items, zc, cell) {
+    if (cell <= 1) {
+      items.forEach((it) => this._addPin(it));
+      return;
+    }
+    const groups = new Map();
+    items.filter((it) => it.store.pilot).forEach((it) => this._addPin(it));
+    items.forEach((it) => {
+      if (it.store.pilot) return;
+      const pt = worldPoint(it.lat, it.lng, zc);
+      const key = Math.floor(pt.x / cell) + ':' + Math.floor(pt.y / cell);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(it);
+    });
+    groups.forEach((g) => {
+      if (g.length === 1) {
+        this._addPin(g[0]);
+        return;
+      }
+      const cx = g.reduce((a, b) => a + b.lat, 0) / g.length;
+      const cy = g.reduce((a, b) => a + b.lng, 0) / g.length;
+      const openCount = g.filter((x) => x.status.code === 'open').length;
+      const node = document.createElement('div');
+      node.className = 'clusterWrap';
+      node.innerHTML = clusterHtml(g.length, openCount);
+      node.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this._fit(g.map((x) => ({ lat: x.lat, lng: x.lng })), { maxZoom: Math.min(Math.round(zc) + 2, 16) }, g);
+      });
+      this._overlay(cx, cy, node, 400);
+    });
   }
-  fitPoints(points, opts = {}) {
+  _addPin(it) {
+    const node = document.createElement('div');
+    node.className = 'pinWrap';
+    node.innerHTML = pinHtml(it.store, it.status);
+    node.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (it.onClick) it.onClick(it.store);
+    });
+    const zIndex = it.store.pilot ? 900 : it.status.code === 'open' ? 600 : 300;
+    this._overlay(it.lat, it.lng, node, zIndex);
+  }
+  /* ── 이동 ── */
+  _ease(x) {
+    return x < 0.5 ? 2 * x * x : -1 + (4 - 2 * x) * x;
+  }
+  /** 카카오는 레벨 변경 시 오버레이를 다시 붙이므로, 레벨은 한 번만 바꾸고 중심만 부드럽게 이동한다 */
+  _flyTo(lat, lng, level) {
+    if (this._raf) { cancelAnimationFrame(this._raf); this._raf = null; }
+    if (level !== this.map.getLevel()) this.map.setLevel(level, { animate: false });
+    const c = this.map.getCenter();
+    const from = { lat: c.getLat(), lng: c.getLng() };
+    if (Math.abs(from.lat - lat) < 1e-7 && Math.abs(from.lng - lng) < 1e-7) {
+      this._animating = false;
+      this._reattachMe();
+      if (this._moveCb) this._moveCb();
+      return;
+    }
+    this._animating = true;
+    const t0 = performance.now();
+    const dur = 380;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const e = this._ease(p);
+      this.map.panTo(new kakao.maps.LatLng(from.lat + (lat - from.lat) * e, from.lng + (lng - from.lng) * e));
+      if (p < 1) {
+        this._raf = requestAnimationFrame(step);
+      } else {
+        this._raf = null;
+        this._animating = false;
+        this._reattachMe();
+        if (this._moveCb) this._moveCb();
+      }
+    };
+    this._raf = requestAnimationFrame(step);
+  }
+  /** 현위치 마커가 어떤 이유로든 떨어졌으면 다시 붙인다 */
+  _reattachMe() {
+    if (this.meMarker && this.meMarker.getMap() == null) this.meMarker.setMap(this.map);
+  }
+  setCenter(lat, lng, zoom) {
+    this._flyTo(lat, lng, zoom ? levelFromZoom(zoom) : this.map.getLevel());
+  }
+  _fit(points, opts = {}, subset) {
     if (!points.length) return;
     const bounds = new kakao.maps.LatLngBounds();
     points.forEach((p) => bounds.extend(new kakao.maps.LatLng(p.lat, p.lng)));
-    this.map.setBounds(bounds, 60, 220, 60, 140);
+    const [pl, pt] = opts.paddingTopLeft || [46, 198];
+    const [pr, pb] = opts.paddingBottomRight || [84, 112];
+    const maxLevel = levelFromZoom(opts.maxZoom || 16);
+    this.map.setBounds(bounds, pt, pr, pb, pl);
+    // setBounds 는 최대 줌 제한이 없어 한 곳만 있을 때 과도하게 확대된다 → maxZoom 상한 적용
+    if (this.map.getLevel() < maxLevel) this.map.setLevel(maxLevel, { animate: false });
+    if (subset && subset.length === 1) this.map.setCenter(bounds.getSouthWest());
   }
+  fitPoints(points, opts = {}) {
+    this._fit(points, opts);
+  }
+  /** 현위치: 카카오 CustomOverlay 는 레벨 변경 뒤 DOM 재삽입이 누락되는 경우가 있어 Marker 로 그린다 */
   setMe(lat, lng) {
-    if (this.meOverlay) this.meOverlay.setMap(null);
-    const node = document.createElement('div');
-    node.className = 'mePin';
-    node.innerHTML = '<span></span>';
-    this.meOverlay = new kakao.maps.CustomOverlay({
+    if (this.meMarker) this.meMarker.setMap(null);
+    this.meMarker = new kakao.maps.Marker({
       position: new kakao.maps.LatLng(lat, lng),
-      content: node,
-      zIndex: 20,
+      image: meMarkerImage(),
+      zIndex: 1200,
+      clickable: false,
     });
-    this.meOverlay.setMap(this.map);
+    this.meMarker.setMap(this.map);
+  }
+  boundsOf(points) {
+    if (!points.length) return null;
+    const lats = points.map((p) => p.lat);
+    const lngs = points.map((p) => p.lng);
+    return {
+      center: { lat: (Math.min(...lats) + Math.max(...lats)) / 2, lng: (Math.min(...lngs) + Math.max(...lngs)) / 2 },
+      level: this.map.getLevel(),
+    };
   }
   nudge(dy) {
     this.map.panBy(0, dy);
@@ -370,6 +610,9 @@ class KakaoEngine {
     this.map.relayout();
   }
   destroy() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    this._clear();
+    if (this.meMarker) this.meMarker.setMap(null);
     this.map = null;
   }
 }
@@ -430,15 +673,15 @@ export async function createMapEngine(container, opts = {}) {
   const wanted = opts.provider || CONFIG.TILE_PROVIDER || 'carto';
   if (wanted === 'kakao') {
     if (!isKakaoConfigured()) {
-      console.info('[map] 카카오 JavaScript 키가 없어 기본 타일(CartoDB)로 표시합니다.');
-      return new LeafletEngine(container, 'carto');
+      console.info('[map] 카카오 JavaScript 키가 없어 기본 타일(OpenStreetMap)로 표시합니다.');
+      return new LeafletEngine(container, 'osm');
     }
     try {
       await loadKakaoSdk(CONFIG.KAKAO_JS_KEY);
       return new KakaoEngine(container);
     } catch (e) {
-      console.warn('[map] 카카오 지도 로드 실패(' + e.message + ') — 기본 타일로 표시합니다.');
-      return new LeafletEngine(container, 'carto');
+      console.warn('[map] 카카오 지도 로드 실패(' + e.message + ') — OpenStreetMap으로 폴백합니다.');
+      return new LeafletEngine(container, 'osm');
     }
   }
   return new LeafletEngine(container, wanted);

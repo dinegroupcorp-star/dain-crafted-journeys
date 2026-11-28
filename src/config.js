@@ -16,10 +16,10 @@ const DEFAULTS = {
   SUPABASE_URL: '',
   // Supabase 대시보드 > Project Settings > API > anon public
   SUPABASE_ANON_KEY: '',
-  // Kakao JavaScript 키 (지도·공유 SDK용, 선택)
-  KAKAO_JS_KEY: '',
-  // 지도 타일: 'osm'(기본·키 불필요) | 'carto' | 'cartoLight'(키 필요) | 'kakao'
-  TILE_PROVIDER: 'osm',
+  // Kakao JavaScript 키 (오후 2시 Kakao Developers 앱 '오후 2시' ID 1670107 · 지도 SDK)
+  KAKAO_JS_KEY: '60ccc41679dc987886944bcc69497a11',
+  // 지도 엔진: 'kakao'(카카오 지도 SDK) | 'osm'(Leaflet+OSM, 키 불필요 폴백) | 'carto' | 'cartoLight'
+  TILE_PROVIDER: 'kakao',
   // CartoDB 베이스맵 API 키 (2026년부터 필요). 발급 시 TILE_PROVIDER='carto' 와 함께 사용.
   CARTO_API_KEY: '',
   // 데모 모드 설정
@@ -60,5 +60,5 @@ export const APP = {
   name: '오후 2시',
   nameEn: 'Owhoo 2',
   slogan: '여유, 한가, 자유의 최고 기준은 낮술',
-  version: '2.1.0',
+  version: '2.3.0',
 };
