@@ -2,10 +2,14 @@
 
 이 브랜치(`gh-pages`)가 그대로 웹으로 서빙됩니다.
 
+커스텀 도메인 `owhoo2.com`이 연결되어 있습니다(루트 `CNAME` 파일이 도메인을 지정).
+
 | 경로 | 내용 | 라이브 URL |
 | --- | --- | --- |
-| `/` | **오후 2시(Owhoo 2) v2.3** — 전국 17개 상권 204곳 낮술집 **카카오 지도** + 낮술패스 + KO/EN/JA/ZH | https://dinegroupcorp-star.github.io/dain-crafted-journeys/ |
-| `/senior/` | **이음선배** 시니어 멘토링 하이브리드 프로토타입 | https://dinegroupcorp-star.github.io/dain-crafted-journeys/senior/ |
+| `/` | **오후 2시(Owhoo 2) v2.3** — 전국 17개 상권 204곳 낮술집 **카카오 지도** + 낮술패스 + KO/EN/JA/ZH | https://owhoo2.com/ |
+| `/senior/` | **이음선배** 시니어 멘토링 하이브리드 프로토타입 | https://owhoo2.com/senior/ |
+
+- DNS(호스팅케이알): A `@` 185.199.108.153 / .109.153 / .110.153 / .111.153, CNAME `www` → dinegroupcorp-star.github.io
 
 ## 구조 (v2)
 

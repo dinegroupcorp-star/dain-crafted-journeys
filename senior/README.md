@@ -3,7 +3,7 @@
 세대가 만나 지혜가 이어지는 곳. 은퇴 어르신의 경험을 아이들의 지혜로 잇는
 **화상 1:1 + 동네 거점 하이브리드 시니어 멘토링** 모바일 웹 프로토타입입니다.
 
-- 배포: https://dinegroupcorp-star.github.io/dain-crafted-journeys/senior/
+- 배포: https://owhoo2.com/senior/
 - 벤치마크: Eldera.ai(미국, 화상 결연·신원검증·AI 대화 모니터링), 다세대 하우스(독일), Grandmentors(영국)
 - 사용자 비전: 은퇴 어르신의 경험 전수 + '평생 시니어 멘토' 직업군
 
