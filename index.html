@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="preconnect" href="https://unpkg.com" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="assets/styles.css?v=9" />
+<link rel="stylesheet" href="assets/styles.css?v=10" />
 </head>
 <body>
 <div id="app" aria-busy="true">
@@ -91,6 +91,21 @@
         <span data-i18n="bottom.filter">필터</span>
         <span id="filterBadge" class="filterBadge" hidden>0</span>
       </button>
+    </div>
+
+    <!-- 인근 위치 안내 -->
+    <div id="locAsk" class="locAsk" role="dialog" aria-labelledby="locAskTitle" aria-describedby="locAskDesc" hidden>
+      <div class="locAskRow">
+        <span class="locAskIcon" aria-hidden="true">📍</span>
+        <div>
+          <b id="locAskTitle" class="locAskTitle" data-i18n="locAsk.title">인근 위치를 확인할까요?</b>
+          <p id="locAskDesc" class="locAskDesc" data-i18n="locAsk.desc">지금 계신 곳 근처의 낮술집을 가까운 순으로 보여드릴게요.</p>
+        </div>
+      </div>
+      <div class="locAskBtns">
+        <button id="locAskNo" class="btn btn--ghost" type="button" data-i18n="locAsk.no">괜찮아요</button>
+        <button id="locAskYes" class="btn btn--primary" type="button" data-i18n="locAsk.yes">내 주변 보기</button>
+      </div>
     </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -176,6 +191,6 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" src="src/app.js?v=10"></script>
+<script type="module" src="src/app.js?v=11"></script>
 </body>
 </html>

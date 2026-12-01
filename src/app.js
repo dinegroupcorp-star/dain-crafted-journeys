@@ -4,12 +4,12 @@
 import DATA from './data.js?v=24';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines } from './hours.js?v=23';
 import { createBackend, REASON_TEXT } from './backend.js?v=23';
-import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=25';
+import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=26';
 import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=24';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=23';
+} from './i18n.js?v=24';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -28,6 +28,9 @@ const S = {
   coupons: [],
   selectedId: null,
   me: null,
+  near: false,
+  nearRadius: 0,
+  locAsked: false,
   engine: null,
   backend: null,
   pendingStore: null,
@@ -159,7 +162,7 @@ function textMatch(s) {
 }
 function applyFilters() {
   const d = basisDate().getDay();
-  const out = S.stores.filter((s) => {
+  let out = S.stores.filter((s) => {
     if (S.area !== 'all' && s.area !== S.area) return false;
     if (S.filters.open && s.st.code !== 'open') return false;
     if (S.filters.nobreak && hasBreakToday(s, d)) return false;
@@ -173,14 +176,36 @@ function applyFilters() {
   out.forEach((s) => {
     s.dist = S.me ? haversine(S.me, [s.lat, s.lng]) : null;
   });
+  // 내 주변 모드: 가까운 곳이 보이는 반경만 남킨다 (3km → 8km → 제한 없음)
+  if (S.near && S.me) {
+    S.nearRadius = nearRadiusFor(out);
+    if (S.nearRadius) out = out.filter((s) => s.dist != null && s.dist <= S.nearRadius);
+  } else {
+    S.nearRadius = 0;
+  }
+  const nearMode = S.near && !!S.me;
   out.sort((a, b) => {
     if (a.rank !== b.rank) return a.rank - b.rank;
+    if (nearMode && a.dist != null && b.dist != null && Math.abs(a.dist - b.dist) > 20) return a.dist - b.dist;
     if (a.pilot !== b.pilot) return a.pilot ? -1 : 1;
     if (a.dist != null && b.dist != null && Math.abs(a.dist - b.dist) > 120) return a.dist - b.dist;
     if (areaOrder[a.area] !== areaOrder[b.area]) return areaOrder[a.area] - areaOrder[b.area];
     return a.id - b.id;
   });
   S.view = out;
+}
+
+/** 내 주변 반경 — 가까운 곳 몇 곳은 반드시 보이도록 넓힌다 */
+function nearRadiusFor(list) {
+  if (!S.me) return 0;
+  const d = list
+    .map((s) => haversine(S.me, [s.lat, s.lng]))
+    .filter((x) => x != null)
+    .sort((a, b) => a - b);
+  if (!d.length) return 0;
+  if (d.length >= 4 && d[3] <= 3000) return 3000;
+  if (d[0] <= 8000) return 8000;
+  return 0;
 }
 
 function activeFilterCount() {
@@ -221,6 +246,7 @@ function renderRail() {
     b.onclick = () => {
       const a = b.getAttribute('data-jump');
       S.area = a;
+      S.near = false;
       renderAreaRow();
       renderRail();
       refreshAll();
@@ -248,6 +274,7 @@ function renderAreaRow() {
   $$('#areaRow .chip').forEach((b) => {
     b.onclick = () => {
       S.area = b.getAttribute('data-area');
+      S.near = false;
       renderAreaRow();
       renderRail();
       refreshAll({ fit: true });
@@ -256,7 +283,11 @@ function renderAreaRow() {
 }
 
 function renderQuickChips() {
-  let html = QUICK.map(
+  let html = '';
+  if (S.me) {
+    html += '<button class="chip chip--near' + (S.near ? ' isActive' : '') + '" data-near="1">' + esc(t('chip.near')) + '</button>';
+  }
+  html += QUICK.map(
     (f) =>
       '<button class="chip' + (S.filters[f.key] ? ' isActive' : '') + '" data-quick="' + f.key + '">' + esc(t('chip.' + f.key)) + '</button>'
   ).join('');
@@ -272,6 +303,15 @@ function renderQuickChips() {
   }
   $('#quickChips').innerHTML = html;
   $('#quickChips').setAttribute('aria-label', t('chip.quickAria'));
+  const nearBtn = $('#quickChips [data-near]');
+  if (nearBtn) {
+    nearBtn.onclick = () => {
+      if (!S.me) { locate(); return; }
+      S.near = !S.near;
+      refreshAll();
+      if (S.near) focusNearby();
+    };
+  }
   $$('#quickChips [data-quick]').forEach((b) => {
     b.onclick = () => {
       const k = b.getAttribute('data-quick');
@@ -370,7 +410,8 @@ function badgeHtml(s) {
   return h;
 }
 function renderList() {
-  const sub = areaName(S.area) + ' ' + t('unit.places', { n: S.view.length });
+  const nearOn = S.near && !!S.me;
+  const sub = (nearOn ? t('list.near') + ' · ' : '') + areaName(S.area) + ' ' + t('unit.places', { n: S.view.length });
   $('#listSub').textContent = sub + ' · ' + basisLabel();
   if (!S.view.length) {
     $('#listBody').innerHTML =
@@ -1081,7 +1122,10 @@ function updateCounts() {
   $('#countNum').textContent = S.view.length;
   $('#countUnit').textContent = t('unit.places', { n: '' }).trim();
   const whenTxt = S.mode === 'sim' ? t('mode.sim') : t('mode.now');
-  $('#countSub').textContent = open ? t('bottom.nowOpen', { when: whenTxt, n: open }) : t('bottom.noOpen', { when: whenTxt });
+  const nearOn = S.near && !!S.me;
+  $('#countSub').textContent = nearOn
+    ? t('bottom.near')
+    : open ? t('bottom.nowOpen', { when: whenTxt, n: open }) : t('bottom.noOpen', { when: whenTxt });
   const n = activeFilterCount();
   $('#filterBadge').textContent = n;
   $('#filterBadge').hidden = !n;
@@ -1247,6 +1291,11 @@ function bindUI() {
   };
 
   // 레일은 renderRail() 이 직접 바인딩한다.
+  // 인근 위치 안내
+  const locAskYes = $('#locAskYes');
+  if (locAskYes) locAskYes.onclick = () => { hideLocAsk(); locate(); };
+  const locAskNo = $('#locAskNo');
+  if (locAskNo) locAskNo.onclick = () => hideLocAsk();
   // 언어 전환 · 사장님 입점
   const langBtn = $('#langBtn');
   if (langBtn) langBtn.onclick = (e) => { e.stopPropagation(); toggleLangMenu(); };
@@ -1315,18 +1364,95 @@ function locate() {
   }
   toast(t('toast.locating'), 1500);
   navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      S.me = [pos.coords.latitude, pos.coords.longitude];
-      S.engine.setMe(S.me[0], S.me[1]);
-      refreshAll();
-      const near = S.view.filter((s) => s.dist != null)[0];
-      if (near) S.engine.setCenter(near.lat, near.lng, 15);
-      else S.engine.setCenter(S.me[0], S.me[1], 14);
-      toast(t('toast.locNear'));
+    (pos) => applyMyLocation(pos.coords.latitude, pos.coords.longitude),
+    (err) => {
+      // 1 = 사용자가 거부·브라우저 차단, 그 외는 일시적 확인 실패
+      toast(t(err && err.code === 1 ? 'toast.locDenied' : 'toast.locUnavailable'), 3400);
     },
-    () => toast(t('toast.locDenied')),
-    { timeout: 8000, maximumAge: 60000 }
+    { timeout: 9000, maximumAge: 60000, enableHighAccuracy: false }
   );
+}
+
+/** 현위치를 받은 뒤: 내 주변 모드로 전환하고 가까운 낮술집이 보이게 지도를 움직인다 */
+function applyMyLocation(lat, lng) {
+  if (!S.engine) return;
+  S.me = [lat, lng];
+  S.near = true;
+  S.engine.setMe(lat, lng);
+  refreshAll();
+  const near = S.view.filter((s) => s.dist != null).sort((a, b) => a.dist - b.dist)[0];
+  if (near && near.dist <= 8000) {
+    focusNearby();
+    toast(t('toast.locNear'));
+  } else {
+    S.engine.setCenter(lat, lng, 13);
+    toast(t('toast.locNone'), 3800);
+  }
+}
+
+/** 내 위치와 가까운 매장 몇 곳이 함께 보이도록 맞춘다 */
+function focusNearby() {
+  if (!S.engine || !S.me) return;
+  const near = S.view.filter((s) => s.dist != null).sort((a, b) => a.dist - b.dist);
+  if (!near.length) {
+    S.engine.setCenter(S.me[0], S.me[1], 14);
+    return;
+  }
+  if (near[0].dist <= 700) {
+    S.engine.setCenter(S.me[0], S.me[1], 15);
+    return;
+  }
+  const pts = [{ lat: S.me[0], lng: S.me[1] }].concat(near.slice(0, 6).map((s) => ({ lat: s.lat, lng: s.lng })));
+  S.engine.fitPoints(pts, { maxZoom: 15, paddingTopLeft: [30, 260], paddingBottomRight: [30, 150] });
+}
+
+/* ─── 인근 위치 안내 (접속 시 먼저 물어본다) ─── */
+function askedThisSession() {
+  if (S.locAsked) return true;
+  try {
+    if (sessionStorage.getItem('owhoo2.locAsked') === '1') {
+      S.locAsked = true;
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+function showLocAsk() {
+  const el = $('#locAsk');
+  if (!el || S.locAsked) return;
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add('show'));
+}
+
+function hideLocAsk() {
+  const el = $('#locAsk');
+  S.locAsked = true;
+  try { sessionStorage.setItem('owhoo2.locAsked', '1'); } catch (e) {}
+  if (!el) return;
+  el.classList.remove('show');
+  setTimeout(() => { el.hidden = true; }, 300);
+}
+
+function maybeAskLocation() {
+  if (!navigator.geolocation) return;
+  if (askedThisSession()) return;
+  const start = () => setTimeout(showLocAsk, 900);
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions
+      .query({ name: 'geolocation' })
+      .then((st) => {
+        // 이미 차단된 기기라면 브라우저 권한창이 바로 뜨지 않으므로 묻지 않는다
+        if (st.state === 'denied') {
+          S.locAsked = true;
+          return;
+        }
+        start();
+      })
+      .catch(start);
+  } else {
+    start();
+  }
 }
 
 function handleHash() {
@@ -1356,12 +1482,13 @@ async function boot() {
 
   S.engine = await createMapEngine($('#map'));
   S.engine.onMoveEnd(() => renderPins());
-  // 상단 오버레이(약 230px) 아래 영역에 권역 묶음이 오도록 여백을 준다
-  S.engine.fitPoints(pointsOf(S.stores), { maxZoom: 12, paddingTopLeft: [24, 360], paddingBottomRight: [24, 170] });
+  // 첫 화면은 수도권(서울) — 전국에 맞추면 화면 위로 북한 지역이 들어온다
+  S.engine.setHome();
   renderPins();
   S.engine.invalidate();
 
   bindUI();
+  maybeAskLocation();
 
   // 기준 시각 30초마다 갱신 (지금 모드)
   clearInterval(S.tick);

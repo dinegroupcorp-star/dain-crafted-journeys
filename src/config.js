@@ -60,5 +60,5 @@ export const APP = {
   name: '오후 2시',
   nameEn: 'Owhoo 2',
   slogan: '여유, 한가, 자유의 최고 기준은 낮술',
-  version: '2.3.0',
+  version: '2.4.0',
 };

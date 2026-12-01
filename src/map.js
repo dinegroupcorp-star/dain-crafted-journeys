@@ -1,13 +1,24 @@
 /* 지도 엔진 어댑터
  * 앱은 엔진 API만 알고, 타일·SDK 교체는 여기서만 한다.
- *   엔진 API: setPins / setCenter / fitPoints / setMe / invalidate / onMoveEnd / destroy
+ *   엔진 API: setPins / setCenter / setHome / fitPoints / setMe / invalidate / onMoveEnd / destroy
  *
  * 기본: Leaflet + CartoDB Voyager(고대비·깔끔)
  * 카카오: KAKAO_JS_KEY + 도메인 등록 후 CONFIG.TILE_PROVIDER='kakao' 로 전환.
  *        (미등록 상태에서는 자동으로 Leaflet으로 폴백하고 안내 로그만 남긴다)
  */
 import { CONFIG, isKakaoConfigured } from './config.js?v=24';
-import { t, getLang, translateArea, translateRegion, REGION_OF } from './i18n.js?v=23';
+import { t, getLang, translateArea, translateRegion, REGION_OF } from './i18n.js?v=24';
+
+/* ─── 지도 표시 범위 ───
+ * 기본 화면과 이동·축소에서 북한 지역이 나오지 않도록 남한 범위로 묶는다.
+ *   north 38.34 — 휴전선(DMZ) 이남. 가장 북쪽 매장(속초 38.204)까지는 충분히 들어온다.
+ */
+export const SOUTH_KOREA = { south: 32.9, north: 38.34, west: 124.2, east: 132.3 };
+/* 전국을 한 화면에 담아도 남한만 보이는 최대 축소 (Leaflet 등가 줌 / 카카오 레벨) */
+export const MAP_MIN_ZOOM = 8;
+export const MAP_MAX_LEVEL = 12;
+/* 첫 화면 — 수도권(서울) 중심. 전국 기준으로 맞추면 화면 위로 북한이 들어온다. */
+export const HOME_VIEW = { lat: 37.548, lng: 126.995, zoom: 12.4 };
 
 export const TILE_PROVIDERS = {
   /* 기본: OpenStreetMap 표준 타일 (API 키 불필요) + CSS 톤 보정으로 고대비·저채도 처리 */
@@ -87,9 +98,11 @@ class LeafletEngine {
       attributionControl: true,
       preferCanvas: true,
       tap: false,
-      minZoom: 6,
+      minZoom: MAP_MIN_ZOOM,
       maxZoom: p.maxZoom,
-    }).setView([37.552, 126.988], 12);
+      maxBounds: L.latLngBounds([SOUTH_KOREA.south, SOUTH_KOREA.west], [SOUTH_KOREA.north, SOUTH_KOREA.east]),
+      maxBoundsViscosity: 1.0,
+    }).setView([HOME_VIEW.lat, HOME_VIEW.lng], HOME_VIEW.zoom);
     this.map.attributionControl.setPrefix(false);
     const tileUrl = p.url.replace('{key}', encodeURIComponent(CONFIG.CARTO_API_KEY || 'NO_KEY'));
     this.tileLayer = L.tileLayer(tileUrl, {
@@ -258,8 +271,12 @@ class LeafletEngine {
     mk.addTo(this.markerLayer);
   }
   setCenter(lat, lng, zoom) {
-    if (zoom) this.map.flyTo([lat, lng], zoom, { duration: 0.65 });
+    if (zoom) this.map.flyTo([lat, lng], Math.max(zoom, MAP_MIN_ZOOM), { duration: 0.65 });
     else this.map.panTo([lat, lng], { duration: 0.65 });
+  }
+  /** 첫 화면(수도권)으로 — 애니메이션 없이 */
+  setHome() {
+    this.map.setView([HOME_VIEW.lat, HOME_VIEW.lng], HOME_VIEW.zoom, { animate: false });
   }
   fitPoints(points, opts = {}) {
     if (!points.length) return;
@@ -364,8 +381,10 @@ class KakaoEngine {
     this.kind = 'kakao';
     this.container = container;
     this.map = new kakao.maps.Map(container, {
-      center: new kakao.maps.LatLng(37.552, 126.988),
-      level: levelFromZoom(12),
+      center: new kakao.maps.LatLng(HOME_VIEW.lat, HOME_VIEW.lng),
+      level: levelFromZoom(HOME_VIEW.zoom),
+      minLevel: 1,
+      maxLevel: MAP_MAX_LEVEL,
     });
     this.overlays = [];
     this.pins = [];
@@ -379,10 +398,29 @@ class KakaoEngine {
       clearTimeout(this._idleTimer);
       this._idleTimer = setTimeout(() => {
         if (this._animating) return;
+        // 북한·해외가 화면에 들어오면 중심을 되돌리고, 다음 idle 에서 마무리한다
+        if (this._keepInSouthKorea()) return;
         this._reattachMe();
         if (this._moveCb) this._moveCb();
       }, 80);
     });
+  }
+  /** 지도 중심을 남한 범위 안으로 되돌린다 (카카오 SDK 에는 범위 제한이 없다) */
+  _keepInSouthKorea() {
+    if (!this.map) return false;
+    const b = this.map.getBounds();
+    const ne = b.getNorthEast();
+    const sw = b.getSouthWest();
+    let dLat = 0;
+    let dLng = 0;
+    if (ne.getLat() > SOUTH_KOREA.north) dLat -= ne.getLat() - SOUTH_KOREA.north;
+    else if (sw.getLat() < SOUTH_KOREA.south) dLat += SOUTH_KOREA.south - sw.getLat();
+    if (ne.getLng() > SOUTH_KOREA.east) dLng -= ne.getLng() - SOUTH_KOREA.east;
+    else if (sw.getLng() < SOUTH_KOREA.west) dLng += SOUTH_KOREA.west - sw.getLng();
+    if (Math.abs(dLat) < 0.0015 && Math.abs(dLng) < 0.0015) return false;
+    const c = this.map.getCenter();
+    this.map.panTo(new kakao.maps.LatLng(c.getLat() + dLat, c.getLng() + dLng));
+    return true;
   }
   /** 현재 Leaflet 등가 줌(연속값) */
   get zoom() {
@@ -566,7 +604,15 @@ class KakaoEngine {
     if (this.meMarker && this.meMarker.getMap() == null) this.meMarker.setMap(this.map);
   }
   setCenter(lat, lng, zoom) {
-    this._flyTo(lat, lng, zoom ? levelFromZoom(zoom) : this.map.getLevel());
+    this._flyTo(lat, lng, zoom ? levelFromZoom(Math.max(zoom, MAP_MIN_ZOOM)) : this.map.getLevel());
+  }
+  /** 첫 화면(수도권)으로 */
+  setHome() {
+    if (this._raf) { cancelAnimationFrame(this._raf); this._raf = null; }
+    this.map.setLevel(levelFromZoom(HOME_VIEW.zoom), { animate: false });
+    this.map.setCenter(new kakao.maps.LatLng(HOME_VIEW.lat, HOME_VIEW.lng));
+    this._reattachMe();
+    if (this._moveCb) this._moveCb();
   }
   _fit(points, opts = {}, subset) {
     if (!points.length) return;

@@ -355,6 +355,35 @@ h1, h2, h3, p { margin: 0; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ───────── 인근 위치 안내 ───────── */
+.locAsk {
+  position: absolute; left: 12px; right: 12px;
+  bottom: calc(78px + var(--safe-bottom));
+  z-index: 695;
+  display: flex; flex-direction: column; gap: 11px;
+  padding: 14px 14px 12px;
+  background: rgba(255, 252, 247, .97);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-l);
+  box-shadow: var(--shadow-l);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transform: translateY(16px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .28s ease, transform .28s ease;
+}
+.locAsk[hidden] { display: none; }
+.locAsk.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.locAskRow { display: flex; gap: 10px; align-items: flex-start; }
+.locAskIcon { font-size: 17px; line-height: 1.25; flex: 0 0 auto; }
+.locAskTitle { display: block; font-size: 14px; font-weight: 900; letter-spacing: -.35px; }
+.locAskDesc { margin-top: 3px; font-size: 11.5px; font-weight: 600; line-height: 1.45; color: var(--ink-3); letter-spacing: -.2px; }
+.locAskBtns { display: flex; gap: 8px; }
+.locAskBtns .btn { height: 42px; font-size: 13px; }
+.locAskBtns .btn--ghost { flex: 0 0 88px; }
+.chip--near { background: var(--amber-soft); color: var(--amber-deep); border-color: #F6D3B6; }
+.chip--near.isActive { background: var(--amber); color: #fff; border-color: var(--amber); }
+
 /* ───────── 스크림 ───────── */
 .scrim {
   position: absolute; inset: 0; z-index: 690;
