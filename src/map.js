@@ -192,7 +192,10 @@ class LeafletEngine {
       const regions = new Set(m.keys.map((k) => (byArea ? REGION_OF[k] : k)));
       const regionList = [...regions];
       let label;
-      if (regions.size === 1) {
+      if (byArea && m.keys.length === 1) {
+        // 권역(성수·을지로·마포…) 하나만 모인 묶음은 시·도 이름 대신 그 권역 이름으로
+        label = translateArea(m.keys[0]);
+      } else if (regions.size === 1) {
         label = translateRegion(regionList[0]);
       } else if (regionList.every((r) => r === '서울' || r === '수도권')) {
         label = translateRegion('수도권');
@@ -495,7 +498,10 @@ class KakaoEngine {
       const regions = new Set(m.keys.map((k) => (byArea ? REGION_OF[k] : k)));
       const regionList = [...regions];
       let label;
-      if (regions.size === 1) {
+      if (byArea && m.keys.length === 1) {
+        // 권역(성수·을지로·마포…) 하나만 모인 묶음은 시·도 이름 대신 그 권역 이름으로
+        label = translateArea(m.keys[0]);
+      } else if (regions.size === 1) {
         label = translateRegion(regionList[0]);
       } else if (regionList.every((r) => r === '서울' || r === '수도권')) {
         label = translateRegion('수도권');
