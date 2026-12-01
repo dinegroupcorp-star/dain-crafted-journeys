@@ -1375,9 +1375,21 @@ function locate() {
   );
 }
 
+/** 지도 표시 범위(남한) 안의 좌표인지 — 해외에서는 지도를 옮기지 않는다 */
+function inServiceArea(lat, lng) {
+  return lat >= 32.9 && lat <= 38.45 && lng >= 124.0 && lng <= 132.4;
+}
+
 /** 현위치를 받은 뒤: 내 주변 모드로 전환하고 가까운 낮술집이 보이게 지도를 움직인다 */
 function applyMyLocation(lat, lng) {
   if (!S.engine) return;
+  if (!inServiceArea(lat, lng)) {
+    // 한국 밖(출장·여행 중) — 지도는 수도권 화면을 유지하고 이유만 알려준다
+    S.near = false;
+    refreshAll();
+    toast(t('toast.locNone'), 4200);
+    return;
+  }
   S.me = [lat, lng];
   S.near = true;
   S.engine.setMe(lat, lng);
