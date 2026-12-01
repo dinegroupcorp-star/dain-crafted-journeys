@@ -443,8 +443,8 @@ h1, h2, h3, p { margin: 0; }
 .tourDots i { width: 6px; height: 6px; border-radius: 50%; background: #E6DACA; transition: width .22s ease, background .22s ease; }
 .tourDots i.on { width: 17px; border-radius: 3px; background: var(--amber); }
 .tourBtns { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
-.tourBtns .btn { height: 40px; font-size: 13px; }
-.tourBtns .btn--ghost { flex: 0 0 auto; padding: 0 14px; font-size: 12.5px; }
+.tourBtns .btn { height: 42px; font-size: 14px; }
+.tourBtns .btn--ghost { flex: 0 0 auto; padding: 0 14px; font-size: 13px; }
 .tourBtns .btn--primary { flex: 1; }
 
 /* ───────── 스크림 ───────── */
