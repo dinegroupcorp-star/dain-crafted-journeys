@@ -3,13 +3,13 @@
  */
 import DATA from './data.js?v=24';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines } from './hours.js?v=23';
-import { createBackend, REASON_TEXT } from './backend.js?v=23';
+import { createBackend, REASON_TEXT } from './backend.js?v=24';
 import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=28';
 import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=24';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=24';
+} from './i18n.js?v=25';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -746,42 +746,126 @@ function requireLogin(next) {
 
 function openLoginModal(purpose) {
   const demo = S.backend.mode === 'demo';
+  const ko = isKo();
+
+  const kakaoBtn =
+    '<button class="btn btn--kakao loginProvider" id="loginKakao">' +
+    '<span class="loginProviderMark" aria-hidden="true">💬</span>' + esc(t('login.kakao')) +
+    '</button>';
+  const googleBtn =
+    '<button class="btn btn--google loginProvider" id="loginGoogle">' +
+    '<span class="loginProviderMark loginProviderMark--g" aria-hidden="true">G</span>' + esc(t('login.google')) +
+    '</button>';
+
+  const emailBlock =
+    '<div class="loginOr"><span>' + esc(t('login.or')) + '</span></div>' +
+    '<div class="loginEmailRow">' +
+    '<input id="loginEmail" class="loginEmail" type="email" inputmode="email" autocomplete="email" ' +
+    'placeholder="' + esc(t('login.emailPh')) + '" aria-label="' + esc(t('login.emailPh')) + '" />' +
+    '<button class="btn btn--primary loginEmailBtn" id="loginEmailGo">' + esc(t('login.emailGo')) + '</button>' +
+    '</div>';
+
+  // 한국어: 카카오가 기본 / 그 외 언어: 구글·이메일이 기본, 카카오는 보조
+  const mainProviders = ko ? kakaoBtn : googleBtn;
+  const subProvider = ko
+    ? googleBtn
+    : '<button class="loginSmall" id="loginKakao">' + esc(t('login.kakaoSmall')) + '</button>';
+
   openModal(
-    '<div style="text-align:center">' +
-      '<div style="font-size:32px">🍶</div>' +
-      '<h2 class="modalTitle" style="margin-top:10px">' + esc(t('pass.loginTitle')) + '</h2>' +
-      '<p class="modalDesc">' + esc(t('pass.loginDesc')) + '</p>' +
+    '<div class="loginHead">' +
+      '<div class="loginEmojiLogin" aria-hidden="true">🍶</div>' +
+      '<h2 class="modalTitle">' + esc(ko ? t('pass.loginTitle') : t('login.titleIntl')) + '</h2>' +
+      '<p class="modalDesc">' + esc(ko ? t('pass.loginDesc') : t('login.descIntl')) + '</p>' +
       '</div>' +
-      '<div style="margin-top:18px">' +
+      '<div class="loginStack">' +
+      mainProviders +
+      emailBlock +
+      subProvider +
+      '</div>' +
       (demo
-        ? '<button class="btn btn--amber" id="loginGo" style="width:100%">' + esc(t('pass.demoStart')) + '</button>' +
-          '<div class="loginNote">' + esc(t('pass.loginNoteDemo', { pin: CONFIG.DEMO_PIN })) + '</div>'
-        : '<button class="btn btn--kakao" id="loginGo" style="width:100%">' + esc(t('pass.kakaoStart')) + '</button>' +
-          '<div class="loginNote">' + esc(t('pass.loginNoteKakao')) + '</div>') +
-      '<button class="btn btn--ghostLine modalClose" id="loginCancel">' + esc(t('pass.later')) + '</button>' +
-      '</div>'
+        ? '<div class="loginNote">' + esc(t('pass.loginNoteDemo', { pin: CONFIG.DEMO_PIN })) + '</div>'
+        : '<div class="loginNote">' + esc(t('login.note')) + '</div>') +
+      '<button class="btn btn--ghostLine modalClose" id="loginCancel">' + esc(t('pass.later')) + '</button>',
+    'modalCard--login'
   );
+
   $('#loginCancel').onclick = () => {
     S.pendingAction = null;
     closeModal();
   };
-  $('#loginGo').onclick = async () => {
-    const btn = $('#loginGo');
-    btn.disabled = true;
-    try {
-      const u = await S.backend.signIn();
-      if (S.backend.mode === 'supabase') return; // 리다이렉트
-      setUser(u);
-      closeModal();
-      toast(t('pass.startDemo'));
-      const next = S.pendingAction;
-      S.pendingAction = null;
-      if (typeof next === 'function') setTimeout(next, 260);
-    } catch (e) {
-      btn.disabled = false;
+  const kakao = $('#loginKakao');
+  if (kakao) kakao.onclick = () => startProvider('kakao');
+  const google = $('#loginGoogle');
+  if (google) google.onclick = () => startProvider('google');
+  const mailGo = $('#loginEmailGo');
+  if (mailGo) mailGo.onclick = () => startEmailLogin();
+  const mail = $('#loginEmail');
+  if (mail) {
+    mail.onkeydown = (e) => {
+      if (e.key === 'Enter') startEmailLogin();
+    };
+  }
+}
+
+/** 로그인 완료 공통 처리: 사용자 반영 → 모달 닫기 → 대기 중이던 동작 실행 */
+function finishLogin(u, msg) {
+  setUser(u);
+  closeModal();
+  toast(msg || t('pass.startDemo'));
+  const next = S.pendingAction;
+  S.pendingAction = null;
+  if (typeof next === 'function') setTimeout(next, 260);
+}
+
+function startProvider(provider) {
+  if (S.backend.mode !== 'supabase') {
+    // 데모 모드: 실제 OAuth 대신 이 기기에만 저장되는 데모 계정으로 진행
+    demoSignIn();
+    return;
+  }
+  try {
+    S.backend.signIn(provider);
+  } catch (e) {
+    toast(t('toast.loginFail', { msg: e.message }));
+  }
+}
+
+function startEmailLogin() {
+  const input = $('#loginEmail');
+  const email = ((input && input.value) || '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    toast(t('login.emailInvalid'));
+    if (input) input.focus();
+    return;
+  }
+  if (S.backend.mode !== 'supabase') {
+    demoSignIn();
+    return;
+  }
+  const btn = $('#loginEmailGo');
+  if (btn) btn.disabled = true;
+  Promise.resolve(S.backend.signInWithEmail(email))
+    .then(() => {
+      toast(t('login.emailSent', { email }), 4200);
+      const note = $('#modalCard .loginNote');
+      if (note) note.textContent = t('login.emailSent', { email });
+    })
+    .catch((e) => {
+      if (btn) btn.disabled = false;
       toast(t('toast.loginFail', { msg: e.message }));
-    }
-  };
+    });
+}
+
+async function demoSignIn() {
+  const btn = $('#modalCard .loginProvider');
+  if (btn) btn.disabled = true;
+  try {
+    const u = await S.backend.signIn();
+    finishLogin(u, S.backend.mode === 'supabase' ? null : t('pass.startDemo'));
+  } catch (e) {
+    if (btn) btn.disabled = false;
+    toast(t('toast.loginFail', { msg: e.message }));
+  }
 }
 
 async function startIssue(store) {
@@ -814,8 +898,8 @@ function renderPass() {
       '<div class="loginEmoji">🎟️</div>' +
       '<div class="loginTitle">' + esc(t('pass.loginTitle2')) + '</div>' +
       '<div class="loginDesc">' + esc(t('pass.loginDesc2')) + '</div>' +
-      '<button class="btn btn--' + (demo ? 'amber' : 'kakao') + '" id="passLogin">' + (demo ? esc(t('pass.demoStart')) : esc(t('pass.kakaoStart'))) + '</button>' +
-      '<div class="loginNote">' + (demo ? esc(t('pass.loginNoteDemo', { pin: CONFIG.DEMO_PIN })) : esc(t('pass.loginNoteKakao'))) + '</div>' +
+      '<button class="btn btn--' + (demo || !isKo() ? 'amber' : 'kakao') + '" id="passLogin">' + esc(demo ? t('pass.demoStart') : isKo() ? t('pass.kakaoStart') : t('info.login')) + '</button>' +
+      '<div class="loginNote">' + esc(demo ? t('pass.loginNoteDemo', { pin: CONFIG.DEMO_PIN }) : isKo() ? t('pass.loginNoteKakao') : t('login.note')) + '</div>' +
       '</div>' +
       ownerRowHtml();
     $('#passLogin').onclick = () => openLoginModal();
@@ -1171,6 +1255,19 @@ function closeLangMenu() {
   if (menu) menu.hidden = true;
   if (btn) btn.setAttribute('aria-expanded', 'false');
 }
+/** 상단 언어 버튼 상태 동기화 — 현재 언어 코드 표시 + 외국어 선택 시 강조 */
+function syncLangBtn() {
+  const btn = $('#langBtn');
+  if (!btn) return;
+  const code = getLang();
+  const meta = LANGS.find((l) => l.code === code);
+  const el = $('#langCode');
+  if (el) el.textContent = meta ? meta.label : String(code).toUpperCase();
+  btn.classList.toggle('isIntl', code !== 'ko');
+  btn.setAttribute('aria-label', t('lang.label') + ' · ' + (meta ? meta.name : code));
+  btn.title = meta ? meta.name : code;
+}
+
 function toggleLangMenu() {
   const menu = $('#langMenu');
   const btn = $('#langBtn');
@@ -1182,8 +1279,7 @@ function toggleLangMenu() {
 function setLanguage(lang) {
   setLang(lang);
   applyStaticI18n();
-  const lb = $('#langBtn');
-  if (lb) lb.textContent = langLabel(getLang());
+  syncLangBtn();
   renderLangMenu();
   renderAreaRow();
   renderRail();
@@ -1477,8 +1573,7 @@ function handleHash() {
 /* ───────────── 부팅 ───────────── */
 async function boot() {
   applyStaticI18n();
-  const lb = $('#langBtn');
-  if (lb) lb.textContent = langLabel(getLang());
+  syncLangBtn();
   renderLangMenu();
   renderAreaRow();
   renderRail();

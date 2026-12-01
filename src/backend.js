@@ -53,7 +53,7 @@ class DemoBackend {
   _emit() {
     this.listeners.forEach((f) => f(this.user));
   }
-  async signIn() {
+  async signIn(provider = 'demo') {
     this.user = {
       id: 'demo-' + (localStorage.getItem('owhoo2.demo.device') || (() => {
         const v = uid().slice(0, 8);
@@ -62,10 +62,21 @@ class DemoBackend {
       })()),
       nickname: '데모 손님',
       avatarUrl: '',
-      provider: 'demo',
+      provider: provider || 'demo',
     };
     localStorage.setItem(DEMO_USER_KEY, JSON.stringify(this.user));
     this._emit();
+    return this.user;
+  }
+  /** 데모 모드의 이메일 로그인 — 서버 없이 이메일 앞부분을 닉네임으로 */
+  async signInWithEmail(email) {
+    const u = await this.signIn('email');
+    const nick = String(email || '').split('@')[0];
+    if (nick) {
+      this.user.nickname = nick;
+      localStorage.setItem(DEMO_USER_KEY, JSON.stringify(this.user));
+      this._emit();
+    }
     return this.user;
   }
   async signOut() {
@@ -257,12 +268,33 @@ class SupabaseBackend {
       email: u.email || '',
     };
   }
-  async signIn() {
+  /** OAuth 로그인 — provider: 'kakao' | 'google' (기본 kakao) */
+  async signIn(provider = 'kakao') {
     const redirect = location.origin + location.pathname;
     location.href =
       this.base +
-      '/auth/v1/authorize?provider=kakao&redirect_to=' +
+      '/auth/v1/authorize?provider=' +
+      encodeURIComponent(provider) +
+      '&redirect_to=' +
       encodeURIComponent(redirect);
+  }
+  /** 이메일 매직링크 로그인 — Supabase /auth/v1/otp */
+  async signInWithEmail(email) {
+    const redirect = location.origin + location.pathname;
+    const r = await fetch(this.base + '/auth/v1/otp?redirect_to=' + encodeURIComponent(redirect), {
+      method: 'POST',
+      headers: { apikey: this.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, create_user: true }),
+    });
+    if (!r.ok) {
+      let msg = 'HTTP ' + r.status;
+      try {
+        const j = await r.json();
+        msg = j.msg || j.error_description || j.error || msg;
+      } catch (e) {}
+      throw new Error(msg);
+    }
+    return true;
   }
   async signOut() {
     const t = await this._token();
