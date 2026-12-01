@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="preconnect" href="https://unpkg.com" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="assets/styles.css?v=11" />
+<link rel="stylesheet" href="assets/styles.css?v=12" />
 </head>
 <body>
 <div id="app" aria-busy="true">
@@ -75,6 +75,7 @@
           <span id="basisLabel" class="basisLabel">기준 불러오는 중</span>
           <span id="modeChip" class="modeChip" hidden data-i18n="mode.demo">데모</span>
         </div>
+        <button id="tourBtn" class="tourBtn" type="button" aria-label="사용 안내 다시 보기" data-i18n-aria="tour.replayAria">?</button>
       </div>
 
       <nav class="areaRow" id="areaRow" aria-label="권역 선택"></nav>
@@ -192,9 +193,27 @@
   <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modalCard" id="modalCard"></div>
   </div>
+
+  <!-- 첫 방문 3스텝 가이드 (코치마크) -->
+  <div id="tour" class="tour" hidden>
+    <div id="tourHole" class="tourHole" aria-hidden="true"></div>
+    <div id="tourCard" class="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourDesc">
+      <div class="tourHead">
+        <span class="tourBadge" data-i18n="tour.badge">가이드</span>
+        <span id="tourStepNo" class="tourStepNo">1 / 3</span>
+      </div>
+      <h3 id="tourTitle" class="tourTitle"></h3>
+      <p id="tourDesc" class="tourDesc"></p>
+      <div id="tourDots" class="tourDots" aria-hidden="true"></div>
+      <div class="tourBtns">
+        <button id="tourSkip" class="btn btn--ghost" type="button">건너뛰기</button>
+        <button id="tourNext" class="btn btn--primary" type="button">다음 (1/3)</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" src="src/app.js?v=18"></script>
+<script type="module" src="src/app.js?v=19"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=24'
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=25';
+} from './i18n.js?v=26';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -1280,6 +1280,8 @@ function setLanguage(lang) {
   setLang(lang);
   applyStaticI18n();
   syncLangBtn();
+  syncTourBtn();
+  if (tourOpen) renderTour();
   renderLangMenu();
   renderAreaRow();
   renderRail();
@@ -1394,6 +1396,13 @@ function bindUI() {
   if (locAskYes) locAskYes.onclick = () => { hideLocAsk(); locate(); };
   const locAskNo = $('#locAskNo');
   if (locAskNo) locAskNo.onclick = () => hideLocAsk();
+  // 첫 방문 가이드 다시보기 (?)
+  const tourBtn = $('#tourBtn');
+  if (tourBtn) tourBtn.onclick = () => openTour({});
+  const tourNextBtn = $('#tourNext');
+  if (tourNextBtn) tourNextBtn.onclick = () => tourStep(1);
+  const tourSkipBtn = $('#tourSkip');
+  if (tourSkipBtn) tourSkipBtn.onclick = () => closeTour(true);
   // 언어 전환 · 사장님 입점
   const langBtn = $('#langBtn');
   if (langBtn) langBtn.onclick = (e) => { e.stopPropagation(); toggleLangMenu(); };
@@ -1565,6 +1574,162 @@ function maybeAskLocation() {
   }
 }
 
+/* ───────────── 첫 방문 3스텝 가이드(코치마크) ───────────── */
+const TOUR_KEY = 'owhoo2.tourDone';
+const TOUR_STEPS = ['area', 'map', 'pass'];
+let tourIdx = 0;
+let tourOpen = false;
+let tourAfter = null;
+let tourReturnFocus = null;
+let tourLocPaused = false;
+
+function tourSeen() {
+  try { return localStorage.getItem(TOUR_KEY) === '1'; } catch (e) { return false; }
+}
+function markTourSeen() {
+  try { localStorage.setItem(TOUR_KEY, '1'); } catch (e) {}
+}
+function syncTourBtn() {
+  const b = $('#tourBtn');
+  if (b) b.title = t('tour.replayTitle');
+}
+
+/** 스텝이 가리킬 영역을 앱 좌표계로 계산한다 */
+function tourTargetRect(step) {
+  const ar = $('#app').getBoundingClientRect();
+  if (step === 'map') {
+    // 매장 핀을 눌러 보는 지도 영역 — 상단 바 아래부터 하단 바 위까지
+    const topbar = $('.topbar');
+    const top = (topbar ? topbar.getBoundingClientRect().bottom - ar.top : 230) + 20;
+    const bar = $('#countPill');
+    const barTop = bar ? bar.getBoundingClientRect().top - ar.top : ar.height - 90;
+    const h = Math.max(140, Math.min(270, barTop - top - 28));
+    return { top, left: 14, width: Math.max(120, ar.width - 88), height: h };
+  }
+  const el = $(step === 'pass' ? '#passBtn' : '#areaRow');
+  if (!el) return { top: 130, left: 14, width: Math.max(120, ar.width - 28), height: 56 };
+  const r = el.getBoundingClientRect();
+  const pad = step === 'pass' ? 7 : 6;
+  return {
+    top: r.top - ar.top - pad,
+    left: Math.max(0, r.left - ar.left - pad),
+    width: r.width + pad * 2,
+    height: r.height + pad * 2,
+  };
+}
+
+function renderTour() {
+  const card = $('#tourCard');
+  const hole = $('#tourHole');
+  if (!card || !hole) return;
+  const ar = $('#app').getBoundingClientRect();
+  const n = TOUR_STEPS.length;
+  const i = tourIdx + 1;
+
+  $('#tourTitle').textContent = t('tour.step' + i + 'Title');
+  $('#tourDesc').textContent = t('tour.step' + i + 'Desc');
+  $('#tourStepNo').textContent = t('tour.stepOf', { i, n });
+  $('#tourSkip').textContent = t('tour.skip');
+  $('#tourNext').textContent = tourIdx === n - 1 ? t('tour.start') : t('tour.nextN', { i, n });
+  $('#tourDots').innerHTML = TOUR_STEPS.map((_, k) => '<i' + (k === tourIdx ? ' class="on"' : '') + '></i>').join('');
+
+  const r = tourTargetRect(TOUR_STEPS[tourIdx]);
+  const first = !card.style.left;
+  if (first) { card.style.transition = 'none'; hole.style.transition = 'none'; }
+
+  hole.style.left = Math.round(r.left) + 'px';
+  hole.style.top = Math.round(r.top) + 'px';
+  hole.style.width = Math.round(r.width) + 'px';
+  hole.style.height = Math.round(r.height) + 'px';
+
+  const cw = Math.min(324, ar.width - 28);
+  const ch = card.offsetHeight || 190;
+  let top = r.top + r.height + 15;
+  if (top + ch > ar.height - 14) top = Math.max(12, r.top - 15 - ch);
+  let left = r.left + r.width / 2 - cw / 2;
+  left = Math.max(14, Math.min(left, ar.width - cw - 14));
+  card.style.left = Math.round(left) + 'px';
+  card.style.top = Math.round(top) + 'px';
+
+  if (first) {
+    requestAnimationFrame(() => { card.style.transition = ''; hole.style.transition = ''; });
+  }
+}
+
+function openTour(opts) {
+  opts = opts || {};
+  const el = $('#tour');
+  if (!el) return;
+  if (tourOpen) { tourIdx = 0; renderTour(); return; }
+  tourReturnFocus = document.activeElement;
+  tourIdx = 0;
+  tourAfter = typeof opts.onDone === 'function' ? opts.onDone : null;
+  // "인근 위치를 확인할까요?" 카드와 겹치지 않게: 떠 있으면 가이드 뒤에 잠시 숨긴다
+  const loc = $('#locAsk');
+  tourLocPaused = !!(loc && loc.classList.contains('show'));
+  if (tourLocPaused) hideLocAskQuiet();
+  tourOpen = true;
+  el.hidden = false;
+  renderTour();
+  requestAnimationFrame(() => el.classList.add('isOn'));
+  window.addEventListener('resize', renderTour);
+  document.addEventListener('keydown', onTourKey);
+  setTimeout(() => {
+    const b = $('#tourNext');
+    if (b && tourOpen) b.focus({ preventScroll: true });
+  }, 90);
+}
+
+function closeTour(seen) {
+  if (!tourOpen) return;
+  tourOpen = false;
+  if (seen) markTourSeen();
+  const el = $('#tour');
+  if (el) {
+    el.classList.remove('isOn');
+    setTimeout(() => { if (!tourOpen) el.hidden = true; }, 240);
+  }
+  window.removeEventListener('resize', renderTour);
+  document.removeEventListener('keydown', onTourKey);
+  const card = $('#tourCard');
+  if (card) { card.style.left = ''; card.style.top = ''; }
+  const after = tourAfter;
+  tourAfter = null;
+  if (tourReturnFocus && tourReturnFocus.focus) {
+    try { tourReturnFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+  tourReturnFocus = null;
+  if (after) setTimeout(after, 300);
+  else if (tourLocPaused && !askedThisSession()) setTimeout(showLocAsk, 320);
+  tourLocPaused = false;
+}
+
+function tourStep(dir) {
+  if (dir > 0) {
+    if (tourIdx >= TOUR_STEPS.length - 1) { closeTour(true); return; }
+    tourIdx += 1;
+  } else {
+    if (tourIdx === 0) return;
+    tourIdx -= 1;
+  }
+  renderTour();
+}
+
+function onTourKey(e) {
+  if (!tourOpen) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeTour(true); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); tourStep(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); tourStep(-1); }
+}
+
+/** 위치 확인 카드를 "물어본 것으로" 기록하지 않고 잠시 내린다 */
+function hideLocAskQuiet() {
+  const el = $('#locAsk');
+  if (!el) return;
+  el.classList.remove('show');
+  setTimeout(() => { if (!el.classList.contains('show')) el.hidden = true; }, 300);
+}
+
 function handleHash() {
   const m = /store=(\d+)/.exec(location.hash || '');
   if (m) openDetail(+m[1]);
@@ -1597,7 +1762,15 @@ async function boot() {
   S.engine.invalidate();
 
   bindUI();
-  maybeAskLocation();
+  syncTourBtn();
+  if (!tourSeen() && !/store=(\d+)/.test(location.hash || '')) {
+    // 첫 방문: 가이드가 먼저, 끝나면(건너뛰면) 인근 위치 카드가 이어진다
+    setTimeout(() => {
+      openTour({ onDone: () => setTimeout(maybeAskLocation, 340) });
+    }, 520);
+  } else {
+    maybeAskLocation();
+  }
 
   // 기준 시각 30초마다 갱신 (지금 모드)
   clearInterval(S.tick);
