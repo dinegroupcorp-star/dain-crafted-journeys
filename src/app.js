@@ -468,7 +468,8 @@ function jumpToArea(area, opts = {}) {
   const list = S.stores.filter((s) => area === 'all' || s.area === area);
   if (!list.length) return;
   if (area === 'all') {
-    S.engine.fitPoints(pointsOf(list), { maxZoom: 12 });
+    // 전국을 한 번에 맞추면 화면 위로 북한이 들어오거나 수도권이 상단에 가린다 → 수도권 기본 화면
+    S.engine.setHome();
   } else {
     S.engine.fitPoints(pointsOf(list), { maxZoom: 15 });
   }
@@ -1143,7 +1144,8 @@ function refreshAll(opts = {}) {
   renderQuickChips();
   if ($('#filterPanel').classList.contains('isOpen')) renderFilterPanel();
   if (opts.fit) {
-    if (S.view.length) S.engine.fitPoints(pointsOf(S.view), { maxZoom: S.area === 'all' ? 12 : 15 });
+    if (S.area === 'all') S.engine.setHome();
+    else if (S.view.length) S.engine.fitPoints(pointsOf(S.view), { maxZoom: 15 });
   }
 }
 
