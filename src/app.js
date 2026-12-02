@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=24'
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=26';
+} from './i18n.js?v=27';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -1319,7 +1319,7 @@ function openPartnerModal() {
       '</div>' +
       '<div class="partnerContact">' +
       '<div><b>' + esc(t('partner.contact')) + '</b><span>' + esc(t('partner.contactDesc')) + '</span></div>' +
-      '<a class="btn btn--ghostLine" href="mailto:contact@dinegroup.net">✉️</a>' +
+      '<a class="btn btn--ghostLine" href="mailto:hoyoul@dinegroup.net">✉️</a>' +
       '</div>' +
       '<div class="loginNote">' + esc(t('partner.note')) + '</div>' +
       '<button class="btn btn--ghostLine modalClose" id="partnerClose">' + esc(t('partner.close')) + '</button>'
