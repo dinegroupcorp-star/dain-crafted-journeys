@@ -1082,9 +1082,9 @@ h1, h2, h3, p { margin: 0; }
 
   /* 권역 바로가기 레일: 지도 오른쪽 가장자리 */
   .quickRail { top: 74px; bottom: 24px; right: 12px; }
-  .railBtn { width: 48px; height: 40px; }
+  .railBtn { width: 54px; height: 40px; }
   .railBtn:hover { border-color: var(--line-2); transform: translateY(-1px); }
-  .railTxt { width: 44px; font-size: 8.5px; }
+  .railTxt { width: 52px; font-size: 8.5px; }
 
   /* 하단 바 → 지도 우상단 필터 버튼만 남긴다 */
   .bottomBar { left: auto; right: 16px; top: 16px; bottom: auto; z-index: 620; }
