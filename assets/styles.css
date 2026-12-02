@@ -978,3 +978,175 @@ h1, h2, h3, p { margin: 0; }
 #map[data-pinzoom="mid"] .pinLabel { display: none; }
 #map[data-pinzoom="low"] .pin,
 #map[data-pinzoom="mid"] .pin { transform: translate(-50%, -50%); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v2.7 (2026-12-02) — PC 데스크톱 2단 레이아웃
+   · 900px 이상: 왼쪽 404px 컬럼(로고·검색·시각 토글·권역·필터·목록) + 오른쪽 넓은 카카오 지도
+   · 899px 이하: 아래 규칙은 전부 미디어쿼리 안 → 기존 모바일 UI 그대로
+   ═══════════════════════════════════════════════════════════════════ */
+.sideCol { display: none; } /* PC(900px 이상)에서만 왼쪽 컬럼으로 쓴다 */
+/* 상세 모달 닫기 버튼: 모바일은 스와이프 핸들이 있어 숨긴다 */
+.detailCloseBtn { display: none; }
+
+@media (min-width: 900px) {
+  :root { --rail-w: clamp(372px, 31.5vw, 420px); }
+
+  html, body { overflow: hidden; }
+  body { background: var(--cream); }
+
+  /* 폰 폭 컬럼 → 화면 전체(100vw × 100vh) */
+  #app {
+    width: 100vw; max-width: none; height: 100vh; min-height: 0;
+    margin: 0; box-shadow: none; background: var(--cream);
+  }
+
+  /* ── 왼쪽 컬럼 ───────────────────────────── */
+  .sideCol {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: var(--rail-w);
+    display: flex; flex-direction: column; min-height: 0;
+    background: var(--cream);
+    border-right: 1px solid var(--line-2);
+    z-index: 660;
+    box-shadow: 10px 0 32px rgba(40, 24, 6, .07);
+  }
+  .sideCol .topbar {
+    position: relative; inset: auto;
+    flex: 0 0 auto; z-index: 2;
+    padding: 18px 16px 11px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    pointer-events: auto;
+  }
+  .sideCol .logoMark { width: 36px; height: 36px; line-height: 36px; font-size: 21px; border-radius: 12px; }
+  .sideCol .brandName { font-size: 18px; }
+  /* 404px 컬럼에서는 슬로건이 잘려 보인다 → PC에서는 로고·이름만 (모바일은 그대로 노출) */
+  .sideCol .brandSlogan { display: none; }
+
+  /* 권역 칩: 17개를 접어서 한눈에 (모바일보다 한 단계 작게) */
+  .sideCol .areaRow {
+    flex-wrap: wrap; overflow: visible;
+    gap: 5px; margin-top: 7px; margin-right: 0; padding-right: 0;
+    scroll-snap-type: none;
+    mask-image: none; -webkit-mask-image: none;
+  }
+  .sideCol .areaRow .chip { scroll-snap-align: none; }
+  /* 빠른 필터: 두 줄로 접어 전부 보이게 */
+  .sideCol .chipRow {
+    flex-wrap: wrap; overflow: visible;
+    gap: 5px; margin-top: 7px;
+  }
+  .sideCol .areaRow .chip,
+  .sideCol .chipRow .chip { height: 27px; padding: 0 9px; font-size: 11.5px; gap: 3px; }
+  .sideCol .areaRow .chip b,
+  .sideCol .chipRow .chip b { font-size: 9.5px; }
+
+  /* 목록 패널 → 컬럼 안에 상시 표시되는 스크롤 영역 */
+  .sideCol #listPanel.listPanel {
+    position: relative; inset: auto;
+    flex: 1 1 auto; min-height: 0; height: auto; max-height: none;
+    background: transparent; border-radius: 0; box-shadow: none;
+    transform: none; transition: none;
+    z-index: 1;
+  }
+  .sideCol #listPanel .panelHandle,
+  .sideCol #listPanel .closeBtn { display: none; }
+  .sideCol #listPanel .panelHead { padding: 13px 16px 9px; align-items: center; }
+  .sideCol #listPanel .panelTitle { font-size: 15px; letter-spacing: -.45px; }
+  .sideCol #listPanel .panelSub { font-size: 11px; margin-top: 2px; }
+  .sideCol #listPanel .partnerBanner { width: calc(100% - 24px); margin: 0 12px 9px; }
+  .sideCol #listPanel .listBody {
+    flex: 1 1 auto; min-height: 0;
+    padding: 0 12px calc(18px + var(--safe-bottom));
+    overscroll-behavior: contain;
+  }
+  .sideCol #listPanel .card { padding: 11px 12px; margin-bottom: 7px; }
+  .sideCol #listPanel .card:hover {
+    border-color: var(--line-2);
+    box-shadow: 0 4px 14px rgba(60, 38, 12, .1);
+    transform: translateY(-1px);
+  }
+  .sideCol #listPanel .card.isSelected {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 2px rgba(242, 107, 33, .16);
+  }
+
+  /* 스크롤바 — 데스크톱에서만 얇게 보이게 */
+  .sideCol .listBody::-webkit-scrollbar { width: 8px; }
+  .sideCol .listBody::-webkit-scrollbar-thumb { background: #DCCFBD; border-radius: 8px; border: 2px solid var(--cream); }
+  .sideCol .listBody::-webkit-scrollbar-track { background: transparent; }
+
+  /* ── 오른쪽 지도 ─────────────────────────── */
+  #mapWrap { left: var(--rail-w); }
+  #map { background: #E9E2D5; }
+
+  /* 권역 바로가기 레일: 지도 오른쪽 가장자리 */
+  .quickRail { top: 74px; bottom: 24px; right: 12px; }
+  .railBtn { width: 48px; height: 40px; }
+  .railBtn:hover { border-color: var(--line-2); transform: translateY(-1px); }
+  .railTxt { width: 44px; font-size: 8.5px; }
+
+  /* 하단 바 → 지도 우상단 필터 버튼만 남긴다 */
+  .bottomBar { left: auto; right: 16px; top: 16px; bottom: auto; z-index: 620; }
+  #countPill { display: none; }
+  .filterBtn { height: 44px; padding: 0 17px; border-radius: 14px; font-size: 13px; }
+  .filterBtn:hover { border-color: var(--amber); color: var(--amber-deep); }
+  #filterApply { gap: 4px; }
+  .filterBtn.isOn:hover { color: #fff; }
+
+  /* 스크림은 지도 영역만 덮는다(왼쪽 목록은 계속 보이게) */
+  #scrim { left: var(--rail-w); }
+
+  /* ── 상세·필터·패스 → 지도 가운데 모달 카드 ── */
+  #detailPanel, #filterPanel, #passPanel {
+    position: fixed;
+    top: 50%; bottom: auto; left: 50%; right: auto;
+    margin-left: calc(var(--rail-w) / 2);
+    height: auto; max-height: min(88vh, 780px);
+    border-radius: 22px;
+    transform: translate(-50%, calc(-50% + 18px)) scale(.98);
+    opacity: 0; pointer-events: none;
+    transition: transform .24s cubic-bezier(.3, .8, .3, 1), opacity .2s ease;
+    box-shadow: 0 30px 80px rgba(36, 22, 6, .34);
+  }
+  #detailPanel { width: min(460px, calc(100vw - var(--rail-w) - 64px)); }
+  #filterPanel { width: min(420px, calc(100vw - var(--rail-w) - 64px)); }
+  #passPanel { width: min(440px, calc(100vw - var(--rail-w) - 64px)); }
+  #detailPanel.isOpen, #filterPanel.isOpen, #passPanel.isOpen {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1; pointer-events: auto;
+  }
+  #detailPanel .panelHandle, #filterPanel .panelHandle { display: none; }
+  #detailPanel .detailCloseBtn {
+    display: inline-flex; align-items: center; justify-content: center;
+    position: absolute; top: 12px; right: 12px; z-index: 4;
+    width: 32px; height: 32px;
+  }
+  #detailPanel .detailTop { padding-right: 30px; }
+  #detailPanel .detailBody, #filterPanel .filterBody, #passPanel .passBody { padding-bottom: 20px; }
+
+  /* ── 모달(로그인·입점·정보 등) 가운데 정렬 ── */
+  .modal { align-items: center; justify-content: center; padding: 24px; }
+  .modalCard {
+    width: min(460px, 100%);
+    border-radius: 22px;
+    padding: 22px 20px;
+    max-height: min(84vh, 720px);
+  }
+  .modalCard--center { width: min(400px, 100%); }
+  .modalCard--login { padding: 24px 22px; }
+
+  /* 안내 카드·토스트는 지도 영역 가운데로 */
+  .locAsk {
+    left: 50%; right: auto;
+    width: min(420px, calc(100% - 48px));
+    transform: translate(-50%, 14px);
+  }
+  .locAsk.show { transform: translate(-50%, 0); }
+  .toast { max-width: min(460px, 70%); bottom: calc(28px + var(--safe-bottom)); }
+
+  /* 지도 핀·클러스터 호버 */
+  .pin { transition: transform .12s ease, box-shadow .12s ease; }
+  .pin:hover { box-shadow: 0 6px 16px rgba(60, 38, 12, .3); }
+  .cluster:hover { transform: translate(-50%, -50%) scale(1.04); }
+}

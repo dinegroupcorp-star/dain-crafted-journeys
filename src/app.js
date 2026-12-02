@@ -5,7 +5,7 @@ import DATA from './data.js?v=24';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines } from './hours.js?v=23';
 import { createBackend, REASON_TEXT } from './backend.js?v=24';
 import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=30';
-import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=24';
+import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=25';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
@@ -15,6 +15,50 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const esc = (s) =>
   String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ───────── PC 2단 레이아웃 (900px 이상) ─────────
+ * 헤더(.topbar)와 목록(#listPanel)을 왼쪽 컬럼(#sideCol)으로 옮겨
+ * 왼쪽 = 검색·필터·목록, 오른쪽 = 넓은 지도 의 2단 화면을 만든다.
+ * 모바일(899px 이하)에서는 원래 DOM 자리로 되돌린다.
+ */
+const DESK_MQ = window.matchMedia('(min-width: 900px)');
+function isDesk() {
+  return DESK_MQ.matches;
+}
+function syncLayout() {
+  const side = $('#sideCol');
+  const app = $('#app');
+  const mapWrap = $('#mapWrap');
+  const map = $('#map');
+  const topbar = $('.topbar');
+  const list = $('#listPanel');
+  const filter = $('#filterPanel');
+  if (!side || !app || !mapWrap || !map || !topbar || !list || !filter) return;
+  if (isDesk()) {
+    if (list.parentElement !== side) {
+      side.appendChild(topbar);
+      side.appendChild(list);
+    }
+    // 목록은 상시 보이는 영역이라 스크린리더에도 항상 노출
+    list.setAttribute('aria-hidden', 'false');
+    // 모바일에서 목록 시트가 열린 채 넓어진 경우: 목록은 컬럼이 되었으므로 시트·스크림만 닫는다
+    if (document.body.dataset.panel === 'listPanel') {
+      list.classList.remove('isOpen');
+      delete document.body.dataset.panel;
+      const scrim = $('#scrim');
+      if (scrim && !$$('.panel.isOpen').length) {
+        scrim.classList.remove('isOn');
+        scrim.setAttribute('aria-hidden', 'true');
+      }
+    }
+  } else {
+    if (topbar.parentElement !== mapWrap) mapWrap.insertBefore(topbar, map.nextSibling);
+    if (list.parentElement !== app) app.insertBefore(list, filter);
+    const open = document.body.dataset.panel === 'listPanel';
+    list.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (!open) list.classList.remove('isOpen');
+  }
+}
 
 const S = {
   stores: DATA.stores.map((s) => Object.assign({}, s)),
@@ -426,7 +470,7 @@ function renderList() {
         : '';
       const br = brTxt ? '<span class="tag">' + esc(t('status.breakRange', { from: brTxt.split('~')[0].trim(), to: (brTxt.split('~')[1] || '').trim() })) + '</span>' : '';
       return (
-        '<article class="card' + (s.pilot ? ' card--pilot' : '') + '" data-store="' + s.id + '">' +
+        '<article class="card' + (s.pilot ? ' card--pilot' : '') + (s.id === S.selectedId ? ' isSelected' : '') + '" data-store="' + s.id + '" tabindex="0" role="button">' +
         '<div class="cardRank">' + (i + 1) + '</div>' +
         '<div class="cardMain">' +
         '<div class="cardTop"><span class="cardName">' + esc(s.name) + '</span><span class="cardArea">' + esc(translateArea(s.area)) + (s.zone ? '<i class="cardZone">' + esc(translateZone(s.zone)) + '</i>' : '') + '</span></div>' +
@@ -441,7 +485,14 @@ function renderList() {
     })
     .join('');
   $$('#listBody [data-store]').forEach((el) => {
-    el.onclick = () => openDetail(+el.getAttribute('data-store'));
+    const id = +el.getAttribute('data-store');
+    el.onclick = () => openDetail(id);
+    el.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openDetail(id);
+      }
+    };
   });
 }
 
@@ -507,6 +558,14 @@ function openDetail(id) {
   renderDetail(s);
   openPanel('detailPanel');
   ensureVisible(s);
+  // PC: 왼쪽 목록에서도 고른 매장이 보이게 표시하고 스크롤한다
+  if (isDesk()) {
+    $$('#listBody [data-store]').forEach((el) => {
+      el.classList.toggle('isSelected', +el.getAttribute('data-store') === id);
+    });
+    const card = $('#listBody [data-store="' + id + '"]');
+    if (card) scrollWithin($('#listBody'), card, 10);
+  }
 }
 
 function ensureVisible(s) {
@@ -657,6 +716,9 @@ function openPanel(id) {
     scrim.setAttribute('aria-hidden', 'false');
     scrim.onclick = () => closeAllPanels();
   }
+  // PC에서는 목록 패널이 상시 보이는 컬럼이므로 열림/닫힘과 무관하게 노출
+  const lp = $('#listPanel');
+  if (lp && isDesk()) lp.setAttribute('aria-hidden', 'false');
 }
 function closePanel(id) {
   const el = document.getElementById(id);
@@ -669,6 +731,8 @@ function closePanel(id) {
     scrim.classList.remove('isOn');
     scrim.setAttribute('aria-hidden', 'true');
   }
+  const lp = $('#listPanel');
+  if (lp && isDesk()) lp.setAttribute('aria-hidden', 'false');
 }
 function closeAllPanels() {
   $$('.panel').forEach((p) => {
@@ -681,6 +745,8 @@ function closeAllPanels() {
     scrim.classList.remove('isOn');
     scrim.setAttribute('aria-hidden', 'true');
   }
+  const lp = $('#listPanel');
+  if (lp && isDesk()) lp.setAttribute('aria-hidden', 'false');
 }
 
 function openModal(html, cls = '') {
@@ -1450,6 +1516,28 @@ function bindUI() {
   // 해시로 매장 열기 (#store=14)
   window.addEventListener('hashchange', handleHash);
   window.addEventListener('resize', () => S.engine && S.engine.invalidate());
+
+  // PC ↔ 모바일 폭 전환: DOM을 옮기고 지도를 다시 잡는다 (카카오 relayout 누락 방지)
+  const onDeskChange = () => {
+    syncLayout();
+    if (S.engine) {
+      S.engine.invalidate();
+      setTimeout(() => S.engine && S.engine.invalidate(), 260);
+    }
+    if (tourOpen) renderTour();
+  };
+  if (DESK_MQ.addEventListener) DESK_MQ.addEventListener('change', onDeskChange);
+  else if (DESK_MQ.addListener) DESK_MQ.addListener(onDeskChange);
+
+  // PC 키보드: Esc 로 모달·시트·언어 메뉴 닫기
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || tourOpen) return;
+    const menu = $('#langMenu');
+    if (menu && !menu.hidden) { closeLangMenu(); return; }
+    const modal = $('#modal');
+    if (modal && modal.classList.contains('isOpen')) { closeModal(); return; }
+    closeAllPanels();
+  });
 }
 
 function setMode(mode) {
@@ -1597,6 +1685,16 @@ function syncTourBtn() {
 /** 스텝이 가리킬 영역을 앱 좌표계로 계산한다 */
 function tourTargetRect(step) {
   const ar = $('#app').getBoundingClientRect();
+  if (step === 'map' && isDesk()) {
+    // PC: 왼쪽 컬럼을 피해 넓은 지도 영역만 스포트라이트
+    const railW = 404;
+    return {
+      top: 82,
+      left: railW + 22,
+      width: Math.max(240, ar.width - railW - 108),
+      height: Math.max(180, Math.min(380, ar.height - 300)),
+    };
+  }
   if (step === 'map') {
     // 매장 핀을 눌러 보는 지도 영역 — 상단 바 아래부터 하단 바 위까지
     const topbar = $('.topbar');
@@ -1737,6 +1835,7 @@ function handleHash() {
 
 /* ───────────── 부팅 ───────────── */
 async function boot() {
+  syncLayout();
   applyStaticI18n();
   syncLangBtn();
   renderLangMenu();

@@ -5,19 +5,33 @@
 <title>오후 2시 · Owhoo 2 — 지금 열려 있는 낮술집</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
 <meta name="theme-color" content="#FFF8EF" />
-<meta name="description" content="여유, 한가, 자유의 최고 기준은 낮술. 오후 2시에 진짜 열려 있는 전국 17개 상권 — 성수·을지로·마포·강남·용산·분당·일산·송도·부산·대구·대전·광주·전주·강릉·제주 — 낮술집을 지도에서 확인하고, 낮술패스 쿠폰을 받아보세요." />
+<meta name="description" content="여유, 한가, 자유의 최고 기준은 낮술. 오후 2시에 진짜 열려 있는 전국 17개 상권 204곳 — 성수·을지로·마포·강남·용산·분당·일산·송도·부산·대구·대전·광주·전주·강릉·제주 — 낮술집을 지도에서 확인하고, 낮술패스 쿠폰을 받아보세요." />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="오후 2시" />
 <meta property="og:title" content="오후 2시 · 낮술 지도" />
-<meta property="og:description" content="여유, 한가, 자유의 최고 기준은 낮술 — 전국 17개 상권 201곳 낮술집 지도" />
+<meta property="og:description" content="여유, 한가, 자유의 최고 기준은 낮술 — 전국 17개 상권 204곳 낮술집 지도" />
+<meta property="og:url" content="https://owhoo2.com/" />
+<meta property="og:site_name" content="오후 2시 · Owhoo 2" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://owhoo2.com/og-image.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="오후 2시 Owhoo 2 — 낮술 지도" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="오후 2시 · 낮술 지도" />
+<meta name="twitter:description" content="여유, 한가, 자유의 최고 기준은 낮술 — 전국 17개 상권 204곳 낮술집 지도" />
+<meta name="twitter:image" content="https://owhoo2.com/og-image.jpg" />
+<meta name="twitter:image:alt" content="오후 2시 Owhoo 2 — 낮술 지도" />
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" href="icons/favicon-32.png" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="preconnect" href="https://unpkg.com" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="assets/styles.css?v=13" />
+<link rel="stylesheet" href="assets/styles.css?v=14" />
 </head>
 <body>
 <div id="app" aria-busy="true">
@@ -116,6 +130,9 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
 
+  <!-- PC(900px 이상)에서 헤더·목록이 옮겨가는 왼쪽 컬럼. 모바일에서는 display:none -->
+  <aside id="sideCol" class="sideCol" aria-label="낮술집 검색과 목록"></aside>
+
   <div id="scrim" class="scrim" aria-hidden="true"></div>
 
   <!-- 목록 -->
@@ -174,6 +191,7 @@
   <!-- 매장 상세 -->
   <section id="detailPanel" class="panel detailPanel" aria-hidden="true" aria-label="매장 상세">
     <div class="panelHandle" data-close="detailPanel"><span></span></div>
+    <button class="closeBtn detailCloseBtn" type="button" data-close="detailPanel" aria-label="닫기">✕</button>
     <div id="detailBody" class="detailBody"></div>
   </section>
 
@@ -214,6 +232,6 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" src="src/app.js?v=21"></script>
+<script type="module" src="src/app.js?v=22"></script>
 </body>
 </html>
