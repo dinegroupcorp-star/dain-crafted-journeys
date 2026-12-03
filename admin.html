@@ -490,7 +490,7 @@ table.ct tbody tr:last-child td{border-bottom:0}
         </div>
         <div class="count-line">
           <span id="storeCount">—</span>
-          <span>PIN은 데모 모드 공통 <b>1234</b> · 제휴 토글은 이 브라우저(localStorage)에만 저장됩니다</span>
+          <span id="passNote">PIN은 데모 모드 공통 <b>1234</b> · 제휴 토글은 이 브라우저(localStorage)에만 저장됩니다</span>
         </div>
         <div class="slist" id="storeList">
           <div class="shead" aria-hidden="true">
@@ -941,6 +941,12 @@ import './src/data.js?v=1';
     if (cb) {
       cb.className = 'badge ' + cls;
       cb.innerHTML = '<span class="dot"></span>' + label;
+    }
+    var note = $('passNote');
+    if (note) {
+      note.innerHTML = live
+        ? 'PIN은 매장별 4자리(기본 <b>1234</b>) · 제휴 토글은 Supabase <code>stores.pass_enabled</code> 에 저장됩니다'
+        : 'PIN은 데모 모드 공통 <b>1234</b> · 제휴 토글은 이 브라우저(localStorage)에만 저장됩니다';
     }
   }
 

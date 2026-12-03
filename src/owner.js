@@ -455,7 +455,9 @@ export function createOwnerCenter(ctx) {
 
     html += couponCardHtml(s);
     html += beerCardHtml();
-    html += '<div class="obFoot">점주 전용 화면 · 입력한 내용은 이 기기에만 저장돼요.</div>';
+    html += '<div class="obFoot">' + (sbOn()
+      ? '점주 전용 화면 · 반영한 혜택은 Supabase 매장 정보(stores)에 저장돼요.'
+      : '점주 전용 화면 · 입력한 내용은 이 기기에만 저장돼요.') + '</div>';
     return html;
   }
 
@@ -719,7 +721,9 @@ export function createOwnerCenter(ctx) {
       cmdBarHtml() +
       '<div class="obChat" id="obChat" aria-live="polite">' + chatHtml() + '</div>' +
       aiActionHtml() +
-      '<div class="obFoot">사업자등록증은 주류판매 가능 업소 확인에만 써요. 데모에서는 서버로 전송되지 않아요.</div>'
+      '<div class="obFoot">' + (sbOn()
+        ? '사업자등록증은 주류판매 가능 업소 확인에만 써요. 올린 사진은 비공개 버킷(business-licenses)에 저장되고 대표만 확인합니다.'
+        : '사업자등록증은 주류판매 가능 업소 확인에만 써요. 데모에서는 서버로 전송되지 않아요.') + '</div>'
     );
   }
 
@@ -780,7 +784,9 @@ export function createOwnerCenter(ctx) {
         '<label>사업자등록번호<input id="obBizNo" inputmode="numeric" value="' + esc(st.fields.bizNo) + '" /></label>' +
         '<label>사업장 주소<input id="obAddr" value="' + esc(st.fields.address) + '" autocomplete="street-address" /></label>' +
         '<button class="btn btn--amber" id="obJoin">바로 가입 완료하기</button>' +
-        '<div class="obDemoNote">데모 모드예요. 실제 OCR 전에는 샘플 값으로 채워요 — 필요하면 직접 고쳐 주세요. 실서비스에서는 OCR·국세청 진위확인 API로 자동 검증합니다.</div>' +
+        '<div class="obDemoNote">' + (sbOn()
+          ? 'OCR은 아직 샘플 값으로 채워요 — 필요하면 직접 고쳐 주세요. 가입을 누르면 매장과 신청서가 Supabase에 저장됩니다.'
+          : '데모 모드예요. 실제 OCR 전에는 샘플 값으로 채워요 — 필요하면 직접 고쳐 주세요. 실서비스에서는 OCR·국세청 진위확인 API로 자동 검증합니다.') + '</div>' +
         '</div>'
       );
     }
