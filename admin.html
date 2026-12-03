@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>오후 2시 · 어드민</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#FFF8EF" />
+<meta name="description" content="오후 2시 대표 전용 어드민 — 매장 관리, 낮술패스 쿠폰 현황, 실서버 연동 설정." />
+<link rel="icon" href="icons/favicon-32.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+:root{
+  --orange:#F97316; --orange-deep:#C7430B; --orange-soft:#FFF0E2; --orange-line:#FFD9BC;
+  --cream:#FFF8EF; --cream-2:#FBEFE0; --paper:#FFFCF7;
+  --ink:#191512; --ink-2:#4E463D; --ink-3:#857C72;
+  --line:#EDE1D1; --line-2:#E3D5C2; --white:#fff;
+  --green:#0E8A5F; --green-soft:#E7F5EF; --green-line:#C9E9DA;
+  --gold:#A8752A; --gold-soft:#FFF6DC; --gold-line:#F1E0B5;
+  --red:#C8412C; --red-soft:#FDECE7;
+  --shadow-s:0 1px 2px rgba(60,38,12,.05),0 4px 14px rgba(60,38,12,.06);
+  --shadow-m:0 10px 30px rgba(56,34,8,.10);
+  --r-s:10px; --r-m:14px; --r-l:20px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font);color:var(--ink);background:var(--paper);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-size:15px;line-height:1.5;
+}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}
+input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
+a{color:var(--orange-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,p,dl,dd,dt,ul{margin:0}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;font-size:12.5px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none !important}
+.muted{color:var(--ink-3)}
+.noscript{padding:16px;background:var(--red-soft);color:var(--red);text-align:center}
+
+/* ───────── 공통 요소 ───────── */
+.mark{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:34px;height:34px;border-radius:11px;color:#fff;font-weight:800;font-size:19px;
+  background:linear-gradient(145deg,#FB923C 0%,#F97316 55%,#EA580C 100%);
+  box-shadow:0 4px 12px rgba(234,88,12,.28);letter-spacing:-.5px;
+}
+.mark--lg{width:46px;height:46px;border-radius:15px;font-size:25px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3.5px 9px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1.25;white-space:nowrap}
+.badge--amber{background:var(--orange-soft);color:#B54A0C;border:1px solid var(--orange-line)}
+.badge--gold{background:var(--gold-soft);color:#8A5E1C;border:1px solid var(--gold-line)}
+.badge--green{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
+.badge--gray{background:#F4EEE5;color:var(--ink-2);border:1px solid var(--line)}
+.badge--red{background:var(--red-soft);color:var(--red);border:1px solid #F6CFC6}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 15px;border-radius:10px;font-size:14px;font-weight:700;line-height:1.2;
+  border:1px solid var(--line-2);background:var(--white);color:var(--ink-2);
+  transition:background .15s,border-color .15s,transform .06s,box-shadow .15s;white-space:nowrap;
+}
+.btn:hover{background:#FFF7EC;border-color:#DCC9AE}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.btn--primary{background:linear-gradient(180deg,#FB8A3C,#F97316);border-color:#EA580C;color:#fff;box-shadow:0 6px 16px rgba(234,88,12,.25)}
+.btn--primary:hover{background:linear-gradient(180deg,#FA7E2C,#EA6A0C);border-color:#C2410C}
+.btn--ghost{background:transparent;border-color:var(--line-2);color:var(--ink-2)}
+.btn--ghost:hover{background:#FFF3E4}
+.btn--sm{padding:6px 11px;font-size:13px;border-radius:8px}
+.btn--block{width:100%;padding:12px 16px;font-size:15px}
+.btn[disabled]{opacity:.55;cursor:default}
+
+/* ───────── 로그인 ───────── */
+.login{
+  min-height:100dvh;display:grid;place-items:center;padding:28px 18px;
+  background:
+    radial-gradient(900px 420px at 12% -8%,#FFE8D2 0%,rgba(255,232,210,0) 62%),
+    radial-gradient(700px 460px at 105% 108%,#FDE9D2 0%,rgba(253,233,210,0) 60%),
+    var(--cream);
+}
+.login-card{
+  width:min(960px,100%);display:grid;grid-template-columns:1.05fr 1fr;
+  background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden;
+  box-shadow:var(--shadow-m);
+}
+.login-brand{
+  position:relative;padding:38px 36px;display:flex;flex-direction:column;gap:22px;
+  background:linear-gradient(160deg,#FFF4E6 0%,#FFE9D3 58%,#FDDDBC 100%);
+  border-right:1px solid var(--line);
+}
+.login-brand::after{
+  content:"";position:absolute;right:-64px;bottom:-64px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(249,115,22,.20),rgba(249,115,22,0) 68%);pointer-events:none;
+}
+.login-brand-top{display:flex;align-items:center;gap:13px}
+.lb-name{font-size:19px;font-weight:800;letter-spacing:-.4px;display:flex;align-items:baseline;gap:7px}
+.lb-name span{font-size:12px;font-weight:700;color:#A05A28;letter-spacing:.6px;text-transform:uppercase}
+.lb-sub{font-size:12.5px;color:#8A6138;font-weight:600;margin-top:2px}
+.login-slogan{font-size:17px;font-weight:700;color:#7A3D0C;letter-spacing:-.3px;line-height:1.5}
+.login-feats{list-style:none;display:grid;gap:9px;margin-top:-6px}
+.login-feats li{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;font-weight:600;color:#7A4A1E;line-height:1.45}
+.login-feats svg{flex:0 0 auto;width:15px;height:15px;margin-top:1px;color:#C2410C}
+.login-stats{list-style:none;display:flex;gap:10px;margin-top:auto;position:relative;z-index:1}
+.login-stats li{
+  flex:1;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);
+  border-radius:14px;padding:12px 10px;text-align:center;backdrop-filter:blur(4px);
+}
+.login-stats b{display:block;font-size:22px;font-weight:800;letter-spacing:-.6px;color:#8A3F08;font-variant-numeric:tabular-nums}
+.login-stats span{font-size:11.5px;color:#8A6138;font-weight:600}
+.login-foot{font-size:11.5px;color:#A97B4E}
+.login-form-wrap{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+.login-form-wrap h1{font-size:24px;font-weight:800;letter-spacing:-.6px}
+.login-desc{font-size:13.5px;color:var(--ink-3);margin-top:7px;margin-bottom:24px;line-height:1.55}
+.field{display:block;margin-bottom:14px}
+.field-label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid var(--line-2);background:#FFFDFA;border-radius:10px;
+  padding:11px 13px;transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--orange);background:#fff;box-shadow:0 0 0 3px rgba(249,115,22,.14);
+}
+.pw-wrap{position:relative;display:block}
+.pw-wrap input{padding-right:56px}
+.pw-toggle{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  font-size:12px;font-weight:700;color:var(--ink-3);padding:6px 8px;border-radius:7px;
+}
+.pw-toggle:hover{background:var(--orange-soft);color:var(--orange-deep)}
+.login-error{
+  background:var(--red-soft);color:var(--red);border:1px solid #F6CFC6;border-radius:9px;
+  padding:9px 12px;font-size:13px;font-weight:600;margin:2px 0 12px;
+}
+.login-hint{margin-top:18px;font-size:11.5px;color:var(--ink-3);line-height:1.65}
+@media (max-width:760px){
+  .login{padding:0;place-items:stretch}
+  .login-card{grid-template-columns:1fr;border-radius:0;border:0;min-height:100dvh;box-shadow:none}
+  .login-brand{padding:26px 22px 22px;gap:16px;border-right:0;border-bottom:1px solid var(--line)}
+  .login-slogan{font-size:15px}
+  .login-stats{margin-top:4px}
+  .login-stats b{font-size:19px}
+  .login-form-wrap{padding:28px 22px 34px}
+  .login-foot{display:none}
+}
+
+/* ───────── 어드민 셸 ───────── */
+.appbar{
+  position:sticky;top:0;z-index:60;background:rgba(255,252,247,.9);
+  backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid var(--line);
+}
+.appbar-in{max-width:1240px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.brand-txt{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.brand-txt b{font-size:16.5px;font-weight:800;letter-spacing:-.4px}
+.brand-txt small{font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:.5px}
+.appbar-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.who{display:flex;flex-direction:column;align-items:flex-end;line-height:1.3}
+.who b{font-size:13px;font-weight:700}
+.who small{font-size:11px;color:var(--ink-3)}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 22px 64px}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.pagehead h1{font-size:25px;font-weight:800;letter-spacing:-.7px}
+.pagehead p{font-size:13px;color:var(--ink-3);margin-top:4px}
+.pagehead-actions{display:flex;gap:8px}
+
+/* 요약 카드 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{
+  position:relative;background:var(--white);border:1px solid var(--line);border-radius:16px;
+  padding:17px 18px 15px;box-shadow:var(--shadow-s);overflow:hidden;
+}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--orange);opacity:.9}
+.stat--gold::before{background:var(--gold)}
+.stat--green::before{background:var(--green)}
+.stat--ink::before{background:#3B322A}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stat-label{font-size:12.5px;font-weight:700;color:var(--ink-3);letter-spacing:.1px}
+.stat-ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--orange-soft);color:var(--orange-deep)}
+.stat--gold .stat-ico{background:var(--gold-soft);color:var(--gold)}
+.stat--green .stat-ico{background:var(--green-soft);color:var(--green)}
+.stat--ink .stat-ico{background:#F2EBE1;color:#5B4B3B}
+.stat-ico svg{width:16px;height:16px;display:block}
+.stat-val{font-size:31px;font-weight:800;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;margin-top:5px;line-height:1.1}
+.stat-val em{font-style:normal;font-size:14px;font-weight:700;color:var(--ink-3);margin-left:3px;letter-spacing:0}
+.stat-note{font-size:11.5px;color:var(--ink-3);margin-top:3px}
+@media (max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.stats{gap:10px}.stat{padding:14px 14px 13px}.stat-val{font-size:26px}}
+@media (max-width:720px){
+  .appbar-in{padding:10px 14px;gap:9px}
+  .who{display:none}
+  .brand-txt b{font-size:15px}
+  .brand-txt small{display:none}
+  .pagehead{flex-direction:column;align-items:flex-start;gap:12px}
+  .pagehead h1{font-size:22px}
+  .pagehead p{font-size:12.5px}
+  .pagehead-actions{width:100%}
+  .pagehead-actions .btn{flex:1}
+  .wrap{padding:18px 14px 54px}
+  .tabs{margin-bottom:14px}
+}
+
+/* 탭 */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  position:relative;padding:11px 15px 13px;font-size:14px;font-weight:700;color:var(--ink-3);
+  white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:8px 8px 0 0;
+}
+.tab:hover{color:var(--ink-2);background:#FFF6EA}
+.tab[aria-selected="true"]{color:var(--orange-deep);border-bottom-color:var(--orange)}
+.tab .cnt{
+  display:inline-block;margin-left:6px;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:999px;
+  background:#F3ECE1;color:var(--ink-3);vertical-align:1px;
+}
+.tab[aria-selected="true"] .cnt{background:var(--orange-soft);color:var(--orange-deep)}
+.tw{display:inline}
+@media (max-width:720px){.tw{display:none}}
+.tab:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+@media (max-width:720px){
+  .tab{padding:10px 9px 12px;font-size:13px}
+  .tab .cnt{margin-left:4px;padding:1px 6px}
+}
+
+/* 패널 공통 */
+.panel{animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-s)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.card-h h2{font-size:15.5px;font-weight:800;letter-spacing:-.3px}
+.card-h p{font-size:12px;color:var(--ink-3);margin-top:2px}
+.card-b{padding:16px 18px}
+.note{display:flex;gap:9px;background:#FFFBF3;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.note svg{flex:0 0 auto;width:15px;height:15px;margin-top:2px;color:var(--gold)}
+
+/* 툴바 */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:14px 16px;border-bottom:1px solid var(--line);background:#FFFDFA;border-radius:16px 16px 0 0}
+.search{position:relative;flex:1 1 260px;min-width:210px}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--ink-3)}
+.search input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line-2);border-radius:9px;background:#fff}
+.search input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(249,115,22,.13)}
+.sel{position:relative}
+.sel select{appearance:none;padding:9px 32px 9px 12px;border:1px solid var(--line-2);border-radius:9px;background:#fff;font-weight:600;cursor:pointer}
+.sel select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(249,115,22,.13)}
+.sel::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--ink-3);border-bottom:1.6px solid var(--ink-3);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;
+  border:1px solid var(--line-2);background:#fff;font-size:13px;font-weight:700;color:var(--ink-2);
+}
+.chip:hover{background:#FFF4E7}
+.chip[aria-pressed="true"]{background:var(--orange-soft);border-color:var(--orange-line);color:var(--orange-deep)}
+.chip .dot{background:#CDBFA9}
+.chip[aria-pressed="true"] .dot{background:var(--orange)}
+.toolbar-right{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.count-line{padding:9px 16px;font-size:12px;color:var(--ink-3);border-bottom:1px solid var(--line);background:#FFFDFA;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.count-line b{color:var(--ink-2)}
+
+/* 매장 목록 */
+.slist{max-height:none}
+.shead,.srow{display:grid;grid-template-columns:minmax(180px,1.75fr) 78px minmax(146px,1.15fr) minmax(126px,1fr) 58px 92px 54px 32px;gap:10px;align-items:center}
+.shead{
+  position:sticky;top:53px;z-index:20;padding:9px 16px;background:#FBF4E9;border-bottom:1px solid var(--line);
+  font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:.4px;
+}
+.srow{
+  position:relative;padding:12px 16px;border-bottom:1px solid #F4ECE0;transition:background .12s;
+}
+.srow:hover{background:#FFFAF3}
+.srow.is-pass{background:#FFFCF6}
+.srow.is-pass:hover{background:#FFF7EA}
+.srow.is-open{background:#FFF7EA}
+.cell{min-width:0;font-size:13px}
+.c-name-main{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.c-name-t{font-size:14px;font-weight:800;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.c-name-sub{font-size:11.5px;color:var(--ink-3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-area{font-weight:700;color:var(--ink-2);font-size:12.5px}
+.hr{display:flex;gap:5px;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.55;white-space:nowrap}
+.hr i{font-style:normal;color:var(--ink-3);font-size:11px;font-weight:700;flex:0 0 24px}
+.c-break .hr{color:#8A5E1C}
+.c-break.none .muted{font-size:12px}
+.pin{display:inline-block;background:#F5EFE5;border:1px solid var(--line-2);border-radius:6px;padding:2px 7px;font-weight:700;font-size:12px;color:var(--ink-2);letter-spacing:.5px}
+.c-pass{display:flex;align-items:center;gap:7px}
+.switch{position:relative;width:40px;height:24px;border-radius:99px;background:#E5D9C7;transition:background .16s;border:1px solid rgba(0,0,0,.04);flex:0 0 auto}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(60,38,12,.35);transition:transform .16s}
+.switch[aria-checked="true"]{background:var(--orange)}
+.switch[aria-checked="true"]::after{transform:translateX(16px)}
+.switch:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.pass-txt{font-size:11.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.srow.is-pass .pass-txt{color:var(--orange-deep)}
+.star{color:#E8A200;font-size:15px}
+.c-more{display:flex;justify-content:flex-end}
+.more-btn{width:26px;height:26px;border-radius:7px;color:var(--ink-3);font-size:12px;display:grid;place-items:center;transition:background .12s,transform .16s}
+.more-btn:hover{background:#F3E8D8;color:var(--ink)}
+.more-btn[aria-expanded="true"]{transform:rotate(180deg);background:#F3E8D8}
+.sdetail{grid-column:1/-1;background:#FFFDF8;border:1px dashed var(--line-2);border-radius:12px;padding:13px 15px;margin-top:2px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 20px;font-size:12.5px}
+.dl dt{font-size:11px;font-weight:700;color:var(--ink-3);margin-bottom:2px}
+.dl dd{color:var(--ink-2);line-height:1.55}
+.dl .wide{grid-column:1/-1}
+.empty{padding:48px 20px;text-align:center;color:var(--ink-3)}
+.empty b{display:block;font-size:15px;color:var(--ink-2);margin-bottom:4px}
+@media (max-width:980px){
+  .shead{display:none}
+  .slist{padding:10px}
+  .srow{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;
+    padding:14px 14px 13px;border:1px solid var(--line);border-radius:13px;margin-bottom:9px;background:#fff;
+  }
+  .srow:last-child{margin-bottom:0}
+  .c-name{grid-column:1/-1;padding-right:34px}
+  .c-hours{grid-column:1/-1}
+  .cell[data-k]::before{content:attr(data-k);display:block;font-size:10.5px;font-weight:800;color:var(--ink-3);letter-spacing:.3px;margin-bottom:2px}
+  .c-more{position:absolute;top:10px;right:9px}
+  .sdetail{margin-top:2px}
+}
+
+/* 쿠폰 */
+.cstat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.cstat > div{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cstat b{display:block;font-size:22px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.cstat span{font-size:11.5px;color:var(--ink-3);font-weight:600}
+@media (max-width:640px){.cstat{grid-template-columns:repeat(2,1fr)}}
+.table-scroll{overflow-x:auto}
+table.ct{width:100%;border-collapse:collapse;min-width:760px;font-size:12.5px}
+table.ct th{
+  text-align:left;padding:9px 12px;background:#FBF4E9;color:var(--ink-3);font-size:11px;font-weight:800;
+  letter-spacing:.3px;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+table.ct td{padding:10px 12px;border-bottom:1px solid #F5EDE1;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.ct tbody tr:hover{background:#FFFAF3}
+table.ct tbody tr:last-child td{border-bottom:0}
+.code-chip{font-family:"SFMono-Regular",Consolas,Menlo,monospace;font-size:12px;font-weight:700;background:#F5EFE5;border:1px solid var(--line-2);border-radius:6px;padding:2px 7px}
+.empty-coupon{padding:38px 18px;text-align:center}
+.empty-coupon b{display:block;font-size:15px;font-weight:800;margin-bottom:5px}
+.empty-coupon p{font-size:12.5px;color:var(--ink-3);line-height:1.6;max-width:520px;margin:0 auto 14px}
+
+/* 설정 */
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{Grid-column:1/-1}
+.field-hint{font-size:11.5px;color:var(--ink-3);margin-top:5px;line-height:1.55}
+.field textarea{min-height:84px;resize:vertical;font-family:"SFMono-Regular",Consolas,Menlo,monospace;font-size:12.5px;letter-spacing:.2px}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.test-out{margin-top:12px;font-size:12.5px;border-radius:9px;padding:9px 12px;line-height:1.55;display:none}
+.test-out.ok{display:block;background:var(--green-soft);border:1px solid var(--green-line);color:#0B6B4A}
+.test-out.bad{display:block;background:var(--red-soft);border:1px solid #F6CFC6;color:var(--red)}
+.test-out.pending{display:block;background:#F6F0E6;border:1px solid var(--line-2);color:var(--ink-2)}
+.steps{list-style:none;counter-reset:st;display:grid;gap:11px}
+.steps li{position:relative;padding-left:30px;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.steps li::before{
+  counter-increment:st;content:counter(st);position:absolute;left:0;top:0;
+  width:21px;height:21px;border-radius:50%;background:var(--orange-soft);color:var(--orange-deep);
+  font-size:11px;font-weight:800;display:grid;place-items:center;
+}
+.schema{background:#2A241E;color:#F3E7D6;border-radius:11px;padding:13px 15px;overflow-x:auto;font-size:11.5px;line-height:1.7;margin-top:12px}
+.schema b{color:#FFB077;font-weight:700}
+.mode-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--ink-3);font-weight:600}
+.kv b{font-weight:700;color:var(--ink-2);text-align:right;word-break:break-all}
+
+/* 토스트 */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:200;
+  background:#241E18;color:#FFF4E6;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;
+  box-shadow:0 12px 30px rgba(36,30,24,.32);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+  max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<noscript><div class="noscript">오후 2시 어드민은 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 켜 주세요.</div></noscript>
+
+<!-- ══════════ 로그인 화면 ══════════ -->
+<section id="loginView" class="login" aria-labelledby="loginTitle">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-brand-top">
+        <span class="mark mark--lg" aria-hidden="true">2</span>
+        <div>
+          <div class="lb-name">오후 2시 <span>Owhoo 2</span></div>
+          <div class="lb-sub">다인그룹 · 대표 전용 어드민</div>
+        </div>
+      </div>
+      <p class="login-slogan">여유, 한가, 자유의 최고 기준은 낮술</p>
+      <ul class="login-feats">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg><span>전국 204곳 매장·영업시간·브레이크타임 관리</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg><span>낮술패스 발급·사용 이력 확인</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg><span>Supabase 실서버 연동 설정</span></li>
+      </ul>
+      <ul class="login-stats">
+        <li><b id="lbStores">—</b><span>전국 매장</span></li>
+        <li><b id="lbAreas">—</b><span>권역</span></li>
+        <li><b id="lbPass">—</b><span>낮술패스 제휴</span></li>
+      </ul>
+      <div class="login-foot">© 2026 Dinegroup Co., Ltd. · owhoo2.com</div>
+    </div>
+    <div class="login-form-wrap">
+      <h1 id="loginTitle">어드민 로그인</h1>
+      <p class="login-desc">관리자 계정으로 로그인하면 매장 · 낮술패스 쿠폰 · 실서버 연동 설정을 관리할 수 있습니다.</p>
+      <form id="loginForm" novalidate autocomplete="on">
+        <label class="field">
+          <span class="field-label">아이디 (이메일)</span>
+          <input id="loginId" name="username" type="text" inputmode="email" autocomplete="username" spellcheck="false" value="hoyoul@dinegroup.net" required />
+        </label>
+        <label class="field">
+          <span class="field-label">비밀번호</span>
+          <span class="pw-wrap">
+            <input id="loginPw" name="password" type="password" autocomplete="current-password" placeholder="초기 비밀번호를 입력하세요" required />
+            <button id="pwToggle" class="pw-toggle" type="button" aria-label="비밀번호 표시" aria-pressed="false">보기</button>
+          </span>
+        </label>
+        <p id="loginError" class="login-error" role="alert" aria-live="polite" hidden></p>
+        <button id="loginBtn" class="btn btn--primary btn--block" type="submit">로그인</button>
+      </form>
+      <p class="login-hint">보안을 위해 로그인 세션은 이 탭에만 유지됩니다(최대 8시간).<br />초기 비밀번호는 찌호가 별도로 전달합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 어드민 화면 ══════════ -->
+<div id="adminView" hidden>
+  <header class="appbar">
+    <div class="appbar-in">
+      <a class="brand" href="admin.html" aria-label="오후 2시 어드민">
+        <span class="mark" aria-hidden="true">2</span>
+        <span class="brand-txt"><b>오후 2시</b><small>어드민</small></span>
+      </a>
+      <span id="modeBadge" class="badge badge--amber"><span class="dot"></span>데모 모드</span>
+      <div class="appbar-right">
+        <span class="who"><b>최호열 대표</b><small id="whoId">hoyoul@dinegroup.net</small></span>
+        <button id="logoutBtn" class="btn btn--ghost btn--sm" type="button">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="pagehead">
+      <div>
+        <h1>어드민 대시보드</h1>
+        <p id="todayLine"></p>
+      </div>
+      <div class="pagehead-actions">
+        <button id="exportBtnTop" class="btn btn--sm" type="button">JSON 내보내기</button>
+        <a class="btn btn--sm" href="./" target="_blank" rel="noopener">앱 열기 ↗</a>
+      </div>
+    </div>
+
+    <section class="stats" id="stats" aria-label="요약 지표"></section>
+
+    <nav class="tabs" role="tablist" aria-label="어드민 메뉴">
+      <button class="tab" id="tab-stores" role="tab" aria-selected="true" aria-controls="panel-stores" data-tab="stores" type="button">
+        매장 관리 <span class="cnt" id="tabCountStores">204곳</span>
+      </button>
+      <button class="tab" id="tab-coupons" role="tab" aria-selected="false" aria-controls="panel-coupons" data-tab="coupons" type="button">
+        낮술패스 쿠폰 <span class="cnt" id="tabCountCoupons">0</span>
+      </button>
+      <button class="tab" id="tab-settings" role="tab" aria-selected="false" aria-controls="panel-settings" data-tab="settings" type="button">
+        실서버 연동<span class="tw">(Supabase)</span>
+      </button>
+    </nav>
+
+    <!-- 매장 관리 -->
+    <section class="panel" id="panel-stores" role="tabpanel" aria-labelledby="tab-stores">
+      <div class="card">
+        <div class="toolbar">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.3-4.3"/></svg>
+            <input id="storeSearch" type="search" placeholder="매장명 · 주소 · 대표 메뉴로 검색" aria-label="매장 검색" autocomplete="off" />
+          </div>
+          <div class="sel">
+            <select id="areaFilter" aria-label="권역 필터"></select>
+          </div>
+          <button id="passOnly" class="chip" type="button" aria-pressed="false"><span class="dot"></span>낮술패스 제휴만</button>
+          <div class="toolbar-right">
+            <button id="resetPartners" class="btn btn--ghost btn--sm" type="button">제휴 변경 초기화</button>
+            <button id="exportBtn" class="btn btn--sm" type="button">JSON 내보내기</button>
+          </div>
+        </div>
+        <div class="count-line">
+          <span id="storeCount">—</span>
+          <span>PIN은 데모 모드 공통 <b>1234</b> · 제휴 토글은 이 브라우저(localStorage)에만 저장됩니다</span>
+        </div>
+        <div class="slist" id="storeList">
+          <div class="shead" aria-hidden="true">
+            <span>매장</span><span>권역</span><span>영업시간</span><span>브레이크</span><span>PIN</span><span>낮술패스</span><span>추천</span><span></span>
+          </div>
+          <div id="storeRows"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 쿠폰 -->
+    <section class="panel" id="panel-coupons" role="tabpanel" aria-labelledby="tab-coupons" hidden>
+      <div class="cstat" id="couponStats"></div>
+      <div class="card">
+        <div class="card-h">
+          <div>
+            <h2>낮술패스 발급·사용 이력</h2>
+            <p>데모 모드 기준 — 이 브라우저에 저장된 쿠폰 이력입니다.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div class="sel"><select id="couponStatus" aria-label="상태 필터">
+              <option value="all">전체 상태</option>
+              <option value="active">사용 가능</option>
+              <option value="used">사용 완료</option>
+              <option value="expired">만료</option>
+            </select></div>
+            <button id="couponRefresh" class="btn btn--ghost btn--sm" type="button">새로고침</button>
+          </div>
+        </div>
+        <div id="couponBody"></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="card-b">
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+            <div>
+              <b>실서버 연결 시 이 화면은 `coupons` 테이블 조회로 바뀝니다.</b><br />
+              데모에서는 방문자마다 자기 브라우저(localStorage <code>owhoo2.demo.coupons</code>)에 쿠폰이 저장되므로, 대표님 브라우저에 쌓인 이력만 보입니다. Supabase를 연결하면 모든 사용자의 발급·사용이 한 곳에 모입니다.
+            </div>
+          </div>
+          <div class="schema" aria-label="Supabase coupons 테이블 구조">
+<b>create table coupons</b> (<br />
+&nbsp;&nbsp;id uuid primary key default gen_random_uuid(),<br />
+&nbsp;&nbsp;code text unique not null,&nbsp;&nbsp;-- OW2-XXXXXX<br />
+&nbsp;&nbsp;user_id uuid references auth.users,<br />
+&nbsp;&nbsp;store_id int references stores(id),<br />
+&nbsp;&nbsp;benefit_title text, benefit_note text,<br />
+&nbsp;&nbsp;status text check (status in ('active','used','expired')),<br />
+&nbsp;&nbsp;issued_at timestamptz default now(),<br />
+&nbsp;&nbsp;expires_at timestamptz, used_at timestamptz,<br />
+&nbsp;&nbsp;attempts int default 0<br />
+);
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 설정 -->
+    <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h">
+            <div><h2>Supabase 연결 정보</h2><p>앱(index.html)과 같은 브라우저 설정을 공유합니다.</p></div>
+            <span id="connBadge" class="badge badge--amber"><span class="dot"></span>데모 모드</span>
+          </div>
+          <div class="card-b">
+            <div class="form-grid">
+              <label class="field" style="grid-column:1/-1">
+                <span class="field-label">Supabase URL</span>
+                <input id="sbUrl" type="url" placeholder="https://abcdefghijk.supabase.co" spellcheck="false" autocomplete="off" />
+                <span class="field-hint">Supabase 대시보드 → Project Settings → API 의 Project URL</span>
+              </label>
+              <label class="field" style="grid-column:1/-1">
+                <span class="field-label">Anon Key (public)</span>
+                <textarea id="sbKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…" spellcheck="false" autocomplete="off"></textarea>
+                <span class="field-hint">anon key는 공개용 키입니다. service_role 키는 절대 넣지 마세요.</span>
+              </label>
+            </div>
+            <div class="form-actions">
+              <button id="sbSave" class="btn btn--primary" type="button">저장</button>
+              <button id="sbTest" class="btn" type="button">연결 테스트</button>
+              <button id="sbClear" class="btn btn--ghost" type="button">초기화</button>
+            </div>
+            <div id="testOut" class="test-out" role="status" aria-live="polite"></div>
+            <p class="field-hint" style="margin-top:12px">저장 후 앱을 새로고침하면 데모 모드에서 실서버 모드로 전환됩니다. 연결 전에는 위쪽 배지가 <b>데모 모드</b>로 표시됩니다.</p>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:14px">
+          <div class="card">
+            <div class="card-h"><h2>실서버 전환 절차</h2></div>
+            <div class="card-b">
+              <ol class="steps">
+                <li>Supabase 프로젝트를 만들고 <code>supabase/schema.sql</code> 을 실행합니다.</li>
+                <li>Project URL과 anon key를 위에 입력하고 저장합니다.</li>
+                <li>Authentication → Providers 에서 Kakao 로그인을 켜고 REST 키·시크릿을 등록합니다.</li>
+                <li>Redirect URL에 <code>https://owhoo2.com</code> 을 등록한 뒤 앱에서 카카오 로그인을 확인합니다.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>현재 어드민 로그인</h2></div>
+            <div class="card-b">
+              <div class="kv"><span>방식</span><b>로컬 SHA-256 검증 (정적 페이지)</b></div>
+              <div class="kv"><span>세션</span><b>sessionStorage · 최대 8시간</b></div>
+              <div class="kv"><span>관리자</span><b>hoyoul@dinegroup.net</b></div>
+              <div class="note" style="margin-top:12px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                <div>비밀번호는 평문이 아니라 해시로만 저장되어 소스에 노출되지 않습니다. 다만 정적 사이트 특성상 화면 잠금 수준이므로, 실제 운영 권한은 Supabase Auth + RLS로 옮기는 것을 권장합니다. 교체 지점은 <code>Auth</code> 어댑터 한 곳입니다.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>오후 2시 어드민 v1.0 · 다인그룹 주식회사</span>
+      <span>데이터 기준 2026-11-28 · 전국 204곳 / 17개 권역</span>
+    </footer>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import './src/data.js?v=1';
+/* ═══════════════════════════════════════════════════════════════
+   오후 2시 어드민 — 정적 페이지 (데모 모드)
+   · 데이터: src/data.js (window.OWHOO2_DATA, 204곳)
+   · 저장: localStorage(제휴 토글·Supabase 설정·데모 쿠폰) / sessionStorage(로그인)
+   · 로그인은 'Auth' 어댑터 한 곳만 교체하면 Supabase Auth로 넘어간다.
+   ═══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  /* ── 상수 ─────────────────────────────────────────────── */
+  var DATA = window.OWHOO2_DATA || { stores: [], areas: [], meta: {} };
+  var STORES = DATA.stores || [];
+  var AREAS = DATA.areas || [];
+  var META = DATA.meta || {};
+
+  var ADMIN_ID = 'hoyoul@dinegroup.net';
+  var ADMIN_ALIASES = ['hoyoul'];                    // 이메일 앞부분도 허용
+  var ADMIN_NAME = '최호열 대표';
+  var PASS_SALT = 'owhoo2-admin-v1:';
+  /* sha256(PASS_SALT + 'owhoo2admin!') — 초기 비밀번호의 해시값만 저장 */
+  var PASS_HASH = '8d3f188733dee54fc84427e72a7aa04e0f4f9cb7d93eea17a1d85547090e6052';
+
+  var KEY_SESSION = 'owhoo2.admin.session';
+  var KEY_PARTNERS = 'owhoo2.admin.partners';
+  var KEY_CONFIG = 'owhoo2.config';
+  var KEY_COUPONS = 'owhoo2.demo.coupons';
+  var KEY_DEVICE = 'owhoo2.demo.device';
+  var SESSION_MS = 8 * 60 * 60 * 1000;
+
+  var DEMO_PIN = '1234';
+
+  /* ── 유틸 ─────────────────────────────────────────────── */
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    if (!iso || isNaN(d.getTime())) return '—';
+    function p(n) { return String(n).padStart(2, '0'); }
+    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function hex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+  function sha256Hex(text) {
+    if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) return Promise.reject(new Error('no_crypto'));
+    return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(hex);
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  /* ── 로그인 어댑터 ──────────────────────────────────────
+   * 인터페이스: signIn(id, pw) → Promise<{ok, reason?}> / session() / signOut()
+   * Supabase Auth 로 교체할 때는 아래 객체만 같은 모양으로 바꿔 끼우면 된다.
+   *   signIn: supabase.auth.signInWithPassword({email, password})
+   *   session: supabase.auth.getSession() → sessionStorage 대신 SDK 세션 사용
+   */
+  var Auth = {
+    async signIn(id, pw) {
+      var key = String(id || '').trim().toLowerCase();
+      if (key !== ADMIN_ID && ADMIN_ALIASES.indexOf(key) === -1) return { ok: false, reason: 'bad_id' };
+      var h;
+      try {
+        h = await sha256Hex(PASS_SALT + String(pw || ''));
+      } catch (e) {
+        return { ok: false, reason: 'no_crypto' };
+      }
+      if (h !== PASS_HASH) return { ok: false, reason: 'bad_password' };
+      var now = Date.now();
+      try {
+        sessionStorage.setItem(KEY_SESSION, JSON.stringify({ sub: ADMIN_ID, name: ADMIN_NAME, at: now, exp: now + SESSION_MS }));
+      } catch (e) { /* 저장 실패 시에도 이번 탭에서는 진행 */ }
+      return { ok: true };
+    },
+    session() {
+      try {
+        var s = JSON.parse(sessionStorage.getItem(KEY_SESSION) || 'null');
+        if (s && s.sub === ADMIN_ID && s.exp > Date.now()) return s;
+        if (s) sessionStorage.removeItem(KEY_SESSION);
+      } catch (e) {}
+      return null;
+    },
+    signOut() {
+      try { sessionStorage.removeItem(KEY_SESSION); } catch (e) {}
+    }
+  };
+
+  /* ── 저장소 ───────────────────────────────────────────── */
+  function readJSON(key, fallback) {
+    try {
+      var v = JSON.parse(localStorage.getItem(key) || 'null');
+      return v == null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function writeJSON(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
+
+  var overrides = readJSON(KEY_PARTNERS, {});
+  if (!overrides || typeof overrides !== 'object' || Array.isArray(overrides)) overrides = {};
+
+  function isPartner(s) {
+    var k = String(s.id);
+    return Object.prototype.hasOwnProperty.call(overrides, k) ? !!overrides[k] : !!s.pilot;
+  }
+  function breakLines(s) {
+    var wd = String(s.breakWeekday || '').trim();
+    var we = String(s.breakWeekend || '').trim();
+    if (!wd && !we) {
+      var raw = String(s.breakRaw || '').trim();
+      if (!raw || raw === '없음') return null;
+      return [['', raw]];
+    }
+    return [['평일', wd || '없음'], ['주말', we || '없음']];
+  }
+  function stats() {
+    var partners = 0, noBreak = 0;
+    STORES.forEach(function (s) {
+      if (isPartner(s)) partners++;
+      if (!breakLines(s)) noBreak++;
+    });
+    return { total: STORES.length, partners: partners, noBreak: noBreak, areas: AREAS.length };
+  }
+  function isSupabaseConfigured() {
+    var cfg = readJSON(KEY_CONFIG, {}) || {};
+    var url = String(cfg.SUPABASE_URL || '').trim();
+    var key = String(cfg.SUPABASE_ANON_KEY || '').trim();
+    return /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url) && key.length > 40;
+  }
+
+  /* ── 화면 상태 ────────────────────────────────────────── */
+  var state = { tab: 'stores', area: 'all', q: '', passOnly: false, couponStatus: 'all', openId: null };
+  var entered = false;
+
+  /* ── 로그인 화면 ──────────────────────────────────────── */
+  var fails = 0, lockUntil = 0, busy = false;
+
+  function showLoginError(msg) {
+    var el = $('loginError');
+    if (!msg) { el.hidden = true; el.textContent = ''; return; }
+    el.textContent = msg;
+    el.hidden = false;
+  }
+  function setBusy(on) {
+    busy = on;
+    var b = $('loginBtn');
+    b.disabled = on;
+    b.textContent = on ? '확인 중…' : '로그인';
+  }
+
+  async function onLogin(e) {
+    e.preventDefault();
+    if (busy) return;
+    var now = Date.now();
+    if (lockUntil > now) {
+      showLoginError('시도 횟수를 초과했습니다. ' + Math.ceil((lockUntil - now) / 1000) + '초 후 다시 시도하세요.');
+      return;
+    }
+    var id = $('loginId').value;
+    var pw = $('loginPw').value;
+    if (!String(id).trim() || !pw) { showLoginError('아이디와 비밀번호를 입력하세요.'); return; }
+    showLoginError('');
+    setBusy(true);
+    try {
+      var r = await Auth.signIn(id, pw);
+      if (!r.ok) {
+        if (r.reason === 'bad_id') {
+          showLoginError('등록되지 않은 관리자 아이디입니다. (hoyoul@dinegroup.net)');
+        } else if (r.reason === 'no_crypto') {
+          showLoginError('보안 연결(https)에서만 로그인할 수 있습니다. https://owhoo2.com/admin.html 로 접속하세요.');
+        } else {
+          fails++;
+          if (fails >= 5) { lockUntil = Date.now() + 30000; fails = 0; showLoginError('비밀번호를 5회 틀렸습니다. 30초 후 다시 시도하세요.'); }
+          else showLoginError('비밀번호가 맞지 않습니다. (남은 시도 ' + (5 - fails) + '회)');
+          $('loginPw').value = '';
+          $('loginPw').focus();
+        }
+        return;
+      }
+      fails = 0;
+      enterAdmin();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /* ── 공통 렌더 ────────────────────────────────────────── */
+  function icon(kind) {
+    var p = {
+      store: '<path d="M4 9h16l-1 10H5L4 9Zm1-4h14l1 4H4l1-4Z"/><path d="M9 13v3M15 13v3"/>',
+      ticket: '<path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4V7Z"/><path d="M13 8v1M13 12v1M13 16v1"/>',
+      clock: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/>',
+      pin: '<path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>'
+    }[kind] || '';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  }
+
+  function renderStats() {
+    var s = stats();
+    var passPct = s.total ? (s.partners / s.total * 100).toFixed(1) : '0.0';
+    var noBreakPct = s.total ? Math.round(s.noBreak / s.total * 100) : 0;
+    var built = META.builtAt || '2026-11-28';
+    var cards = [
+      { cls: '', label: '전체 매장', val: s.total, unit: '곳', note: s.areas + '개 권역 · ' + built + ' 기준', ic: 'store' },
+      { cls: 'stat--gold', label: '낮술패스 제휴', val: s.partners, unit: '곳', note: '전체의 ' + passPct + '% · 토글 실시간 반영', ic: 'ticket' },
+      { cls: 'stat--green', label: '브레이크 없음', val: s.noBreak, unit: '곳', note: noBreakPct + '% · 오후에도 바로 입장', ic: 'clock' },
+      { cls: 'stat--ink', label: '권역', val: s.areas, unit: '개', note: '서울 · 경기 · 지방 17개 상권', ic: 'pin' }
+    ];
+    $('stats').innerHTML = cards.map(function (c) {
+      return '<article class="stat ' + c.cls + '">' +
+        '<div class="stat-top"><span class="stat-label">' + c.label + '</span><span class="stat-ico">' + icon(c.ic) + '</span></div>' +
+        '<div class="stat-val">' + c.val + '<em>' + c.unit + '</em></div>' +
+        '<div class="stat-note">' + esc(c.note) + '</div></article>';
+    }).join('');
+    // 로그인 화면 수치
+    var lbS = $('lbStores'); if (lbS) lbS.textContent = s.total;
+    var lbA = $('lbAreas'); if (lbA) lbA.textContent = s.areas;
+    var lbP = $('lbPass'); if (lbP) lbP.textContent = s.partners;
+    var tc = $('tabCountStores'); if (tc) tc.textContent = s.total + '곳';
+  }
+
+  function renderMode() {
+    var live = isSupabaseConfigured();
+    var b = $('modeBadge');
+    b.className = 'badge ' + (live ? 'badge--green' : 'badge--amber');
+    b.innerHTML = '<span class="dot"></span>' + (live ? '실서버 연결됨' : '데모 모드');
+    var cb = $('connBadge');
+    if (cb) {
+      cb.className = 'badge ' + (live ? 'badge--green' : 'badge--amber');
+      cb.innerHTML = '<span class="dot"></span>' + (live ? '실서버 연결됨' : '데모 모드');
+    }
+  }
+
+  /* ── 매장 탭 ──────────────────────────────────────────── */
+  function fillAreaFilter() {
+    var sel = $('areaFilter');
+    sel.innerHTML = '<option value="all">전체 권역 (' + STORES.length + ')</option>' + AREAS.map(function (a) {
+      return '<option value="' + esc(a.key) + '">' + esc(a.key) + ' (' + a.count + ')</option>';
+    }).join('');
+    sel.value = state.area;
+  }
+
+  function detailHTML(s) {
+    var insta = String(s.instagram || '').replace(/^@/, '');
+    var lat = Number(s.lat), lng = Number(s.lng);
+    var mapUrl = s.naver || ('https://map.naver.com/p/search/' + encodeURIComponent(s.name));
+    return '<div class="sdetail"><dl class="dl">' +
+      '<div><dt>주소</dt><dd>' + esc(s.address) + '</dd></div>' +
+      '<div><dt>전화</dt><dd>' + (s.phone ? '<a href="tel:' + esc(String(s.phone).replace(/[^0-9+]/g, '')) + '">' + esc(s.phone) + '</a>' : '—') + '</dd></div>' +
+      '<div><dt>인스타그램</dt><dd>' + (insta ? '<a href="https://instagram.com/' + encodeURIComponent(insta) + '" target="_blank" rel="noopener">@' + esc(insta) + '</a>' : '—') + '</dd></div>' +
+      '<div><dt>대표 메뉴</dt><dd>' + esc(s.signature || '—') + '</dd></div>' +
+      '<div><dt>낮술패스 혜택</dt><dd>' + esc((s.passBenefit && s.passBenefit.title) || '—') + (s.passBenefit && s.passBenefit.note ? ' <span class="muted">· ' + esc(s.passBenefit.note) + '</span>' : '') + '</dd></div>' +
+      '<div><dt>지도</dt><dd>' + (isFinite(lat) && isFinite(lng) ? Number(lat).toFixed(5) + ', ' + Number(lng).toFixed(5) + ' · ' : '') + '<a href="' + esc(mapUrl) + '" target="_blank" rel="noopener">네이버지도 열기 ↗</a></dd></div>' +
+      '<div class="wide"><dt>한줄 소개</dt><dd>' + esc(s.point || '—') + '</dd></div>' +
+      '</dl></div>';
+  }
+
+  function rowHTML(s) {
+    var pass = isPartner(s);
+    var brk = breakLines(s);
+    var brkHTML = brk
+      ? brk.map(function (x) { return '<span class="hr">' + (x[0] ? '<i>' + x[0] + '</i>' : '') + esc(x[1]) + '</span>'; }).join('')
+      : '<span class="muted">없음</span>';
+    return '<div class="srow' + (pass ? ' is-pass' : '') + '" data-id="' + s.id + '">' +
+      '<div class="cell c-name">' +
+        '<div class="c-name-main"><span class="c-name-t">' + esc(s.name) + '</span>' +
+          (s.pilot ? '<span class="badge badge--gold">★ 추천</span>' : '') + '</div>' +
+        '<div class="c-name-sub">' + esc(s.category || '') + ((s.drinks && s.drinks.length) ? ' · ' + esc(s.drinks.join('·')) : '') + '</div>' +
+      '</div>' +
+      '<div class="cell c-area" data-k="권역">' + esc(s.area) + '</div>' +
+      '<div class="cell c-hours" data-k="영업시간">' +
+        '<span class="hr"><i>평일</i>' + esc(s.hoursWeekday || '—') + '</span>' +
+        '<span class="hr"><i>주말</i>' + esc(s.hoursWeekend || '—') + '</span>' +
+      '</div>' +
+      '<div class="cell c-break ' + (brk ? 'has' : 'none') + '" data-k="브레이크">' + brkHTML + '</div>' +
+      '<div class="cell c-pin" data-k="PIN">' + (pass ? '<code class="pin">' + DEMO_PIN + '</code>' : '<span class="muted">—</span>') + '</div>' +
+      '<div class="cell c-pass" data-k="낮술패스">' +
+        '<button class="switch js-pass" type="button" role="switch" aria-checked="' + pass + '" data-action="toggle-pass" aria-label="' + esc(s.name) + ' 낮술패스 제휴"><span class="sr">낮술패스 제휴</span></button>' +
+        '<span class="pass-txt js-pass-txt">' + (pass ? '제휴' : '미제휴') + '</span>' +
+      '</div>' +
+      '<div class="cell c-star" data-k="추천">' + (s.pilot ? '<span class="star" title="오후 2시 추천 매장">★</span>' : '<span class="muted">—</span>') + '</div>' +
+      '<div class="cell c-more"><button class="more-btn" type="button" data-action="more" aria-expanded="false" aria-label="' + esc(s.name) + ' 상세 보기">▾</button></div>' +
+      '</div>';
+  }
+
+  function filteredStores() {
+    var q = state.q.trim().toLowerCase();
+    return STORES.filter(function (s) {
+      if (state.area !== 'all' && s.area !== state.area) return false;
+      if (state.passOnly && !isPartner(s)) return false;
+      if (!q) return true;
+      var hay = [s.name, s.short, s.area, s.address, s.category, s.signature, (s.drinks || []).join(' '), s.phone, s.instagram].join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function renderStores() {
+    var list = filteredStores();
+    var rows = $('storeRows');
+    if (!list.length) {
+      rows.innerHTML = '<div class="empty"><b>조건에 맞는 매장이 없습니다.</b>검색어나 권역 필터를 바꿔 보세요.</div>';
+    } else {
+      rows.innerHTML = list.map(rowHTML).join('');
+    }
+    $('storeCount').innerHTML = '전체 <b>' + STORES.length + '곳</b> 중 <b>' + list.length + '곳</b> 표시' +
+      (state.area !== 'all' ? ' · ' + esc(state.area) : '') + (state.passOnly ? ' · 낮술패스 제휴만' : '');
+    if (state.openId != null) expandRow(state.openId, true);
+  }
+
+  function expandRow(id, open) {
+    var row = document.querySelector('.srow[data-id="' + id + '"]');
+    if (!row) return;
+    var btn = row.querySelector('[data-action="more"]');
+    var existing = row.querySelector('.sdetail');
+    if (existing) existing.remove();
+    row.classList.remove('is-open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    if (!open) { state.openId = null; return; }
+    var store = STORES.find(function (s) { return s.id === id; });
+    if (!store) return;
+    row.insertAdjacentHTML('beforeend', detailHTML(store));
+    row.classList.add('is-open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    state.openId = id;
+  }
+
+  function updateRow(id) {
+    var row = document.querySelector('.srow[data-id="' + id + '"]');
+    var store = STORES.find(function (s) { return s.id === id; });
+    if (!row || !store) return;
+    var pass = isPartner(store);
+    row.classList.toggle('is-pass', pass);
+    var sw = row.querySelector('.js-pass');
+    if (sw) sw.setAttribute('aria-checked', String(pass));
+    var txt = row.querySelector('.js-pass-txt');
+    if (txt) txt.textContent = pass ? '제휴' : '미제휴';
+    var pin = row.querySelector('.c-pin');
+    if (pin) pin.innerHTML = pass ? '<code class="pin">' + DEMO_PIN + '</code>' : '<span class="muted">—</span>';
+  }
+
+  function togglePartner(row) {
+    var id = Number(row.dataset.id);
+    var store = STORES.find(function (s) { return s.id === id; });
+    if (!store) return;
+    var next = !isPartner(store);
+    overrides[String(id)] = next;
+    if (next === !!store.pilot) delete overrides[String(id)]; // 원본과 같으면 오버라이드 제거
+    writeJSON(KEY_PARTNERS, overrides);
+    updateRow(id);
+    renderStats();
+    toast(store.name + ' — 낮술패스 ' + (next ? '제휴 ON' : '제휴 OFF') + ' (이 브라우저에 저장)');
+  }
+
+  function resetPartners() {
+    if (!Object.keys(overrides).length) { toast('변경된 제휴 상태가 없습니다.'); return; }
+    overrides = {};
+    writeJSON(KEY_PARTNERS, overrides);
+    renderStats();
+    renderStores();
+    toast('제휴 변경을 원본 데이터로 되돌렸습니다.');
+  }
+
+  /* ── JSON 내보내기 ────────────────────────────────────── */
+  function exportJSON() {
+    var s = stats();
+    var payload = {
+      service: '오후 2시 (Owhoo 2)',
+      exportedAt: new Date().toISOString(),
+      exportedBy: ADMIN_ID,
+      mode: isSupabaseConfigured() ? 'supabase' : 'demo',
+      counts: s,
+      areas: AREAS,
+      stores: STORES.map(function (x) {
+        return {
+          id: x.id, area: x.area, name: x.name, short: x.short, category: x.category, drinks: x.drinks,
+          hoursWeekday: x.hoursWeekday, hoursWeekend: x.hoursWeekend,
+          breakWeekday: x.breakWeekday, breakWeekend: x.breakWeekend, breakRaw: x.breakRaw,
+          address: x.address, phone: x.phone, instagram: x.instagram, signature: x.signature,
+          passPartner: isPartner(x), recommended: !!x.pilot,
+          passBenefit: x.passBenefit, lat: x.lat, lng: x.lng
+        };
+      })
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var d = new Date();
+    function p(n) { return String(n).padStart(2, '0'); }
+    a.href = url;
+    a.download = 'owhoo2-stores-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast('JSON 내보내기 — 매장 ' + s.total + '곳 (제휴 ' + s.partners + '곳)');
+  }
+
+  /* ── 쿠폰 탭 ──────────────────────────────────────────── */
+  function readCoupons() {
+    var list = readJSON(KEY_COUPONS, []);
+    return Array.isArray(list) ? list : [];
+  }
+  var STATUS = {
+    active: { t: '사용 가능', c: 'badge--green' },
+    used: { t: '사용 완료', c: 'badge--gray' },
+    expired: { t: '만료', c: 'badge--red' }
+  };
+
+  function renderCoupons() {
+    var all = readCoupons();
+    var now = Date.now();
+    var counts = { active: 0, used: 0, expired: 0, total: all.length };
+    all.forEach(function (c) {
+      var st = c.status === 'active' && new Date(c.expiresAt).getTime() < now ? 'expired' : c.status;
+      if (counts[st] != null) counts[st]++;
+    });
+    $('couponStats').innerHTML =
+      [['발급 전체', counts.total, ''], ['사용 가능', counts.active, 'color:#0E8A5F'], ['사용 완료', counts.used, ''], ['만료', counts.expired, 'color:#C8412C']]
+        .map(function (x) { return '<div><b' + (x[2] ? ' style="' + x[2] + '"' : '') + '>' + x[1] + '</b><span>' + x[0] + '</span></div>'; }).join('');
+
+    var list = all.filter(function (c) {
+      var st = c.status === 'active' && new Date(c.expiresAt).getTime() < now ? 'expired' : c.status;
+      return state.couponStatus === 'all' || st === state.couponStatus;
+    }).sort(function (a, b) { return new Date(b.issuedAt) - new Date(a.issuedAt); });
+
+    $('tabCountCoupons').textContent = counts.total;
+
+    var body = $('couponBody');
+    if (!all.length) {
+      body.innerHTML = '<div class="empty-coupon">' +
+        '<b>아직 이 브라우저에 쿠폰 이력이 없습니다.</b>' +
+        '<p>앱에서 손님이 낮술패스를 받으면 여기에 표시됩니다. 아래 버튼은 화면 확인용 시연 데이터를 4건 만듭니다.</p>' +
+        '<button class="btn btn--sm" type="button" id="seedCoupons">시연용 데모 쿠폰 4건 만들기</button></div>';
+      var seed = $('seedCoupons');
+      if (seed) seed.addEventListener('click', seedCoupons);
+      return;
+    }
+    if (!list.length) {
+      body.innerHTML = '<div class="empty"><b>해당 상태의 쿠폰이 없습니다.</b>상태 필터를 바꿔 보세요.</div>';
+      return;
+    }
+    body.innerHTML = '<div class="table-scroll"><table class="ct">' +
+      '<thead><tr><th>쿠폰 코드</th><th>매장</th><th>혜택</th><th>상태</th><th>발급</th><th>만료</th><th>사용</th><th>시도</th></tr></thead><tbody>' +
+      list.map(function (c) {
+        var st = c.status === 'active' && new Date(c.expiresAt).getTime() < now ? 'expired' : (c.status || 'active');
+        var meta = STATUS[st] || STATUS.active;
+        return '<tr>' +
+          '<td><span class="code-chip">' + esc(c.code || '—') + '</span></td>' +
+          '<td><b>' + esc(c.storeName || '—') + '</b> <span class="muted">' + esc(c.storeArea || '') + '</span></td>' +
+          '<td>' + esc(c.benefitTitle || '—') + '</td>' +
+          '<td><span class="badge ' + meta.c + '">' + meta.t + '</span></td>' +
+          '<td>' + fmtDate(c.issuedAt) + '</td>' +
+          '<td>' + fmtDate(c.expiresAt) + '</td>' +
+          '<td>' + fmtDate(c.usedAt) + '</td>' +
+          '<td>' + (c.attempts || 0) + '</td>' +
+          '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  function randCode(n) {
+    var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
+    for (var i = 0; i < n; i++) s += A[Math.floor(Math.random() * A.length)];
+    return s;
+  }
+  function seedCoupons() {
+    var all = readCoupons();
+    var device = '';
+    try { device = localStorage.getItem(KEY_DEVICE) || ''; } catch (e) {}
+    var userId = device ? 'demo-' + device : 'demo-admin-seed';
+    var now = Date.now();
+    var picks = STORES.filter(function (s) { return s.pilot; });
+    if (!picks.length) picks = STORES.slice(0, 4);
+    var spec = [
+      { st: 'active', off: 2 * 3600e3 },
+      { st: 'used', off: 26 * 3600e3 },
+      { st: 'active', off: 50 * 3600e3 },
+      { st: 'expired', off: 9 * 864e5 }
+    ];
+    var rows = spec.map(function (x, i) {
+      var s = picks[i % picks.length];
+      var issued = now - x.off;
+      return {
+        id: 'seed-' + now + '-' + i,
+        code: 'OW2-' + randCode(6),
+        userId: userId,
+        storeId: s.id,
+        storeName: s.name,
+        storeArea: s.area,
+        benefitTitle: (s.passBenefit && s.passBenefit.title) || '안주 1접시 서비스',
+        benefitNote: (s.passBenefit && s.passBenefit.note) || '',
+        status: x.st,
+        issuedAt: new Date(issued).toISOString(),
+        expiresAt: new Date(issued + 7 * 864e5).toISOString(),
+        usedAt: x.st === 'used' ? new Date(issued + 3600e3).toISOString() : null,
+        attempts: x.st === 'used' ? 1 : 0
+      };
+    });
+    writeJSON(KEY_COUPONS, all.concat(rows));
+    renderCoupons();
+    toast('시연용 데모 쿠폰 4건을 만들었습니다.');
+  }
+
+  /* ── 설정 탭 ──────────────────────────────────────────── */
+  function loadSettingsForm() {
+    var cfg = readJSON(KEY_CONFIG, {}) || {};
+    $('sbUrl').value = cfg.SUPABASE_URL || '';
+    $('sbKey').value = cfg.SUPABASE_ANON_KEY || '';
+  }
+  function saveSupabase() {
+    var url = $('sbUrl').value.trim().replace(/\/+$/, '');
+    var key = $('sbKey').value.trim();
+    if (url && !/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)) {
+      setTest('bad', 'URL 형식이 올바르지 않습니다. 예: https://abcdefghijk.supabase.co');
+      return;
+    }
+    if (url && key.length < 40) {
+      setTest('bad', 'Anon Key가 너무 짧습니다. Supabase의 anon public 키 전체를 붙여넣으세요.');
+      return;
+    }
+    var cfg = readJSON(KEY_CONFIG, {}) || {};
+    if (url) cfg.SUPABASE_URL = url; else delete cfg.SUPABASE_URL;
+    if (key) cfg.SUPABASE_ANON_KEY = key; else delete cfg.SUPABASE_ANON_KEY;
+    writeJSON(KEY_CONFIG, cfg);
+    renderMode();
+    if (url && key) setTest('ok', '저장되었습니다. 앱을 새로고침하면 실서버 모드로 전환됩니다.');
+    else setTest('pending', '저장되었습니다. URL과 키를 모두 입력하면 실서버 모드로 전환됩니다.');
+    toast('Supabase 설정 저장');
+  }
+  function clearSupabase() {
+    var cfg = readJSON(KEY_CONFIG, {}) || {};
+    delete cfg.SUPABASE_URL;
+    delete cfg.SUPABASE_ANON_KEY;
+    writeJSON(KEY_CONFIG, cfg);
+    $('sbUrl').value = '';
+    $('sbKey').value = '';
+    renderMode();
+    setTest('pending', '초기화되었습니다. 데모 모드로 동작합니다.');
+    toast('연동 설정 초기화');
+  }
+  function setTest(kind, msg) {
+    var el = $('testOut');
+    el.className = 'test-out ' + kind;
+    el.textContent = msg;
+  }
+  async function testSupabase() {
+    var url = ($('sbUrl').value || '').trim().replace(/\/+$/, '');
+    var key = ($('sbKey').value || '').trim();
+    if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)) {
+      setTest('bad', 'URL 형식이 올바르지 않습니다. 예: https://abcdefghijk.supabase.co');
+      return;
+    }
+    if (!key) { setTest('bad', 'Anon Key를 입력하세요.'); return; }
+    setTest('pending', '연결 확인 중…');
+    try {
+      var res = await fetch(url + '/rest/v1/stores?select=id&limit=1', {
+        headers: { apikey: key, Authorization: 'Bearer ' + key, Prefer: 'count=exact' }
+      });
+      var range = res.headers.get('content-range') || '';
+      var total = range.indexOf('/') !== -1 ? range.split('/')[1] : '';
+      if (res.ok) {
+        setTest('ok', '연결 성공 · HTTP ' + res.status + (total && total !== '*' ? ' · stores ' + total + '건 응답' : '') + '. 실서버 모드를 사용할 수 있습니다.');
+      } else if (res.status === 404) {
+        setTest('bad', '연결은 되었지만 `stores` 테이블이 없습니다(HTTP 404). Supabase에서 schema.sql을 먼저 실행하세요.');
+      } else if (res.status === 401 || res.status === 403) {
+        setTest('bad', '키가 거부되었습니다(HTTP ' + res.status + '). anon public 키인지 확인하세요.');
+      } else {
+        setTest('bad', '연결 실패 · HTTP ' + res.status + '. URL과 키를 확인하세요.');
+      }
+    } catch (e) {
+      setTest('bad', '연결에 실패했습니다. URL을 확인하거나 네트워크·CORS 설정을 점검하세요.');
+    }
+  }
+
+  /* ── 탭 전환 ──────────────────────────────────────────── */
+  function switchTab(name) {
+    if (['stores', 'coupons', 'settings'].indexOf(name) === -1) name = 'stores';
+    state.tab = name;
+    ['stores', 'coupons', 'settings'].forEach(function (k) {
+      var tab = $('tab-' + k);
+      var panel = $('panel-' + k);
+      var on = k === name;
+      tab.setAttribute('aria-selected', String(on));
+      panel.hidden = !on;
+    });
+    if (name === 'coupons') renderCoupons();
+    if (name === 'settings') { loadSettingsForm(); renderMode(); }
+    if (location.hash !== '#' + name) {
+      try { history.replaceState(null, '', '#' + name); } catch (e) {}
+    }
+  }
+
+  /* ── 진입/종료 ────────────────────────────────────────── */
+  function todayLine() {
+    var d = new Date();
+    var days = ['일', '월', '화', '수', '목', '금', '토'];
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + days[d.getDay()] + '요일 · ' +
+      String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  function enterAdmin() {
+    $('loginView').hidden = true;
+    $('adminView').hidden = false;
+    var s = Auth.session();
+    $('whoId').textContent = (s && s.sub) || ADMIN_ID;
+    $('todayLine').textContent = todayLine();
+    $('loginPw').value = '';
+    showLoginError('');
+    if (!entered) {
+      entered = true;
+      fillAreaFilter();
+      renderStats();
+      renderStores();
+      renderMode();
+      renderCoupons();
+    }
+    var h = (location.hash || '').replace('#', '');
+    switchTab(['stores', 'coupons', 'settings'].indexOf(h) !== -1 ? h : state.tab);
+  }
+
+  function logout() {
+    Auth.signOut();
+    entered = false;
+    $('adminView').hidden = true;
+    $('loginView').hidden = false;
+    $('loginPw').value = '';
+    $('loginId').value = ADMIN_ID;
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    toast('로그아웃되었습니다.');
+    setTimeout(function () { $('loginPw').focus(); }, 30);
+  }
+
+  /* ── 이벤트 연결 ──────────────────────────────────────── */
+  $('loginForm').addEventListener('submit', onLogin);
+  $('pwToggle').addEventListener('click', function () {
+    var i = $('loginPw');
+    var on = i.type === 'password';
+    i.type = on ? 'text' : 'password';
+    this.textContent = on ? '숨기기' : '보기';
+    this.setAttribute('aria-pressed', String(on));
+    this.setAttribute('aria-label', on ? '비밀번호 숨기기' : '비밀번호 표시');
+    i.focus();
+  });
+  $('logoutBtn').addEventListener('click', logout);
+
+  $('storeSearch').addEventListener('input', function () {
+    state.q = this.value;
+    state.openId = null;
+    renderStores();
+  });
+  $('areaFilter').addEventListener('change', function () {
+    state.area = this.value;
+    state.openId = null;
+    renderStores();
+  });
+  $('passOnly').addEventListener('click', function () {
+    state.passOnly = !state.passOnly;
+    this.setAttribute('aria-pressed', String(state.passOnly));
+    state.openId = null;
+    renderStores();
+  });
+  $('resetPartners').addEventListener('click', resetPartners);
+  $('exportBtn').addEventListener('click', exportJSON);
+  $('exportBtnTop').addEventListener('click', exportJSON);
+
+  $('storeRows').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-action]');
+    if (!t) return;
+    var row = t.closest('.srow');
+    if (!row) return;
+    var id = Number(row.dataset.id);
+    if (t.dataset.action === 'toggle-pass') togglePartner(row);
+    else if (t.dataset.action === 'more') expandRow(id, state.openId !== id);
+  });
+
+  $('couponStatus').addEventListener('change', function () {
+    state.couponStatus = this.value;
+    renderCoupons();
+  });
+  $('couponRefresh').addEventListener('click', function () {
+    renderCoupons();
+    toast('쿠폰 이력을 새로 읽었습니다.');
+  });
+
+  $('sbSave').addEventListener('click', saveSupabase);
+  $('sbTest').addEventListener('click', testSupabase);
+  $('sbClear').addEventListener('click', clearSupabase);
+
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () { switchTab(this.dataset.tab); });
+  });
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#', '');
+    if (h && ['stores', 'coupons', 'settings'].indexOf(h) !== -1 && h !== state.tab) switchTab(h);
+  });
+
+  /* ── 시작 ─────────────────────────────────────────────── */
+  $('loginId').value = ADMIN_ID;
+  if (Auth.session()) {
+    enterAdmin();
+  } else {
+    $('lbStores').textContent = STORES.length || '—';
+    $('lbAreas').textContent = AREAS.length || '—';
+    $('lbPass').textContent = STORES.filter(function (s) { return s.pilot; }).length || '—';
+    setTimeout(function () { $('loginPw').focus(); }, 120);
+  }
+})();
+</script>
+</body>
+</html>
