@@ -884,7 +884,7 @@ export function createOwnerCenter(ctx) {
     const s = {
       id: maxId + 1,
       area: '성수',
-      zone: '성수',
+      zone: '',
       name,
       short: name.slice(0, 10),
       category: '일반음식점·주점',
