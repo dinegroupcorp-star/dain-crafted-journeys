@@ -13,10 +13,10 @@ const CODES = LANGS.map((l) => l.code);
 
 const DICT = {
   ko: {
-    'app.title': '오후 2시 — 낮술 지도 · 성수·을지로·마포 낮술집 204곳 (Owhoo 2)',
+    'app.title': '오후 2시 — 낮술 지도 · 성수·을지로·마포 낮술집 205곳 (Owhoo 2)',
     'app.slogan': '여유, 한가, 자유의 최고 기준은 낮술',
     'app.nameEn': 'Owhoo 2',
-    'meta.description': '오후 2시(Owhoo 2)는 지금 열려 있는 낮술집을 지도에서 찾는 서울 낮술 지도입니다. 성수·을지로·마포·강남·용산 등 전국 17개 상권 낮술집 204곳, 브레이크타임 없는 술집 173곳을 영업시간·주종·테라스로 골라 보고 낮술패스 쿠폰을 받아보세요. 다인그룹·비어스택스가 운영합니다.',
+    'meta.description': '오후 2시(Owhoo 2)는 지금 열려 있는 낮술집을 지도에서 찾는 서울 낮술 지도입니다. 성수·을지로·마포·강남·용산 등 전국 17개 상권 낮술집 205곳, 브레이크타임 없는 술집 174곳을 영업시간·주종·테라스로 골라 보고 낮술패스 쿠폰을 받아보세요. 다인그룹·비어스택스가 운영합니다.',
     'unit.places': '{n}곳',
     'search.placeholder': '매장명 · 안주 · 주종으로 찾기',
     'search.aria': '매장 검색',
@@ -174,10 +174,10 @@ const DICT = {
     'benefit.전통주 1잔 서비스': '전통주 1잔 서비스',
   },
   en: {
-    'app.title': 'Owhoo 2 — Seoul day-drinking map · 204 daytime bars in Seongsu, Euljiro & Mapo',
+    'app.title': 'Owhoo 2 — Seoul day-drinking map · 205 daytime bars in Seongsu, Euljiro & Mapo',
     'app.slogan': 'Best served at 2 PM',
     'app.nameEn': 'Owhoo 2',
-    'meta.description': 'Owhoo 2 (오후 2시) maps daytime drinking spots across Korea: 204 bars in 17 districts — Seongsu, Euljiro, Mapo, Gangnam, Yongsan and more — including 173 with no afternoon break. Filter by area, drink and terrace, then collect a pass coupon. Operated by Dinegroup.',
+    'meta.description': 'Owhoo 2 (오후 2시) maps daytime drinking spots across Korea: 205 bars in 17 districts — Seongsu, Euljiro, Mapo, Gangnam, Yongsan and more — including 174 with no afternoon break. Filter by area, drink and terrace, then collect a pass coupon. Operated by Dinegroup.',
     'unit.places': '{n}',
     'search.placeholder': 'Search by name, food or drink',
     'search.aria': 'Search places',
@@ -335,10 +335,10 @@ const DICT = {
     'benefit.전통주 1잔 서비스': 'One free glass of traditional liquor',
   },
   ja: {
-    'app.title': '午後2時（Owhoo 2）— ソウル昼飲みマップ・聖水・乙支路・麻浦の昼飲み店204軒',
+    'app.title': '午後2時（Owhoo 2）— ソウル昼飲みマップ・聖水・乙支路・麻浦の昼飲み店205軒',
     'app.slogan': '最高の昼酒を、午後2時に',
     'app.nameEn': 'Owhoo 2',
-    'meta.description': '午後2時（Owhoo 2）は、いま開いている昼飲み店を地図で探せるソウルの昼飲みマップです。聖水・乙支路・麻浦・江南・龍山など全国17商圈・204軒（うち昼休みなし173軒）を、営業時間・酒種・テラスで絞り込めます。運営：ダイングループ。',
+    'meta.description': '午後2時（Owhoo 2）は、いま開いている昼飲み店を地図で探せるソウルの昼飲みマップです。聖水・乙支路・麻浦・江南・龍山など全国17商圈・205軒（うち昼休みなし174軒）を、営業時間・酒種・テラスで絞り込めます。運営：ダイングループ。',
     'unit.places': '{n}件',
     'search.placeholder': '店名・料理・酒で検索',
     'search.aria': '店舗検索',
@@ -496,10 +496,10 @@ const DICT = {
     'benefit.전통주 1잔 서비스': '伝統酒1杯サービス',
   },
   zh: {
-    'app.title': '下午2点（Owhoo 2）— 首尔白天小酌地图·圣水·乙支路·麻浦 204家',
+    'app.title': '下午2点（Owhoo 2）— 首尔白天小酌地图·圣水·乙支路·麻浦 205家',
     'app.slogan': '下午2点，最好的小酌时光',
     'app.nameEn': 'Owhoo 2',
-    'meta.description': '下午2点（Owhoo 2）是查找此刻正在营业的白天小酌店的地图：全国17个商圈共204家（其中173家没有午休），可按营业时间、酒类和露台筛选，并领取낮술패스优惠券。由Dinegroup运营。',
+    'meta.description': '下午2点（Owhoo 2）是查找此刻正在营业的白天小酌店的地图：全国17个商圈共205家（其中174家没有午休），可按营业时间、酒类和露台筛选，并领取낮술패스优惠券。由Dinegroup运营。',
     'unit.places': '{n}家',
     'search.placeholder': '按店名、下酒菜或酒类搜索',
     'search.aria': '搜索店铺',
