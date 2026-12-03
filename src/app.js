@@ -10,7 +10,7 @@ import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
 } from './i18n.js?v=30';
-import { createOwnerCenter } from './owner.js?v=2';
+import { createOwnerCenter } from './owner.js?v=3';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));

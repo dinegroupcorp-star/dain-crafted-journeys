@@ -299,9 +299,17 @@ export function createOwnerCenter(ctx) {
       const panel = $('#ownerPanel');
       if (panel) panel.classList.toggle('hasBar', canApply);
       if (canApply) {
+        const cur = store();
+        const applied = cur ? st.benefits[cur.id] : null;
+        const same = !!(applied && applied.chip === st.selected && applied.time === st.time && applied.pin === st.pin && applied.title === currentTitle());
         $('#ownerBarTitle').textContent = '🎁 ' + currentTitle();
-        $('#ownerBarSub').textContent = st.time + ' · PIN ' + st.pin;
-        $('#ownerBarBtn').onclick = () => { if (applyBenefit()) render(); };
+        $('#ownerBarSub').textContent = same
+          ? '지도·목록에 표시 중 · PIN ' + st.pin
+          : st.time + ' · PIN ' + st.pin;
+        const btn = $('#ownerBarBtn');
+        btn.textContent = same ? '✓ 반영됨' : '내 매장에 바로 반영하기';
+        btn.classList.toggle('isApplied', same);
+        btn.onclick = () => { if (applyBenefit()) render(); };
       }
     }
     body.innerHTML = st.tab === 'ai' ? aiHtml() : benefitHtml();

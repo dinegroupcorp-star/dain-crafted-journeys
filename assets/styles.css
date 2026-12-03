@@ -1672,3 +1672,6 @@ body { display: flex; flex-direction: column; }
 .ownerPanel.hasBar .ownerBody { padding-bottom: 8px; }
 .obApplyHint { margin-top: 8px; font-size: 9.5px; font-weight: 600; color: #A79C8D; line-height: 1.5; }
 .obApplyHint b { color: var(--amber-deep); font-weight: 900; }
+.ownerBarBtn.isApplied {
+  background: #0E8A5F; box-shadow: 0 6px 16px rgba(14, 138, 95, .24);
+}
