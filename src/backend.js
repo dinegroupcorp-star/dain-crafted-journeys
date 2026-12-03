@@ -271,12 +271,18 @@ class SupabaseBackend {
   /** OAuth 로그인 — provider: 'kakao' | 'google' (기본 kakao) */
   async signIn(provider = 'kakao') {
     const redirect = location.origin + location.pathname;
+    // 카카오 이메일(account_email)은 비즈 앱만 동의항목 설정이 가능하므로,
+    // 이메일을 요청하면 카카오가 KOE205로 막는다. 닉네임·프로필만 요청한다.
+    // (Supabase 프로젝트의 「Allow users without an email」이 켜져 있어야 한다)
+    const scope =
+      provider === 'kakao' ? '&scope=' + encodeURIComponent('profile_nickname profile_image') : '';
     location.href =
       this.base +
       '/auth/v1/authorize?provider=' +
       encodeURIComponent(provider) +
       '&redirect_to=' +
-      encodeURIComponent(redirect);
+      encodeURIComponent(redirect) +
+      scope;
   }
   /** 이메일 매직링크 로그인 — Supabase /auth/v1/otp */
   async signInWithEmail(email) {

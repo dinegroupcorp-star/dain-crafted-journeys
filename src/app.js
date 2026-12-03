@@ -3,7 +3,7 @@
  */
 import DATA from './data.js?v=24';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines } from './hours.js?v=23';
-import { createBackend, REASON_TEXT } from './backend.js?v=25';
+import { createBackend, REASON_TEXT } from './backend.js?v=26';
 import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=30';
 import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=26';
 import {
