@@ -2,16 +2,23 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<title>오후 2시 · Owhoo 2 — 지금 열려 있는 낮술집</title>
+<title>오후 2시 — 낮술 지도 · 성수·을지로·마포 낮술집 204곳 (Owhoo 2)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
 <meta name="theme-color" content="#FFF8EF" />
-<meta name="description" content="여유, 한가, 자유의 최고 기준은 낮술. 오후 2시에 진짜 열려 있는 전국 17개 상권 204곳 — 성수·을지로·마포·강남·용산·분당·일산·송도·부산·대구·대전·광주·전주·강릉·제주 — 낮술집을 지도에서 확인하고, 낮술패스 쿠폰을 받아보세요." />
+<meta name="description" content="오후 2시(Owhoo 2)는 지금 열려 있는 낮술집을 지도에서 찾는 서울 낮술 지도입니다. 성수·을지로·마포·강남·용산 등 전국 17개 상권 낮술집 204곳, 브레이크타임 없는 술집 173곳을 영업시간·주종·테라스로 골라 보고 낮술패스 쿠폰을 받아보세요. 다인그룹·비어스택스가 운영합니다." />
+<meta name="keywords" content="오후 2시, 오후2시, Owhoo 2, 오후두시, 낮술, 낮술집, 낮술 지도, 서울 낮술 지도, 브레이크타임 없는 술집, 성수 낮술, 성수 낮술집, 을지로 낮술, 을지로 술집, 종로 낮술, 마포 낮술, 연남 낮술, 홍대 낮술, 강남 낮술, 용산 낮술, 낮술 데이트, 낮술 코스, 낮술패스, 비어스택스, 다인그룹" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="author" content="다인그룹 주식회사" />
+<link rel="canonical" href="https://owhoo2.com/" />
+<!-- 네이버 서치어드바이저 소유 확인: https://searchadvisor.naver.com 에서 owhoo2.com 등록 후 발급되는 확인 코드를 아래 주석을 풀고 넣으면 됩니다. (한 줄만 추가하면 됨)
+<meta name="naver-site-verification" content="발급받은_확인코드" />
+-->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="오후 2시" />
-<meta property="og:title" content="오후 2시 · 낮술 지도" />
-<meta property="og:description" content="여유, 한가, 자유의 최고 기준은 낮술 — 전국 17개 상권 204곳 낮술집 지도" />
+<meta property="og:title" content="오후 2시 · 낮술 지도 — 지금 열려 있는 낮술집 204곳" />
+<meta property="og:description" content="성수·을지로·마포·강남 낮술집을 지도에서. 브레이크타임 없는 술집 173곳, 낮술패스 쿠폰까지 — 오후 2시(Owhoo 2)" />
 <meta property="og:url" content="https://owhoo2.com/" />
 <meta property="og:site_name" content="오후 2시 · Owhoo 2" />
 <meta property="og:type" content="website" />
@@ -31,22 +38,71 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "오후 2시 · Owhoo 2",
-  "url": "https://owhoo2.com/",
-  "description": "낮술 매장 큐레이션 플랫폼. 점주는 사업자등록증 1장으로 30초 만에 가입하고 오늘 손님께 줄 혜택을 원클릭으로 설정한다.",
-  "potentialAction": [
+  "@graph": [
     {
-      "@type": "RegisterAction",
-      "name": "오후 2시 점주 가입 (사업자등록증 1장)",
-      "target": "https://owhoo2.com/#owner-signup",
-      "description": "주류판매 가능 업소(일반음식점·주점) 확인용 사업자등록증 1장으로 가입"
+      "@type": "WebSite",
+      "@id": "https://owhoo2.com/#website",
+      "name": "오후 2시 · Owhoo 2",
+      "alternateName": ["오후 2시", "오후2시", "Owhoo 2", "오후두시"],
+      "url": "https://owhoo2.com/",
+      "inLanguage": "ko-KR",
+      "description": "지금 열려 있는 낮술집을 지도에서 찾는 서울 낮술 지도. 전국 17개 상권 낮술집 204곳 수록.",
+      "publisher": { "@id": "https://owhoo2.com/#organization" },
+      "potentialAction": [
+        {
+          "@type": "RegisterAction",
+          "name": "오후 2시 점주 가입 (사업자등록증 1장)",
+          "target": "https://owhoo2.com/#owner-signup",
+          "description": "주류판매 가능 업소(일반음식점·주점) 확인용 사업자등록증 1장으로 가입"
+        },
+        {
+          "@type": "ControlAction",
+          "name": "점주 혜택 설정",
+          "target": "https://owhoo2.com/#owner-benefit",
+          "description": "웰컴 생맥주·타파스·낮 10% 할인 중 원클릭 선택 후 내 매장 카드에 반영"
+        }
+      ]
     },
     {
-      "@type": "ControlAction",
-      "name": "점주 혜택 설정",
-      "target": "https://owhoo2.com/#owner-benefit",
-      "description": "웰컴 생맥주·타파스·낮 10% 할인 중 원클릭 선택 후 내 매장 카드에 반영"
+      "@type": "WebApplication",
+      "@id": "https://owhoo2.com/#app",
+      "name": "오후 2시 낮술 지도 (Owhoo 2)",
+      "url": "https://owhoo2.com/",
+      "applicationCategory": "TravelApplication",
+      "applicationSubCategory": "낮술집·술집 지도",
+      "operatingSystem": "Web (Android, iOS, Windows, macOS)",
+      "browserRequirements": "JavaScript, 최신 브라우저",
+      "inLanguage": ["ko", "en", "ja", "zh"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "낮술집 지도 (전국 17개 상권 204곳)",
+        "브레이크타임 없는 술집 필터",
+        "주종(맥주·와인·전통주·사케·하이볼·칵테일) 필터",
+        "테라스·야외석 필터",
+        "낮술패스 쿠폰",
+        "사장님 센터 — 사업자등록증 1장으로 30초 가입, 혜택 원클릭 설정"
+      ],
+      "areaServed": { "@type": "Country", "name": "대한민국" },
+      "provider": { "@id": "https://owhoo2.com/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://owhoo2.com/#organization",
+      "name": "다인그룹 주식회사",
+      "alternateName": ["Dine Group", "다인그룹"],
+      "url": "https://owhoo2.com/",
+      "logo": "https://owhoo2.com/icons/icon-512.png",
+      "email": "help@dinegroup.net",
+      "founder": { "@type": "Person", "name": "최호열" },
+      "sameAs": ["https://www.beerstacks.com"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "KR",
+        "addressRegion": "경기도",
+        "addressLocality": "시흥시",
+        "streetAddress": "산현마을길 15, 101호"
+      }
     }
   ]
 }
@@ -55,7 +111,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="preconnect" href="https://unpkg.com" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="assets/styles.css?v=19" />
+<link rel="stylesheet" href="assets/styles.css?v=20" />
 </head>
 <body>
 <div id="app" aria-busy="true">
@@ -67,7 +123,7 @@
         <div class="brand">
           <div class="logoMark" aria-hidden="true">2</div>
           <div class="brandText">
-            <div class="brandName">오후 2시<span class="brandDot">·</span><span class="brandEn">Owhoo 2</span></div>
+            <h1 class="brandName">오후 2시<span class="brandDot">·</span><span class="brandEn">Owhoo 2</span></h1>
             <div class="brandSlogan" data-i18n="app.slogan">여유, 한가, 자유의 최고 기준은 낮술</div>
           </div>
         </div>
@@ -280,6 +336,24 @@
   </div>
 </div>
 
+<!-- 검색엔진·자바스크립트 미실행 크롤러용 정적 안내 (화면에는 보이지 않음) -->
+<noscript>
+  <section class="seoStatic" aria-label="오후 2시 소개">
+    <h2>오후 2시 — 서울 낮술 지도, 지금 열려 있는 낮술집 204곳</h2>
+    <p>오후 2시(Owhoo 2)는 낮술을 마실 수 있는 매장만 모아 지도에 올린 서비스입니다. 낮 12시부터 오후 5시 사이에 문을 열고 브레이크타임 없이 이어가는 <strong>낮술집</strong>을 성수·을지로·종로·마포(연남·홍대·합정·망원)·용산·강남·잠실·안양·수원·분당·판교·일산·파주·인천·송도·동탄·부산·대구·대전세종·광주전주·강원·제주까지 17개 상권에서 찾을 수 있습니다. 수록 매장 204곳 가운데 173곳이 브레이크타임 없는 술집이고, 43곳은 테라스·야외석이 있습니다.</p>
+    <p>맥주·수제맥주·와인·전통주·사케·하이볼·칵테일 등 주종과 권역, 브레이크타임 여부, 테라스 유무로 걸러서 고를 수 있고, 매장에서 쓸 수 있는 <strong>낮술패스</strong> 쿠폰도 받을 수 있습니다. 낮술 데이트 코스와 상권별 추천은 <a href="https://owhoo2.com/guide/">낮술 가이드</a>에서 확인하세요.</p>
+    <ul>
+      <li>성수·뚝섬 낮술집 33곳 (브레이크타임 없음 19곳)</li>
+      <li>을지로·종로 낮술집 38곳 + 용산·종로 8곳</li>
+      <li>마포·연남·홍대·망원 낮술집 30곳 (브레이크타임 없음 24곳)</li>
+      <li>강남·잠실 낮술집 11곳, 수원 15곳, 안양 12곳, 인천·송도 8곳</li>
+      <li>부산 9곳, 대구 6곳, 대전·세종 4곳, 광주·전주 6곳, 강원 5곳, 제주 6곳</li>
+    </ul>
+    <p>사장님이라면 사업자등록증 1장으로 30초 만에 매장을 등록하고, 웰컴 생맥주·타파스·낮 10% 할인 같은 혜택을 원클릭으로 설정할 수 있습니다. 주류 B2B 직발주 플랫폼 <a href="https://www.beerstacks.com/signup">비어스택스</a>와 함께 운영합니다. 문의 help@dinegroup.net · 운영 다인그룹 주식회사.</p>
+    <p><a href="https://owhoo2.com/">오후 2시 낮술 지도 열기</a> · <a href="https://owhoo2.com/guide/">낮술 가이드</a> · <a href="https://owhoo2.com/#owner-signup">점주 가입</a></p>
+  </section>
+</noscript>
+
 <!-- 사이트 하단 푸터: 다인그룹 사업자 정보 (비어스택스와 동일 표기) -->
 <footer id="siteFooter" class="siteFooter" role="contentinfo" aria-label="사업자 정보 및 회사 안내" data-i18n-aria="foot.aria">
   <div class="footInner">
@@ -297,6 +371,7 @@
     </div>
     <div class="footLinks">
       <button id="footMore" class="footLink" type="button" data-i18n="foot.more">회사 정보 · 법적 고지</button>
+      <a class="footLink" href="/guide/" data-i18n="foot.guide">낮술 가이드</a>
       <a class="footLink" href="/llms.txt" target="_blank" rel="noopener">AI 안내</a>
       <a class="footLink footLink--amber" href="https://www.beerstacks.com/signup" target="_blank" rel="noopener" data-i18n="foot.beer">비어스택스 가입 ↗</a>
       <span class="footCopyInline">© 2026 Dine Group Inc. All Rights Reserved.</span>

@@ -1,0 +1,8 @@
+# 오후 2시 (Owhoo 2) — https://owhoo2.com
+# 네이버(Yeti)·다음(Daumoa)·구글(Googlebot) 공통
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://owhoo2.com/sitemap.xml
