@@ -648,6 +648,7 @@ import './src/data.js?v=1';
   var SESSION_MS = 8 * 60 * 60 * 1000;
 
   var DEMO_PIN = '1234';
+  var TZ = 'Asia/Seoul';   // 매장 영업시간·쿠폰 시각의 기준 시간대(한국)
 
   /* ── 유틸 ─────────────────────────────────────────────── */
   function $(id) { return document.getElementById(id); }
@@ -659,8 +660,17 @@ import './src/data.js?v=1';
   function fmtDate(iso) {
     var d = new Date(iso);
     if (!iso || isNaN(d.getTime())) return '—';
-    function p(n) { return String(n).padStart(2, '0'); }
-    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    var p = kstParts(d);
+    return p.year + '.' + p.month + '.' + p.day + ' ' + p.hour + ':' + p.minute;
+  }
+  function kstParts(d) {
+    var f = new Intl.DateTimeFormat('en-GB', {
+      timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    });
+    var o = {};
+    f.formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
+    return o;
   }
   function hex(buf) {
     return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
@@ -1221,9 +1231,9 @@ import './src/data.js?v=1';
   /* ── 진입/종료 ────────────────────────────────────────── */
   function todayLine() {
     var d = new Date();
-    var days = ['일', '월', '화', '수', '목', '금', '토'];
-    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + days[d.getDay()] + '요일 · ' +
-      String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    var p = kstParts(d);
+    var wd = new Intl.DateTimeFormat('ko-KR', { timeZone: TZ, weekday: 'long' }).format(d);
+    return p.year + '년 ' + Number(p.month) + '월 ' + Number(p.day) + '일 ' + wd + ' · ' + p.hour + ':' + p.minute + ' (KST)';
   }
 
   function enterAdmin() {
