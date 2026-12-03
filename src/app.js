@@ -3,14 +3,14 @@
  */
 import DATA from './data.js?v=24';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines } from './hours.js?v=23';
-import { createBackend, REASON_TEXT } from './backend.js?v=24';
+import { createBackend, REASON_TEXT } from './backend.js?v=25';
 import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=30';
-import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=25';
+import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=26';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
 } from './i18n.js?v=31';
-import { createOwnerCenter } from './owner.js?v=3';
+import { createOwnerCenter } from './owner.js?v=4';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));

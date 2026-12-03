@@ -650,6 +650,17 @@ import './src/data.js?v=1';
   var DEMO_PIN = '1234';
   var TZ = 'Asia/Seoul';   // 매장 영업시간·쿠폰 시각의 기준 시간대(한국)
 
+  /* ── 실서버(Supabase) 기본값 ───────────────────────────
+   * src/config.js 의 DEFAULTS 와 같은 값. 설정 탭에서 바꾸면 localStorage 가 우선한다.
+   * anon public 키는 공개용 키이며, 쓰기는 아래 RPC(제휴 토글)로만 이뤄진다. */
+  var DEFAULT_SB = {
+    SUPABASE_URL: 'https://haoneatvwiliwueuunds.supabase.co',
+    SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhhb25lYXR2d2lsaXd1ZXV1bmRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNjg5NjksImV4cCI6MjExMTg0NDk2OX0.pKqhfY6Sc-6uV2ARlUKTDjzzR1lUQR0wM_EtRQ3ZpcQ'
+  };
+  /* 제휴 토글 RPC 전용 동기화 키(app_settings.admin_key). 화면 잠금과 같은 수준의 값. */
+  var ADMIN_SYNC_KEY = 'a31cd0bda9f021b7f4f40614023675bc';
+  var LIVE = false;   // Supabase 응답까지 확인되면 true
+
   /* ── 유틸 ─────────────────────────────────────────────── */
   function $(id) { return document.getElementById(id); }
   function esc(v) {
@@ -739,6 +750,7 @@ import './src/data.js?v=1';
   if (!overrides || typeof overrides !== 'object' || Array.isArray(overrides)) overrides = {};
 
   function isPartner(s) {
+    if (LIVE) return !!s.passEnabled;
     var k = String(s.id);
     return Object.prototype.hasOwnProperty.call(overrides, k) ? !!overrides[k] : !!s.pilot;
   }
@@ -760,11 +772,70 @@ import './src/data.js?v=1';
     });
     return { total: STORES.length, partners: partners, noBreak: noBreak, areas: AREAS.length };
   }
-  function isSupabaseConfigured() {
+  function sbCfg() {
     var cfg = readJSON(KEY_CONFIG, {}) || {};
-    var url = String(cfg.SUPABASE_URL || '').trim();
-    var key = String(cfg.SUPABASE_ANON_KEY || '').trim();
-    return /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url) && key.length > 40;
+    return {
+      url: String(cfg.SUPABASE_URL || DEFAULT_SB.SUPABASE_URL || '').trim().replace(/\/+$/, ''),
+      key: String(cfg.SUPABASE_ANON_KEY || DEFAULT_SB.SUPABASE_ANON_KEY || '').trim()
+    };
+  }
+  function isSupabaseConfigured() {
+    var c = sbCfg();
+    return /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c.url) && c.key.length > 40;
+  }
+  function sbHeaders() {
+    var c = sbCfg();
+    return { apikey: c.key, Authorization: 'Bearer ' + c.key, 'Content-Type': 'application/json' };
+  }
+  async function sbRpc(fn, body) {
+    var c = sbCfg();
+    var r = await fetch(c.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: sbHeaders(), body: JSON.stringify(body || {}) });
+    var j = null;
+    try { j = await r.json(); } catch (e) {}
+    if (!r.ok) throw new Error((j && (j.message || j.error_description)) || ('HTTP ' + r.status));
+    return j;
+  }
+
+  /* 실서버 매장 목록을 읽어 화면 데이터로 바꿔 넣는다 */
+  function mapStore(r) {
+    return {
+      id: r.id, area: r.area, name: r.name, short: r.short, category: r.category,
+      drinks: r.drinks || [],
+      hoursWeekday: r.hours_weekday, hoursWeekend: r.hours_weekend,
+      breakWeekday: r.break_weekday, breakWeekend: r.break_weekend, breakRaw: r.break_raw,
+      terrace: r.terrace, signature: r.signature, address: r.address, phone: r.phone,
+      instagram: r.instagram, naver: r.naver, point: r.point, lat: r.lat, lng: r.lng,
+      pilot: !!r.pilot, passEnabled: !!r.pass_enabled, status: r.status,
+      pin: r.pin,
+      passBenefit: { title: r.pass_benefit_title || '', note: r.pass_benefit_note || '' }
+    };
+  }
+  async function loadLive() {
+    if (!isSupabaseConfigured()) { LIVE = false; renderMode(); return false; }
+    var c = sbCfg();
+    try {
+      var r = await fetch(c.url + '/rest/v1/stores?select=*&order=id.asc', { headers: sbHeaders() });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var rows = await r.json();
+      if (!Array.isArray(rows) || !rows.length) throw new Error('empty');
+      STORES = rows.map(mapStore);
+      var counts = {};
+      STORES.forEach(function (s) { counts[s.area] = (counts[s.area] || 0) + 1; });
+      AREAS = Object.keys(counts).map(function (k) { return { key: k, count: counts[k] }; })
+        .sort(function (a, b) { return b.count - a.count; });
+      META = { builtAt: 'Supabase 실시간', source: 'supabase' };
+      LIVE = true;
+      renderMode();
+      fillAreaFilter();
+      renderStats();
+      renderStores();
+      renderCoupons();
+      return true;
+    } catch (e) {
+      LIVE = false;
+      renderMode();
+      return false;
+    }
   }
 
   /* ── 화면 상태 ────────────────────────────────────────── */
@@ -859,14 +930,17 @@ import './src/data.js?v=1';
   }
 
   function renderMode() {
-    var live = isSupabaseConfigured();
+    var cfg = isSupabaseConfigured();
+    var live = LIVE;
+    var label = live ? '실서버 연결됨' : (cfg ? '실서버 연결 확인 중…' : '데모 모드');
+    var cls = live ? 'badge--green' : 'badge--amber';
     var b = $('modeBadge');
-    b.className = 'badge ' + (live ? 'badge--green' : 'badge--amber');
-    b.innerHTML = '<span class="dot"></span>' + (live ? '실서버 연결됨' : '데모 모드');
+    b.className = 'badge ' + cls;
+    b.innerHTML = '<span class="dot"></span>' + label;
     var cb = $('connBadge');
     if (cb) {
-      cb.className = 'badge ' + (live ? 'badge--green' : 'badge--amber');
-      cb.innerHTML = '<span class="dot"></span>' + (live ? '실서버 연결됨' : '데모 모드');
+      cb.className = 'badge ' + cls;
+      cb.innerHTML = '<span class="dot"></span>' + label;
     }
   }
 
@@ -912,7 +986,7 @@ import './src/data.js?v=1';
         '<span class="hr"><i>주말</i>' + esc(s.hoursWeekend || '—') + '</span>' +
       '</div>' +
       '<div class="cell c-break ' + (brk ? 'has' : 'none') + '" data-k="브레이크">' + brkHTML + '</div>' +
-      '<div class="cell c-pin" data-k="PIN">' + (pass ? '<code class="pin">' + DEMO_PIN + '</code>' : '<span class="muted">—</span>') + '</div>' +
+      '<div class="cell c-pin" data-k="PIN">' + (pass ? '<code class="pin">' + esc(s.pin || DEMO_PIN) + '</code>' : '<span class="muted">—</span>') + '</div>' +
       '<div class="cell c-pass" data-k="낮술패스">' +
         '<button class="switch js-pass" type="button" role="switch" aria-checked="' + pass + '" data-action="toggle-pass" aria-label="' + esc(s.name) + ' 낮술패스 제휴"><span class="sr">낮술패스 제휴</span></button>' +
         '<span class="pass-txt js-pass-txt">' + (pass ? '제휴' : '미제휴') + '</span>' +
@@ -974,14 +1048,27 @@ import './src/data.js?v=1';
     var txt = row.querySelector('.js-pass-txt');
     if (txt) txt.textContent = pass ? '제휴' : '미제휴';
     var pin = row.querySelector('.c-pin');
-    if (pin) pin.innerHTML = pass ? '<code class="pin">' + DEMO_PIN + '</code>' : '<span class="muted">—</span>';
+    if (pin) pin.innerHTML = pass ? '<code class="pin">' + esc(store.pin || DEMO_PIN) + '</code>' : '<span class="muted">—</span>';
   }
 
-  function togglePartner(row) {
+  async function togglePartner(row) {
     var id = Number(row.dataset.id);
     var store = STORES.find(function (s) { return s.id === id; });
     if (!store) return;
     var next = !isPartner(store);
+    if (LIVE) {
+      try {
+        var res = await sbRpc('admin_set_partner', { p_store_id: id, p_enabled: next, p_key: ADMIN_SYNC_KEY });
+        if (!res || !res.ok) throw new Error((res && res.reason) || 'error');
+        store.passEnabled = next;
+        updateRow(id);
+        renderStats();
+        toast(store.name + ' — 낮술패스 ' + (next ? '제휴 ON' : '제휴 OFF') + ' (실서버 저장됨)');
+      } catch (e) {
+        toast('실서버 저장 실패: ' + (e && e.message ? e.message : e));
+      }
+      return;
+    }
     overrides[String(id)] = next;
     if (next === !!store.pilot) delete overrides[String(id)]; // 원본과 같으면 오버라이드 제거
     writeJSON(KEY_PARTNERS, overrides);
@@ -1046,6 +1133,7 @@ import './src/data.js?v=1';
   };
 
   function renderCoupons() {
+    if (LIVE) { renderCouponsLive(); return; }
     var all = readCoupons();
     var now = Date.now();
     var counts = { active: 0, used: 0, expired: 0, total: all.length };
@@ -1096,6 +1184,43 @@ import './src/data.js?v=1';
       }).join('') + '</tbody></table></div>';
   }
 
+  async function renderCouponsLive() {
+    var body = $('couponBody');
+    try {
+      var res = await sbRpc('admin_coupon_stats', { p_key: ADMIN_SYNC_KEY });
+      if (!res || !res.ok) throw new Error((res && res.reason) || 'error');
+      var counts = res.counts || { active: 0, used: 0, expired: 0, total: 0 };
+      $('couponStats').innerHTML =
+        [['발급 전체', counts.total || 0, ''], ['사용 가능', counts.active || 0, 'color:#0E8A5F'], ['사용 완료', counts.used || 0, ''], ['만료', counts.expired || 0, 'color:#C8412C']]
+          .map(function (x) { return '<div><b' + (x[2] ? ' style="' + x[2] + '"' : '') + '>' + x[1] + '</b><span>' + x[0] + '</span></div>'; }).join('');
+      $('tabCountCoupons').textContent = counts.total || 0;
+
+      var rows = (res.recent || []).filter(function (c) {
+        return state.couponStatus === 'all' || c.status === state.couponStatus;
+      });
+      if (!rows.length) {
+        body.innerHTML = '<div class="empty"><b>' + (counts.total ? '해당 상태의 쿠폰이 없습니다.' : '아직 발급된 낮술패스가 없습니다.') + '</b>' +
+          '손님이 앱에서 낮술패스를 받으면 여기에 실시간으로 쌓입니다. (Supabase coupons 테이블)</div>';
+        return;
+      }
+      body.innerHTML = '<div class="table-scroll"><table class="ct">' +
+        '<thead><tr><th>쿠폰 코드</th><th>매장</th><th>혜택</th><th>상태</th><th>발급</th><th>사용</th></tr></thead><tbody>' +
+        rows.map(function (c) {
+          var meta = STATUS[c.status] || STATUS.active;
+          return '<tr>' +
+            '<td><span class="code-chip">' + esc(c.code_masked || '—') + '</span></td>' +
+            '<td><b>' + esc(c.store_name || '—') + '</b> <span class="muted">' + esc(c.area || '') + '</span></td>' +
+            '<td>' + esc(c.benefit_title || '—') + '</td>' +
+            '<td><span class="badge ' + meta.c + '">' + meta.t + '</span></td>' +
+            '<td>' + fmtDate(c.issued_at) + '</td>' +
+            '<td>' + fmtDate(c.used_at) + '</td>' +
+            '</tr>';
+        }).join('') + '</tbody></table></div>';
+    } catch (e) {
+      body.innerHTML = '<div class="empty"><b>실서버 쿠폰 조회에 실패했습니다.</b>' + esc(e && e.message ? e.message : String(e)) + '</div>';
+    }
+  }
+
   function randCode(n) {
     var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
     for (var i = 0; i < n; i++) s += A[Math.floor(Math.random() * A.length)];
@@ -1141,9 +1266,9 @@ import './src/data.js?v=1';
 
   /* ── 설정 탭 ──────────────────────────────────────────── */
   function loadSettingsForm() {
-    var cfg = readJSON(KEY_CONFIG, {}) || {};
-    $('sbUrl').value = cfg.SUPABASE_URL || '';
-    $('sbKey').value = cfg.SUPABASE_ANON_KEY || '';
+    var c = sbCfg();
+    $('sbUrl').value = c.url;
+    $('sbKey').value = c.key;
   }
   function saveSupabase() {
     var url = $('sbUrl').value.trim().replace(/\/+$/, '');
@@ -1251,6 +1376,7 @@ import './src/data.js?v=1';
       renderStores();
       renderMode();
       renderCoupons();
+      loadLive();   // Supabase 매장·쿠폰을 실시간으로 읽어온다
     }
     var h = (location.hash || '').replace('#', '');
     switchTab(['stores', 'coupons', 'settings'].indexOf(h) !== -1 ? h : state.tab);

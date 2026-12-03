@@ -6,6 +6,8 @@
  * 저장은 localStorage 기반 데모. 실서비스에서는 사업자등록증 OCR·국세청 진위확인 API와
  * Supabase(매장·혜택·쿠폰 테이블)로 같은 화면 흐름을 그대로 연결하면 된다.
  */
+import { CONFIG, isSupabaseConfigured } from './config.js?v=26';
+
 export function createOwnerCenter(ctx) {
   const { S, $, $$, esc, benefitTitle, openPanel, openModal, closeModal, toast, refreshAll, renderDetail, storeById, openDetail } = ctx;
 
@@ -54,6 +56,41 @@ export function createOwnerCenter(ctx) {
     justJoined: false,
   };
   let scanTimer = null;
+  let pendingFile = null;   // 가입 시 Supabase Storage 로 올릴 사업자등록증 원본
+
+  /* ───────────── 실서버(Supabase) 어댑터 ───────────── */
+  function sbOn() {
+    return isSupabaseConfigured();
+  }
+  function sbBase() {
+    return String(CONFIG.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  }
+  async function sbRpc(fn, body) {
+    const r = await fetch(sbBase() + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { apikey: CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {}),
+    });
+    const j = await r.json().catch(() => null);
+    if (!r.ok) throw new Error((j && (j.message || j.error_description)) || 'HTTP ' + r.status);
+    return j;
+  }
+  async function uploadLicense(file) {
+    const safe = String(file.name || 'license').replace(/[^\w.\-가-힣]/g, '_').slice(-60);
+    const path = 'owner/' + Date.now() + '-' + Math.random().toString(16).slice(2, 8) + '-' + safe;
+    const r = await fetch(sbBase() + '/storage/v1/object/business-licenses/' + encodeURIComponent(path), {
+      method: 'POST',
+      headers: {
+        apikey: CONFIG.SUPABASE_ANON_KEY,
+        Authorization: 'Bearer ' + CONFIG.SUPABASE_ANON_KEY,
+        'Content-Type': file.type || 'application/octet-stream',
+        'x-upsert': 'true',
+      },
+      body: file,
+    });
+    if (!r.ok) throw new Error('storage ' + r.status);
+    return path;   // 버킷은 비공개 — 경로만 DB에 저장한다
+  }
 
   /* ───────────── 저장 · 불러오기 ───────────── */
   function load() {
@@ -653,6 +690,21 @@ export function createOwnerCenter(ctx) {
       if (sel) renderDetail(sel);
     }
     if (!opts.silent) toast('반영 완료! 지도·목록 카드에 혜택이 보여요');
+    // 실서버 모드: Supabase stores 에도 저장 (점주 PIN 확인 RPC)
+    if (sbOn()) {
+      sbRpc('update_store_benefit', {
+        p_store_id: s.id, p_title: title, p_note: st.time + ' 적용', p_pin: pin,
+      })
+        .then((res) => {
+          if (res && res.ok) {
+            toast('실서버에도 저장했어요 · ' + title);
+          } else {
+            const why = res && res.reason === 'pin_mismatch' ? '매장 PIN이 달라요' : ((res && res.reason) || '알 수 없는 오류');
+            toast('실서버 저장 실패 · ' + why, 3200);
+          }
+        })
+        .catch((e) => toast('실서버 저장 실패 · ' + (e && e.message ? e.message : e), 3200));
+    }
     return true;
   }
 
@@ -799,6 +851,7 @@ export function createOwnerCenter(ctx) {
       file.onchange = () => {
         const f = file.files && file.files[0];
         if (!f) return;
+        pendingFile = f;
         let url = '';
         if (/^image\//.test(f.type) && URL.createObjectURL) url = URL.createObjectURL(f);
         startScan(f.name, url);
@@ -842,7 +895,7 @@ export function createOwnerCenter(ctx) {
     }, 1600);
   }
 
-  function joinOwner() {
+  async function joinOwner() {
     const bizName = ($('#obBizName').value || '').trim();
     const repName = ($('#obRepName').value || '').trim();
     let bizNo = ($('#obBizNo').value || '').replace(/[^\d]/g, '');
@@ -867,6 +920,48 @@ export function createOwnerCenter(ctx) {
       S.stores.find((x) => norm(x.name) === norm(bizName)) ||
       S.stores.find((x) => norm(bizName).length >= 2 && (norm(x.name).includes(norm(bizName)) || norm(x.short) === norm(bizName)));
     if (!s) s = createOwnerStore(bizName, address);
+
+    // 실서버 모드: 사업자등록증 Storage 저장 + 매장·가입신청을 Supabase 에 등록
+    if (sbOn()) {
+      try {
+        let licenseUrl = '';
+        if (pendingFile) licenseUrl = await uploadLicense(pendingFile);
+        const res = await sbRpc('register_owner_store', {
+          payload: {
+            name: bizName,
+            bizName,
+            ownerName: repName || '대표자',
+            businessNumber: bizNo,
+            address,
+            phone: '',
+            area: '신규',
+            category: '일반음식점·주점',
+            benefitTitle: currentTitle(),
+            benefitNote: (st.time || '14:00~17:00') + ' 적용',
+            licenseUrl,
+            note: '사장님 센터 가입',
+          },
+        });
+        if (res && res.ok && res.store_id) {
+          s.id = res.store_id;
+          s.pin = res.pin || '1234';
+          st.storeId = res.store_id;
+          st.pin = res.pin || st.pin;
+          st.profile.serverId = res.store_id;
+          st.profile.licenseUrl = licenseUrl;
+          st.profile.synced = true;
+          st.chat.push({
+            who: 'ai',
+            text: '서버에도 등록됐어요! 매장 번호 #' + res.store_id + ' · 점주 확인 PIN ' + res.pin + ' 로 쿠폰 사용 처리가 돼요.',
+          });
+        }
+      } catch (e) {
+        st.chat.push({
+          who: 'ai',
+          text: '서버 등록이 지연되고 있어요. 혜택 저장을 한 번 더 눌러 주세요. (' + (e && e.message ? e.message : e) + ')',
+        });
+      }
+    }
     st.storeId = s.id;
     st.selected = st.selected || 'beer';
     st.time = st.time || '14:00~17:00';
