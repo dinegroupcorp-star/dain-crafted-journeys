@@ -27,11 +27,35 @@
 <meta name="twitter:image" content="https://owhoo2.com/og-image.jpg" />
 <meta name="twitter:image:alt" content="오후 2시 Owhoo 2 — 낮술 지도" />
 <link rel="manifest" href="manifest.json" />
+<link rel="alternate" type="text/plain" title="AI 에이전트용 안내 (llms.txt)" href="/llms.txt" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "오후 2시 · Owhoo 2",
+  "url": "https://owhoo2.com/",
+  "description": "낮술 매장 큐레이션 플랫폼. 점주는 사업자등록증 1장으로 30초 만에 가입하고 오늘 손님께 줄 혜택을 원클릭으로 설정한다.",
+  "potentialAction": [
+    {
+      "@type": "RegisterAction",
+      "name": "오후 2시 점주 가입 (사업자등록증 1장)",
+      "target": "https://owhoo2.com/#owner-signup",
+      "description": "주류판매 가능 업소(일반음식점·주점) 확인용 사업자등록증 1장으로 가입"
+    },
+    {
+      "@type": "ControlAction",
+      "name": "점주 혜택 설정",
+      "target": "https://owhoo2.com/#owner-benefit",
+      "description": "웰컴 생맥주·타파스·낮 10% 할인 중 원클릭 선택 후 내 매장 카드에 반영"
+    }
+  ]
+}
+</script>
 <link rel="icon" href="icons/favicon-32.png" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="preconnect" href="https://unpkg.com" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="assets/styles.css?v=17" />
+<link rel="stylesheet" href="assets/styles.css?v=18" />
 </head>
 <body>
 <div id="app" aria-busy="true">
@@ -207,6 +231,31 @@
     <div id="passBody" class="passBody"></div>
   </section>
 
+  <!-- 사장님 센터 (점주 로그인 · 초간단 가입 · 고객 혜택 설정 · 쿠폰 PIN) -->
+  <section id="ownerPanel" class="panel ownerPanel" aria-hidden="true" aria-label="사장님 센터">
+    <div class="panelHandle" data-close="ownerPanel"><span></span></div>
+    <div class="ownerHead">
+      <div class="ownerHeadText">
+        <span class="ownerKicker">사장님 센터 · 점주 전용</span>
+        <h2 class="panelTitle" id="ownerHeadTitle">사장님 센터</h2>
+        <p class="panelSub" id="ownerHeadSub">점주 로그인 · 사업자등록증 1장으로 30초 가입</p>
+      </div>
+      <button class="closeBtn" data-close="ownerPanel" aria-label="닫기">✕</button>
+    </div>
+    <div class="ownerTabs" id="ownerTabs" role="tablist" aria-label="사장님 센터 메뉴">
+      <button class="ownerTab isOn" data-otab="benefit" role="tab" aria-selected="true">🎁 혜택 설정</button>
+      <button class="ownerTab" data-otab="ai" role="tab" aria-selected="false">🤖 AI 가입 도우미</button>
+    </div>
+    <div id="ownerBody" class="ownerBody"></div>
+    <div id="ownerBar" class="ownerBar" hidden>
+      <div class="ownerBarInfo">
+        <b id="ownerBarTitle">🎁 웰컴 미니 생맥주 1잔</b>
+        <span id="ownerBarSub">14:00~17:00 · PIN 1234</span>
+      </div>
+      <button id="ownerBarBtn" class="ownerBarBtn">내 매장에 바로 반영하기</button>
+    </div>
+  </section>
+
   <!-- 모달 -->
   <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modalCard" id="modalCard"></div>
@@ -248,6 +297,7 @@
     </div>
     <div class="footLinks">
       <button id="footMore" class="footLink" type="button" data-i18n="foot.more">회사 정보 · 법적 고지</button>
+      <a class="footLink" href="/llms.txt" target="_blank" rel="noopener">AI 안내</a>
       <a class="footLink footLink--amber" href="https://www.beerstacks.com/signup" target="_blank" rel="noopener" data-i18n="foot.beer">비어스택스 가입 ↗</a>
       <span class="footCopyInline">© 2026 Dine Group Inc. All Rights Reserved.</span>
     </div>
@@ -255,6 +305,6 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" src="src/app.js?v=24"></script>
+<script type="module" src="src/app.js?v=25"></script>
 </body>
 </html>

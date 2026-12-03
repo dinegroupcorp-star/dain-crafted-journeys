@@ -9,7 +9,8 @@ import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=25'
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=29';
+} from './i18n.js?v=30';
+import { createOwnerCenter } from './owner.js?v=1';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -83,6 +84,11 @@ const S = {
   pin: { code: '', digits: '', coupon: null, fromOwner: false },
   tick: null,
 };
+
+/* ───────────── 사장님 센터 (점주 혜택 툴 · AI 가입 도우미) ───────────── */
+const OWNER = createOwnerCenter({
+  S, $, $$, esc, benefitTitle, openPanel, openModal, closeModal, toast, refreshAll, renderDetail, storeById, openDetail,
+});
 
 /* ───────────── 유틸 ───────────── */
 function toast(msg, ms = 2400) {
@@ -465,6 +471,7 @@ function renderList() {
   $('#listBody').innerHTML = S.view
     .map((s, i) => {
       const tags = s.drinks.map((d) => '<span class="tag">' + esc(translateDrink(d)) + '</span>').join('');
+      const ob = OWNER.benefitFor(s.id);
       const brTxt = s.breakRaw && s.breakRaw !== '없음'
         ? s.breakWeekday || s.breakWeekend || s.breakRaw
         : '';
@@ -474,7 +481,8 @@ function renderList() {
         '<div class="cardRank">' + (i + 1) + '</div>' +
         '<div class="cardMain">' +
         '<div class="cardTop"><span class="cardName">' + esc(s.name) + '</span><span class="cardArea">' + esc(translateArea(s.area)) + (s.zone ? '<i class="cardZone">' + esc(translateZone(s.zone)) + '</i>' : '') + '</span></div>' +
-        '<div class="cardMeta">' + badgeHtml(s) + tags + br + '</div>' +
+        '<div class="cardMeta">' + (ob ? '<span class="tag tag--benefit">🎁 사장님 혜택</span>' : '') + badgeHtml(s) + tags + br + '</div>' +
+        (ob ? '<div class="cardBenefit"><b>🎁 ' + esc(ob.title) + '</b><em>' + esc(ob.time) + '</em></div>' : '') +
         '<div class="cardPoint">' + esc(isKo() ? s.point : hoursSummary(s)) + '</div>' +
         '</div>' +
         '<div class="cardRight">' +
@@ -590,6 +598,14 @@ function renderDetail(s) {
   const cp = activeCouponFor(s.id);
   const tel = telHref(s);
   const ig = s.instagram && s.instagram !== '-' ? s.instagram : '';
+  const ob = OWNER.benefitFor(s.id);
+  const ownerBanner = ob
+    ? '<div class="ownerBenefitBanner">' +
+      '<div class="ownerBenefitBannerTop"><span>🎁 사장님이 설정한 혜택</span><em>' + esc(ob.time) + ' 적용</em></div>' +
+      '<b>' + esc(ob.title) + '</b>' +
+      '<div class="ownerBenefitBannerFoot">오후 2시에서 이 매장만의 혜택을 바로 확인했어요</div>' +
+      '</div>'
+    : '';
 
   let passBlock = '';
   if (cp) {
@@ -617,6 +633,7 @@ function renderDetail(s) {
   $('#detailBody').innerHTML =
     '<div class="detailTop">' +
     '<div class="badgeRow">' +
+    (ob ? '<span class="badge badge--owner">🎁 사장님 혜택</span>' : '') +
     (s.pilot ? '<span class="badge badge--pilot">' + esc(t('detail.recommended')) + '</span><span class="badge badge--pass">' + esc(t('detail.passPartner')) + '</span>' + (s.verifiedAt ? '<span class="badge badge--muted">' + esc(t('detail.verified', { date: s.verifiedAt })) + '</span>' : '') : '<span class="badge badge--muted">' + esc(translateCategory(s.category)) + '</span>') +
     '</div>' +
     '<h2 class="detailName">' + esc(s.name) + '</h2>' +
@@ -641,6 +658,7 @@ function renderDetail(s) {
     '</div></div>' +
     '<div class="infoRow"><div class="infoKey">' + esc(t('detail.signature')) + '</div><div class="infoVal">' + esc(s.signature || '—') + '</div></div>' +
     '</div>' +
+    ownerBanner +
     passBlock +
     '<div class="pointBox"><b>' + esc(t('detail.point')) + '</b><br>' + esc(isKo() ? s.point : hoursSummary(s)) + '</div>' +
     '<div class="dirRow">' +
@@ -1047,42 +1065,7 @@ function ownerRowHtml() {
 }
 function bindOwnerRow() {
   const b = $('#ownerMode');
-  if (b) b.onclick = openOwnerModal;
-}
-
-function openOwnerModal() {
-  openModal(
-    '<h2 class="modalTitle">' + esc(t('pass.ownerTitle')) + '</h2>' +
-      '<p class="modalDesc">' + esc(t('pass.ownerDesc')) + '</p>' +
-      '<div class="field"><label for="ownerCode">' + esc(t('pass.ownerCode')) + '</label>' +
-      '<input id="ownerCode" placeholder="OW2-XXXXXX" autocomplete="off" autocapitalize="characters" style="letter-spacing:1.5px;font-family:ui-monospace,monospace" /></div>' +
-      '<div class="modalActions"><button class="btn btn--ghostLine" id="ownerCancel">' + esc(t('detail.close')) + '</button>' +
-      '<button class="btn btn--primary" id="ownerNext">' + esc(t('pass.ownerNext')) + '</button></div>' +
-      '<div class="loginNote">' +
-      (S.backend && S.backend.mode === 'demo'
-        ? esc(t('pass.ownerNoteDemo', { pin: CONFIG.DEMO_PIN }))
-        : esc(t('pass.ownerNote'))) +
-      '</div>' +
-      // 점주 로그인 화면에서 비어스택스 가입 링크를 함께 노출한다
-      '<a class="beerJoin" href="https://www.beerstacks.com/signup" target="_blank" rel="noopener">' +
-      '<span class="beerJoinBadge" aria-hidden="true">🍺</span>' +
-      '<span class="beerJoinText"><b>' + esc(t('owner.beerTitle')) + '</b>' +
-      '<em>' + esc(t('owner.beerDesc')) + '</em></span>' +
-      '<span class="beerJoinChev" aria-hidden="true">↗</span>' +
-      '</a>'
-  );
-  $('#ownerCancel').onclick = closeModal;
-  $('#ownerNext').onclick = () => {
-    const code = ($('#ownerCode').value || '').trim().toUpperCase();
-    if (!/^OW2-[A-Z0-9]{4,8}$/.test(code)) {
-      toast(t('toast.pinFormat'));
-      $('#ownerCode').focus();
-      return;
-    }
-    S.pendingCoupon = null;
-    S.pin = { code, digits: '', coupon: null, fromOwner: true };
-    renderPinModal();
-  };
+  if (b) b.onclick = () => OWNER.openCenter({ tab: 'benefit' });
 }
 
 function openPinModal(coupon) {
@@ -1270,7 +1253,10 @@ function openInfo() {
       '<div class="loginNote" style="text-align:center">' + esc(t('info.source')) + '</div>'
   );
   $('#infoClose').onclick = closeModal;
-  $('#infoOwner').onclick = openOwnerModal;
+  $('#infoOwner').onclick = () => {
+    closeModal();
+    OWNER.openCenter({ tab: 'benefit' });
+  };
   $('#infoSettings').onclick = openSettings;
   const lo = $('#infoLogout');
   if (lo)
@@ -1414,6 +1400,11 @@ function openPartnerModal() {
       '<h2 class="modalTitle">' + esc(t('partner.title')) + '</h2>' +
       '<p class="modalDesc">' + esc(t('partner.sub')) + '</p>' +
       '</div>' +
+      '<button class="partnerOwnerCta" id="partnerOwner">' +
+      '<span class="partnerOwnerIcon" aria-hidden="true">🧑‍🍳</span>' +
+      '<span class="partnerOwnerText"><b>' + esc(t('owner.centerCta')) + '</b><em>' + esc(t('owner.centerCtaSub')) + '</em></span>' +
+      '<span class="partnerOwnerChev" aria-hidden="true">›</span>' +
+      '</button>' +
       '<div class="partnerCard">' +
       '<div class="partnerCardTitle">' + esc(t('partner.freeTitle')) + '</div>' +
       '<ul class="partnerList">' +
@@ -1436,6 +1427,11 @@ function openPartnerModal() {
   );
   const c = $('#partnerClose');
   if (c) c.onclick = closeModal;
+  const po = $('#partnerOwner');
+  if (po) po.onclick = () => {
+    closeModal();
+    OWNER.openCenter({ tab: 'ai' });
+  };
 }
 
 /* ───────────── 이벤트 ───────────── */
@@ -1875,12 +1871,14 @@ function hideLocAskQuiet() {
 }
 
 function handleHash() {
+  if (OWNER.handleLink()) return;
   const m = /store=(\d+)/.exec(location.hash || '');
   if (m) openDetail(+m[1]);
 }
 
 /* ───────────── 부팅 ───────────── */
 async function boot() {
+  OWNER.load(); // 점주 매장·혜택(localStorage)을 먼저 불러와 목록·지도에 반영
   syncLayout();
   applyStaticI18n();
   syncLangBtn();
@@ -1908,7 +1906,8 @@ async function boot() {
 
   bindUI();
   syncTourBtn();
-  if (!tourSeen() && !/store=(\d+)/.test(location.hash || '')) {
+  const ownerLink = OWNER.hasLink();
+  if (!ownerLink && !tourSeen() && !/store=(\d+)/.test(location.hash || '')) {
     // 첫 방문: 가이드가 먼저, 끝나면(건너뛰면) 인근 위치 카드가 이어진다
     setTimeout(() => {
       openTour({ onDone: () => setTimeout(maybeAskLocation, 340) });
