@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=25'
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=27';
+} from './i18n.js?v=28';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -851,6 +851,7 @@ function openLoginModal(purpose) {
       (demo
         ? '<div class="loginNote">' + esc(t('pass.loginNoteDemo', { pin: CONFIG.DEMO_PIN })) + '</div>'
         : '<div class="loginNote">' + esc(t('login.note')) + '</div>') +
+      '<a class="loginOwnerBeer" href="https://www.beerstacks.com/signup" target="_blank" rel="noopener">' + esc(t('login.ownerBeer')) + '</a>' +
       '<button class="btn btn--ghostLine modalClose" id="loginCancel">' + esc(t('pass.later')) + '</button>',
     'modalCard--login'
   );
@@ -1061,7 +1062,14 @@ function openOwnerModal() {
       (S.backend && S.backend.mode === 'demo'
         ? esc(t('pass.ownerNoteDemo', { pin: CONFIG.DEMO_PIN }))
         : esc(t('pass.ownerNote'))) +
-      '</div>'
+      '</div>' +
+      // 점주 로그인 화면에서 비어스택스 가입 링크를 함께 노출한다
+      '<a class="beerJoin" href="https://www.beerstacks.com/signup" target="_blank" rel="noopener">' +
+      '<span class="beerJoinBadge" aria-hidden="true">🍺</span>' +
+      '<span class="beerJoinText"><b>' + esc(t('owner.beerTitle')) + '</b>' +
+      '<em>' + esc(t('owner.beerDesc')) + '</em></span>' +
+      '<span class="beerJoinChev" aria-hidden="true">↗</span>' +
+      '</a>'
   );
   $('#ownerCancel').onclick = closeModal;
   $('#ownerNext').onclick = () => {
@@ -1197,6 +1205,42 @@ function showPinSuccess(res) {
     closeModal();
     openPanel('passPanel');
   };
+}
+
+/* ───────────── 회사 정보(사업자 정보·법적 고지) ───────────── */
+function openSiteInfo() {
+  openModal(
+    '<h2 class="modalTitle">' + esc(t('foot.title')) + '</h2>' +
+      '<p class="modalDesc">오후 2시 · Owhoo 2 — ' + esc(t('app.slogan')) + '</p>' +
+      '<div class="footModal">' +
+      '<section><h3>고객 지원</h3><dl>' +
+      '<div><dt>영업시간</dt><dd>평일 10:00~18:30 (점심시간 12:30~13:30)</dd></div>' +
+      '<div><dt>이메일</dt><dd><a href="mailto:help@dinegroup.net">help@dinegroup.net</a></dd></div>' +
+      '</dl></section>' +
+      '<section><h3>사업자 정보</h3><dl>' +
+      '<div><dt>상호</dt><dd>다인그룹 주식회사</dd></div>' +
+      '<div><dt>대표</dt><dd>최호열</dd></div>' +
+      '<div><dt>사업자등록번호</dt><dd>836-87-02937</dd></div>' +
+      '<div><dt>통신판매업신고번호</dt><dd>2023-경기시흥-1577</dd></div>' +
+      '<div><dt>주소</dt><dd>경기도 시흥시 산현마을길 15, 101호</dd></div>' +
+      '<div><dt>개인정보 관리 책임자</dt><dd>최호열</dd></div>' +
+      '</dl>' +
+      '<div class="footModalBtns">' +
+      '<a class="btn btn--ghostLine" href="mailto:hoyoul@dinegroup.net?subject=' + encodeURIComponent('오후 2시 입점·제휴 문의') + '">입점·제휴 문의</a>' +
+      '<a class="btn btn--ghostLine" href="mailto:help@dinegroup.net?subject=' + encodeURIComponent('오후 2시 문의') + '">고객 문의</a>' +
+      '</div></section>' +
+      '<section><h3>법적 고지 · 정보의 책임</h3>' +
+      '<p>다인그룹 주식회사가 운영하는 오후 2시는 매장 정보를 소개하는 플랫폼으로, 주류의 판매·배달 등 거래의 당사자가 아닙니다. 매장의 영업시간·주종·혜택 등 정보는 매장 사정에 따라 달라질 수 있으니 방문 전 매장에 확인해 주세요.</p>' +
+      '<h3 style="margin-top:10px">법적 고지 · 저작권</h3>' +
+      '<p>다인그룹 주식회사 사이트의 모든 정보, 콘텐츠 및 UI 등에 대한 무단 복제, 배포, 스크래핑 등의 행위는 저작권법, 콘텐츠산업 진흥법 등에 의하여 엄격히 금지되며 법적 조치를 받을 수 있습니다.</p>' +
+      '</section>' +
+      '<a class="btn btn--amber" style="display:block;margin-top:13px;text-align:center;text-decoration:none;line-height:42px;height:42px;border-radius:12px;font-size:12px;font-weight:900" href="https://www.beerstacks.com/signup" target="_blank" rel="noopener">' + esc(t('owner.beerCta')) + '</a>' +
+      '<p class="footCopy">© 2026 Dine Group Inc. All Rights Reserved.</p>' +
+      '</div>' +
+      '<button class="btn btn--ghostLine modalClose" id="footInfoClose">' + esc(t('detail.close')) + '</button>',
+    'modalCard--center'
+  );
+  $('#footInfoClose').onclick = closeModal;
 }
 
 /* ───────────── 정보/설정 ───────────── */
@@ -1480,6 +1524,8 @@ function bindUI() {
   if (pb) pb.onclick = openPartnerModal;
   const banner = $('#partnerBanner');
   if (banner) banner.onclick = openPartnerModal;
+  const footMore = $('#footMore');
+  if (footMore) footMore.onclick = openSiteInfo;
 
   // 낮술패스 · 로그인
   $('#passBtn').onclick = () => {
