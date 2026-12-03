@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=25'
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=30';
+} from './i18n.js?v=31';
 import { createOwnerCenter } from './owner.js?v=3';
 
 const $ = (sel, root = document) => root.querySelector(sel);
