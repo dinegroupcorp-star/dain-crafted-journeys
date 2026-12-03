@@ -118,6 +118,9 @@ create policy "owner_applications_insert_any" on public.owner_applications
 -- app_settings: 정책 없음 = anon/authenticated 직접 접근 불가(SECURITY DEFINER 함수로만)
 
 grant select on public.stores to anon, authenticated;
+-- 쿠폰함 조회: RLS(coupons_own_read)는 본인 행만 보이게 하므로 테이블 SELECT 권한은 로그인 사용자에게 부여
+-- (이 GRANT가 없으면 로그인해도 ``permission denied for table coupons``로 쿠폰함이 비어 보인다)
+grant select on public.coupons to authenticated;
 
 -- ── 6. 저장소 버킷(사업자등록증) ──────────────────────────────────────
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
