@@ -499,6 +499,21 @@ body.is-sheet-open .topbar > * { pointer-events: none; }
 .beerJoin { background: #FAFAFA; border-color: var(--line); border-radius: 13px; }
 .beerJoinBadge { display: none; }
 
+/* 사장님 센터 — 크림 톤 정리 (기능은 그대로) */
+.ownerTabs { background: #F4F4F5; border-radius: 12px; }
+.ownerTab.isOn { background: #fff; box-shadow: 0 1px 3px rgba(24, 24, 27, .10); }
+.obChat { background: #FAFAFA; border-color: var(--line); }
+.obAIAvatar { background: #F4F4F5; }
+.obMsgAvatar { background: #F4F4F5; }
+.obCard--main { background: #fff; border-color: #FBD5BD; }
+.obChip { background: #fff; }
+.obStoreIcon { background: #F4F4F5; }
+.ownerHead { background: #fff; }
+.pinCoupon { background: #FAFAFA; border-color: var(--line-2); }
+.obDrop { background: #FAFAFA; border-color: var(--line-2); }
+.obPreviewCard { background: #FAFAFA; border-color: var(--line-2); }
+.obPreviewBenefit { color: var(--amber-deep); }
+
 /* 패널 공통 톤 (필터·패스·사장님) */
 .panel { background: #fff; }
 .panelHandle span { background: #E4E4E7; }
