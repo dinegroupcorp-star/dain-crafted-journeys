@@ -271,30 +271,17 @@ function activeFilterCount() {
   return n;
 }
 
-/* ───────────── 매장 대표 사진 (업종·분위기별 정적 에셋) ─────────────
- * 외부 핫링크 없이 저장소 안 assets/stores/*.jpg 만 쓴다.
- * (images CLI 로 만든 실사풍 6종 · 1200px 상세용 / 480px 카드용)
+/* ───────────── 매장 대표 사진 (실사 확보 매장만) ─────────────
+ * 구글 플레이스에서 받은 실제 매장 사진을 assets/stores/store-{id}-*.jpg 로 저장한 매장만 사진을 쓴다.
+ * 사진이 없는 매장은 가짜 이미지·회색 플레이스홀더 없이 텍스트 카드로 보여준다.
  */
-const STORE_IMG = {
-  pub: 'assets/stores/pub',
-  wine: 'assets/stores/wine',
-  izakaya: 'assets/stores/izakaya',
-  lounge: 'assets/stores/lounge',
-  terrace: 'assets/stores/terrace',
-  pocha: 'assets/stores/pocha',
-};
-function imageKey(s) {
-  const c = (s.category || '') + ' ' + (s.drinks || []).join(' ');
-  if (/칵테일|위스키|라운지|루프탑|시네마/.test(c)) return 'lounge';
-  if (/와인/.test(c)) return 'wine';
-  if (/이자카야|사케|오마카세|나베|사시미|일식/.test(c)) return 'izakaya';
-  if (/전통주|막걸리|한옥|주막|포차|노포|육회|빈대떡/.test(c)) return 'pocha';
-  if (/카페&바|브런치|해변|커피/.test(c)) return 'terrace';
-  if (s.terrace === 'O') return 'terrace';
-  return 'pub';
-}
+const STORE_PHOTO_IDS = [1, 2, 4, 12, 14, 21, 44, 87, 94, 208];
+const STORE_PHOTO = {};
+STORE_PHOTO_IDS.forEach((id) => { STORE_PHOTO[id] = 'assets/stores/store-' + id; });
 function storeImage(s, size) {
-  return STORE_IMG[imageKey(s)] + '-' + (size || 480) + '.jpg';
+  const base = STORE_PHOTO[s.id];
+  if (!base) return '';
+  return base + (size >= 1000 ? '-1200' : '-480') + '.jpg';
 }
 /** 카드·상세에 보여줄 대표 혜택 한 줄 (사장님 설정 > 낮술패스 기본) */
 function cardBenefit(s) {
@@ -533,19 +520,29 @@ function renderList() {
     .map((s) => {
       const bt = cardBenefit(s);
       const meta = [translateArea(s.area), s.dist != null ? fmtDist(s.dist) : translateCategory(s.category)];
+      const photo = storeImage(s, 480);
+      const benefit = bt
+        ? '<span class="cardBenefit">' + esc(bt) + '</span>'
+        : '<span class="cardBenefit cardBenefit--none">' + esc(t('detail.benefitNone')) + '</span>';
       return (
-        '<article class="card' + (s.id === S.selectedId ? ' isSelected' : '') + '" data-store="' + s.id + '" tabindex="0" role="button" aria-label="' + esc(s.name + ' · ' + shortStatus(s.st)) + '">' +
-        '<div class="cardThumb">' +
-        '<img src="' + storeImage(s, 480) + '" alt="" width="480" height="320" loading="lazy" decoding="async" />' +
-        (s.pilot ? '<span class="cardPilot">' + esc(t('card.pick')) + '</span>' : '') +
-        '<span class="cardStatus cardStatus--' + s.st.code + '">' + esc(shortStatus(s.st)) + '</span>' +
-        '</div>' +
+        '<article class="card' + (photo ? '' : ' card--text') + (s.id === S.selectedId ? ' isSelected' : '') + '" data-store="' + s.id + '" tabindex="0" role="button" aria-label="' + esc(s.name + ' · ' + shortStatus(s.st)) + '">' +
+        (photo
+          ? '<div class="cardThumb">' +
+            '<img src="' + photo + '" alt="" width="480" height="372" loading="lazy" decoding="async" />' +
+            (s.pilot ? '<span class="cardPilot">' + esc(t('card.pick')) + '</span>' : '') +
+            '<span class="cardStatus cardStatus--' + s.st.code + '">' + esc(shortStatus(s.st)) + '</span>' +
+            '</div>'
+          : '') +
         '<div class="cardBody">' +
+        (photo
+          ? ''
+          : '<div class="cardFlatTop">' +
+            '<span class="cardStatusFlat cardStatusFlat--' + s.st.code + '">' + esc(shortStatus(s.st)) + '</span>' +
+            (s.pilot ? '<span class="cardPickFlat">' + esc(t('card.pick')) + '</span>' : '') +
+            '</div>') +
         '<h3 class="cardName">' + esc(s.name) + '</h3>' +
         '<div class="cardMeta">' + meta.map((x) => '<i>' + esc(x) + '</i>').join(' · ') + '</div>' +
-        (bt
-          ? '<span class="cardBenefit">' + esc(bt) + '</span>'
-          : '<span class="cardBenefit cardBenefit--none">' + esc(t('detail.benefitNone')) + '</span>') +
+        benefit +
         '</div></article>'
       );
     })
@@ -733,15 +730,23 @@ function renderDetail(s) {
     ? '<button class="ctaBtn ctaBtn--issued" type="button" data-use="' + esc(cp.code) + '">' + esc(t('detail.ctaIssued')) + '</button>'
     : '<button class="ctaBtn" type="button" data-get-pass="' + s.id + '">' + esc(t('detail.cta')) + '</button>';
 
-  $('#detailBody').innerHTML =
-    '<div class="detailHero">' +
-    '<img src="' + storeImage(s, 1200) + '" alt="' + esc(s.name + ' ' + translateCategory(s.category)) + '" width="1200" height="800" />' +
+  const photo = storeImage(s, 1200);
+  const backBtn =
     '<button class="heroBtn heroBtn--back" type="button" data-close="detailPanel" aria-label="' + esc(t('detail.close')) + '">' +
-    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>';
+  const shareBtn =
     '<button class="heroBtn heroBtn--share" type="button" data-dir="share" aria-label="' + esc(t('detail.dir.share')) + '">' +
-    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg></button>' +
-    '</div>' +
-    '<div class="detailMain">' +
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg></button>';
+
+  $('#detailBody').innerHTML =
+    (photo
+      ? '<div class="detailHero">' +
+        '<img src="' + photo + '" alt="' + esc(s.name + ' ' + translateCategory(s.category)) + '" width="1200" height="800" />' +
+        backBtn + shareBtn +
+        '</div>'
+      : '') +
+    '<div class="detailMain' + (photo ? '' : ' detailMain--noPhoto') + '">' +
+    (photo ? '' : '<div class="detailHeadBar">' + backBtn + shareBtn + '</div>') +
     '<div class="detailTop">' +
     '<div class="badgeRow">' +
     (ob ? '<span class="badge badge--owner">' + esc(t('detail.ownerBenefit')) + '</span>' : '') +
