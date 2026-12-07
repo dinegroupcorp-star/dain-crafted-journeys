@@ -12,7 +12,7 @@
  *   issueCoupon(store)     {coupon, reused}
  *   redeemCoupon(code,pin) {ok, reason, attemptsLeft, coupon, storeName}
  */
-import { CONFIG, isSupabaseConfigured } from './config.js?v=26';
+import { CONFIG, isSupabaseConfigured } from './config.js?v=27';
 
 const SESSION_KEY = 'owhoo2.session';
 const DEMO_USER_KEY = 'owhoo2.demo.user';
@@ -303,16 +303,20 @@ class SupabaseBackend {
     return true;
   }
   async signOut() {
-    const t = await this._token();
-    if (t) {
-      await fetch(this.base + '/auth/v1/logout', {
-        method: 'POST',
-        headers: { apikey: this.key, Authorization: 'Bearer ' + t },
-      }).catch(() => {});
-    }
+    // 화면·세션을 먼저 즉시 비운 뒤, 서버 로그아웃은 뒤에서 마저 보낸다(로그아웃이 네트워크에 묶여 늦어지지 않게).
+    const s = this.session;
+    const token = s && s.access_token;
+    const fresh = !!(s && s.expires_at && s.expires_at * 1000 > Date.now());
     this._saveSession(null);
     this.user = null;
+    this.authError = null;
     this._emit();
+    if (token && fresh) {
+      fetch(this.base + '/auth/v1/logout', {
+        method: 'POST',
+        headers: { apikey: this.key, Authorization: 'Bearer ' + token },
+      }).catch(() => {});
+    }
   }
   async _rest(path, options = {}) {
     const t = await this._token();

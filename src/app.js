@@ -3,13 +3,13 @@
  */
 import DATA from './data.js?v=25';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines } from './hours.js?v=24';
-import { createBackend, REASON_TEXT } from './backend.js?v=26';
+import { createBackend, REASON_TEXT } from './backend.js?v=27';
 import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=30';
-import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=26';
+import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=27';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=32';
+} from './i18n.js?v=33';
 import { createOwnerCenter } from './owner.js?v=5';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -951,15 +951,45 @@ async function loadCoupons() {
   updatePassBadge();
 }
 
+function resetPassHeader() {
+  const sub = $('#passSub');
+  if (sub) sub.textContent = t('pass.sub');
+}
+
 function setUser(user) {
+  const had = !!S.user;
   S.user = user;
   const btn = $('#meBtn');
-  btn.classList.toggle('hasUser', !!user);
-  $('#meDot').hidden = !user;
-  btn.setAttribute('aria-label', user ? user.nickname + ' · ' + t('info.login') : t('info.login'));
+  if (btn) {
+    btn.classList.toggle('hasUser', !!user);
+    btn.setAttribute('aria-label', user ? user.nickname + ' · ' + t('info.login') : t('info.login'));
+  }
+  const dot = $('#meDot');
+  if (dot) dot.hidden = !user;
+
+  if (!user) {
+    // 로그아웃: 새로고침 전까지 이름이 남지 않도록 화면 전체를 즉시 비로그인 상태로 되돌린다.
+    S.coupons = [];
+    S.pendingAction = null;
+    updatePassBadge();
+    resetPassHeader();
+    renderPass();
+    if (S.selectedId) {
+      const st = storeById(S.selectedId);
+      if (st) renderDetail(st);
+    }
+    if (had) {
+      const m = $('#modal');
+      if (m && m.classList.contains('isOpen')) closeModal();
+    }
+  }
+
   loadCoupons().then(() => {
     renderPass();
-    if (S.selectedId) renderDetail(storeById(S.selectedId));
+    if (S.selectedId) {
+      const st = storeById(S.selectedId);
+      if (st) renderDetail(st);
+    }
   });
 }
 
@@ -970,18 +1000,42 @@ function requireLogin(next) {
   return false;
 }
 
+/* SNS 로그인 버튼 — 낮술패스 카드와 로그인/가입 모달이 같은 버튼을 함께 쓴다.
+ * 네이버는 Supabase OAuth 에 아직 없어(CONFIG.NAVER_LOGIN=false) 눌러도 동작하지 않는
+ * 가짜 버튼을 달지 않는다. 네이버 앱 키·연동이 붙으면 플래그만 켜면 그대로 노출된다.
+ */
+const SNS_ICONS = {
+  kakao:
+    '<span class="loginProviderMark loginProviderMark--k" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3.5C6.9 3.5 3 6.7 3 10.7c0 2.6 1.7 4.8 4.3 6.1l-1 3.4 3.6-2.1c.7.1 1.4.2 2.1.2 5.1 0 9-3.2 9-7.6S17.1 3.5 12 3.5z"/></svg></span>',
+  naver: '<span class="loginProviderMark loginProviderMark--n" aria-hidden="true">N</span>',
+  google: '<span class="loginProviderMark loginProviderMark--g" aria-hidden="true">G</span>',
+};
+
+function snsProviders() {
+  return CONFIG.NAVER_LOGIN ? ['kakao', 'naver', 'google'] : ['kakao', 'google'];
+}
+
+function snsButtonsHtml() {
+  return snsProviders()
+    .map(
+      (p) =>
+        '<button class="btn loginProvider loginProvider--' + p + '" type="button" data-sns="' + p + '" aria-label="' +
+        esc(t('login.' + p)) + '">' +
+        SNS_ICONS[p] +
+        '<span class="loginProviderLabel">' + esc(t('login.' + p)) + '</span>' +
+        '</button>'
+    )
+    .join('');
+}
+
+function bindSnsButtons(scope) {
+  $$(scope + ' [data-sns]').forEach((b) => {
+    b.onclick = () => startProvider(b.getAttribute('data-sns'));
+  });
+}
+
 function openLoginModal(purpose) {
   const demo = S.backend.mode === 'demo';
-  const ko = isKo();
-
-  const kakaoBtn =
-    '<button class="btn btn--kakao loginProvider" id="loginKakao">' +
-    '<span class="loginProviderMark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 3.5C6.9 3.5 3 6.7 3 10.7c0 2.6 1.7 4.8 4.3 6.1l-1 3.4 3.6-2.1c.7.1 1.4.2 2.1.2 5.1 0 9-3.2 9-7.6S17.1 3.5 12 3.5z"/></svg></span>' + esc(t('login.kakao')) +
-    '</button>';
-  const googleBtn =
-    '<button class="btn btn--google loginProvider" id="loginGoogle">' +
-    '<span class="loginProviderMark loginProviderMark--g" aria-hidden="true">G</span>' + esc(t('login.google')) +
-    '</button>';
 
   const emailBlock =
     '<div class="loginOr"><span>' + esc(t('login.or')) + '</span></div>' +
@@ -991,23 +1045,16 @@ function openLoginModal(purpose) {
     '<button class="btn btn--primary loginEmailBtn" id="loginEmailGo">' + esc(t('login.emailGo')) + '</button>' +
     '</div>';
 
-  // 한국어: 카카오가 기본 / 그 외 언어: 구글·이메일이 기본, 카카오는 보조
-  const mainProviders = ko ? kakaoBtn : googleBtn;
-  const subProvider = ko
-    ? googleBtn
-    : '<button class="loginSmall" id="loginKakao">' + esc(t('login.kakaoSmall')) + '</button>';
-
   openModal(
     '<div class="loginHead">' +
       '<div class="loginEmojiLogin" aria-hidden="true"><span class="loginMark">2</span></div>' +
-      '<h2 class="modalTitle">' + esc(ko ? t('pass.loginTitle') : t('login.titleIntl')) + '</h2>' +
-      '<p class="modalDesc">' + esc(ko ? t('pass.loginDesc') : t('login.descIntl')) + '</p>' +
+      '<h2 class="modalTitle">' + esc(isKo() ? t('pass.loginTitle') : t('login.titleIntl')) + '</h2>' +
+      '<p class="modalDesc">' + esc(isKo() ? t('pass.loginDesc') : t('login.descIntl')) + '</p>' +
       '</div>' +
-      '<div class="loginStack">' +
-      mainProviders +
+      '<div class="loginStack loginSns">' +
+      snsButtonsHtml() +
+      '</div>' +
       emailBlock +
-      subProvider +
-      '</div>' +
       (demo
         ? '<div class="loginNote">' + esc(t('pass.loginNoteDemo', { pin: CONFIG.DEMO_PIN })) + '</div>'
         : '<div class="loginNote">' + esc(t('login.note')) + '</div>') +
@@ -1020,10 +1067,7 @@ function openLoginModal(purpose) {
     S.pendingAction = null;
     closeModal();
   };
-  const kakao = $('#loginKakao');
-  if (kakao) kakao.onclick = () => startProvider('kakao');
-  const google = $('#loginGoogle');
-  if (google) google.onclick = () => startProvider('google');
+  bindSnsButtons('#modalCard');
   const mailGo = $('#loginEmailGo');
   if (mailGo) mailGo.onclick = () => startEmailLogin();
   const mail = $('#loginEmail');
@@ -1107,7 +1151,7 @@ async function startIssue(store) {
     if (card) setTimeout(() => scrollWithin($('#detailBody'), card, 90), 120);
   } catch (e) {
     if (e.code === 'login_required') {
-      S.user = null;
+      setUser(null);
       openLoginModal();
       return;
     }
@@ -1120,16 +1164,17 @@ function renderPass() {
   const demo = S.backend.mode === 'demo';
   const body = $('#passBody');
   if (!S.user) {
+    resetPassHeader();
     body.innerHTML =
       '<div class="loginCard">' +
       '<div class="loginEmoji" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a2.5 2.5 0 0 0 0 5v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2.5 2.5 0 0 0 0-5V8z"/><path d="M10 7v10" stroke-dasharray="2 2.4"/></svg></div>' +
       '<div class="loginTitle">' + esc(t('pass.loginTitle2')) + '</div>' +
       '<div class="loginDesc">' + esc(t('pass.loginDesc2')) + '</div>' +
-      '<button class="btn btn--' + (demo || !isKo() ? 'amber' : 'kakao') + '" id="passLogin">' + esc(demo ? t('pass.demoStart') : isKo() ? t('pass.kakaoStart') : t('info.login')) + '</button>' +
-      '<div class="loginNote">' + esc(demo ? t('pass.loginNoteDemo', { pin: CONFIG.DEMO_PIN }) : isKo() ? t('pass.loginNoteKakao') : t('login.note')) + '</div>' +
+      '<div class="loginSns">' + snsButtonsHtml() + '</div>' +
+      '<div class="loginNote">' + esc(demo ? t('pass.loginNoteDemo', { pin: CONFIG.DEMO_PIN }) : t('pass.loginNoteKakao')) + '</div>' +
       '</div>' +
       ownerRowHtml();
-    $('#passLogin').onclick = () => openLoginModal();
+    bindSnsButtons('#passBody');
     bindOwnerRow();
     return;
   }
@@ -1402,11 +1447,17 @@ function openInfo() {
   $('#infoSettings').onclick = openSettings;
   const lo = $('#infoLogout');
   if (lo)
-    lo.onclick = async () => {
-      await S.backend.signOut();
+    lo.onclick = () => {
+      if (lo.disabled) return;
+      lo.disabled = true;
+      // 화면부터 즉시 비로그인 상태로 그리고, 세션 정리는 뒤에서 마무리한다(새로고침 없이 이름이 사라짐)
       setUser(null);
       closeModal();
       toast(t('toast.loggedOut'));
+      try {
+        const p = S.backend && S.backend.signOut();
+        if (p && p.catch) p.catch(() => {});
+      } catch (e) {}
     };
 }
 

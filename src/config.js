@@ -26,6 +26,11 @@ const DEFAULTS = {
   DEMO_PIN: '1234',
   DEMO_PIN_ATTEMPTS: 5,
   COUPON_DAYS: 7,
+  // 네이버 로그인 노출 스위치.
+  // Supabase Auth 는 네이버를 OAuth provider 로 지원하지 않는다(provider=naver → "Unsupported provider").
+  // 네이버 개발자센터 앱 키 + 네이버 OAuth ↔ Supabase 세션 교환(Edge Function)이 준비되면 true 로 바꾸면
+  // 낮술패스 카드·로그인 모달에 '네이버 계속하기' 버튼이 그대로 나타난다.
+  NAVER_LOGIN: false,
 };
 
 function readStored() {
@@ -60,5 +65,5 @@ export const APP = {
   name: '오후 2시',
   nameEn: 'Owhoo 2',
   slogan: '여유, 한가, 자유의 최고 기준은 낮술',
-  version: '2.9.7',
+  version: '2.9.8',
 };
