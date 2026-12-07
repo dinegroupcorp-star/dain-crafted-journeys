@@ -616,12 +616,20 @@ function fitPad() {
   return { paddingTopLeft: [36, 168], paddingBottomRight: [36, Math.round(sheet + 26)] };
 }
 
+/* 기본 화면(수도권)도 시트 위쪽 절반에 오도록 지도를 살짝 올린다 */
+function nudgeForSheet() {
+  if (isDesk() || !S.engine || !S.engine.nudge) return;
+  const sheet = $('#listPanel') ? $('#listPanel').getBoundingClientRect().height : 320;
+  S.engine.nudge(Math.round(sheet / 2));
+}
+
 function jumpToArea(area, opts = {}) {
   const list = S.stores.filter((s) => area === 'all' || s.area === area);
   if (!list.length) return;
   if (area === 'all') {
     // 전국을 한 번에 맞추면 화면 위로 북한이 들어오거나 수도권이 상단에 가린다 → 수도권 기본 화면
     S.engine.setHome();
+    nudgeForSheet();
   } else {
     S.engine.fitPoints(pointsOf(list), Object.assign({ maxZoom: 15 }, fitPad()));
   }
@@ -1475,7 +1483,7 @@ function refreshAll(opts = {}) {
   if ($('#filterPanel').classList.contains('isOpen')) renderFilterPanel();
   if (opts.fit) {
     const pad = fitPad();
-    if (S.area === 'all') S.engine.setHome();
+    if (S.area === 'all') { S.engine.setHome(); nudgeForSheet(); }
     else if (S.view.length) S.engine.fitPoints(pointsOf(S.view), Object.assign({ maxZoom: 15 }, pad));
   }
 }
@@ -2085,6 +2093,7 @@ async function boot() {
   S.engine.onMoveEnd(() => renderPins());
   // 첫 화면은 수도권(서울) — 전국에 맞추면 화면 위로 북한 지역이 들어온다
   S.engine.setHome();
+  nudgeForSheet();
   renderPins();
   S.engine.invalidate();
 
