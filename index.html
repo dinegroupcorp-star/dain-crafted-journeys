@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>오후 2시 — 낮술 지도 · 성수·을지로·마포 낮술집 205곳 (Owhoo 2)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
-<meta name="theme-color" content="#FFF8EF" />
+<meta name="theme-color" content="#FFFFFF" />
 <meta name="description" content="오후 2시(Owhoo 2)는 지금 열려 있는 낮술집을 지도에서 찾는 서울 낮술 지도입니다. 성수·을지로·마포·강남·용산 등 전국 17개 상권 낮술집 205곳, 브레이크타임 없는 술집 174곳을 영업시간·주종·테라스로 골라 보고 낮술패스 쿠폰을 받아보세요. 다인그룹·비어스택스가 운영합니다." />
 <meta name="keywords" content="오후 2시, 오후2시, Owhoo 2, 오후두시, 낮술, 낮술집, 낮술 지도, 서울 낮술 지도, 브레이크타임 없는 술집, 성수 낮술, 성수 낮술집, 을지로 낮술, 을지로 술집, 종로 낮술, 마포 낮술, 연남 낮술, 홍대 낮술, 강남 낮술, 용산 낮술, 낮술 데이트, 낮술 코스, 낮술패스, 비어스택스, 다인그룹" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -109,7 +109,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="preconnect" href="https://unpkg.com" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="assets/styles.css?v=20" />
+<link rel="stylesheet" href="assets/styles.css?v=21" />
+<link rel="stylesheet" href="assets/v3.css?v=1" />
 </head>
 <body>
 <div id="app" aria-busy="true">
@@ -121,28 +122,25 @@
         <div class="brand">
           <div class="logoMark" aria-hidden="true">2</div>
           <div class="brandText">
-            <h1 class="brandName">오후 2시<span class="brandDot">·</span><span class="brandEn">Owhoo 2</span></h1>
-            <div class="brandSlogan" data-i18n="app.slogan">여유, 한가, 자유의 최고 기준은 낮술</div>
+            <h1 class="brandName">오후 2시<span class="brandEn">Owhoo 2</span></h1>
           </div>
         </div>
         <div class="brandActions">
           <div class="langWrap">
             <button id="langBtn" class="langBtn" aria-label="Language" aria-haspopup="true" aria-expanded="false">
-              <svg class="langGlobe" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.5a15.7 15.7 0 0 0-1.3-3.4A8 8 0 0 1 18.9 8ZM12 4.1c.8 1 1.5 2.3 2 3.9h-4c.5-1.6 1.2-2.9 2-3.9ZM4.3 14a8 8 0 0 1 0-4h2.9a17 17 0 0 0 0 4H4.3Zm.8 2h2.5c.3 1.2.8 2.4 1.3 3.4A8 8 0 0 1 5.1 16Zm2.5-8H5.1a8 8 0 0 1 3.8-3.4A15.7 15.7 0 0 0 7.6 8ZM12 19.9c-.8-1-1.5-2.3-2-3.9h4c-.5 1.6-1.2 2.9-2 3.9ZM14.6 14H9.4a15 15 0 0 1 0-4h5.2a15 15 0 0 1 0 4Zm.5 5.4c.5-1 1-2.2 1.3-3.4h2.5a8 8 0 0 1-3.8 3.4ZM16.6 14a17 17 0 0 0 0-4h2.9a8 8 0 0 1 0 4h-2.9Z"/></svg>
               <span id="langCode" class="langCode">KO</span>
-              <span class="langChev" aria-hidden="true">▾</span>
             </button>
             <div id="langMenu" class="langMenu" role="menu" hidden></div>
           </div>
           <button id="partnerBtn" class="iconBtn iconBtn--partner" aria-label="사장님 입점 · 비어스택스 연계" data-i18n-aria="partner.aria">
-            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M4 10h16l-1.2 9.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8L4 10Zm2.2-5h11.6l1.4 3H4.8l1.4-3ZM9 13v4h2v-4H9Zm4 0v4h2v-4h-2Z"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 10h16l-1.2 9.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8L4 10Zm2.2-5h11.6l1.4 3H4.8l1.4-3ZM9 13v4h2v-4H9Zm4 0v4h2v-4h-2Z"/></svg>
           </button>
           <button id="passBtn" class="iconBtn iconBtn--pass" aria-label="내 낮술패스" data-i18n-aria="pass.title">
-            <span class="iconPass" aria-hidden="true">🎟️</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 6h16a1 1 0 0 1 1 1v3.2a2 2 0 0 0 0 3.6V17a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3.2a2 2 0 0 0 0-3.6V7a1 1 0 0 1 1-1Zm5 3v6h2V9H9Z"/></svg>
             <span id="passBadge" class="passBadge" hidden>0</span>
           </button>
           <button id="meBtn" class="iconBtn iconBtn--me" aria-label="로그인 / 내 정보" data-i18n-aria="info.login">
-            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.5-8 5.6 0 .8.6 1.4 1.4 1.4h13.2c.8 0 1.4-.6 1.4-1.4 0-3.1-3.6-5.6-8-5.6Z"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.5-8 5.6 0 .8.6 1.4 1.4 1.4h13.2c.8 0 1.4-.6 1.4-1.4 0-3.1-3.6-5.6-8-5.6Z"/></svg>
             <span id="meDot" class="meDot" hidden></span>
           </button>
         </div>
@@ -152,42 +150,24 @@
         <label class="searchBox" for="searchInput">
           <svg viewBox="0 0 24 24" class="sIcon" aria-hidden="true"><path d="M11 4a7 7 0 1 0 4.2 12.6l4.1 4.1 1.4-1.4-4.1-4.1A7 7 0 0 0 11 4Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>
           <input id="searchInput" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
-                 placeholder="매장명 · 안주 · 주종으로 찾기" aria-label="매장 검색" data-i18n-ph="search.placeholder" data-i18n-aria="search.aria" />
+                 placeholder="성수동 바 검색" aria-label="매장 검색" data-i18n-ph="search.placeholder" data-i18n-aria="search.aria" />
           <button id="clearSearch" class="clearBtn" type="button" aria-label="검색어 지우기" data-i18n-aria="search.clear" hidden>✕</button>
         </label>
+        <button id="filterBtn" class="filterBtn" aria-label="필터 열기">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M4 7h10v2H4V7Zm12 0h4v2h-4V7ZM4 15h4v2H4v-2Zm6 0h10v2H10v-2Z"/><circle fill="currentColor" cx="16" cy="8" r="2.4"/><circle fill="currentColor" cx="8" cy="16" r="2.4"/></svg>
+          <span id="filterBadge" class="filterBadge" hidden>0</span>
+        </button>
       </div>
 
-      <div class="timeRow">
-        <div class="segmented" role="tablist" aria-label="기준 시각">
-          <button class="seg" data-mode="now" role="tab" aria-selected="false" data-i18n="mode.now">지금</button>
-          <button class="seg" data-mode="sim" role="tab" aria-selected="true" data-i18n="mode.sim">오후 2시</button>
-          <span class="segThumb" aria-hidden="true"></span>
-        </div>
-        <div class="basisWrap">
-          <span id="basisLabel" class="basisLabel">기준 불러오는 중</span>
-          <span id="modeChip" class="modeChip" hidden data-i18n="mode.demo">데모</span>
-        </div>
-        <button id="tourBtn" class="tourBtn" type="button" aria-label="사용 안내 다시 보기" data-i18n-aria="tour.replayAria">?</button>
-      </div>
-
-      <nav class="areaRow" id="areaRow" aria-label="권역 선택"></nav>
       <div class="chipRow" id="quickChips" aria-label="빠른 필터"></div>
+      <nav class="areaRow" id="areaRow" aria-label="권역 선택" hidden></nav>
     </header>
 
-    <div class="quickRail" id="quickRail" aria-label="권역 바로가기"></div>
-
-    <div class="bottomBar">
-      <button id="countPill" class="countPill" aria-label="낮술집 목록 열기">
-        <span class="countDot" aria-hidden="true"></span>
-        <span class="countMain"><b id="countNum">0</b><span id="countUnit">곳</span></span>
-        <span id="countSub" class="countSub">지금 영업 0</span>
-        <span class="countChev" aria-hidden="true">⌃</span>
+    <div class="mapTools">
+      <button id="mapLocBtn" class="mapBtn" type="button" aria-label="현재 위치로 이동">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm9 3h-2.1A7 7 0 0 0 13 5.1V3h-2v2.1A7 7 0 0 0 5.1 11H3v2h2.1A7 7 0 0 0 11 18.9V21h2v-2.1a7 7 0 0 0 5.9-5.9H21v-2Zm-9 6a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg>
       </button>
-      <button id="filterBtn" class="filterBtn" aria-label="필터 열기">
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3V6Zm3 5h12v2H6v-2Zm3 5h6v2H9v-2Z"/></svg>
-        <span data-i18n="bottom.filter">필터</span>
-        <span id="filterBadge" class="filterBadge" hidden>0</span>
-      </button>
+      <button id="tourBtn" class="mapBtn mapBtn--ghost" type="button" aria-label="사용 안내 다시 보기" data-i18n-aria="tour.replayAria">?</button>
     </div>
 
     <!-- 인근 위치 안내 -->
@@ -213,24 +193,27 @@
 
   <div id="scrim" class="scrim" aria-hidden="true"></div>
 
-  <!-- 목록 -->
-  <section id="listPanel" class="panel listPanel" aria-hidden="true" aria-label="낮술집 목록">
-    <div class="panelHandle" data-close="listPanel"><span></span></div>
-    <div class="panelHead">
-      <div>
-        <h2 class="panelTitle" data-i18n="list.title">낮술집 목록</h2>
-        <p id="listSub" class="panelSub">전체 0곳</p>
+  <!-- 목록 · 모바일에서는 드래그 가능한 바텀시트, PC에서는 좌측 리스트 -->
+  <section id="listPanel" class="panel listPanel" aria-hidden="false" aria-label="낮술집 목록">
+    <div class="sheetGrip" id="sheetGrip" role="button" tabindex="0" aria-label="목록 펼치기"><span></span></div>
+    <div class="panelHead sheetHead">
+      <div class="sheetTop">
+        <button id="countPill" class="countPill" aria-label="낮술집 목록 펼치기">
+          <b id="countNum">0</b><span id="countUnit">곳</span>
+          <span id="countSub" class="countSub">지금 영업 0</span>
+        </button>
+        <div class="segmented" role="tablist" aria-label="기준 시각">
+          <button class="seg" data-mode="now" role="tab" aria-selected="false" data-i18n="mode.now">지금</button>
+          <button class="seg" data-mode="sim" role="tab" aria-selected="true" data-i18n="mode.sim">오후 2시</button>
+          <span class="segThumb" aria-hidden="true"></span>
+        </div>
       </div>
-      <button class="closeBtn" data-close="listPanel" aria-label="닫기">✕</button>
+      <div class="sheetMeta">
+        <span id="listSub" class="listSub">전체 0곳</span>
+        <span id="basisLabel" class="basisLabel"></span>
+        <span id="modeChip" class="modeChip" hidden data-i18n="mode.demo">데모</span>
+      </div>
     </div>
-    <button class="partnerBanner" id="partnerBanner">
-      <span class="partnerBannerIcon" aria-hidden="true">🏬</span>
-      <span class="partnerBannerText">
-        <b data-i18n="partner.title">사장님 입점 · 비어스택스 연계</b>
-        <em data-i18n="partner.freeTitle">오후 2시 무료 입점</em>
-      </span>
-      <span class="partnerBannerChev" aria-hidden="true">›</span>
-    </button>
     <div id="listBody" class="listBody"></div>
   </section>
 
@@ -250,6 +233,7 @@
         <label class="switchRow"><input type="checkbox" data-filter="open"> <span data-i18n="filter.open">지금 영업중</span><em id="fOpenCount"></em></label>
         <label class="switchRow"><input type="checkbox" data-filter="nobreak"> <span data-i18n="filter.nobreak">브레이크타임 없음</span><em id="fNoBreakCount"></em></label>
         <label class="switchRow"><input type="checkbox" data-filter="terrace"> <span data-i18n="filter.terrace">테라스·야외석</span><em id="fTerraceCount"></em></label>
+        <label class="switchRow"><input type="checkbox" data-filter="benefit"> <span data-i18n="filter.benefit">낮술패스 혜택</span><em id="fBenefitCount"></em></label>
       </div>
       <div class="filterGroup">
         <h3 data-i18n="filter.drinks">주종</h3>
@@ -268,13 +252,12 @@
 
   <!-- 매장 상세 -->
   <section id="detailPanel" class="panel detailPanel" aria-hidden="true" aria-label="매장 상세">
-    <div class="panelHandle" data-close="detailPanel"><span></span></div>
-    <button class="closeBtn detailCloseBtn" type="button" data-close="detailPanel" aria-label="닫기">✕</button>
     <div id="detailBody" class="detailBody"></div>
   </section>
 
   <!-- 낮술패스 -->
   <section id="passPanel" class="panel passPanel" aria-hidden="true" aria-label="내 낮술패스">
+    <div class="panelHandle" data-close="passPanel"><span></span></div>
     <div class="panelHead passHead">
       <div>
         <h2 class="panelTitle" data-i18n="pass.title">내 낮술패스</h2>
@@ -297,13 +280,13 @@
       <button class="closeBtn" data-close="ownerPanel" aria-label="닫기">✕</button>
     </div>
     <div class="ownerTabs" id="ownerTabs" role="tablist" aria-label="사장님 센터 메뉴">
-      <button class="ownerTab isOn" data-otab="benefit" role="tab" aria-selected="true">🎁 혜택 설정</button>
-      <button class="ownerTab" data-otab="ai" role="tab" aria-selected="false">🤖 AI 가입 도우미</button>
+      <button class="ownerTab isOn" data-otab="benefit" role="tab" aria-selected="true">혜택 설정</button>
+      <button class="ownerTab" data-otab="ai" role="tab" aria-selected="false">AI 가입 도우미</button>
     </div>
     <div id="ownerBody" class="ownerBody"></div>
     <div id="ownerBar" class="ownerBar" hidden>
       <div class="ownerBarInfo">
-        <b id="ownerBarTitle">🎁 웰컴 미니 생맥주 1잔</b>
+        <b id="ownerBarTitle">웰컴 미니 생맥주 1잔</b>
         <span id="ownerBarSub">14:00~17:00 · PIN 1234</span>
       </div>
       <button id="ownerBarBtn" class="ownerBarBtn">내 매장에 바로 반영하기</button>
@@ -352,7 +335,7 @@
   </section>
 </noscript>
 
-<!-- 사이트 하단 푸터: 다인그룹 사업자 정보 (비어스택스와 동일 표기) -->
+<!-- 사이트 하단 푸터: 다인그룹 사업자 정보 (PC 전용 표시 — 모바일은 목록 끝 법적 고지) -->
 <footer id="siteFooter" class="siteFooter" role="contentinfo" aria-label="사업자 정보 및 회사 안내" data-i18n-aria="foot.aria">
   <div class="footInner">
     <div class="footMain">
@@ -365,7 +348,6 @@
         <span data-i18n="foot.line1">상호 다인그룹 주식회사 · 대표 최호열 · 사업자등록번호 836-87-02937 · 통신판매업신고번호 2023-경기시흥-1577</span>
         <span data-i18n="foot.line2">경기도 시흥시 산현마을길 15, 101호 · help@dinegroup.net · © 2026 Dine Group Inc. All Rights Reserved.</span>
       </p>
-      <p class="footShort"><span data-i18n="foot.lineS">대표 최호열 · 사업자등록번호 836-87-02937 · 통신판매업신고번호 2023-경기시흥-1577</span></p>
     </div>
     <div class="footLinks">
       <button id="footMore" class="footLink" type="button" data-i18n="foot.more">회사 정보 · 법적 고지</button>
@@ -379,6 +361,6 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" src="src/app.js?v=31"></script>
+<script type="module" src="src/app.js?v=32"></script>
 </body>
 </html>

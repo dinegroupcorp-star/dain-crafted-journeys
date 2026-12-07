@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=26'
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=31';
+} from './i18n.js?v=32';
 import { createOwnerCenter } from './owner.js?v=5';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -76,6 +76,7 @@ const S = {
   near: false,
   nearRadius: 0,
   locAsked: false,
+  sheetOpen: false,
   engine: null,
   backend: null,
   pendingStore: null,
@@ -217,6 +218,7 @@ function applyFilters() {
     if (S.filters.open && s.st.code !== 'open') return false;
     if (S.filters.nobreak && hasBreakToday(s, d)) return false;
     if (S.filters.terrace && s.terrace !== 'O') return false;
+    if (S.filters.benefit && !cardBenefit(s)) return false;
     if (!drinkMatch(s)) return false;
     if (!textMatch(s)) return false;
     return true;
@@ -263,17 +265,50 @@ function activeFilterCount() {
   if (S.filters.open) n++;
   if (S.filters.nobreak) n++;
   if (S.filters.terrace) n++;
+  if (S.filters.benefit) n++;
   n += S.drinks.size;
   if (S.area !== 'all') n++;
   return n;
 }
 
-/* ───────────── 상단 칩 ───────────── */
-const QUICK = [
-  { key: 'open', label: '지금 영업중', kind: 'filter' },
-  { key: 'nobreak', label: '브레이크 없음', kind: 'filter' },
-  { key: 'terrace', label: '테라스', kind: 'filter' },
-];
+/* ───────────── 매장 대표 사진 (업종·분위기별 정적 에셋) ─────────────
+ * 외부 핫링크 없이 저장소 안 assets/stores/*.jpg 만 쓴다.
+ * (images CLI 로 만든 실사풍 6종 · 1200px 상세용 / 480px 카드용)
+ */
+const STORE_IMG = {
+  pub: 'assets/stores/pub',
+  wine: 'assets/stores/wine',
+  izakaya: 'assets/stores/izakaya',
+  lounge: 'assets/stores/lounge',
+  terrace: 'assets/stores/terrace',
+  pocha: 'assets/stores/pocha',
+};
+function imageKey(s) {
+  const c = (s.category || '') + ' ' + (s.drinks || []).join(' ');
+  if (/칵테일|위스키|라운지|루프탑|시네마/.test(c)) return 'lounge';
+  if (/와인/.test(c)) return 'wine';
+  if (/이자카야|사케|오마카세|나베|사시미|일식/.test(c)) return 'izakaya';
+  if (/전통주|막걸리|한옥|주막|포차|노포|육회|빈대떡/.test(c)) return 'pocha';
+  if (/카페&바|브런치|해변|커피/.test(c)) return 'terrace';
+  if (s.terrace === 'O') return 'terrace';
+  return 'pub';
+}
+function storeImage(s, size) {
+  return STORE_IMG[imageKey(s)] + '-' + (size || 480) + '.jpg';
+}
+/** 카드·상세에 보여줄 대표 혜택 한 줄 (사장님 설정 > 낮술패스 기본) */
+function cardBenefit(s) {
+  const ob = OWNER.benefitFor(s.id);
+  if (ob) return ob.title;
+  const b = s.passBenefit || {};
+  if (b.title && !/준비 중/.test(b.title)) return benefitTitle(b.title);
+  return '';
+}
+
+/* ───────────── 상단 칩 ─────────────
+ * v3: 지도를 가리지 않도록 핵심 칩만 — 영업중 / 브레이크 없음 / 혜택 / 권역 드롭다운
+ */
+const QUICK = [];
 const DRINK_LABEL = { 요리주점: '요리주점' };
 
 function renderRail() {
@@ -310,6 +345,10 @@ function renderRail() {
 }
 
 function renderAreaRow() {
+  const row = $('#areaRow');
+  if (!row) return;
+  const row2 = $('#areaRow');
+  if (!row2) return;
   const total = S.stores.length;
   let html = '<button class="chip' + (S.area === 'all' ? ' isActive' : '') + '" data-area="all">' + esc(t('area.all')) + ' <b>' + total + '</b></button>';
   DATA.areas.forEach((a) => {
@@ -333,57 +372,74 @@ function renderAreaRow() {
 }
 
 function renderQuickChips() {
+  const box = $('#quickChips');
+  if (!box) return;
   let html = '';
-  if (S.me) {
-    html += '<button class="chip chip--near' + (S.near ? ' isActive' : '') + '" data-near="1">' + esc(t('chip.near')) + '</button>';
-  }
-  html += QUICK.map(
-    (f) =>
-      '<button class="chip' + (S.filters[f.key] ? ' isActive' : '') + '" data-quick="' + f.key + '">' + esc(t('chip.' + f.key)) + '</button>'
-  ).join('');
-  html += DATA.drinks
-    .map(
-      (d) =>
-        '<button class="chip' + (S.drinks.has(d) ? ' isActive' : '') + '" data-drink="' + esc(d) + '">' +
-        esc(translateDrink(d)) + '</button>'
-    )
-    .join('');
+  html +=
+    '<button class="chip' + (S.filters.open ? ' isActive' : '') + '" data-quick="open" aria-pressed="' + (S.filters.open ? 'true' : 'false') + '">' +
+    esc(t('chip.open')) + '</button>';
+  html +=
+    '<button class="chip' + (S.filters.nobreak ? ' isActive' : '') + '" data-quick="nobreak" aria-pressed="' + (S.filters.nobreak ? 'true' : 'false') + '">' +
+    esc(t('chip.nobreak')) + '</button>';
+  html +=
+    '<button class="chip' + (S.filters.benefit ? ' isActive' : '') + '" data-quick="benefit" aria-pressed="' + (S.filters.benefit ? 'true' : 'false') + '">' +
+    esc(t('chip.benefit')) + '</button>';
+  html +=
+    '<button id="areaChip" class="chip chip--area' + (S.area !== 'all' ? ' isActive' : '') + '" data-area-pick="1" aria-haspopup="dialog" aria-label="' + esc(t('chip.areaAria')) + '">' +
+    esc(S.area === 'all' ? t('chip.area') : shortArea(S.area)) +
+    '<span class="chev" aria-hidden="true">▾</span></button>';
   if (activeFilterCount() > 0) {
     html += '<button class="chip chip--filter isActive" data-quick="clear">' + esc(t('chip.clear')) + ' <span class="chipX">✕</span></button>';
   }
-  $('#quickChips').innerHTML = html;
-  $('#quickChips').setAttribute('aria-label', t('chip.quickAria'));
-  const nearBtn = $('#quickChips [data-near]');
-  if (nearBtn) {
-    nearBtn.onclick = () => {
-      if (!S.me) { locate(); return; }
-      S.near = !S.near;
-      refreshAll();
-      if (S.near) focusNearby();
-    };
-  }
+  box.innerHTML = html;
+  box.setAttribute('aria-label', t('chip.quickAria'));
   $$('#quickChips [data-quick]').forEach((b) => {
     b.onclick = () => {
       const k = b.getAttribute('data-quick');
       if (k === 'clear') {
-        S.filters = { open: false, nobreak: false, terrace: false };
+        S.filters = { open: false, nobreak: false, terrace: false, benefit: false };
         S.drinks.clear();
+        S.area = 'all';
       } else {
         S.filters[k] = !S.filters[k];
       }
       syncFilterInputs();
+      renderAreaRow();
       refreshAll();
     };
   });
-  $$('#quickChips [data-drink]').forEach((b) => {
+  const areaChip = $('#areaChip');
+  if (areaChip) areaChip.onclick = openAreaPicker;
+}
+
+/** 권역 선택 드롭다운(모달 시트) — 지도 위 세로 레일을 대신한다 */
+function openAreaPicker() {
+  const opt = (key, label, count) =>
+    '<button class="areaOpt' + (S.area === key ? ' isOn' : '') + '" data-pick="' + esc(key) + '">' +
+    '<span>' + esc(label) + '</span><em>' + count + '</em></button>';
+  const html =
+    '<h2 class="modalTitle">' + esc(t('area.pickTitle')) + '</h2>' +
+    '<p class="modalDesc">' + esc(t('area.pickDesc')) + '</p>' +
+    '<div class="areaGrid2">' +
+    opt('all', t('area.all'), S.stores.length) +
+    DATA.areas.map((a) => opt(a.key, translateArea(a.key), a.count)).join('') +
+    '</div>' +
+    '<button class="areaNear" id="areaNear"><span aria-hidden="true">◎</span>' + esc(t('area.near')) + '</button>' +
+    '<button class="btn btn--ghost modalClose" id="areaClose">' + esc(t('detail.close')) + '</button>';
+  openModal(html);
+  $$('#modalCard [data-pick]').forEach((b) => {
     b.onclick = () => {
-      const d = b.getAttribute('data-drink');
-      if (S.drinks.has(d)) S.drinks.delete(d);
-      else S.drinks.add(d);
-      syncFilterInputs();
-      refreshAll();
+      S.area = b.getAttribute('data-pick');
+      S.near = false;
+      closeModal();
+      renderAreaRow();
+      refreshAll({ fit: true });
     };
   });
+  const near = $('#areaNear');
+  if (near) near.onclick = () => { closeModal(); locate(); };
+  const close = $('#areaClose');
+  if (close) close.onclick = closeModal;
 }
 
 /* ───────────── 필터 패널 ───────────── */
@@ -393,6 +449,8 @@ function renderFilterPanel() {
   $('#fOpenCount').textContent = t('unit.places', { n: base.filter((s) => s.st.code === 'open').length });
   $('#fNoBreakCount').textContent = t('unit.places', { n: base.filter((s) => !hasBreakToday(s, d)).length });
   $('#fTerraceCount').textContent = t('unit.places', { n: base.filter((s) => s.terrace === 'O').length });
+  const fBenefit = $('#fBenefitCount');
+  if (fBenefit) fBenefit.textContent = t('unit.places', { n: base.filter((s) => !!cardBenefit(s)).length });
   const counts = {};
   base.forEach((s) => s.drinks.forEach((x) => (counts[x] = (counts[x] || 0) + 1)));
   $('#drinkGrid').innerHTML = DATA.drinks
@@ -462,36 +520,42 @@ function badgeHtml(s) {
 function renderList() {
   const nearOn = S.near && !!S.me;
   const sub = (nearOn ? t('list.near') + ' · ' : '') + areaName(S.area) + ' ' + t('unit.places', { n: S.view.length });
-  $('#listSub').textContent = sub + ' · ' + basisLabel();
+  const subEl = $('#listSub');
+  if (subEl) subEl.textContent = sub;
   if (!S.view.length) {
     $('#listBody').innerHTML =
-      '<div class="empty">' + esc(t('list.empty')) + '<br><b>' + esc(t('list.emptyHint')) + '</b></div>';
+      '<div class="empty">' + esc(t('list.empty')) + '<br><b>' + esc(t('list.emptyHint')) + '</b></div>' +
+      listLegalHtml();
+    bindListFoot();
     return;
   }
-  $('#listBody').innerHTML = S.view
-    .map((s, i) => {
-      const tags = s.drinks.map((d) => '<span class="tag">' + esc(translateDrink(d)) + '</span>').join('');
-      const ob = OWNER.benefitFor(s.id);
-      const brTxt = s.breakRaw && s.breakRaw !== '없음'
-        ? s.breakWeekday || s.breakWeekend || s.breakRaw
-        : '';
-      const br = brTxt ? '<span class="tag">' + esc(t('status.breakRange', { from: brTxt.split('~')[0].trim(), to: (brTxt.split('~')[1] || '').trim() })) + '</span>' : '';
+  const cards = S.view
+    .map((s) => {
+      const bt = cardBenefit(s);
+      const meta = [translateArea(s.area), s.dist != null ? fmtDist(s.dist) : translateCategory(s.category)];
       return (
-        '<article class="card' + (s.pilot ? ' card--pilot' : '') + (s.id === S.selectedId ? ' isSelected' : '') + '" data-store="' + s.id + '" tabindex="0" role="button">' +
-        '<div class="cardRank">' + (i + 1) + '</div>' +
-        '<div class="cardMain">' +
-        '<div class="cardTop"><span class="cardName">' + esc(s.name) + '</span><span class="cardArea">' + esc(translateArea(s.area)) + (s.zone ? '<i class="cardZone">' + esc(translateZone(s.zone)) + '</i>' : '') + '</span></div>' +
-        '<div class="cardMeta">' + (ob ? '<span class="tag tag--benefit">🎁 사장님 혜택</span>' : '') + badgeHtml(s) + tags + br + '</div>' +
-        (ob ? '<div class="cardBenefit"><b>🎁 ' + esc(ob.title) + '</b><em>' + esc(ob.time) + '</em></div>' : '') +
-        '<div class="cardPoint">' + esc(isKo() ? s.point : hoursSummary(s)) + '</div>' +
+        '<article class="card' + (s.id === S.selectedId ? ' isSelected' : '') + '" data-store="' + s.id + '" tabindex="0" role="button" aria-label="' + esc(s.name + ' · ' + shortStatus(s.st)) + '">' +
+        '<div class="cardThumb">' +
+        '<img src="' + storeImage(s, 480) + '" alt="" width="480" height="320" loading="lazy" decoding="async" />' +
+        (s.pilot ? '<span class="cardPilot">' + esc(t('card.pick')) + '</span>' : '') +
+        '<span class="cardStatus cardStatus--' + s.st.code + '">' + esc(shortStatus(s.st)) + '</span>' +
         '</div>' +
-        '<div class="cardRight">' +
-        '<span class="statusPill statusPill--' + s.st.code + '">' + esc(shortStatus(s.st)) + '</span>' +
-        (s.dist != null ? '<span class="dist">' + fmtDist(s.dist) + '</span>' : '') +
+        '<div class="cardBody">' +
+        '<h3 class="cardName">' + esc(s.name) + '</h3>' +
+        '<div class="cardMeta">' + meta.map((x) => '<i>' + esc(x) + '</i>').join(' · ') + '</div>' +
+        (bt
+          ? '<span class="cardBenefit">' + esc(bt) + '</span>'
+          : '<span class="cardBenefit cardBenefit--none">' + esc(t('detail.benefitNone')) + '</span>') +
         '</div></article>'
       );
     })
     .join('');
+  $('#listBody').innerHTML =
+    '<div class="cardGrid">' + cards + '</div>' +
+    '<button class="listPartner" data-partner type="button">' +
+    '<span><b>' + esc(t('partner.title')) + '</b><em>' + esc(t('partner.freeTitle')) + '</em></span>' +
+    '<span class="chev" aria-hidden="true">›</span></button>' +
+    listLegalHtml();
   $$('#listBody [data-store]').forEach((el) => {
     const id = +el.getAttribute('data-store');
     el.onclick = () => openDetail(id);
@@ -502,6 +566,28 @@ function renderList() {
       }
     };
   });
+  bindListFoot();
+}
+
+/** 목록 맨 끝 법적 고지 — 모바일에서 화면 하단을 늘 차지하던 푸터를 대신한다 */
+function listLegalHtml() {
+  return (
+    '<div class="listLegal">' +
+    '<b>다인그룹 주식회사</b> · 대표 최호열 · 사업자등록번호 836-87-02937 · 통신판매업신고번호 2023-경기시흥-1577<br>' +
+    '경기도 시흥시 산현마을길 15, 101호 · help@dinegroup.net<br>© 2026 Dine Group Inc. All Rights Reserved.' +
+    '<div class="listLegalLinks">' +
+    '<button type="button" data-footmore>' + esc(t('foot.more')) + '</button>' +
+    '<a href="/guide/">' + esc(t('foot.guide')) + '</a>' +
+    '<a href="/privacy/">개인정보처리방침</a>' +
+    '<a href="/llms.txt" target="_blank" rel="noopener">AI 안내</a>' +
+    '<a href="https://www.beerstacks.com/signup" target="_blank" rel="noopener">' + esc(t('foot.beer')) + '</a>' +
+    '</div></div>'
+  );
+}
+
+function bindListFoot() {
+  $$('#listBody [data-partner]').forEach((b) => { b.onclick = openPartnerModal; });
+  $$('#listBody [data-footmore]').forEach((b) => { b.onclick = openSiteInfo; });
 }
 
 /* ───────────── 지도 ───────────── */
@@ -523,6 +609,13 @@ function pointsOf(list) {
   return list.map((s) => ({ lat: s.lat, lng: s.lng }));
 }
 
+/* 지도 맞춤 여백 — 모바일에서는 하단 시트(38vh) 아래로 핀이 깔리지 않게 위쪽으로 밀어준다 */
+function fitPad() {
+  if (isDesk()) return { paddingTopLeft: [46, 40], paddingBottomRight: [84, 90] };
+  const sheet = $('#listPanel') ? $('#listPanel').getBoundingClientRect().height : 320;
+  return { paddingTopLeft: [36, 168], paddingBottomRight: [36, Math.round(sheet + 26)] };
+}
+
 function jumpToArea(area, opts = {}) {
   const list = S.stores.filter((s) => area === 'all' || s.area === area);
   if (!list.length) return;
@@ -530,7 +623,7 @@ function jumpToArea(area, opts = {}) {
     // 전국을 한 번에 맞추면 화면 위로 북한이 들어오거나 수도권이 상단에 가린다 → 수도권 기본 화면
     S.engine.setHome();
   } else {
-    S.engine.fitPoints(pointsOf(list), { maxZoom: 15 });
+    S.engine.fitPoints(pointsOf(list), Object.assign({ maxZoom: 15 }, fitPad()));
   }
   $$('.railBtn').forEach((b) => b.classList.toggle('isActive', b.getAttribute('data-jump') === area));
 }
@@ -599,77 +692,112 @@ function renderDetail(s) {
   const tel = telHref(s);
   const ig = s.instagram && s.instagram !== '-' ? s.instagram : '';
   const ob = OWNER.benefitFor(s.id);
-  const ownerBanner = ob
-    ? '<div class="ownerBenefitBanner">' +
-      '<div class="ownerBenefitBannerTop"><span>🎁 사장님이 설정한 혜택</span><em>' + esc(ob.time) + ' 적용</em></div>' +
-      '<b>' + esc(ob.title) + '</b>' +
-      '<div class="ownerBenefitBannerFoot">오후 2시에서 이 매장만의 혜택을 바로 확인했어요</div>' +
-      '</div>'
-    : '';
+  const bt = cardBenefit(s);
+  const bnote = ob ? ob.time + ' ' + t('detail.apply') : s.passBenefit && !/준비 중/.test(s.passBenefit.title) ? benefitNote(s.passBenefit.note) : t('detail.benefitNoneNote');
 
-  let passBlock = '';
-  if (cp) {
-    passBlock =
-      '<div class="passCard">' +
+  const brkRaw = s.breakWeekday || s.breakWeekend || '';
+  const addrSub = [s.zone ? translateZone(s.zone) : '', s.dist != null ? fmtDist(s.dist) : ''].filter(Boolean).join(' · ');
+  const brkTag = brkRaw
+    ? t('status.breakRange', { from: brkRaw.split('~')[0].trim(), to: (brkRaw.split('~')[1] || '').trim() })
+    : t('detail.noBreak');
+  const tags =
+    s.drinks.map((d) => '<span class="tag">' + esc(translateDrink(d)) + '</span>').join('') +
+    (s.terrace === 'O' ? '<span class="tag tag--green">' + esc(t('detail.terraceYes')) + '</span>' : '') +
+    '<span class="tag">' + esc(brkTag) + '</span>' +
+    (s.verifiedAt ? '<span class="tag">' + esc(t('detail.verified', { date: s.verifiedAt })) + '</span>' : '');
+
+  const hours = hoursLines(s)
+    .map((l) => '<div><b>' + esc(localizeDays(l.days)) + '</b> ' + esc(l.time === '휴무' ? t('hours.closed') : l.time) + '</div>')
+    .join('');
+
+  const passCard = cp
+    ? '<div class="passCard">' +
       '<div class="passCardTop"><span class="passCardLabel">' + esc(t('pass.issued')) + '</span>' +
       '<span class="passDday">' + dday(cp.expiresAt) + '</span></div>' +
       '<div class="passCardTitle">' + esc(benefitTitle(cp.benefitTitle)) + '</div>' +
       '<div class="passCardNote">' + esc(benefitNote(cp.benefitNote)) + '</div>' +
       '<div class="passCodeRow"><div class="passCode">' + esc(cp.code) + '</div>' +
       '<div class="passCodeHint">' + esc(t('pass.showCode')) + '</div></div>' +
-      '<button class="passCardBtn" data-use="' + esc(cp.code) + '">' + esc(t('pass.use')) + '</button>' +
-      '</div>';
-  } else {
-    passBlock =
-      '<div class="passCard">' +
-      '<div class="passCardTop"><span class="passCardLabel">' + esc(t('pass.title')) + '</span></div>' +
-      '<div class="passCardTitle">' + esc(benefitTitle(s.passBenefit.title)) + '</div>' +
-      '<div class="passCardNote">' + esc(benefitNote(s.passBenefit.note)) + ' · Owhoo 2' + '</div>' +
-      '<button class="passCardBtn" data-get-pass="' + s.id + '">' + esc(t('pass.getBtn')) + '</button>' +
-      '</div>';
-  }
+      '</div>'
+    : '';
 
-  const brkRaw = s.breakWeekday || s.breakWeekend || '';
+  const cta = cp
+    ? '<button class="ctaBtn ctaBtn--issued" type="button" data-use="' + esc(cp.code) + '">' + esc(t('detail.ctaIssued')) + '</button>'
+    : '<button class="ctaBtn" type="button" data-get-pass="' + s.id + '">' + esc(t('detail.cta')) + '</button>';
+
   $('#detailBody').innerHTML =
+    '<div class="detailHero">' +
+    '<img src="' + storeImage(s, 1200) + '" alt="' + esc(s.name + ' ' + translateCategory(s.category)) + '" width="1200" height="800" />' +
+    '<button class="heroBtn heroBtn--back" type="button" data-close="detailPanel" aria-label="' + esc(t('detail.close')) + '">' +
+    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+    '<button class="heroBtn heroBtn--share" type="button" data-dir="share" aria-label="' + esc(t('detail.dir.share')) + '">' +
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg></button>' +
+    '</div>' +
+    '<div class="detailMain">' +
     '<div class="detailTop">' +
     '<div class="badgeRow">' +
-    (ob ? '<span class="badge badge--owner">🎁 사장님 혜택</span>' : '') +
-    (s.pilot ? '<span class="badge badge--pilot">' + esc(t('detail.recommended')) + '</span><span class="badge badge--pass">' + esc(t('detail.passPartner')) + '</span>' + (s.verifiedAt ? '<span class="badge badge--muted">' + esc(t('detail.verified', { date: s.verifiedAt })) + '</span>' : '') : '<span class="badge badge--muted">' + esc(translateCategory(s.category)) + '</span>') +
+    (ob ? '<span class="badge badge--owner">' + esc(t('detail.ownerBenefit')) + '</span>' : '') +
+    (s.pilot ? '<span class="badge badge--pilot">' + esc(t('detail.recommended')) + '</span><span class="badge badge--pass">' + esc(t('detail.passPartner')) + '</span>' : '') +
     '</div>' +
     '<h2 class="detailName">' + esc(s.name) + '</h2>' +
-    '<div class="detailCat">' + esc(translateCategory(s.category)) + ' · ' + esc(placeLabel(s)) + (s.dist != null ? ' · ' + fmtDist(s.dist) : '') + '</div>' +
-    '<div class="statusCard">' +
-    '<div class="statusHead"><span class="statusDot statusDot--' + now.dot + '"></span>' +
-    '<span class="statusLabel">' + esc(now.label) + '</span>' +
+    '<div class="detailCat">' + esc(placeLabel(s)) + ' · ' + esc(translateCategory(s.category)) + (s.dist != null ? ' · ' + fmtDist(s.dist) : '') + '</div>' +
+    '<div class="statusLine"><span class="statusDot statusDot--' + now.dot + '"></span>' +
+    '<span class="statusLabel' + (now.dot === 'open' ? ' statusLabel--open' : '') + '">' + esc(now.dot === 'open' ? t('status.open') : now.label) + '</span>' +
     '<span class="statusDetail">' + esc(now.detail) + '</span></div>' +
-    '<div class="statusRow2"><span>' + esc(altLabel) + '</span><span class="statusRow2v">' + esc(simTxt) + '</span></div>' +
+    '<div class="statusAlt"><b>' + esc(altLabel) + '</b> · ' + esc(simTxt) + '</div>' +
     '</div>' +
-    '<div class="infoGrid">' +
-    '<div class="infoRow"><div class="infoKey">' + esc(t('detail.hours')) + '</div><div class="infoVal">' +
-      hoursLines(s).map((l) => '<div><b>' + esc(localizeDays(l.days)) + '</b> ' + esc(l.time === '휴무' ? t('hours.closed') : l.time) + '</div>').join('') +
-      (s.verifiedAt ? '<div class="infoSub">' + esc(t('detail.verified', { date: s.verifiedAt })) + '</div>' : '') +
-      '</div></div>' +
-    '<div class="infoRow"><div class="infoKey">' + esc(t('detail.break')) + '</div><div class="infoVal">' + (brkRaw ? esc(isKo() ? s.breakRaw : brkRaw.split('~')[0].trim() + '–' + (brkRaw.split('~')[1] || '').trim()) : '<span class="muted">' + esc(t('detail.breakNone')) + '</span>') + '</div></div>' +
-    '<div class="infoRow"><div class="infoKey">' + esc(t('detail.terrace')) + '</div><div class="infoVal">' + (s.terrace === 'O' ? '<b>' + esc(t('detail.terraceYes')) + '</b>' : s.terrace === '△' ? esc(t('detail.terraceSome')) : '<span class="muted">' + esc(t('detail.terraceNo')) + '</span>') + '</div></div>' +
-    '<div class="infoRow"><div class="infoKey">' + esc(t('detail.address')) + '</div><div class="infoVal">' + esc(s.address) + '<button class="copyBtn" data-copy="' + esc(s.address) + '">' + esc(t('detail.copy')) + '</button></div></div>' +
-    '<div class="infoRow"><div class="infoKey">' + esc(t('detail.contact')) + '</div><div class="infoVal">' +
-    (tel ? '<a href="' + tel + '" style="color:inherit;font-weight:900">' + esc(s.phone) + '</a>' : '<span class="muted">' + esc(t('detail.noPhone')) + '</span>') +
-    (ig ? '<div class="infoSub">' + esc(ig) + '</div>' : '') +
-    '</div></div>' +
-    '<div class="infoRow"><div class="infoKey">' + esc(t('detail.signature')) + '</div><div class="infoVal">' + esc(s.signature || '—') + '</div></div>' +
+    '<div class="benefitBox' + (bt ? '' : ' benefitBox--off') + '">' +
+    '<div class="benefitLabel">' + esc(t('detail.benefit')) + '</div>' +
+    '<div class="benefitText"><b>' + esc(bt || t('detail.benefitNone')) + '</b>' +
+    (bnote ? '<div class="benefitNote">' + esc(bnote) + '</div>' : '') + '</div>' +
     '</div>' +
-    ownerBanner +
-    passBlock +
-    '<div class="pointBox"><b>' + esc(t('detail.point')) + '</b><br>' + esc(isKo() ? s.point : hoursSummary(s)) + '</div>' +
+    '<div class="detailInfo">' +
+    '<div class="infoRow">' +
+    '<svg class="infoIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>' +
+    '<div class="infoVal">' + esc(s.address) +
+    (addrSub ? '<div class="infoSub">' + esc(addrSub) + '</div>' : '') + '</div>' +
+    '<button class="copyBtn" type="button" data-copy="' + esc(s.address) + '">' + esc(t('detail.copy')) + '</button>' +
+    '</div>' +
+    '<div class="infoRow">' +
+    '<svg class="infoIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.4l3 1.8"/></svg>' +
+    '<div class="infoVal">' + hours + '</div>' +
+    '</div>' +
+    (tel
+      ? '<div class="infoRow">' +
+        '<svg class="infoIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.4 1.6a12 12 0 0 0 5.8 5.8L16 13l5 2v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4 6.2 2 2 0 0 1 6 3z"/></svg>' +
+        '<div class="infoVal"><a href="' + tel + '">' + esc(s.phone) + '</a>' + (ig ? '<div class="infoSub">' + esc(ig) + '</div>' : '') + '</div>' +
+        '</div>'
+      : '') +
+    (s.signature
+      ? '<div class="infoRow">' +
+        '<svg class="infoIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18M5 5h11l-1.6 3.5L16 12H5"/></svg>' +
+        '<div class="infoVal">' + esc(s.signature) + '</div>' +
+        '</div>'
+      : '') +
+    '</div>' +
+    '<div class="tagRow">' + tags + '</div>' +
+    '<div class="pointBox"><b>' + esc(t('detail.point')) + '</b>' + esc(isKo() ? s.point : hoursSummary(s)) + '</div>' +
+    passCard +
     '<div class="dirRow">' +
-    '<button class="dirBtn dirBtn--kakao" data-dir="kakao"><span class="dirIcon">🟡</span>' + esc(t('detail.dir.kakao')) + '</button>' +
-    '<button class="dirBtn dirBtn--naver" data-dir="naver"><span class="dirIcon">🟢</span>' + esc(t('detail.dir.naver')) + '</button>' +
-    (tel ? '<a class="dirBtn dirBtn--plain" href="' + tel + '"><span class="dirIcon">📞</span>' + esc(t('detail.dir.call')) + '</a>' : '') +
-    '<button class="dirBtn dirBtn--plain" data-dir="share"><span class="dirIcon">↗</span>' + esc(t('detail.dir.share')) + '</button>' +
+    '<button class="dirBtn dirBtn--kakao" type="button" data-dir="kakao">' +
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.2 3 10.2c0 2.6 1.7 4.8 4.3 6.1l-1 3.4 3.6-2.1c.7.1 1.4.2 2.1.2 5.1 0 9-3.2 9-7.6S17.1 3 12 3z"/></svg>' +
+    esc(t('detail.dir.kakao')) + '</button>' +
+    '<button class="dirBtn dirBtn--naver" type="button" data-dir="naver">' +
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h4.7l4.6 6.9V4H19v16h-4.7l-4.6-6.9V20H5V4z"/></svg>' +
+    esc(t('detail.dir.naver')) + '</button>' +
+    (tel
+      ? '<a class="dirBtn" href="' + tel + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.4 1.6a12 12 0 0 0 5.8 5.8L16 13l5 2v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4 6.2 2 2 0 0 1 6 3z"/></svg>' +
+        esc(t('detail.dir.call')) + '</a>'
+      : '') +
     '</div>' +
     '<div class="detailFoot">' + esc(t('detail.foot')) + '<br>' + esc(t('detail.passFoot', { days: CONFIG.COUPON_DAYS })) + '</div>' +
-    '</div>';
+    '</div>' +
+    '<div class="ctaBar">' + cta + '</div>';
 
+  $$('#detailBody [data-close]').forEach((b) => {
+    b.onclick = () => closePanel(b.getAttribute('data-close'));
+  });
   $$('#detailBody [data-get-pass]').forEach((b) => {
     b.onclick = () => startIssue(s);
   });
@@ -690,7 +818,8 @@ function renderDetail(s) {
     };
   });
   $$('#detailBody [data-dir]').forEach((b) => {
-    b.onclick = () => {
+    b.onclick = (e) => {
+      if (b.tagName === 'A') e.preventDefault();
       const k = b.getAttribute('data-dir');
       if (k === 'kakao') openKakaoMap(s);
       else if (k === 'naver') openNaverMap(s);
@@ -834,7 +963,7 @@ function openLoginModal(purpose) {
 
   const kakaoBtn =
     '<button class="btn btn--kakao loginProvider" id="loginKakao">' +
-    '<span class="loginProviderMark" aria-hidden="true">💬</span>' + esc(t('login.kakao')) +
+    '<span class="loginProviderMark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 3.5C6.9 3.5 3 6.7 3 10.7c0 2.6 1.7 4.8 4.3 6.1l-1 3.4 3.6-2.1c.7.1 1.4.2 2.1.2 5.1 0 9-3.2 9-7.6S17.1 3.5 12 3.5z"/></svg></span>' + esc(t('login.kakao')) +
     '</button>';
   const googleBtn =
     '<button class="btn btn--google loginProvider" id="loginGoogle">' +
@@ -857,7 +986,7 @@ function openLoginModal(purpose) {
 
   openModal(
     '<div class="loginHead">' +
-      '<div class="loginEmojiLogin" aria-hidden="true">🍶</div>' +
+      '<div class="loginEmojiLogin" aria-hidden="true"><span class="loginMark">2</span></div>' +
       '<h2 class="modalTitle">' + esc(ko ? t('pass.loginTitle') : t('login.titleIntl')) + '</h2>' +
       '<p class="modalDesc">' + esc(ko ? t('pass.loginDesc') : t('login.descIntl')) + '</p>' +
       '</div>' +
@@ -980,7 +1109,7 @@ function renderPass() {
   if (!S.user) {
     body.innerHTML =
       '<div class="loginCard">' +
-      '<div class="loginEmoji">🎟️</div>' +
+      '<div class="loginEmoji" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a2.5 2.5 0 0 0 0 5v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2.5 2.5 0 0 0 0-5V8z"/><path d="M10 7v10" stroke-dasharray="2 2.4"/></svg></div>' +
       '<div class="loginTitle">' + esc(t('pass.loginTitle2')) + '</div>' +
       '<div class="loginDesc">' + esc(t('pass.loginDesc2')) + '</div>' +
       '<button class="btn btn--' + (demo || !isKo() ? 'amber' : 'kakao') + '" id="passLogin">' + esc(demo ? t('pass.demoStart') : isKo() ? t('pass.kakaoStart') : t('info.login')) + '</button>' +
@@ -1300,7 +1429,9 @@ function openSettings() {
 /* ───────────── 전체 갱신 ───────────── */
 function updateCounts() {
   const open = S.view.filter((s) => s.st.code === 'open').length;
-  $('#countNum').textContent = S.view.length;
+  const num = $('#countNum');
+  if (!num) return;
+  num.textContent = S.view.length;
   $('#countUnit').textContent = t('unit.places', { n: '' }).trim();
   const whenTxt = S.mode === 'sim' ? t('mode.sim') : t('mode.now');
   const nearOn = S.near && !!S.me;
@@ -1315,6 +1446,25 @@ function updateCounts() {
   $('#modeChip').hidden = !(S.backend && S.backend.mode === 'demo');
 }
 
+/* ───────────── 바텀시트 (모바일 목록) ─────────────
+ * 모바일에서는 목록이 항상 보이는 드래그 시트다. 접힌 높이 38vh 로 지도가 화면의 62%를 쓴다.
+ * PC(900px+)에서는 #listPanel 이 좌측 컬럼 안의 일반 리스트가 되므로 이 함수는 무해하다.
+ */
+function setSheet(open) {
+  S.sheetOpen = !!open && !isDesk();
+  const p = $('#listPanel');
+  if (!p) return;
+  p.classList.toggle('isExpanded', S.sheetOpen);
+  document.body.classList.toggle('is-sheet-open', S.sheetOpen);
+  const btn = $('#countPill');
+  if (btn) btn.setAttribute('aria-expanded', S.sheetOpen ? 'true' : 'false');
+  const grip = $('#sheetGrip');
+  if (grip) grip.setAttribute('aria-label', t(S.sheetOpen ? 'sheet.collapse' : 'sheet.expand'));
+}
+function toggleSheet() {
+  setSheet(!S.sheetOpen);
+}
+
 function refreshAll(opts = {}) {
   refreshStatuses();
   applyFilters();
@@ -1324,8 +1474,9 @@ function refreshAll(opts = {}) {
   renderQuickChips();
   if ($('#filterPanel').classList.contains('isOpen')) renderFilterPanel();
   if (opts.fit) {
+    const pad = fitPad();
     if (S.area === 'all') S.engine.setHome();
-    else if (S.view.length) S.engine.fitPoints(pointsOf(S.view), { maxZoom: 15 });
+    else if (S.view.length) S.engine.fitPoints(pointsOf(S.view), Object.assign({ maxZoom: 15 }, pad));
   }
 }
 
@@ -1467,8 +1618,12 @@ function bindUI() {
     b.onclick = () => closePanel(b.getAttribute('data-close'));
   });
   $('#countPill').onclick = () => {
-    renderList();
-    openPanel('listPanel');
+    if (isDesk()) {
+      const body = $('#listBody');
+      if (body) body.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    toggleSheet();
   };
   $('#filterBtn').onclick = () => {
     syncFilterInputs();
@@ -1482,7 +1637,7 @@ function bindUI() {
     };
   });
   $('#filterReset').onclick = () => {
-    S.filters = { open: false, nobreak: false, terrace: false };
+    S.filters = { open: false, nobreak: false, terrace: false, benefit: false };
     S.drinks.clear();
     S.area = 'all';
     syncFilterInputs();
@@ -1505,6 +1660,9 @@ function bindUI() {
   // 첫 방문 가이드 다시보기 (?)
   const tourBtn = $('#tourBtn');
   if (tourBtn) tourBtn.onclick = () => openTour({});
+  // 현위치 버튼 (지도 위)
+  const mapLoc = $('#mapLocBtn');
+  if (mapLoc) mapLoc.onclick = locate;
   const tourNextBtn = $('#tourNext');
   if (tourNextBtn) tourNextBtn.onclick = () => tourStep(1);
   const tourSkipBtn = $('#tourSkip');
@@ -1555,6 +1713,31 @@ function bindUI() {
     });
   });
 
+  // 바텀시트 손잡이 — 위로 올리면 펼침, 내리면 접힘
+  const grip = $('#sheetGrip');
+  if (grip) {
+    let sy = null;
+    grip.addEventListener('pointerdown', (e) => {
+      sy = e.clientY;
+      try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    grip.addEventListener('pointerup', (e) => {
+      if (sy == null) return;
+      const dy = e.clientY - sy;
+      sy = null;
+      if (dy < -36) setSheet(true);
+      else if (dy > 36) setSheet(false);
+      else if (Math.abs(dy) < 8) toggleSheet();
+    });
+    grip.addEventListener('pointercancel', () => { sy = null; });
+    grip.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleSheet();
+      }
+    });
+  }
+
   // 해시로 매장 열기 (#store=14)
   window.addEventListener('hashchange', handleHash);
   window.addEventListener('resize', () => S.engine && S.engine.invalidate());
@@ -1578,6 +1761,7 @@ function bindUI() {
     if (menu && !menu.hidden) { closeLangMenu(); return; }
     const modal = $('#modal');
     if (modal && modal.classList.contains('isOpen')) { closeModal(); return; }
+    if (S.sheetOpen) { setSheet(false); return; }
     closeAllPanels();
   });
 }
@@ -1652,7 +1836,7 @@ function focusNearby() {
     return;
   }
   const pts = [{ lat: S.me[0], lng: S.me[1] }].concat(near.slice(0, 6).map((s) => ({ lat: s.lat, lng: s.lng })));
-  S.engine.fitPoints(pts, { maxZoom: 15, paddingTopLeft: [30, 260], paddingBottomRight: [30, 150] });
+  S.engine.fitPoints(pts, Object.assign({ maxZoom: 15 }, fitPad()));
 }
 
 /* ─── 인근 위치 안내 (접속 시 먼저 물어본다) ─── */
@@ -1738,15 +1922,15 @@ function tourTargetRect(step) {
     };
   }
   if (step === 'map') {
-    // 매장 핀을 눌러 보는 지도 영역 — 상단 바 아래부터 하단 바 위까지
+    // 매장 핀을 눌러 보는 지도 영역 — 검색·칩 아래부터 바텀시트 위까지
     const topbar = $('.topbar');
-    const top = (topbar ? topbar.getBoundingClientRect().bottom - ar.top : 230) + 20;
-    const bar = $('#countPill');
-    const barTop = bar ? bar.getBoundingClientRect().top - ar.top : ar.height - 90;
-    const h = Math.max(140, Math.min(270, barTop - top - 28));
-    return { top, left: 14, width: Math.max(120, ar.width - 88), height: h };
+    const top = (topbar ? topbar.getBoundingClientRect().bottom - ar.top : 190) + 16;
+    const sheet = $('#listPanel');
+    const sheetTop = sheet && !isDesk() ? sheet.getBoundingClientRect().top - ar.top : ar.height - 90;
+    const h = Math.max(140, Math.min(300, sheetTop - top - 24));
+    return { top, left: 14, width: Math.max(120, ar.width - 80), height: h };
   }
-  const el = $(step === 'pass' ? '#passBtn' : '#areaRow');
+  const el = $(step === 'pass' ? '#passBtn' : '#areaChip');
   if (!el) return { top: 130, left: 14, width: Math.max(120, ar.width - 28), height: 56 };
   const r = el.getBoundingClientRect();
   const pad = step === 'pass' ? 7 : 6;
@@ -1923,6 +2107,7 @@ async function boot() {
     else updateCounts();
   }, 30000);
 
+  setSheet(false);
   const seg = $('.segmented');
   if (seg) {
     seg.dataset.active = S.mode;

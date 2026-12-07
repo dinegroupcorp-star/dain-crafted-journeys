@@ -7,7 +7,7 @@
  *        (미등록 상태에서는 자동으로 Leaflet으로 폴백하고 안내 로그만 남긴다)
  */
 import { CONFIG, isKakaoConfigured } from './config.js?v=25';
-import { t, getLang, translateArea, translateRegion, REGION_OF } from './i18n.js?v=31';
+import { t, getLang, translateArea, translateRegion, REGION_OF } from './i18n.js?v=32';
 
 /* ─── 지도 표시 범위 ───
  * 기본 화면과 이동·축소에서 북한 지역이 나오지 않도록 남한 범위로 묶는다.
@@ -59,6 +59,15 @@ export const STATUS_COLOR = {
   after: '#8C857C',
   dayoff: '#B5AEA5',
 };
+
+
+/* 화면 여백 — 모바일에서는 하단 목록 시트(38vh)를 피해 핀이 보이도록 위로 몰아준다 */
+function fitPad() {
+  if (typeof window !== 'undefined' && window.innerWidth < 900) {
+    return { paddingTopLeft: [36, 160], paddingBottomRight: [36, 340] };
+  }
+  return { paddingTopLeft: [46, 198], paddingBottomRight: [84, 112] };
+}
 
 /** 지도 위 핀 마크업 (Leaflet divIcon / 카카오 이미지 공용) */
 export function pinHtml(store, status, opts = {}) {
@@ -211,7 +220,7 @@ class LeafletEngine {
       const mk = L.marker(m.center, { icon: this._clusterIcon(m.items.length, openCount, label), zIndexOffset: 400 });
       mk.on('click', () => {
         this.map.flyToBounds(L.latLngBounds(m.items.map((x) => [x.lat, x.lng])), {
-          paddingTopLeft: [26, 250], paddingBottomRight: [70, 150], maxZoom: byArea ? 15 : 13, duration: 0.7,
+          ...fitPad(), maxZoom: byArea ? 15 : 13, duration: 0.7,
         });
       });
       mk.addTo(this.markerLayer);
@@ -286,8 +295,8 @@ class LeafletEngine {
     this.map.stop();
     const b = L.latLngBounds(points.map((p) => [p.lat, p.lng]));
     this.map.flyToBounds(b, {
-      paddingTopLeft: opts.paddingTopLeft || [46, 198],
-      paddingBottomRight: opts.paddingBottomRight || [84, 112],
+      paddingTopLeft: opts.paddingTopLeft || fitPad().paddingTopLeft,
+      paddingBottomRight: opts.paddingBottomRight || fitPad().paddingBottomRight,
       maxZoom: opts.maxZoom || 16,
       duration: 0.7,
     });
@@ -520,8 +529,7 @@ class KakaoEngine {
       node.addEventListener('click', (e) => {
         e.stopPropagation();
         this._fit(m.items.map((x) => ({ lat: x.lat, lng: x.lng })), {
-          paddingTopLeft: [26, 250],
-          paddingBottomRight: [70, 150],
+          ...fitPad(),
           maxZoom: byArea ? 15 : 13,
         }, m.items);
       });
@@ -624,8 +632,8 @@ class KakaoEngine {
     if (!points.length) return;
     const bounds = new kakao.maps.LatLngBounds();
     points.forEach((p) => bounds.extend(new kakao.maps.LatLng(p.lat, p.lng)));
-    const [pl, pt] = opts.paddingTopLeft || [46, 198];
-    const [pr, pb] = opts.paddingBottomRight || [84, 112];
+    const [pl, pt] = opts.paddingTopLeft || fitPad().paddingTopLeft;
+    const [pr, pb] = opts.paddingBottomRight || fitPad().paddingBottomRight;
     const maxLevel = levelFromZoom(opts.maxZoom || 16);
     this.map.setBounds(bounds, pt, pr, pb, pl);
     // setBounds 는 최대 줌 제한이 없어 한 곳만 있을 때 과도하게 확대된다 → maxZoom 상한 적용
