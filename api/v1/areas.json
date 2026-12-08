@@ -1,10 +1,22 @@
 {
  "name": "오후 2시 권역 목록",
  "site": "https://owhoo2.com",
- "generated_at": "2026-12-08T14:30:36+09:00",
- "total_stores": 288,
- "total_areas": 24,
+ "generated_at": "2026-12-08T15:07:00+09:00",
+ "total_stores": 315,
+ "total_areas": 26,
  "areas": [
+  {
+   "key": "마포",
+   "store_count": 47,
+   "declared_count": 47,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=마포",
+   "zones": [
+    "신촌역",
+    "합정역",
+    "홍대입구역"
+   ]
+  },
   {
    "key": "성수",
    "store_count": 44,
@@ -14,17 +26,6 @@
    "zones": [
     "건대입구역",
     "왕십리역"
-   ]
-  },
-  {
-   "key": "마포",
-   "store_count": 42,
-   "declared_count": 42,
-   "stores_url": "https://owhoo2.com/api/v1/stores.json",
-   "app_url": "https://owhoo2.com/#area=마포",
-   "zones": [
-    "신촌역",
-    "홍대입구역"
    ]
   },
   {
@@ -41,16 +42,33 @@
   },
   {
    "key": "강남·잠실",
-   "store_count": 17,
-   "declared_count": 17,
+   "store_count": 22,
+   "declared_count": 22,
    "stores_url": "https://owhoo2.com/api/v1/stores.json",
    "app_url": "https://owhoo2.com/#area=강남·잠실",
    "zones": [
     "강남역",
     "대치",
+    "송파역",
     "신사·가로수길",
     "역삼",
-    "잠실·석촌"
+    "잠실·석촌",
+    "잠실역"
+   ]
+  },
+  {
+   "key": "용산·종로",
+   "store_count": 19,
+   "declared_count": 19,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=용산·종로",
+   "zones": [
+    "삼각지역",
+    "서촌",
+    "용산역",
+    "한남",
+    "해방촌",
+    "혜화역"
    ]
   },
   {
@@ -64,19 +82,6 @@
     "수원역",
     "인계동",
     "행궁동"
-   ]
-  },
-  {
-   "key": "용산·종로",
-   "store_count": 14,
-   "declared_count": 14,
-   "stores_url": "https://owhoo2.com/api/v1/stores.json",
-   "app_url": "https://owhoo2.com/#area=용산·종로",
-   "zones": [
-    "서촌",
-    "한남",
-    "해방촌",
-    "혜화역"
    ]
   },
   {
@@ -140,6 +145,18 @@
    "zones": [
     "부천역",
     "중동"
+   ]
+  },
+  {
+   "key": "종각·명동",
+   "store_count": 7,
+   "declared_count": 7,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=종각·명동",
+   "zones": [
+    "명동역",
+    "시청역",
+    "종각역"
    ]
   },
   {
@@ -266,6 +283,17 @@
    ]
   },
   {
+   "key": "구로·가산",
+   "store_count": 5,
+   "declared_count": 5,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=구로·가산",
+   "zones": [
+    "가산디지털단지역",
+    "구로디지털단지역"
+   ]
+  },
+  {
    "key": "대전·세종",
    "store_count": 4,
    "declared_count": 4,
@@ -291,7 +319,7 @@
    ]
   }
  ],
- "no_break_stores": 238,
- "benefit_stores": 287,
- "photo_stores": 24
+ "no_break_stores": 258,
+ "benefit_stores": 314,
+ "photo_stores": 78
 }

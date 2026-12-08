@@ -915,7 +915,7 @@ import './src/data.js?v=1';
       { cls: '', label: '전체 매장', val: s.total, unit: '곳', note: s.areas + '개 권역 · ' + built + ' 기준', ic: 'store' },
       { cls: 'stat--gold', label: '낮술패스 제휴', val: s.partners, unit: '곳', note: '전체의 ' + passPct + '% · 토글 실시간 반영', ic: 'ticket' },
       { cls: 'stat--green', label: '브레이크 없음', val: s.noBreak, unit: '곳', note: noBreakPct + '% · 오후에도 바로 입장', ic: 'clock' },
-      { cls: 'stat--ink', label: '권역', val: s.areas, unit: '개', note: '서울 · 경기 · 지방 17개 상권', ic: 'pin' }
+      { cls: 'stat--ink', label: '권역', val: s.areas, unit: '개', note: '서울 · 경기 · 지방 26개 상권', ic: 'pin' }
     ];
     $('stats').innerHTML = cards.map(function (c) {
       return '<article class="stat ' + c.cls + '">' +
