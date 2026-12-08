@@ -54,6 +54,8 @@ export function createOwnerCenter(ctx) {
     chat: [],
     appliedAt: null,
     justJoined: false,
+    ownerCheck: null,
+    ownerCheckFor: null,
   };
   let scanTimer = null;
   let pendingFile = null;   // 가입 시 Supabase Storage 로 올릴 사업자등록증 원본
@@ -349,6 +351,10 @@ export function createOwnerCenter(ctx) {
         btn.onclick = () => { if (applyBenefit()) render(); };
       }
     }
+    if (st.tab === 'benefit' && s && sbOn() && st.ownerCheckFor !== s.id) {
+      st.ownerCheckFor = s.id;
+      loadOwnerCheck(s.id).then(() => { if (st.tab === 'benefit') render(); });
+    }
     body.innerHTML = st.tab === 'ai' ? aiHtml() : benefitHtml();
     if (st.tab === 'ai') {
       bindAI();
@@ -363,6 +369,84 @@ export function createOwnerCenter(ctx) {
     return st.profile.verifiedAt
       ? '<span class="obStateChip">✓ 사업자등록증 확인</span>'
       : '<span class="obStateChip obStateChip--demo">데모 체험</span>';
+  }
+
+  /* ───────────── 오늘 영업 상태(점주 보증) ───────────── */
+  function todayKst() {
+    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+
+  async function loadOwnerCheck(id) {
+    if (!sbOn() || !id) return;
+    try {
+      const rows = await sbRpc('store_status', { p_store_ids: [id] });
+      st.ownerCheck = (rows && rows[0]) || null;
+    } catch (e) {
+      st.ownerCheck = null;
+    }
+  }
+
+  const STATUS_OPTS = [
+    { key: 'normal', emoji: '🟢', label: '정상영업' },
+    { key: 'closed', emoji: '⚪', label: '오늘 휴무' },
+    { key: 'no_break', emoji: '🟠', label: '브레이크 없이' },
+  ];
+
+  function statusCardHtml(s) {
+    if (!s) return '';
+    const c = st.ownerCheck || {};
+    const sameDay = c.owner_checked_on === todayKst();
+    const cur = STATUS_OPTS.find((o) => o.key === c.owner_status);
+    return (
+      '<div class="obCard">' +
+      '<div class="obCardTitle">오늘 영업 상태 <span class="obCardTitleHint">터치 한 번</span></div>' +
+      '<p class="obCardDesc">오늘 영업 여부만 눌러 주세요. 손님 화면에 “점주 확인”으로 바로 표시돼요.</p>' +
+      '<div class="obStatusRow">' +
+      STATUS_OPTS.map(
+        (o) =>
+          '<button class="obStatus' + (sameDay && c.owner_status === o.key ? ' isOn' : '') + '" data-ostatus="' + o.key + '">' +
+          '<span aria-hidden="true">' + o.emoji + '</span><b>' + o.label + '</b></button>'
+      ).join('') +
+      '</div>' +
+      (sameDay && cur
+        ? '<div class="obApplied">✓ 점주 확인 · ' + esc(cur.label) + ' <em>' + esc(c.owner_checked_on) + '</em></div>'
+        : '<div class="obAppliedHint">' + (sbOn() ? '오늘 상태를 아직 확인하지 않았어요.' : '데모 모드에서는 저장되지 않아요.') + '</div>') +
+      '</div>'
+    );
+  }
+
+  async function setOwnerStatus(key) {
+    const s = store();
+    if (!st.profile) {
+      toast('먼저 사업자등록증 1장으로 가입해 주세요');
+      openCenter({ tab: 'ai' });
+      return;
+    }
+    if (!s) {
+      toast('내 매장을 먼저 골라주세요');
+      openStorePicker();
+      return;
+    }
+    if (!sbOn()) {
+      toast('데모 모드에서는 저장되지 않아요. 실서버 연결 후 사용할 수 있어요.', 3000);
+      return;
+    }
+    const pin = /^\d{4}$/.test(st.pin) ? st.pin : '1234';
+    try {
+      const res = await sbRpc('owner_set_status', { p_store_id: s.id, p_status: key, p_pin: pin, p_note: null });
+      if (res && res.ok) {
+        st.ownerCheckFor = s.id;
+        await loadOwnerCheck(s.id);
+        toast('오늘 영업 상태를 반영했어요');
+        render();
+      } else if (res && res.reason === 'pin_mismatch') {
+        toast('매장 PIN이 달라요', 3000);
+      } else {
+        toast('반영하지 못했어요', 3000);
+      }
+    } catch (e) {
+      toast('반영하지 못했어요 · ' + (e && e.message ? e.message : e), 3000);
+    }
   }
 
   function benefitHtml() {
@@ -407,6 +491,8 @@ export function createOwnerCenter(ctx) {
         '<button class="obMiniBtn" id="obStoreChange">변경</button>' +
         '</div>';
     }
+
+    if (s) html += statusCardHtml(s);
 
     html +=
       '<div class="obCard obCard--main">' +
@@ -511,6 +597,9 @@ export function createOwnerCenter(ctx) {
         if (pv) pv.textContent = '🎁 ' + currentTitle() + st.time;
       };
     }
+    $$('#ownerBody [data-ostatus]').forEach((b) => {
+      b.onclick = () => { setOwnerStatus(b.getAttribute('data-ostatus')); };
+    });
     $$('#ownerBody [data-time]').forEach((b) => {
       b.onclick = () => {
         st.time = b.getAttribute('data-time');

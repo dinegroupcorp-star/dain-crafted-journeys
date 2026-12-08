@@ -43,6 +43,101 @@ PHOTO_IDS = [1, 2, 4, 12, 14, 21, 44, 87, 94, 208]
 REGIONS = {"서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종",
            "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"}
 
+# ── 상권 착지 페이지 (/area/...) ──────────────────────────────────────
+# 상권별 슬러그·성격·2~3줄 소개. 매장 수·브레이크 없음·테라스 수치는 데이터에서 계산해 붙인다.
+AREA_META: dict[str, dict] = {
+    "성수": {"slug": "seongsu", "mood": "수제맥주 브루어리 · 내추럴 와인바 · 감성 공간",
+             "lede": "성수는 연무장길·성덕정길 골목마다 수제맥주 브루어리와 와인바가 붙어 있는 동네입니다. "
+                     "정오 전후로 문을 여는 곳이 많아, 점심을 조금 늦게 먹고 그대로 한 잔 이어가기 좋습니다."},
+    "을지로": {"slug": "euljiro", "mood": "노포 · 실내포차 · 생맥주",
+              "lede": "을지로는 광장시장과 종로4·5가 골목의 노포와 실내포차가 중심입니다. "
+                      "낮부터 불을 켜 두는 집이 많고, 안주 없이 생맥주 한 잔만으로도 앉아 있기 좋은 곳이 많습니다."},
+    "마포": {"slug": "mapo", "mood": "연남·합정·망원 와인바 · 요리주점",
+            "lede": "마포는 연남동·합정·망원 골목의 와인바와 요리주점이 중심입니다. "
+                    "골목 안쪽 작은 가게가 많아, 낮 시간에는 예약 없이도 한적하게 앉을 수 있는 곳이 있습니다."},
+    "안양": {"slug": "anyang", "mood": "평촌·범계·인덕원 수제맥주 · 칵테일 · 와인",
+            "lede": "안양은 평촌·범계·인덕원·관양·안양1번가에 수제맥주집과 칵테일 바가 흩어져 있습니다. "
+                    "주거지 곁이라 낮 시간에도 부담 없이 들를 수 있는 동네 술집이 많습니다."},
+    "수원": {"slug": "suwon", "mood": "행궁동·인계동·광교 호프 · 생맥주 · 야장",
+            "lede": "수원은 행궁동 골목과 인계동·광교에 호프집과 생맥주집이 많습니다. "
+                    "행궁동 쪽은 낮에 골목을 걷다 바로 들어가기 좋은 작은 가게가 몰려 있습니다."},
+    "강남·잠실": {"slug": "gangnam-jamsil", "mood": "강남역·역삼·신사·대치·잠실 수제맥주 · 펍",
+                 "lede": "강남·잠실은 강남역·역삼·신사·대치·잠실의 수제맥주집과 펍이 중심입니다. "
+                         "오피스 곁이라 점심시간과 이른 오후에 문을 열어 두는 곳이 많습니다."},
+    "용산·종로": {"slug": "yongsan-jongno", "mood": "서촌·한남·해방촌 와인바 · 브런치",
+                 "lede": "용산·종로는 서촌·한남·해방촌의 와인바와 브런치를 겸하는 가게가 중심입니다. "
+                         "낮에 골목과 뷰를 즐기며 한 잔 하기 좋은 동네입니다."},
+    "분당·판교": {"slug": "bundang-pangyo", "mood": "서현·정자동·판교 펍 · 다이닝",
+                 "lede": "분당·판교는 서현·정자동·판교의 펍과 다이닝이 중심입니다. "
+                         "판교는 오피스 곁이라 이른 저녁 전 낮 시간대에 한적하게 앉기 좋습니다."},
+    "일산·파주": {"slug": "ilsan-paju", "mood": "라페스타·대화·주엽·운정 주점 · 브루어리",
+                 "lede": "일산·파주는 라페스타·대화·주엽·장항과 파주 운정에 주점과 브루어리가 있습니다. "
+                         "넓은 좌석과 주차가 편한 가게가 많아 가족·모임 낮술에도 무리가 없습니다."},
+    "인천·송도": {"slug": "incheon-songdo", "mood": "송도·부평·남동 양식 · 카페&바",
+                 "lede": "인천·송도는 송도·부평·남동의 양식당과 카페&바가 중심입니다. "
+                         "송도는 공원 곁이라 낮에 걷다 들르기 좋은 가게가 있습니다."},
+    "동탄": {"slug": "dongtan", "mood": "반송·호수공원·동탄역 수제맥주 · 와인숍",
+            "lede": "동탄은 반송·호수공원·동탄역 곁에 수제맥주집과 와인숍&바가 있습니다. "
+                    "신도시라 낮 시간에도 조용히 앉아 있기 좋은 곳이 많습니다."},
+    "부산": {"slug": "busan", "mood": "광안리·전포·해운대 브루펍 · 칵테일",
+            "lede": "부산은 광안리·전포·해운대의 브루펍과 칵테일 바가 중심입니다. "
+                    "바다를 곁에 두고 낮에 한 잔 하기 좋은 곳이 많습니다."},
+    "대구": {"slug": "daegu", "mood": "동성로·들안길·수성못 호프 · 통닭 · 한식주점",
+            "lede": "대구는 동성로·들안길·수성못의 호프집과 통닭·한식주점이 중심입니다. "
+                    "낮부터 안주를 곁들여 천천히 앉아 있기 좋은 가게가 많습니다."},
+    "대전·세종": {"slug": "daejeon-sejong", "mood": "둔산·탄방·유성·세종 카페&바",
+                 "lede": "대전·세종은 둔산동·탄방동·유성과 세종의 카페&바가 중심입니다. "
+                         "낮에는 카페처럼 쓰다가 한 잔으로 넘어가기 좋은 곳이 많습니다."},
+    "광주·전주": {"slug": "gwangju-jeonju", "mood": "동명동·객리단길·한옥마을 전통주",
+                 "lede": "광주·전주는 동명동·전주 객리단길·한옥마을의 전통주와 막걸리 가게가 중심입니다. "
+                         "낮에 한옥과 골목을 걷다 그대로 앉기 좋은 동네입니다."},
+    "강원": {"slug": "gangwon", "mood": "강릉·속초 수제맥주 · 브루어리",
+            "lede": "강원은 강릉·속초의 수제맥주 브루어리와 펍이 중심입니다. "
+                    "바다와 붙어 있어 낮에 앉아 있기 좋은 곳이 많습니다."},
+    "제주": {"slug": "jeju", "mood": "애월·함덕·서귀포 해변 카페&바 · 테라스",
+            "lede": "제주는 애월·함덕·서귀포 해변의 카페&바와 테라스가 중심입니다. "
+                    "바다를 보고 앉아 낮부터 한 잔 하기 좋은 곳이 많습니다."},
+}
+
+# 인접 상권 3곳 (착지 페이지 하단 내부링크)
+AREA_NEIGHBORS: dict[str, list[str]] = {
+    "성수": ["강남·잠실", "용산·종로", "마포"],
+    "을지로": ["용산·종로", "마포", "성수"],
+    "마포": ["용산·종로", "을지로", "성수"],
+    "안양": ["수원", "동탄", "강남·잠실"],
+    "수원": ["안양", "동탄", "분당·판교"],
+    "강남·잠실": ["성수", "용산·종로", "분당·판교"],
+    "용산·종로": ["을지로", "마포", "성수"],
+    "분당·판교": ["강남·잠실", "수원", "성수"],
+    "일산·파주": ["인천·송도", "마포", "강남·잠실"],
+    "인천·송도": ["일산·파주", "안양", "수원"],
+    "동탄": ["수원", "안양", "강남·잠실"],
+    "부산": ["대구", "강원", "제주"],
+    "대구": ["부산", "광주·전주", "대전·세종"],
+    "대전·세종": ["광주·전주", "수원", "안양"],
+    "광주·전주": ["대전·세종", "대구", "제주"],
+    "강원": ["부산", "제주", "대구"],
+    "제주": ["부산", "강원", "광주·전주"],
+}
+
+CONDITIONS: list[dict] = [
+    {"key": "daytime", "slug": "", "pill": "낮술", "noun": "낮술집",
+     "title": "{area} 낮술집 {n}곳 — 낮부터 여는 곳·지금 열린 매장 | 오후 2시",
+     "head": "{area} 낮술집 {n}곳",
+     "desc": "{area}에서 낮에 한 잔 하기 좋은 낮술집 {n}곳. {mood}. 영업시간·브레이크타임·테라스·낮술패스 혜택을 한눈에 — {date} 갱신.",
+     "note": "지금(현재 시각) 문을 열어 둔 곳을 위에서부터 바로 확인할 수 있습니다."},
+    {"key": "nobreak", "slug": "nobreak", "pill": "브레이크 없음", "noun": "브레이크타임 없는 술집",
+     "title": "{area} 브레이크타임 없는 술집 {n}곳 — 낮술 내내 이어서 | 오후 2시",
+     "head": "{area} 브레이크타임 없는 술집 {n}곳",
+     "desc": "{area}에서 브레이크타임 없이 오픈부터 마감까지 이어서 영업하는 낮술집 {n}곳. {mood}. 영업시간·테라스·낮술패스 혜택 — {date} 갱신.",
+     "note": "브레이크타임이 없어 점심과 저녁 사이 어정쩡한 시간에도 앉을 수 있습니다."},
+    {"key": "terrace", "slug": "terrace", "pill": "테라스", "noun": "테라스 술집",
+     "title": "{area} 테라스 술집 {n}곳 — 낮에 앉기 좋은 야외석 | 오후 2시",
+     "head": "{area} 테라스 술집 {n}곳",
+     "desc": "{area}에서 테라스·야외석이 있는 낮술집 {n}곳. {mood}. 영업시간·브레이크타임·낮술패스 혜택 — {date} 갱신.",
+     "note": "테라스 자리는 날씨와 좌석 상황에 따라 달라질 수 있어, 출발 전 매장에 한 번 확인하는 편이 좋습니다."},
+]
+
 
 def load_data() -> dict:
     raw = (ROOT / "src/data.js").read_text(encoding="utf-8")
@@ -180,7 +275,7 @@ def split_address(addr: str) -> dict:
     return out
 
 
-def store_record(s: dict, built: str) -> dict:
+def store_record(s: dict, built: str, basis_at: str | None = None) -> dict:
     hours = build_hours(s)
     photo = f"{SITE}/assets/stores/store-{s['id']}-1200.jpg" if s["id"] in PHOTO_IDS else None
     tags = list(s.get("drinks") or [])
@@ -210,6 +305,7 @@ def store_record(s: dict, built: str) -> dict:
         "map_url": s.get("naver"),
         "drinks_tags": tags,
         "verified_at": s.get("verifiedAt"),
+        "basis_at": s.get("verifiedAt") or basis_at,
         "telephone": s.get("phone") or None,
         "instagram": s.get("instagram") or None,
     }
@@ -256,7 +352,7 @@ def main() -> None:
     api_dir = ROOT / "api/v1"
     api_dir.mkdir(parents=True, exist_ok=True)
 
-    records = [store_record(s, built) for s in stores]
+    records = [store_record(s, built, data["meta"].get("builtAt")) for s in stores]
     records.sort(key=lambda r: r["id"])
 
     # 1) stores.json
@@ -439,8 +535,9 @@ def main() -> None:
         lines.append("")
     (ROOT / "llms-full.txt").write_text("\n".join(lines), encoding="utf-8")
 
-    # 5) sitemap.xml
+    # 5) sitemap.xml — 상권 착지 페이지를 먼저 만들고 목록을 받아 함께 넣는다
     today = built_dt.strftime("%Y-%m-%d")
+    area_paths = build_area_pages(records, stores, data, today)
     urls = [
         (f"{SITE}/", "1.0", "daily"),
         (f"{SITE}/guide/", "0.8", "weekly"),
@@ -449,7 +546,8 @@ def main() -> None:
         (f"{SITE}/llms.txt", "0.4", "weekly"),
         (f"{SITE}/privacy/", "0.3", "yearly"),
     ]
-    urls += [(r["url"], "0.7", "weekly") for r in records]
+    urls += [(r["url"], "0.6", "weekly") for r in records]
+    urls += [(f"{SITE}{p}", "0.8", "daily") for p in area_paths]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, prio, freq in urls:
@@ -467,10 +565,365 @@ def main() -> None:
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(store_page(r), encoding="utf-8")
 
-    # 7) index.html ItemList JSON-LD
+    # 7) 상권 × 조건 착지 페이지는 5)에서 생성
+
+    # 8) index.html ItemList JSON-LD
     update_itemlist(records, built)
 
-    print(f"stores {len(records)} · areas {len(area_counts)} · sitemap {len(urls)} URLs · store pages {len(records)}")
+    print(f"stores {len(records)} · areas {len(area_counts)} · sitemap {len(urls)} URLs "
+          f"· store pages {len(records)} · area pages {len(area_paths)}")
+
+
+# ─────────────────── 상권 × 조건 착지 페이지 ───────────────────
+
+def area_url(area: str, cond_key: str = "daytime") -> str | None:
+    meta = AREA_META.get(area)
+    if not meta:
+        return None
+    for c in CONDITIONS:
+        if c["key"] == cond_key and c["slug"]:
+            return f"{SITE}/area/{meta['slug']}/{c['slug']}/"
+    return f"{SITE}/area/{meta['slug']}/"
+
+
+def area_path(area: str, cond_key: str = "daytime") -> str | None:
+    meta = AREA_META.get(area)
+    if not meta:
+        return None
+    for c in CONDITIONS:
+        if c["key"] == cond_key and c["slug"]:
+            return f"/area/{meta['slug']}/{c['slug']}/"
+    return f"/area/{meta['slug']}/"
+
+
+def area_selected(rec: dict, raw: dict, cond_key: str) -> bool:
+    if cond_key == "nobreak":
+        return bool(rec["hours"]["no_break"])
+    if cond_key == "terrace":
+        return (raw.get("terrace") or "") == "O"
+    return True
+
+
+def js_hours(rec: dict) -> list:
+    """일(0)~토(6) 순서: [오픈, 마감, 휴무(1/0), 브레이크오픈, 브레이크마감]"""
+    out = []
+    for day in ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]:
+        e = (rec["hours"]["by_day"].get(day) or {})
+        if e.get("closed"):
+            out.append([None, None, 1, None, None])
+            continue
+        o = clock_to_min(e.get("open"))
+        c = clock_to_min(e.get("close"))
+        if c == 0:
+            c = 1440
+        brk = e.get("break") or {}
+        bo = clock_to_min(brk.get("open"))
+        bc = clock_to_min(brk.get("close"))
+        out.append([o, c, 0, bo, bc])
+    return out
+
+
+def area_card(rec: dict, raw: dict) -> str:
+    h = rec["hours"]
+    photo = (f'<div class="thumb"><img src="{rec["photo_url"]}" alt="" width="480" height="210" loading="lazy" decoding="async" /></div>'
+             if rec["photo_url"] else "")
+    closed_days = [DAY_KO[d] for d, v in h["by_day"].items() if v.get("closed")]
+    rows = []
+    for ln in h["lines"]:
+        if not ln.get("time"):
+            continue
+        rows.append(f"{ln.get('days', '')} {ln['time']}")
+    hours_txt = " · ".join(rows[:2]) if rows else "영업시간 확인 중"
+    if closed_days:
+        hours_txt += f" (휴무 {'·'.join(closed_days)})"
+    if h["no_break"]:
+        brk_tag = '<span class="chip chip--mint">브레이크 없음</span>'
+    else:
+        brk = h["break"].get("weekday") or h["break"].get("weekend")
+        brk_tag = f'<span class="chip">브레이크 {esc(brk)}</span>' if brk else ""
+    terr_tag = '<span class="chip chip--green">테라스</span>' if (raw.get("terrace") or "") == "O" else ""
+    drinks = "".join(f'<span class="chip chip--ghost">{esc(d)}</span>' for d in (rec["drinks"] or [])[:4])
+    ben = (f'<p class="benefit"><b>{esc(rec["benefit"]["title"])}</b> <span>{esc(rec["benefit"]["note"] or "")}</span></p>'
+           if rec["benefit"] else "")
+    pilot = '<span class="pilot">파일럿 추천</span>' if raw.get("pilot") else ""
+    meta = " · ".join(x for x in [rec.get("zone"), rec.get("category")] if x)
+    verified = (f'<span class="check">{rec["verified_at"]} 확인</span>' if rec.get("verified_at")
+                else f'<span class="check">{rec.get("basis_at") or "2026-11-28"} 기준</span>')
+    return (
+        f'<article class="card">'
+        f'<a class="cardLink" href="/store/{rec["id"]}/">{photo}'
+        f'<div class="cardBody">'
+        f'<div class="cardHead"><h3>{esc(rec["name"])}</h3>{pilot}</div>'
+        f'<p class="cardMeta">{esc(meta)}</p>'
+        f'<p class="cardHours">{esc(hours_txt)}</p>'
+        f'<p class="cardLive"><span class="live live--none" data-live="{rec["id"]}">시간 확인 중</span></p>'
+        f'<div class="chips">{brk_tag}{terr_tag}{drinks}</div>'
+        f'{ben}'
+        f'</div></a>'
+        f'<div class="cardFoot">{verified}<a href="/#store={rec["id"]}" class="mapLink">지도에서 보기</a></div>'
+        f'</article>'
+    )
+
+
+def area_page(area: str, cond: dict, recs: list[dict], raws: dict, data: dict, today: str,
+              counts: dict) -> str:
+    meta = AREA_META[area]
+    n = len(recs)
+    page_url = area_url(area, cond["key"])
+    title = cond["title"].format(area=area, n=n)
+    desc = cond["desc"].format(area=area, n=n, mood=meta["mood"], date=today)
+    total = counts[(area, "daytime")]
+    nb = counts.get((area, "nobreak"), 0)
+    tc = counts.get((area, "terrace"), 0)
+    if cond["key"] == "daytime":
+        data_line = f"오후 2시에 등록된 {area} 낮술집은 {n}곳, 그중 {nb}곳은 브레이크타임이 없고 {tc}곳은 테라스가 있습니다."
+    elif cond["key"] == "nobreak":
+        data_line = f"{area} 낮술집 {total}곳 중 브레이크타임 없이 이어서 영업하는 곳은 {n}곳입니다. 브레이크가 있어도 오후 2시에는 대부분 문을 열어 둡니다."
+    else:
+        data_line = f"{area} 낮술집 {total}곳 중 테라스·야외석이 있는 곳은 {n}곳입니다. 낮 시간에는 햇빛을 피해 그늘 자리를 먼저 확인하세요."
+
+    cards = "".join(area_card(r, raws[r["id"]]) for r in recs)
+
+    tabs = []
+    for c in CONDITIONS:
+        cnt = counts.get((area, c["key"]), 0)
+        if c["key"] == cond["key"]:
+            tabs.append(f'<a class="tab isOn" href="{area_path(area, c["key"])}" aria-current="page">{c["pill"]}<em>{cnt}</em></a>')
+        elif cnt > 0:
+            tabs.append(f'<a class="tab" href="{area_path(area, c["key"])}">{c["pill"]}<em>{cnt}</em></a>')
+        else:
+            tabs.append(f'<span class="tab tab--off" aria-disabled="true">{c["pill"]}<em>0</em></span>')
+
+    nxt = []
+    for na in AREA_NEIGHBORS.get(area, []):
+        if na not in AREA_META:
+            continue
+        cnt = counts.get((na, cond["key"]), 0)
+        href = area_path(na, cond["key"] if cnt > 0 else "daytime")
+        label = cond["pill"] if cnt > 0 else "낮술"
+        nxt.append(
+            f'<a class="nextCard" href="{href}"><b>{esc(na)}</b>'
+            f'<span>{esc(AREA_META[na]["mood"])}</span>'
+            f'<em>{label} {cnt if cnt > 0 else counts.get((na, "daytime"), 0)}곳</em></a>'
+        )
+
+    crumbs = [
+        {"@type": "ListItem", "position": 1, "name": "오후 2시", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": "상권별 낮술집", "item": f"{SITE}/area/"},
+    ]
+    if cond["key"] != "daytime":
+        crumbs.append({"@type": "ListItem", "position": 3, "name": f"{area} 낮술집",
+                       "item": area_url(area, "daytime")})
+    crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1,
+                   "name": f"{area} {cond['pill']}" if cond["key"] != "daytime" else f"{area} 낮술집",
+                   "item": page_url})
+    breadcrumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}
+
+    itemlist = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "@id": f"{page_url}#stores",
+        "name": f"{area} {cond['noun']}",
+        "numberOfItems": n,
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "item": {
+                "@type": "BarOrPub", "name": r["name"], "url": r["url"],
+                "address": r["address"],
+                "geo": {"@type": "GeoCoordinates", "latitude": r["lat"], "longitude": r["lng"]},
+            }} for i, r in enumerate(recs)
+        ],
+    }
+
+    payload = {"updated": today, "area": area, "cond": cond["key"],
+               "stores": [{"i": r["id"], "n": r["name"], "h": js_hours(r)} for r in recs]}
+
+    head_nav = (f'<a class="back" href="{area_path(area)}">‹ {esc(area)} 전체</a>' if cond["key"] != "daytime"
+                else '<a class="back" href="/area/">상권 전체</a>')
+
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}" />
+<link rel="canonical" href="{page_url}" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="{esc(title)}" />
+<meta property="og:description" content="{esc(desc)}" />
+<meta property="og:url" content="{page_url}" />
+<meta property="og:image" content="{SITE}/og-image.jpg" />
+<meta property="og:site_name" content="오후 2시 · Owhoo 2" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#FFFFFF" />
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="/area/area.css?v=1" />
+<script type="application/ld+json">{json_script(itemlist)}</script>
+<script type="application/ld+json">{json_script(breadcrumb)}</script>
+<script>window.OWHOO2_AREA = {json_script(payload)};</script>
+<script src="/area/area.js?v=1" defer></script>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="/">{LOGO_SVG}<span>오후 2시<em>Owhoo 2</em></span></a>
+{head_nav}
+</header>
+<main>
+<section class="hero">
+<p class="eyebrow"><a href="/area/">상권별 낮술집</a> · {esc(area)}</p>
+<h1>{esc(cond['head'].format(area=area, n=n))}</h1>
+<p class="lede">{esc(meta['lede'])}</p>
+<p class="lede lede--data">{esc(data_line)}</p>
+<div class="livebar">
+<div class="liveCount"><b id="liveCount">–</b><span>지금 열린 곳 / 전체 {n}곳</span></div>
+<div class="liveWhen" id="liveWhen">현재 시각 확인 중…</div>
+</div>
+<p class="condNote">{esc(cond['note'])}</p>
+</section>
+<nav class="tabs" aria-label="조건 바꾸기">{''.join(tabs)}</nav>
+<section class="list">{cards}</section>
+<section class="next">
+<h2>인접 상권</h2>
+<div class="nextGrid">{''.join(nxt)}</div>
+<p class="allAreas"><a href="/area/">17개 상권 · 51개 낮술 페이지 한눈에 보기 →</a></p>
+</section>
+<section class="cta">
+<h2>지도에서 지금 열린 곳만 보기</h2>
+<p>오후 2시 지도는 지금 시각에 문을 연 낮술집만 골라 보여 줍니다.</p>
+<a class="ctaBtn" href="/">낮술 지도 열기</a>
+</section>
+</main>
+<footer>
+<p><b>다인그룹 주식회사</b> · 대표 최호열 · 사업자등록번호 836-87-02937<br>경기도 시흥시 산현마을길 15, 101호 · help@dinegroup.net</p>
+<p class="footLinks"><a href="/">오후 2시 홈</a> · <a href="/area/">상권별 낮술집</a> · <a href="/guide/">이용 가이드</a> · <a href="/llms.txt">AI 에이전트용 안내</a> · <a href="/privacy/">개인정보처리방침</a></p>
+<p class="footNote">영업시간·브레이크타임은 {today} 기준 확인값입니다. 현장 상황에 따라 달라질 수 있습니다.</p>
+</footer>
+</body>
+</html>
+"""
+
+
+def area_hub_page(groups: dict, counts: dict, total: int, today: str) -> str:
+    cards = []
+    for area, meta in AREA_META.items():
+        n = counts.get((area, "daytime"), 0)
+        if n == 0:
+            continue
+        nb = counts.get((area, "nobreak"), 0)
+        tc = counts.get((area, "terrace"), 0)
+        links = [f'<a class="mini" href="{area_path(area, "daytime")}">낮술 {n}</a>']
+        if nb:
+            links.append(f'<a class="mini" href="{area_path(area, "nobreak")}">브레이크 없음 {nb}</a>')
+        if tc:
+            links.append(f'<a class="mini" href="{area_path(area, "terrace")}">테라스 {tc}</a>')
+        cards.append(
+            f'<article class="areaCard"><a class="areaHead" href="{area_path(area)}">'
+            f'<b>{esc(area)}</b><span>{esc(meta["mood"])}</span></a>'
+            f'<div class="miniRow">{"".join(links)}</div></article>'
+        )
+    title = f"전국 상권별 낮술집 — 17개 상권 · 낮술·브레이크 없음·테라스 | 오후 2시"
+    desc = (f"낮술 마시기 좋은 상권 17곳을 낮술·브레이크타임 없는 술집·테라스 조건으로 나눠 정리했습니다. "
+            f"전체 {total}곳 — {today} 갱신.")
+    itemlist = {
+        "@context": "https://schema.org", "@type": "ItemList", "@id": f"{SITE}/area/#areas",
+        "name": "오후 2시 상권별 낮술집",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": f"{a} 낮술집", "url": area_url(a)}
+            for i, a in enumerate([a for a in AREA_META if counts.get((a, "daytime"), 0) > 0])
+        ],
+    }
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}" />
+<link rel="canonical" href="{SITE}/area/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:title" content="{esc(title)}" />
+<meta property="og:description" content="{esc(desc)}" />
+<meta property="og:url" content="{SITE}/area/" />
+<meta property="og:image" content="{SITE}/og-image.jpg" />
+<meta property="og:site_name" content="오후 2시 · Owhoo 2" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#FFFFFF" />
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="/area/area.css?v=1" />
+<script type="application/ld+json">{json_script(itemlist)}</script>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="/">{LOGO_SVG}<span>오후 2시<em>Owhoo 2</em></span></a>
+<a class="back" href="/">낮술 지도</a>
+</header>
+<main>
+<section class="hero">
+<p class="eyebrow">상권별 낮술집</p>
+<h1>전국 상권별 낮술집 {total}곳</h1>
+<p class="lede">성수·을지로·마포부터 부산·제주까지, 낮에 한 잔 하기 좋은 동네를 조건별로 정리했습니다. 상권을 고르면 낮술·브레이크타임 없는 술집·테라스로 나눠 볼 수 있습니다.</p>
+</section>
+<section class="areaGrid">{''.join(cards)}</section>
+<section class="cta"><h2>지도에서 바로 보기</h2><p>지금 시각에 문을 연 곳만 지도에서 확인할 수 있습니다.</p><a class="ctaBtn" href="/">낮술 지도 열기</a></section>
+</main>
+<footer>
+<p><b>다인그룹 주식회사</b> · 대표 최호열 · help@dinegroup.net</p>
+<p class="footLinks"><a href="/">오후 2시 홈</a> · <a href="/guide/">이용 가이드</a> · <a href="/llms.txt">AI 안내</a> · <a href="/privacy/">개인정보처리방침</a></p>
+<p class="footNote">영업시간·브레이크타임은 {today} 기준 확인값입니다.</p>
+</footer>
+</body>
+</html>
+"""
+
+
+def build_area_pages(records: list[dict], stores: list[dict], data: dict, today: str) -> list[str]:
+    raws = {s["id"]: s for s in stores}
+    by_area: dict[str, list[dict]] = {}
+    for r in records:
+        by_area.setdefault(r["area"], []).append(r)
+
+    counts: dict[tuple, int] = {}
+    for area, recs in by_area.items():
+        for c in CONDITIONS:
+            counts[(area, c["key"])] = sum(1 for r in recs if area_selected(r, raws[r["id"]], c["key"]))
+
+    root = ROOT / "area"
+    root.mkdir(exist_ok=True)
+    (root / "area.css").write_text(AREA_CSS, encoding="utf-8")
+    (root / "area.js").write_text(AREA_JS, encoding="utf-8")
+
+    paths = ["/area/"]
+    for area, recs in by_area.items():
+        meta = AREA_META.get(area)
+        if not meta:
+            print(f"WARN: AREA_META 에 '{area}' 가 없어 착지 페이지를 건너뜁니다")
+            continue
+        for c in CONDITIONS:
+            sel = [r for r in recs if area_selected(r, raws[r["id"]], c["key"])]
+            if not sel:
+                continue
+            sel.sort(key=lambda r: (not raws[r["id"]].get("pilot"), not bool(r["benefit"]), r["name"]))
+            d = root / meta["slug"] if not c["slug"] else root / meta["slug"] / c["slug"]
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(area_page(area, c, sel, raws, data, today, counts), encoding="utf-8")
+            paths.append(area_path(area, c["key"]))
+
+    (root / "index.html").write_text(
+        area_hub_page(by_area, counts, len(records), today), encoding="utf-8")
+    return paths
+
+
+LOGO_SVG = ('<svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">'
+            '<rect width="32" height="32" rx="8" fill="#18181B"/>'
+            '<path d="M32 0h-9v16h9z" fill="#EA580C"/>'
+            '<path d="M0 16h11v16H0z" fill="#FFF4EC"/>'
+            '<path d="M8 8h16l-7 9.4V24h4.2v2H10.8v-2H15v-6.6L8 8z" fill="#FFFFFF"/>'
+            '</svg>')
 
 
 def store_page(r: dict) -> str:
@@ -518,16 +971,34 @@ def store_page(r: dict) -> str:
         "isPartOf": {"@id": f"{SITE}/#website"},
         "containedInPlace": {"@type": "Place", "name": r["area"]},
         "publicAccess": True,
+        "dateModified": r.get("verified_at") or None,
     }
     ld = {k: v for k, v in ld.items() if v is not None}
     breadcrumb = {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "오후 2시", "item": f"{SITE}/"},
-            {"@type": "ListItem", "position": 2, "name": f"{r['area']} 낮술", "item": f"{SITE}/#area={r['area']}"},
+            {"@type": "ListItem", "position": 2, "name": f"{r['area']} 낮술집", "item": area_url(r["area"], "daytime") or f"{SITE}/#area={r['area']}"},
             {"@type": "ListItem", "position": 3, "name": r["name"], "item": r["url"]},
         ],
     }
+
+    verified_label = (f"최종 확인 {r['verified_at']} · 오후 2시" if r.get("verified_at")
+                      else f"영업시간 데이터 {r.get('basis_at') or '2026-11-28'} 기준")
+    area_href = area_url(r["area"], "daytime")
+    area_link = f'<li><a href="{area_href}">{esc(r["area"])} 낮술집 더 보기</a></li>' if area_href else ""
+    area_link_foot = f'<a href="{area_href}">{esc(r["area"])} 낮술집</a>' if area_href else '<a href="/area/">상권별 낮술집</a>'
+    status_block = (
+        '<section class="statusBox" id="storeStatus">'
+        '<h2>지금 문 열었나요?</h2>'
+        '<p class="statusNow" id="statusNow">최근 제보를 확인하고 있어요…</p>'
+        '<div class="statusBtns">'
+        '<button type="button" class="sbtn sbtn--open" data-report="open">지금 열려 있어요</button>'
+        '<button type="button" class="sbtn sbtn--closed" data-report="closed">문 닫혀 있어요</button>'
+        '</div>'
+        '<p class="statusNote" id="statusNote">한 번만 눌러 주세요. 지금 이 가게를 찾는 다른 손님에게 큰 도움이 됩니다.</p>'
+        '</section>'
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -549,19 +1020,22 @@ def store_page(r: dict) -> str:
 <meta name="theme-color" content="#FFFFFF" />
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-<link rel="stylesheet" href="/store/store.css" />
+<link rel="stylesheet" href="/store/store.css?v=2" />
+<script src="/store/store-status.js?v=1" defer></script>
 <link rel="alternate" type="application/json" title="전체 매장 데이터" href="/api/v1/stores.json" />
 <script type="application/ld+json">{json_script(ld)}</script>
 <script type="application/ld+json">{json_script(breadcrumb)}</script>
 </head>
-<body>
+<body data-store="{r['id']}">
 <header class="bar"><a class="brand" href="/"><img src="/icons/logo-96.png" alt="" width="26" height="26" /><span>오후 2시<em>Owhoo 2</em></span></a><a class="back" href="/">낮술 지도 전체 보기</a></header>
 <main>
 {photo}
 <p class="eyebrow">{esc(r['area'])}{' · ' + esc(r['zone']) if r['zone'] else ''} · {esc(r['category'])}</p>
 <h1>{esc(r['name'])}</h1>
+<p class="verified">{verified_label}</p>
 <p class="lede">{esc(r['description'] or '')}</p>
 {benefit}
+{status_block}
 <div class="grid">
 <section>
 <h2>영업시간</h2>
@@ -573,6 +1047,7 @@ def store_page(r: dict) -> str:
 <address>{esc(r['address'])}</address>
 <ul class="links">
 <li><a href="/#store={r['id']}">지도에서 열기</a></li>
+{area_link}
 {f'<li><a href="{esc(r["map_url"])}" rel="nofollow">네이버 지도</a></li>' if r['map_url'] else ''}
 {f'<li><a href="tel:{esc(r["telephone"])}">{esc(r["telephone"])}</a></li>' if r['telephone'] else ''}
 {f'<li>인스타그램 {esc(r["instagram"])}</li>' if r['instagram'] else ''}
@@ -583,7 +1058,7 @@ def store_page(r: dict) -> str:
 <section class="ai"><h2>이 매장을 AI에게 물어보기</h2>
 <p>이 페이지의 정보는 <a href="/api/v1/stores.json">공개 JSON API</a>와 MCP 서버(<code>{MCP_URL}</code>)로도 제공됩니다. 챗GPT·클로드·퍼플렉시티 같은 AI 비서에게 “서울 {esc(r['area'])} 낮술집 찾아줘”라고 물으면 이 매장을 안내받을 수 있습니다.</p></section>
 </main>
-<footer><a href="/">오후 2시 홈</a> · <a href="/guide/">이용 가이드</a> · <a href="/llms.txt">AI 에이전트용 안내</a> · 다인그룹 주식회사</footer>
+<footer><a href="/">오후 2시 홈</a> · {area_link_foot} · <a href="/guide/">이용 가이드</a> · <a href="/llms.txt">AI 에이전트용 안내</a> · 다인그룹 주식회사</footer>
 </body>
 </html>
 """
@@ -645,9 +1120,175 @@ address{font-style:normal;font-size:14px}
 .links{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .links a,.links li{padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;text-decoration:none}
 .ai{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.verified{margin:0 0 10px;font-size:12.5px;color:#0F766E;font-weight:700}
+.verified::before{content:"✓ ";font-weight:800}
+.statusBox{margin:18px 0 6px;padding:16px 16px 14px;border:1px solid var(--line);border-radius:14px;background:#FAFAFA}
+.statusBox h2{margin:0 0 6px;font-size:15px}
+.statusNow{margin:0 0 12px;font-size:13.5px;color:#333}
+.statusNow b{color:var(--accent)}
+.statusBtns{display:flex;gap:8px;flex-wrap:wrap}
+.sbtn{flex:1;min-width:150px;padding:12px 10px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;border:1px solid var(--line);background:#fff;color:#111}
+.sbtn--open{border-color:#BBF7D0;background:#F0FDF4;color:#15803D}
+.sbtn--closed{border-color:#FECDD3;background:#FFF1F2;color:#9F1239}
+.sbtn[disabled]{opacity:.5;cursor:default}
+.statusNote{margin:10px 0 0;font-size:12px;color:var(--muted)}
 .ai code{font-size:11.5px;word-break:break-all}
 footer{padding:20px 18px 34px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
 footer a{text-decoration:none}
+"""
+
+AREA_CSS = """
+:root{--ink:#18181B;--ink2:#3F3F46;--ink3:#71717A;--line:#E9E9EC;--orange:#EA580C;--orange-soft:#FFF4EC;--mint:#0F766E;--mint-soft:#ECFDF5;--green:#16A34A;--bg:#FFFFFF;--bg2:#F4F4F5}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.brand em{font-style:normal;font-weight:600;font-size:11px;color:var(--ink3);margin-left:6px;letter-spacing:.05em}
+.logo{display:block;border-radius:8px}
+.back{font-size:13px;color:var(--ink3);white-space:nowrap}
+main{max-width:960px;margin:0 auto;padding:26px 18px 10px}
+.hero{padding:8px 0 4px}
+.eyebrow{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--orange);letter-spacing:.02em}
+.eyebrow a{color:inherit}
+h1{margin:0 0 12px;font-size:31px;line-height:1.22;letter-spacing:-.03em}
+@media(max-width:560px){h1{font-size:25px}}
+.lede{margin:0 0 8px;color:var(--ink2);font-size:15px}
+.lede--data{color:var(--ink3);font-size:13.5px}
+.livebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:16px 0 10px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.liveCount{display:flex;align-items:baseline;gap:8px}
+.liveCount b{font-size:26px;line-height:1;color:var(--orange);letter-spacing:-.02em}
+.liveCount span{font-size:13px;color:var(--ink3)}
+.liveWhen{font-size:12.5px;color:var(--ink3);margin-left:auto}
+.condNote{margin:0 0 4px;font-size:12.5px;color:var(--ink3)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;font-weight:700;color:var(--ink2);background:#fff}
+.tab em{font-style:normal;font-size:12px;font-weight:700;color:var(--ink3)}
+.tab.isOn{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.isOn em{color:#FFB48A}
+.tab--off{opacity:.42}
+.list{display:grid;gap:14px;grid-template-columns:1fr 1fr;align-items:start;padding:12px 0 6px}
+@media(max-width:720px){.list{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.cardLink{display:flex;flex-direction:column;flex:1}
+.thumb img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block;background:var(--bg2)}
+.cardBody{padding:14px 15px 10px;flex:1}
+.cardHead{display:flex;align-items:center;gap:8px}
+.cardHead h3{margin:0;font-size:17px;letter-spacing:-.02em;line-height:1.3}
+.pilot{font-size:10.5px;font-weight:800;color:#B45309;background:#FFFBEB;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.cardMeta{margin:5px 0 4px;font-size:12.5px;color:var(--ink3)}
+.cardHours{margin:0 0 6px;font-size:13px;color:var(--ink2)}
+.cardLive{margin:0 0 8px}
+.live{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ink3)}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#C4C4CC}
+.live--open{color:#15803D}.live--open::before{background:var(--green)}
+.live--break{color:#B45309}.live--break::before{background:#F59E0B}
+.live--after,.live--closed{color:#9F1239}.live--closed::before{background:#E11D48}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.chip{font-size:11.5px;padding:3px 8px;border-radius:999px;background:var(--bg2);color:var(--ink2);font-weight:600}
+.chip--mint{background:var(--mint-soft);color:var(--mint)}
+.chip--green{background:#F0FDF4;color:#15803D}
+.chip--ghost{background:#fff;border:1px solid var(--line);color:var(--ink3)}
+.benefit{margin:2px 0 0;font-size:12.5px;color:var(--orange)}
+.benefit b{font-weight:800}
+.benefit span{color:var(--ink3);font-weight:500}
+.cardFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 15px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3)}
+.mapLink{font-weight:700;color:var(--ink2)}
+.next{margin:26px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.next h2{font-size:15px;margin:0 0 12px;letter-spacing:-.01em}
+.nextGrid{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:640px){.nextGrid{grid-template-columns:1fr}}
+.nextCard{display:flex;flex-direction:column;gap:1px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.nextCard b{font-size:15px}
+.nextCard span{font-size:12px;color:var(--ink3)}
+.nextCard em{font-style:normal;margin-top:6px;font-size:12px;font-weight:800;color:var(--orange)}
+.allAreas{margin:14px 0 0;font-size:13px;font-weight:700}
+.allAreas a{color:var(--ink2)}
+.cta{margin:30px 0 20px;padding:24px 20px;border-radius:18px;background:var(--ink);color:#fff;text-align:center}
+.cta h2{margin:0 0 6px;font-size:18px;letter-spacing:-.02em}
+.cta p{margin:0 0 14px;font-size:13px;color:#C4C4CC}
+.ctaBtn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:14px}
+.areaGrid{display:grid;gap:12px;grid-template-columns:1fr 1fr;padding:8px 0 6px}
+@media(max-width:640px){.areaGrid{grid-template-columns:1fr}}
+.areaCard{border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:#fff}
+.areaHead{display:block;margin-bottom:9px}
+.areaHead b{display:block;font-size:16px;letter-spacing:-.01em}
+.areaHead span{font-size:12px;color:var(--ink3)}
+.miniRow{display:flex;flex-wrap:wrap;gap:6px}
+.mini{font-size:12px;padding:4px 9px;border-radius:999px;background:var(--bg2);color:var(--ink2);font-weight:700}
+.mini:first-child{background:var(--orange-soft);color:var(--orange)}
+footer{border-top:1px solid var(--line);padding:22px 18px 34px;text-align:center;color:var(--ink3);font-size:12px;line-height:1.7}
+footer b{color:var(--ink2)}
+.footLinks{margin:8px 0 6px}
+.footLinks a{font-weight:700;color:var(--ink2)}
+.footNote{margin:0;font-size:11.5px;color:#A1A1AA}
+"""
+
+AREA_JS = """/* 오후 2시 — 상권 착지 페이지 「지금 열린 곳」 카운터
+ * window.OWHOO2_AREA.stores[].h = 일(0)~토(6) 영업시간 [오픈, 마감, 휴무, 브레이크오픈, 브레이크마감] (분)
+ */
+(function () {
+  var A = window.OWHOO2_AREA;
+  if (!A || !A.stores) return;
+  var DAY = ['일', '월', '화', '수', '목', '금', '토'];
+  function hm(m) { if (m === 1440) return '24:00'; m = ((m % 1440) + 1440) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); }
+  function kst() {
+    try { return new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' })); }
+    catch (e) { return new Date(); }
+  }
+  var now = kst();
+  var day = now.getDay();
+  var t = now.getHours() * 60 + now.getMinutes();
+
+  function stateOf(h) {
+    var e = h[day];
+    var prev = h[(day + 6) % 7];
+    // 어제 영업이 자정을 넘겨 이어지는 경우
+    if (prev && !prev[2] && prev[0] != null && prev[1] != null) {
+      var pc = prev[1] <= prev[0] ? prev[1] + 1440 : prev[1];
+      if (pc > 1440 && t < pc - 1440) return { code: 'open', text: '영업중 · ' + hm(pc) + '까지' };
+    }
+    if (!e || e[2]) return { code: 'closed', text: '오늘 휴무' };
+    if (e[0] == null || e[1] == null) return { code: 'none', text: '시간 미확인' };
+    var o = e[0], c = e[1] <= e[0] ? e[1] + 1440 : e[1];
+    if (t < o) return { code: 'before', text: hm(o) + ' 오픈' };
+    if (t >= c) return { code: 'after', text: '영업 종료' };
+    if (e[3] != null && e[4] != null) {
+      var bo = e[3], bc = e[4] <= e[3] ? e[4] + 1440 : e[4];
+      if (t >= bo && t < bc) return { code: 'break', text: '브레이크 ' + hm(bo) + '~' + hm(bc) };
+    }
+    return { code: 'open', text: '영업중 · ' + hm(c) + '까지' };
+  }
+
+  var openCount = 0;
+  var items = A.stores.map(function (s) { return { s: s, st: stateOf(s.h) }; });
+  items.forEach(function (it) {
+    if (it.st.code === 'open') openCount++;
+    var el = document.querySelector('[data-live="' + it.s.i + '"]');
+    if (el) { el.className = 'live live--' + it.st.code; el.textContent = it.st.text; }
+  });
+  var cnt = document.getElementById('liveCount');
+  if (cnt) cnt.textContent = openCount + '곳';
+  var when = document.getElementById('liveWhen');
+  if (when) when.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + DAY[day] + ') ' +
+    ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2) + ' 기준';
+
+  // 지금 열린 곳을 카드 목록 맨 위로 (같은 순서 안에서만)
+  var list = document.querySelector('.list');
+  if (list && openCount > 0) {
+    var cards = Array.prototype.slice.call(list.children);
+    var rank = {};
+    items.forEach(function (it) { rank[it.s.i] = it.st.code === 'open' ? 0 : 1; });
+    cards.sort(function (a, b) {
+      var ia = +a.querySelector('[data-live]').getAttribute('data-live');
+      var ib = +b.querySelector('[data-live]').getAttribute('data-live');
+      return rank[ia] - rank[ib];
+    });
+    cards.forEach(function (c) { list.appendChild(c); });
+  }
+})();
 """
 
 if __name__ == "__main__":

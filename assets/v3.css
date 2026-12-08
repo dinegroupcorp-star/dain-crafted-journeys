@@ -895,3 +895,35 @@ body { display: block; }
 
 /* SNS 스택과 '또는' 구분선 사이 여백 (구글 버튼이 잘려 보이지 않게) */
 .loginOr { margin: 12px 0 4px; }
+
+/* ───────── 영업 상태 제보 (지금 문 열었나요?) ───────── */
+.reportBox {
+  margin: 14px 0 4px; padding: 14px 15px 12px;
+  border: 1px solid var(--line); border-radius: var(--r-m);
+  background: #FAFAFA;
+}
+.reportTop { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.reportTop b { font-size: 14px; letter-spacing: -.01em; }
+.reportVerified { font-size: 11.5px; color: var(--green, #16A34A); font-weight: 700; white-space: nowrap; }
+.reportNow { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; margin-bottom: 10px; }
+.reportNow b { color: var(--amber); font-weight: 800; }
+.reportBtns { display: flex; gap: 8px; }
+.reportBtn {
+  flex: 1; padding: 10px 8px; border-radius: 10px; font-size: 13.5px; font-weight: 800;
+  border: 1px solid var(--line-2); background: #fff; color: var(--ink); cursor: pointer;
+}
+.reportBtn--open { border-color: #BBF7D0; background: #F0FDF4; color: #15803D; }
+.reportBtn--closed { border-color: #FECDD3; background: #FFF1F2; color: #9F1239; }
+.reportBtn[disabled] { opacity: .5; cursor: default; }
+.reportNote { margin: 8px 0 0; font-size: 11.5px; color: var(--ink-3); }
+
+/* 사장님 센터 — 오늘 영업 상태 */
+.obStatusRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.obStatus {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 11px 6px; border: 1px solid var(--line-2); border-radius: 12px;
+  background: #fff; font-size: 12.5px; font-weight: 800; color: var(--ink-2); cursor: pointer;
+}
+.obStatus span { font-size: 15px; line-height: 1; }
+.obStatus.isOn { border-color: var(--amber); background: var(--amber-soft); color: var(--amber-deep); box-shadow: inset 0 0 0 1px var(--amber); }
+.obAppliedHint { margin-top: 9px; font-size: 11.5px; color: var(--ink-3); }

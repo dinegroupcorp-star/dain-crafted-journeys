@@ -18,6 +18,7 @@
 | 권역·통계 | https://owhoo2.com/api/v1/areas.json | 어떤 지역을 물어볼지 고를 때 |
 | 전체 매장 텍스트 | https://owhoo2.com/llms-full.txt | 크롤러·요약용 (매장 205곳 전문) |
 | 매장 상세 페이지 | `https://owhoo2.com/store/{id}/` | 사람에게 보여줄 링크. schema.org `BarOrPub` JSON-LD 포함 |
+| 상권별 착지 페이지 | `https://owhoo2.com/area/{slug}/` · `…/{slug}/nobreak/` · `…/{slug}/terrace/` | "성수 낮술집", "을지로 브레이크타임 없는 술집", "제주 테라스" 같은 지역×조건 검색에 대응. 상권 17곳 × 3조건(빈 조합 제외) 43장 + 목록 1장 |
 
 인증은 필요 없습니다. 읽기 전용이며, 쓰기·예약·결제 기능은 없습니다.
 데이터는 5분마다 갱신되며(`Cache-Control: public, max-age=300`), 매장 데이터가 바뀌어도 MCP 서버를 다시 배포할 필요가 없습니다.
@@ -88,7 +89,7 @@ curl "https://haoneatvwiliwueuunds.supabase.co/functions/v1/owhoo2-mcp/guide"
 
 ## 5. 크롤러 안내
 
-`robots.txt` 는 GPTBot · ClaudeBot · Claude-Web · PerplexityBot · meta-externalagent · Google-Extended · Applebot-Extended · CCBot 을 포함한 모든 크롤러에 공개 페이지를 허용합니다(관리자 페이지 `/admin.html` 만 제외). `sitemap.xml` 에 홈·가이드·매장 상세 205곳이 들어 있습니다.
+`robots.txt` 는 GPTBot · ClaudeBot · Claude-Web · PerplexityBot · meta-externalagent · Google-Extended · Applebot-Extended · CCBot 을 포함한 모든 크롤러에 공개 페이지를 허용합니다(관리자 페이지 `/admin.html` 만 제외). `sitemap.xml` 에 홈·가이드·상권 착지 페이지 44곳(우선순위 0.8)·매장 상세 205곳(0.6)이 들어 있습니다.
 
 ## 6. 점주 가입 (사람이 하는 일)
 

@@ -18,19 +18,22 @@
 <meta name="theme-color" content="#FFFFFF" />
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-<link rel="stylesheet" href="/store/store.css" />
+<link rel="stylesheet" href="/store/store.css?v=2" />
+<script src="/store/store-status.js?v=1" defer></script>
 <link rel="alternate" type="application/json" title="전체 매장 데이터" href="/api/v1/stores.json" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","@id":"https://owhoo2.com/store/11/#venue","name":"성수일구","url":"https://owhoo2.com/store/11/","description":"생맥주 품질관리 마스터 인증 이자카야. 정오부터 새벽까지 이어가 낮술 시간대가 넓다.","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"서울","addressLocality":"성동구","streetAddress":"성덕정17길 3-1 1층"},"geo":{"@type":"GeoCoordinates","latitude":37.537656,"longitude":127.055179},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"12:00","closes":"03:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"12:00","closes":"03:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"12:00","closes":"03:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"12:00","closes":"03:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"12:00","closes":"03:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"12:00","closes":"04:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"04:30"}],"servesCuisine":"맥주 · 사케","telephone":"0503-7151-3472","image":"https://owhoo2.com/og-image.jpg","sameAs":["https://map.naver.com/p/search/%EC%84%B1%EC%88%98%EC%9D%BC%EA%B5%AC"],"isPartOf":{"@id":"https://owhoo2.com/#website"},"containedInPlace":{"@type":"Place","name":"성수"},"publicAccess":true}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"오후 2시","item":"https://owhoo2.com/"},{"@type":"ListItem","position":2,"name":"성수 낮술","item":"https://owhoo2.com/#area=성수"},{"@type":"ListItem","position":3,"name":"성수일구","item":"https://owhoo2.com/store/11/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"오후 2시","item":"https://owhoo2.com/"},{"@type":"ListItem","position":2,"name":"성수 낮술집","item":"https://owhoo2.com/area/seongsu/"},{"@type":"ListItem","position":3,"name":"성수일구","item":"https://owhoo2.com/store/11/"}]}</script>
 </head>
-<body>
+<body data-store="11">
 <header class="bar"><a class="brand" href="/"><img src="/icons/logo-96.png" alt="" width="26" height="26" /><span>오후 2시<em>Owhoo 2</em></span></a><a class="back" href="/">낮술 지도 전체 보기</a></header>
 <main>
 
 <p class="eyebrow">성수 · 이자카야·생맥주</p>
 <h1>성수일구</h1>
+<p class="verified">영업시간 데이터 2026-11-28 기준</p>
 <p class="lede">생맥주 품질관리 마스터 인증 이자카야. 정오부터 새벽까지 이어가 낮술 시간대가 넓다.</p>
 <div class="benefit"><span class="badge">낮술패스</span><b>안주 1접시 서비스</b><span>9,000원 이하 안주 중 1종</span></div>
+<section class="statusBox" id="storeStatus"><h2>지금 문 열었나요?</h2><p class="statusNow" id="statusNow">최근 제보를 확인하고 있어요…</p><div class="statusBtns"><button type="button" class="sbtn sbtn--open" data-report="open">지금 열려 있어요</button><button type="button" class="sbtn sbtn--closed" data-report="closed">문 닫혀 있어요</button></div><p class="statusNote" id="statusNote">한 번만 눌러 주세요. 지금 이 가게를 찾는 다른 손님에게 큰 도움이 됩니다.</p></section>
 <div class="grid">
 <section>
 <h2>영업시간</h2>
@@ -42,6 +45,7 @@
 <address>서울 성동구 성덕정17길 3-1 1층</address>
 <ul class="links">
 <li><a href="/#store=11">지도에서 열기</a></li>
+<li><a href="https://owhoo2.com/area/seongsu/">성수 낮술집 더 보기</a></li>
 <li><a href="https://map.naver.com/p/search/%EC%84%B1%EC%88%98%EC%9D%BC%EA%B5%AC" rel="nofollow">네이버 지도</a></li>
 <li><a href="tel:0503-7151-3472">0503-7151-3472</a></li>
 <li>인스타그램 @seongsuilgu</li>
@@ -52,6 +56,6 @@
 <section class="ai"><h2>이 매장을 AI에게 물어보기</h2>
 <p>이 페이지의 정보는 <a href="/api/v1/stores.json">공개 JSON API</a>와 MCP 서버(<code>https://haoneatvwiliwueuunds.supabase.co/functions/v1/owhoo2-mcp</code>)로도 제공됩니다. 챗GPT·클로드·퍼플렉시티 같은 AI 비서에게 “서울 성수 낮술집 찾아줘”라고 물으면 이 매장을 안내받을 수 있습니다.</p></section>
 </main>
-<footer><a href="/">오후 2시 홈</a> · <a href="/guide/">이용 가이드</a> · <a href="/llms.txt">AI 에이전트용 안내</a> · 다인그룹 주식회사</footer>
+<footer><a href="/">오후 2시 홈</a> · <a href="https://owhoo2.com/area/seongsu/">성수 낮술집</a> · <a href="/guide/">이용 가이드</a> · <a href="/llms.txt">AI 에이전트용 안내</a> · 다인그룹 주식회사</footer>
 </body>
 </html>

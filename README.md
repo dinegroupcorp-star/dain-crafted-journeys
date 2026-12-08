@@ -10,8 +10,16 @@
 | `/admin.html` | **오후 2시 어드민 v1.0** — 대표 전용 대시보드(매장 204곳·낮술패스 쿠폰·Supabase 연동 설정) | https://owhoo2.com/admin.html |
 | `/senior/` | **이음선배** 시니어 멘토링 하이브리드 프로토타입 | https://owhoo2.com/senior/ |
 | `/llms.txt` | AI 에이전트용 안내(점주 가입·혜택 설정·딥링크) | https://owhoo2.com/llms.txt |
+| `/area/` | **상권 착지 페이지** — 상권 17곳 × 낮술·브레이크 없음·테라스 (43장 + 목록 1장). 「지금 열린 곳」 실시간 카운터 | https://owhoo2.com/area/ |
+| `/store/{id}/` | 매장 상세 정적 페이지 + 「지금 문 열었나요?」 제보 버튼 | https://owhoo2.com/store/1/ |
 
 - DNS(호스팅케이알): A `@` 185.199.108.153 / .109.153 / .110.153 / .111.153, CNAME `www` → dinegroupcorp-star.github.io
+
+## 영업 확인·제보 레이어 (2026-12-08)
+
+- `supabase/migrations/2026-12-08-store-status.sql` — `store_reports`(사용자 제보) · `store_owner_checks`(점주 보증) 테이블 + RPC `report_store_status` / `store_status` / `owner_set_status`. 두 표는 RLS 켜고 정책 없음 → RPC로만 접근.
+- 앱: 매장 상세 모달과 `/store/{id}/` 에 「지금 열려 있어요 / 문 닫혀 있어요」 + 최종 확인일 배지. 사장님 센터에 「오늘 영업 상태」(정상영업·오늘 휴무·브레이크 없이).
+- 정적 페이지·API 재생성: `python3 scripts/build_agent_api.py` (매장·상권 착지 페이지·sitemap·JSON-LD 전부 갱신).
 
 ## 구조 (v2)
 

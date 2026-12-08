@@ -9,8 +9,8 @@ import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=35';
-import { createOwnerCenter } from './owner.js?v=5';
+} from './i18n.js?v=36';
+import { createOwnerCenter } from './owner.js?v=6';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -181,6 +181,104 @@ function telHref(s) {
 }
 function activeCouponFor(storeId) {
   return S.coupons.find((c) => c.storeId === storeId && c.status === 'active') || null;
+}
+
+/* ───────────── 영업 상태 제보 (Supabase RPC) ───────────── */
+function sbRpcUrl(fn) {
+  return String(CONFIG.SUPABASE_URL || '').trim().replace(/\/+$/, '') + '/rest/v1/rpc/' + fn;
+}
+
+function deviceId() {
+  try {
+    let v = localStorage.getItem('owhoo2.device');
+    if (!v) {
+      v = 'd-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      localStorage.setItem('owhoo2.device', v);
+    }
+    return v;
+  } catch (e) {
+    return null;
+  }
+}
+
+function agoText(iso) {
+  const t0 = new Date(iso).getTime();
+  if (!t0) return '';
+  const m = Math.max(0, Math.round((Date.now() - t0) / 60000));
+  if (m < 1) return t('report.agoJust');
+  if (m < 60) return t('report.agoMin', { n: m });
+  const h = Math.round(m / 60);
+  if (h < 24) return t('report.agoHour', { n: h });
+  return t('report.agoDay', { n: Math.round(h / 24) });
+}
+
+function ownerStatusLabel(code) {
+  if (code === 'normal') return t('report.ownerNormal');
+  if (code === 'closed') return t('report.ownerClosed');
+  if (code === 'no_break') return t('report.ownerNoBreak');
+  return '';
+}
+
+function renderStatusLine(el, row) {
+  if (!el) return;
+  const bits = [];
+  if (row && row.owner_status) {
+    bits.push('<b>' + esc(ownerStatusLabel(row.owner_status)) + '</b> · ' + esc(row.owner_checked_on || ''));
+  }
+  if (row && row.last_status) {
+    const ago = agoText(row.last_report_at);
+    bits.push('<b>' + esc(row.last_status === 'open' ? t('report.recentOpen') : t('report.recentClosed')) + '</b>' +
+      (ago && ago !== t('report.agoJust') ? ' · ' + esc(ago) : ''));
+  }
+  if (row && (row.open_count_6h || row.closed_count_6h)) {
+    bits.push(esc(t('report.counts', { open: row.open_count_6h || 0, closed: row.closed_count_6h || 0 })));
+  }
+  el.innerHTML = bits.length ? bits.join('<br>') : esc(t('report.none'));
+}
+
+async function loadStoreStatus(id) {
+  const el = $('#reportNow');
+  if (!el || !isSupabaseConfigured()) return;
+  try {
+    const r = await fetch(sbRpcUrl('store_status'), {
+      method: 'POST',
+      headers: { apikey: CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_store_ids: [id] }),
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const rows = await r.json();
+    if (S.selectedId !== id) return;
+    renderStatusLine($('#reportNow'), rows && rows[0]);
+  } catch (e) {
+    if (S.selectedId === id) renderStatusLine($('#reportNow'), null);
+  }
+}
+
+async function submitReport(id, status) {
+  const note = $('#reportNote');
+  $$('#detailBody [data-report]').forEach((b) => (b.disabled = true));
+  try {
+    const r = await fetch(sbRpcUrl('report_store_status'), {
+      method: 'POST',
+      headers: { apikey: CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_store_id: id, p_status: status, p_device: deviceId(), p_reporter: S.user ? 'member' : 'guest' }),
+    });
+    const res = await r.json().catch(() => null);
+    if (res && res.ok) {
+      if (note) note.textContent = t('report.thanks');
+      loadStoreStatus(id);
+    } else if (res && res.reason === 'cooldown') {
+      if (note) note.textContent = t('report.cooldown', { min: Math.ceil((res.retry_after_sec || 600) / 60) });
+    } else if (res && res.reason === 'daily_limit') {
+      if (note) note.textContent = t('report.dailyLimit');
+    } else {
+      if (note) note.textContent = t('report.fail');
+    }
+  } catch (e) {
+    if (note) note.textContent = t('report.fail');
+  } finally {
+    $$('#detailBody [data-report]').forEach((b) => (b.disabled = false));
+  }
 }
 
 /* ───────────── 상태·필터 ───────────── */
@@ -587,6 +685,7 @@ function renderList() {
     .map((s) => {
       const bt = cardBenefit(s);
       const meta = [translateArea(s.area), s.dist != null ? fmtDist(s.dist) : translateCategory(s.category)];
+      if (s.verifiedAt) meta.push(isKo() ? s.verifiedAt.slice(5).replace('-', '.') + ' 확인' : 'checked ' + s.verifiedAt);
       const photo = storeImage(s, 480);
       const benefit = bt
         ? '<span class="cardBenefit">' + esc(bt) + '</span>'
@@ -641,6 +740,7 @@ function listLegalHtml() {
     '경기도 시흥시 산현마을길 15, 101호 · help@dinegroup.net<br>© 2026 Dine Group Inc. All Rights Reserved.' +
     '<div class="listLegalLinks">' +
     '<button type="button" data-footmore>' + esc(t('foot.more')) + '</button>' +
+    '<a href="/area/">상권별 낮술집</a>' +
     '<a href="/guide/">' + esc(t('foot.guide')) + '</a>' +
     '<a href="/privacy/">개인정보처리방침</a>' +
     '<a href="/llms.txt" target="_blank" rel="noopener">AI 안내</a>' +
@@ -776,8 +876,7 @@ function renderDetail(s) {
   const tags =
     s.drinks.map((d) => '<span class="tag">' + esc(translateDrink(d)) + '</span>').join('') +
     (s.terrace === 'O' ? '<span class="tag tag--green">' + esc(t('detail.terraceYes')) + '</span>' : '') +
-    '<span class="tag">' + esc(brkTag) + '</span>' +
-    (s.verifiedAt ? '<span class="tag">' + esc(t('detail.verified', { date: s.verifiedAt })) + '</span>' : '');
+    '<span class="tag">' + esc(brkTag) + '</span>';
 
   const hours = hoursLines(s)
     .map((l) => '<div><b>' + esc(localizeDays(l.days)) + '</b> ' + esc(l.time === '휴무' ? t('hours.closed') : l.time) + '</div>')
@@ -858,6 +957,19 @@ function renderDetail(s) {
     '</div>' +
     '<div class="tagRow">' + tags + '</div>' +
     '<div class="pointBox"><b>' + esc(t('detail.point')) + '</b>' + esc(isKo() ? s.point : hoursSummary(s)) + '</div>' +
+    (isSupabaseConfigured()
+      ? '<div class="reportBox">' +
+        '<div class="reportTop"><b>' + esc(t('report.title')) + '</b>' +
+        (s.verifiedAt ? '<span class="reportVerified">✓ ' + esc(t('detail.verified', { date: s.verifiedAt })) + '</span>' : '') +
+        '</div>' +
+        '<div class="reportNow" id="reportNow">' + esc(t('report.loading')) + '</div>' +
+        '<div class="reportBtns">' +
+        '<button type="button" class="reportBtn reportBtn--open" data-report="open">' + esc(t('report.open')) + '</button>' +
+        '<button type="button" class="reportBtn reportBtn--closed" data-report="closed">' + esc(t('report.closed')) + '</button>' +
+        '</div>' +
+        '<p class="reportNote" id="reportNote">' + esc(t('report.hint')) + '</p>' +
+        '</div>'
+      : '') +
     passCard +
     '<div class="dirRow">' +
     '<button class="dirBtn dirBtn--kakao" type="button" data-dir="kakao">' +
@@ -907,6 +1019,10 @@ function renderDetail(s) {
       else shareStore(s);
     };
   });
+  $$('#detailBody [data-report]').forEach((b) => {
+    b.onclick = () => submitReport(s.id, b.getAttribute('data-report'));
+  });
+  if ($('#reportNow') && isSupabaseConfigured()) loadStoreStatus(s.id);
 }
 
 async function shareStore(s) {
