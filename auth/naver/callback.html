@@ -110,7 +110,15 @@ if (err) {
       });
       const j = await res.json().catch(() => ({}));
       if (!res.ok || !j.ok) {
-        show('네이버 로그인을 마치지 못했어요', j.message || '잠시 후 다시 시도해 주세요.', j.error || ('HTTP ' + res.status));
+        if (j.error === 'not_configured') {
+          show('네이버 로그인이 아직 준비되지 않았어요', j.message || '', '');
+        } else {
+          show(
+            '네이버 로그인을 마치지 못했어요',
+            '네이버 쪽에서 로그인을 허용하지 않았어요. 잠시 후 다시 시도해 주세요.',
+            [j.error, j.message].filter(Boolean).join(' · ')
+          );
+        }
       } else if (j.action_link) {
         clearState();
         location.replace(j.action_link); // 함수가 세션을 직접 못 만들 때 — Supabase 가 해시로 세션을 넘긴다
