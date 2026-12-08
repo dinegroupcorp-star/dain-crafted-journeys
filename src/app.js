@@ -2734,6 +2734,10 @@ async function boot() {
   syncTourBtn();
   // 권한을 이미 허용한 방문자는 접속 즉시 내 주변으로 (팝업 없음)
   autoLocateIfGranted();
+  // 브라우저 설정에서 권한을 켜고 돌아온 경우: 화면이 다시 보이면 한 번 더 확인
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && !S.me) autoLocateIfGranted();
+  });
   const ownerLink = OWNER.hasLink();
   if (!ownerLink && !tourSeen() && !/store=(\d+)/.test(location.hash || '')) {
     // 첫 방문: 가이드만 띄운다. '인근 위치를 확인할까요?' 카드는 첫 화면 지도를 가려
