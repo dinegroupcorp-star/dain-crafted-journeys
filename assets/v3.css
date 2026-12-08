@@ -987,3 +987,83 @@ body { display: block; }
   .chip b { font-size: 11.5px; }
   .chip--area { padding-right: 9px; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   매장 공유 — 상세 화면 공유 버튼 + 공유 시트 (카톡 · 링크 · 초대 문구)
+   비어스택스의 '매장 공유'와 같은 결: 흰 바탕 · 차콜 글자 · 오렌지 포인트
+   ═══════════════════════════════════════════════════════════════════ */
+.shareCta {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 50px; margin-top: 14px;
+  border-radius: 13px; border: 1px solid #FDBA8C; background: var(--amber-soft);
+  color: var(--amber-deep); font-size: 15px; font-weight: 800; letter-spacing: -.3px;
+}
+.shareCta svg { width: 17px; height: 17px; }
+.shareCta:active { transform: scale(.99); background: #FFE9D8; }
+
+/* 시트 */
+.modalCard--share { padding: 10px 0 calc(16px + var(--safe-bottom)); }
+.shareSheet { padding: 0 20px; }
+.shareGrab { width: 40px; height: 4px; border-radius: 999px; background: #E4E4E7; margin: 0 auto 14px; }
+.shareHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.shareTitle { font-size: 19px; font-weight: 900; letter-spacing: -.5px; color: var(--ink); }
+.shareClose {
+  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+  background: #F4F4F5; color: var(--ink-3);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; line-height: 1;
+}
+.shareSub { margin-top: 5px; font-size: 13px; font-weight: 600; color: var(--ink-3); letter-spacing: -.2px; line-height: 1.5; word-break: keep-all; }
+
+.shareCard {
+  display: flex; align-items: center; gap: 12px;
+  margin-top: 14px; padding: 12px;
+  border: 1px solid var(--line); border-radius: 14px; background: #FAFAFA;
+}
+.shareThumb { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex: 0 0 auto; background: #E4E4E7; }
+.shareThumb--none {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--amber-soft); color: var(--amber-deep);
+  font-size: 19px; font-weight: 900;
+}
+.shareCardText { min-width: 0; }
+.shareCardText b { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -.4px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shareCardText span { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.shareUrlBox {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 10px; padding: 9px 9px 9px 12px;
+  border: 1px dashed var(--line-2); border-radius: 12px; background: #fff;
+}
+.shareUrlLabel { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; letter-spacing: .4px; color: var(--ink-3); }
+.shareUrlVal { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shareUrlCopy { flex: 0 0 auto; height: 32px; padding: 0 14px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 800; }
+
+.shareOpts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-top: 16px; }
+.shareOpt {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  padding: 2px 2px 0; border: 0; background: transparent;
+  font-size: 11.5px; font-weight: 700; color: var(--ink-2); letter-spacing: -.3px;
+}
+.shareOpt:active .shareOptIcon { transform: scale(.94); }
+.shareOpt.isBusy { opacity: .5; }
+.shareOptIcon {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #F4F4F5; color: var(--ink-2);
+  transition: transform .12s ease;
+}
+.shareOptIcon svg { width: 22px; height: 22px; }
+.shareOpt--kakao .shareOptIcon { background: #FEE500; color: #181600; }
+.shareOpt--x .shareOptIcon { background: var(--ink); color: #fff; }
+.shareOptLabel { line-height: 1.25; text-align: center; word-break: keep-all; }
+
+.shareNote { margin: 14px 2px 0; font-size: 11.5px; font-weight: 600; line-height: 1.55; color: #A1A1AA; text-align: center; word-break: keep-all; }
+
+@media (min-width: 900px) {
+  .modalCard--share { padding: 18px 22px 22px; }
+  .shareSheet { padding: 0; }
+  .shareGrab { display: none; }
+  .shareOptIcon { width: 46px; height: 46px; }
+  .shareOpt { font-size: 12px; }
+}

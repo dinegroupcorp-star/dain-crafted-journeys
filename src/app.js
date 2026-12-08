@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=37';
+} from './i18n.js?v=38';
 import { createOwnerCenter } from './owner.js?v=6';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -931,6 +931,8 @@ function renderDetail(s) {
     '<div class="benefitText"><b>' + esc(bt || t('detail.benefitNone')) + '</b>' +
     (bnote ? '<div class="benefitNote">' + esc(bnote) + '</div>' : '') + '</div>' +
     '</div>' +
+    '<button class="shareCta" type="button" data-share="' + s.id + '">' +
+    SHARE_ICONS.native + esc(t('share.cta')) + '</button>' +
     '<div class="detailInfo">' +
     '<div class="infoRow">' +
     '<svg class="infoIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>' +
@@ -1016,8 +1018,11 @@ function renderDetail(s) {
       const k = b.getAttribute('data-dir');
       if (k === 'kakao') openKakaoMap(s);
       else if (k === 'naver') openNaverMap(s);
-      else shareStore(s);
+      else openShareSheet(s);
     };
+  });
+  $$('#detailBody [data-share]').forEach((b) => {
+    b.onclick = () => openShareSheet(s);
   });
   $$('#detailBody [data-report]').forEach((b) => {
     b.onclick = () => submitReport(s.id, b.getAttribute('data-report'));
@@ -1025,20 +1030,227 @@ function renderDetail(s) {
   if ($('#reportNow') && isSupabaseConfigured()) loadStoreStatus(s.id);
 }
 
-async function shareStore(s) {
-  const url = location.origin + location.pathname + '#store=' + s.id;
-  const text = 'Owhoo 2 · ' + s.name + ' (' + placeLabel(s) + ') — ' + benefitTitle(s.passBenefit.title);
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: s.name, text, url });
-      return;
-    } catch (e) {}
-  }
+/* ───────────── 매장 공유 (카카오톡 · 링크 · 초대 문구)
+ * 공유 링크는 정적 매장 페이지 https://owhoo2.com/store/{id}/ 를 가리킨다.
+ * 그 페이지에는 매장 사진·이름이 박힌 OG 태그가 있어서, 링크만 붙여넣어도
+ * 카톡·SNS 에 매장 카드가 뜬다. (앱 해시 #store=12 는 미리보기가 안 뜬다)
+ */
+const KAKAO_SHARE_SDK = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
+
+/** 공유 링크의 기준 주소 — 실서비스 도메인이면 현재 주소, 그 밖(로컬·프리뷰)은 운영 도메인 */
+function shareOrigin() {
+  const h = location.hostname;
+  if (/(^|\.)owhoo2\.com$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return location.origin;
+  return 'https://owhoo2.com';
+}
+function storeShareUrl(s) {
+  return new URL('store/' + encodeURIComponent(s.id) + '/', shareOrigin() + '/').href;
+}
+/** 카톡 카드 이미지 — https 절대 주소만 허용, 없으면 대표 OG 이미지 */
+function shareImage(s) {
+  const p = storeImage(s, 1200);
+  const abs = p ? new URL(p, location.origin + '/').href : '';
+  return /^https:\/\//i.test(abs) ? abs : 'https://owhoo2.com/og-image.jpg';
+}
+/** 카드 설명 한 줄 — 상권 · 영업시간 · 대표 혜택 */
+function shareSummary(s) {
+  const wd = s.hoursWeekday || s.hoursWeekend || '';
+  return [placeLabel(s), wd.replace(/\s*~\s*/, '~'), cardBenefit(s)].filter(Boolean).join(' · ');
+}
+/** 단톡방에 붙여넣기 좋은 초대 문구 */
+function inviteText(s) {
+  return t('share.inviteText', { name: s.name, place: placeLabel(s), address: s.address, url: storeShareUrl(s) });
+}
+
+/** 클립보드 복사 — 인앱 브라우저·비보안 컨텍스트에서도 되도록 textarea 폴백을 둔다 */
+async function copyText(text) {
   try {
-    await navigator.clipboard.writeText(text + ' ' + url);
-    toast(t('toast.shareCopied'));
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
   } catch (e) {
-    toast(t('toast.shareLink', { url }));
+    return false;
+  }
+}
+
+/* 카카오톡 공유 — Kakao JS SDK 를 눌렀을 때만 불러온다(앱 첫 로딩을 무겁게 하지 않음).
+ * 지도 SDK(dapi.kakao.com)와는 다른 파일이지만 globals 가 겹치지 않아 함께 써도 된다.
+ */
+let kakaoShareLoader = null;
+function loadKakaoShareSdk() {
+  // Kakao.Share 는 Kakao.init() 후에 생긴다 — 로드 여부는 init 함수로 판단한다.
+  if (window.Kakao && window.Kakao.init) return Promise.resolve(window.Kakao);
+  if (kakaoShareLoader) return kakaoShareLoader;
+  kakaoShareLoader = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = KAKAO_SHARE_SDK;
+    s.async = true;
+    s.onload = () => (window.Kakao && window.Kakao.init ? resolve(window.Kakao) : reject(new Error('Kakao SDK missing')));
+    s.onerror = () => reject(new Error('Kakao SDK load failed'));
+    document.head.appendChild(s);
+    setTimeout(() => { if (!(window.Kakao && window.Kakao.init)) reject(new Error('Kakao SDK timeout')); }, 8000);
+  }).catch((e) => {
+    kakaoShareLoader = null;
+    throw e;
+  });
+  return kakaoShareLoader;
+}
+
+const SHARE_ICONS = {
+  kakao: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 3 6.2 3 10.2c0 2.6 1.7 4.8 4.3 6.1l-1 3.4 3.6-2.1c.7.1 1.4.2 2.1.2 5.1 0 9-3.2 9-7.6S17.1 3 12 3z"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 1 0-5.7-5.7L11.4 6"/><path d="M14 11a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 1 0 5.7 5.7L12.6 18"/></svg>',
+  invite: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a7 7 0 0 1-7 7H8l-4 3v-4.6A7 7 0 0 1 4 12a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 3h3.1l-6.8 7.8L21.8 21h-6.2l-4.9-6.4L5 21H1.9l7.3-8.3L2.6 3h6.4l4.4 5.8L17.5 3zm-1.1 16.1h1.7L7.7 4.8H5.9l10.5 14.3z"/></svg>',
+  native: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>',
+};
+
+function shareOptHtml(act, icon, label) {
+  return '<button class="shareOpt shareOpt--' + act + '" type="button" data-share-act="' + act + '">' +
+    '<span class="shareOptIcon">' + icon + '</span>' +
+    '<span class="shareOptLabel">' + esc(label) + '</span></button>';
+}
+
+/** 매장 공유 시트 — 링크 미리보기 + 카카오톡/링크 복사/초대 문구/X/다른 앱 */
+function openShareSheet(s) {
+  const url = storeShareUrl(s);
+  const photo = storeImage(s, 480);
+  const opts =
+    shareOptHtml('kakao', SHARE_ICONS.kakao, t('share.kakao')) +
+    shareOptHtml('link', SHARE_ICONS.link, t('share.link')) +
+    shareOptHtml('invite', SHARE_ICONS.invite, t('share.invite')) +
+    shareOptHtml('x', SHARE_ICONS.x, t('share.x')) +
+    (navigator.share ? shareOptHtml('native', SHARE_ICONS.native, t('share.native')) : '');
+
+  openModal(
+    '<div class="shareSheet">' +
+      '<div class="shareGrab" aria-hidden="true"></div>' +
+      '<div class="shareHead">' +
+        '<h3 class="shareTitle">' + esc(t('share.title')) + '</h3>' +
+        '<button class="shareClose" type="button" data-share-close aria-label="' + esc(t('detail.close')) + '">✕</button>' +
+      '</div>' +
+      '<p class="shareSub">' + esc(t('share.sub')) + '</p>' +
+      '<div class="shareCard">' +
+        (photo
+          ? '<img class="shareThumb" src="' + photo + '" alt="" width="56" height="56" loading="lazy" />'
+          : '<span class="shareThumb shareThumb--none">2</span>') +
+        '<div class="shareCardText"><b>' + esc(s.name) + '</b>' +
+        '<span>' + esc(shareSummary(s)) + '</span></div>' +
+      '</div>' +
+      '<div class="shareUrlBox">' +
+        '<span class="shareUrlLabel">' + esc(t('share.urlLabel')) + '</span>' +
+        '<b class="shareUrlVal">' + esc(url.replace(/^https?:\/\//, '')) + '</b>' +
+        '<button class="shareUrlCopy" type="button" data-share-act="link">' + esc(t('share.copy')) + '</button>' +
+      '</div>' +
+      '<div class="shareOpts">' + opts + '</div>' +
+      '<p class="shareNote">' + esc(t('share.note')) + '</p>' +
+    '</div>',
+    'modalCard--share'
+  );
+
+  $$('#modalCard [data-share-close]').forEach((b) => {
+    b.onclick = () => closeModal();
+  });
+  $$('#modalCard [data-share-act]').forEach((b) => {
+    b.onclick = () => handleShareAction(b.getAttribute('data-share-act'), s, b);
+  });
+  // 카톡 공유 창은 클릭 순간(사용자 제스처) 안에서 열려야 팝업 차단을 피한다.
+  // 시트를 여는 김에 SDK 를 미리 받아 두면 '카카오톡' 탭 시점엔 이미 준비돼 있다.
+  loadKakaoShareSdk().catch(() => {});
+}
+
+async function handleShareAction(act, s, btn) {
+  const url = storeShareUrl(s);
+  if (act === 'kakao') return shareToKakao(s, btn);
+  if (act === 'link') {
+    const ok = await copyText(url);
+    toast(ok ? t('share.copied') : t('share.copyFail'));
+    return;
+  }
+  if (act === 'invite') {
+    const ok = await copyText(inviteText(s));
+    toast(ok ? t('share.inviteCopied') : t('share.copyFail'));
+    return;
+  }
+  if (act === 'x') {
+    const text = t('share.xText', { name: s.name, place: placeLabel(s) });
+    window.open(
+      'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url),
+      '_blank',
+      'noopener,noreferrer'
+    );
+    return;
+  }
+  if (act === 'native') {
+    try {
+      await navigator.share({ title: s.name, text: inviteText(s) });
+      closeModal();
+    } catch (e) {
+      if (e && e.name === 'AbortError') return; // 사용자가 취소
+      const ok = await copyText(url);
+      toast(ok ? t('share.copied') : t('share.copyFail'));
+    }
+  }
+}
+
+/** 카톡 피드 카드 한 장 — 비어스택스 공유와 같은 모양(사진·매장명·요약·[매장 보기]) */
+function sendKakaoFeed(Kakao, s) {
+  const url = storeShareUrl(s);
+  if (!Kakao.isInitialized()) Kakao.init(CONFIG.KAKAO_JS_KEY);
+  if (!Kakao.Share || !Kakao.Share.sendDefault) throw new Error('Kakao.Share unavailable');
+  Kakao.Share.sendDefault({
+    objectType: 'feed',
+    content: {
+      title: s.name,
+      description: shareSummary(s),
+      imageUrl: shareImage(s),
+      link: { mobileWebUrl: url, webUrl: url },
+    },
+    buttons: [{ title: t('share.more'), link: { mobileWebUrl: url, webUrl: url } }],
+    installTalk: true,
+  });
+}
+
+async function kakaoShareFallback(s) {
+  const ok = await copyText(inviteText(s));
+  toast(ok ? t('share.kakaoFallback') : t('share.copyFail'));
+}
+
+/** 카카오톡 피드 카드 공유 — SDK·초기화·전송이 막히면 링크 복사로 조용히 폴백 */
+async function shareToKakao(s, btn) {
+  const ready = window.Kakao && window.Kakao.init ? window.Kakao : null;
+  if (ready) {
+    // 이미 받아 둔 SDK — 클릭 제스처 안에서 바로 호출해 팝업 차단을 피한다
+    try {
+      sendKakaoFeed(ready, s);
+      toast(t('share.kakaoOpened'));
+    } catch (e) {
+      await kakaoShareFallback(s);
+    }
+    return;
+  }
+  if (btn) btn.classList.add('isBusy');
+  try {
+    const Kakao = await loadKakaoShareSdk();
+    sendKakaoFeed(Kakao, s);
+    toast(t('share.kakaoOpened'));
+  } catch (e) {
+    await kakaoShareFallback(s);
+  } finally {
+    if (btn) btn.classList.remove('isBusy');
   }
 }
 
