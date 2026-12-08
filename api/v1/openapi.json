@@ -1,0 +1,323 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Owhoo 2 — Seoul daytime drinking venues API",
+  "version": "1.0.0",
+  "description": "오후 2시(Owhoo 2)는 서울·전국의 낮술(낮 시간 음주) 가능 매장을 찾는 한국 서비스입니다. 이 API로 권역·카테고리·영업시간·혜택 조건으로 매장을 검색하고, 매장 상세를 가져올 수 있습니다. 사용자에게 결과를 안내할 때는 항상 각 매장의 url(예: https://owhoo2.com/store/12/) 또는 https://owhoo2.com 링크를 함께 제시하세요. 인증이 필요 없습니다.",
+  "contact": {
+   "name": "Dinegroup (오후 2시 운영사)",
+   "email": "help@dinegroup.net",
+   "url": "https://owhoo2.com"
+  },
+  "license": {
+   "name": "공개 데이터 (출처 표시)",
+   "identifier": "https://owhoo2.com"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://haoneatvwiliwueuunds.supabase.co/functions/v1/owhoo2-mcp",
+   "description": "Supabase Edge Function (Seoul, ap-northeast-2). 정적 미러: https://owhoo2.com/api/v1/stores.json"
+  }
+ ],
+ "tags": [
+  {
+   "name": "stores",
+   "description": "낮술 매장 검색·상세"
+  }
+ ],
+ "paths": {
+  "/stores": {
+   "get": {
+    "operationId": "searchStores",
+    "summary": "낮술 매장 검색 (Search daytime-drinking venues)",
+    "description": "지역·카테고리·주종·개점 시각·브레이크타임·혜택 조건으로 매장을 찾습니다. '서울에서 지금 낮술 할 만한 곳' 같은 요청에 사용하세요.",
+    "tags": [
+     "stores"
+    ],
+    "parameters": [
+     {
+      "name": "area",
+      "in": "query",
+      "description": "권역 (예: 성수, 을지로, 마포, 강남·잠실, 용산·종로, 부산). 부분 일치.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "description": "업종 부분 일치 (예: 이자카야, 와인바, 호텔 라운지, 수제맥주).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "drink",
+      "in": "query",
+      "description": "주종 (맥주·와인·전통주·사케·하이볼·칵테일·요리주점).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "description": "자유 검색어 — 매장명·주소·대표 메뉴·소개문에서 찾습니다.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "open_at",
+      "in": "query",
+      "description": "'HH:MM'(한국 시간) 또는 'now'. 해당 시각에 영업 중인 매장만 반환합니다.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "no_break",
+      "in": "query",
+      "description": "true 면 브레이크타임 없는 매장만.",
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "benefits_only",
+      "in": "query",
+      "description": "true 면 낮술패스 혜택(웰컴 생맥주·타파스·할인 등)이 있는 매장만.",
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "description": "최대 결과 수 (기본 10, 최대 50).",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 50,
+       "default": 10
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "매장 목록",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SearchResult"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/stores/{id}": {
+   "get": {
+    "operationId": "getStore",
+    "summary": "매장 상세 (Get one venue)",
+    "description": "매장 ID로 상세 정보를 가져옵니다. searchStores 결과의 id를 사용하세요.",
+    "tags": [
+     "stores"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "매장 상세",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Store"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "없는 매장 ID",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/areas": {
+   "get": {
+    "operationId": "listAreas",
+    "summary": "권역 목록과 매장 수 (List areas)",
+    "description": "서비스가 다루는 권역과 매장 수. 어떤 지역을 물어볼지 정할 때 사용하세요.",
+    "tags": [
+     "stores"
+    ],
+    "responses": {
+     "200": {
+      "description": "권역 목록",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/guide": {
+   "get": {
+    "operationId": "getDaytimeDrinkingGuide",
+    "summary": "서비스 소개와 사용법 (Daytime-drinking guide)",
+    "description": "오후 2시가 무엇인지, 어떻게 쓰는지, 낮술패스 혜택이 무엇인지 한 번에 설명합니다. 사용자에게 서비스를 소개할 때 사용하세요.",
+    "tags": [
+     "stores"
+    ],
+    "responses": {
+     "200": {
+      "description": "가이드",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Store": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "area": {
+      "type": "string"
+     },
+     "zone": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "category": {
+      "type": "string"
+     },
+     "drinks": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "address": {
+      "type": "string"
+     },
+     "lat": {
+      "type": "number"
+     },
+     "lng": {
+      "type": "number"
+     },
+     "hours": {
+      "type": "object",
+      "description": "요일별 영업시간(by_day), 브레이크타임, 브레이크 없음 여부"
+     },
+     "signature": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "benefit": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "낮술패스 혜택 (없으면 null)"
+     },
+     "photo_url": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "url": {
+      "type": "string",
+      "description": "매장 상세 페이지 — 사용자 안내 시 포함할 것"
+     },
+     "app_url": {
+      "type": "string"
+     },
+     "map_url": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "telephone": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   },
+   "SearchResult": {
+    "type": "object",
+    "properties": {
+     "count": {
+      "type": "integer"
+     },
+     "total_matched": {
+      "type": "integer"
+     },
+     "stores": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Store"
+      }
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   },
+   "Error": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

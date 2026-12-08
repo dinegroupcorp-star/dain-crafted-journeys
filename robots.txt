@@ -1,8 +1,67 @@
 # 오후 2시 (Owhoo 2) — https://owhoo2.com
-# 네이버(Yeti)·다음(Daumoa)·구글(Googlebot) 공통
+# 검색엔진(구글·네이버 Yeti·다음 Daumoa)과 AI 에이전트 크롤러 모두 공개 페이지를 읽을 수 있습니다.
+# 관리자 화면만 제외합니다.
 
 User-agent: *
 Allow: /
 Disallow: /admin.html
+
+# ── AI 에이전트·AI 검색 크롤러 (명시 허용) ──
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
 
 Sitemap: https://owhoo2.com/sitemap.xml

@@ -1,0 +1,32 @@
+
+:root{--ink:#111;--muted:#666;--line:#e6e6e6;--accent:#ff5a1f;--bg:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:17px}
+.brand em{font-style:normal;font-weight:600;font-size:11px;color:var(--muted);margin-left:6px;letter-spacing:.04em}
+.back{font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:22px 18px 40px}
+.hero{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;margin:0 0 18px;background:#f3f3f3}
+.eyebrow{margin:0 0 4px;font-size:13px;color:var(--accent);font-weight:700}
+h1{margin:0 0 8px;font-size:27px;line-height:1.25;letter-spacing:-.02em}
+h2{font-size:15px;margin:22px 0 8px;letter-spacing:-.01em}
+.lede{margin:0 0 14px;color:#333;font-size:15px}
+.benefit{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border:1px solid #ffd9c9;background:#fff6f1;border-radius:12px;font-size:14px}
+.badge{background:var(--accent);color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;letter-spacing:.02em}
+.benefit span:last-child{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.hours{width:100%;border-collapse:collapse;font-size:14px}
+.hours th,.hours td{text-align:left;padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.hours th{width:38px;color:var(--muted);font-weight:600}
+.sub{display:block;color:var(--muted);font-size:12px}
+.note{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+address{font-style:normal;font-size:14px}
+.links{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.links a,.links li{padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;text-decoration:none}
+.ai{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.ai code{font-size:11.5px;word-break:break-all}
+footer{padding:20px 18px 34px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+footer a{text-decoration:none}

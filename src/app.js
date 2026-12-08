@@ -284,6 +284,73 @@ function storeImage(s, size) {
   return base + (size >= 1000 ? '-1200' : '-480') + '.jpg';
 }
 /** 카드·상세에 보여줄 대표 혜택 한 줄 (사장님 설정 > 낮술패스 기본) */
+/* ───────────── 매장 상세 구조화 데이터(JSON-LD) ─────────────
+ * 지도 앱은 매장 상세를 해시(#store=12)로 열기 때문에 크롤러가 보는 HTML 은 늘 같다.
+ * 그래서 상세를 열 때 schema.org BarOrPub 을 head 에 넣어, JS 를 실행하는 검색·AI 에이전트가
+ * 매장명·주소·좌표·요일별 영업시간을 구조화 데이터로 읽게 한다. (정적 상세 페이지 /store/{id}/ 도 같은 내용)
+ */
+const DAY_EN = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+const DAY_KO = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금', sat: '토', sun: '일' };
+function clockPair(v) {
+  const m = /(\d{1,2}:\d{2})\s*[~\-–]\s*(\d{1,2}:\d{2})/.exec(v || '');
+  return m ? { opens: m[1], closes: m[2] === '24:00' ? '00:00' : m[2] } : null;
+}
+function dayRaw(s, day) {
+  const o = { mon: s.hoursMon, fri: s.hoursFri, sat: s.hoursSat, sun: s.hoursSun }[day];
+  if (o) return o;
+  const weekend = day === 'sat' || day === 'sun';
+  return (weekend ? s.hoursWeekend || s.hoursWeekday : s.hoursWeekday || s.hoursWeekend) || '';
+}
+function syncStoreSeo(s) {
+  let el = document.getElementById('storeJsonLd');
+  if (!el) {
+    el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.id = 'storeJsonLd';
+    document.head.appendChild(el);
+  }
+  const spec = [];
+  ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].forEach((d) => {
+    const raw = dayRaw(s, d);
+    const closed = /휴무/.test(raw) && new RegExp(DAY_KO[d]).test((/휴무\s*\(?([^)]*)\)?/.exec(raw) || [, ''])[1]);
+    const p = closed ? null : clockPair(raw);
+    if (p) spec.push({ '@type': 'OpeningHoursSpecification', dayOfWeek: DAY_EN[d], opens: p.opens, closes: p.closes });
+  });
+  const addr = (s.address || '').split(' ');
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'BarOrPub',
+    '@id': location.origin + '/store/' + s.id + '/#venue',
+    name: s.name,
+    url: location.origin + '/store/' + s.id + '/',
+    description: s.point || '',
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'KR',
+      addressRegion: addr[0] || '',
+      addressLocality: addr[1] || '',
+      streetAddress: addr.slice(2).join(' '),
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: s.lat, longitude: s.lng },
+    openingHoursSpecification: spec,
+    servesCuisine: (s.drinks || []).join(' · '),
+    telephone: s.phone || undefined,
+    image: storeImage(s, 1200) ? location.origin + '/' + storeImage(s, 1200) : location.origin + '/og-image.jpg',
+    sameAs: s.naver || undefined,
+    isPartOf: { '@id': location.origin + '/#website' },
+  };
+  el.textContent = JSON.stringify(ld);
+  const desc = [s.area + (s.zone ? ' ' + s.zone : ''), s.category, s.hoursWeekday ? '평일 ' + s.hoursWeekday : ''].filter(Boolean).join(' · ');
+  const title = s.name + ' — ' + s.area + ' 낮술집 | 오후 2시';
+  document.title = title;
+  const setMeta = (sel, attr, val) => { const m = document.querySelector(sel); if (m) m.setAttribute(attr, val); };
+  setMeta('link[rel="canonical"]', 'href', ld.url);
+  setMeta('meta[property="og:url"]', 'content', ld.url);
+  setMeta('meta[property="og:title"]', 'content', title);
+  setMeta('meta[property="og:description"]', 'content', desc);
+  setMeta('meta[property="og:image"]', 'content', ld.image);
+}
+
 function cardBenefit(s) {
   const ob = OWNER.benefitFor(s.id);
   if (ob) return ob.title;
@@ -662,6 +729,7 @@ function openDetail(id) {
   S.selectedId = id;
   refreshStatuses();
   renderDetail(s);
+  syncStoreSeo(s);
   openPanel('detailPanel');
   ensureVisible(s);
   // PC: 왼쪽 목록에서도 고른 매장이 보이게 표시하고 스크롤한다
