@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=38';
+} from './i18n.js?v=39';
 import { createOwnerCenter } from './owner.js?v=6';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -1177,11 +1177,13 @@ async function handleShareAction(act, s, btn) {
   if (act === 'kakao') return shareToKakao(s, btn);
   if (act === 'link') {
     const ok = await copyText(url);
+    if (ok) flashDone(btn, t('share.copiedShort'));
     toast(ok ? t('share.copied') : t('share.copyFail'));
     return;
   }
   if (act === 'invite') {
     const ok = await copyText(inviteText(s));
+    if (ok) flashDone(btn, t('share.copiedShort'));
     toast(ok ? t('share.inviteCopied') : t('share.copyFail'));
     return;
   }
@@ -1204,6 +1206,21 @@ async function handleShareAction(act, s, btn) {
       toast(ok ? t('share.copied') : t('share.copyFail'));
     }
   }
+}
+
+/** 복사한 버튼에 '복사됨' 표시 — 모달 위에서는 토스트가 가려질 수 있어 버튼 자체로도 알려 준다 */
+function flashDone(btn, text) {
+  if (!btn) return;
+  const label = btn.querySelector('.shareOptLabel');
+  const prev = label ? label.textContent : btn.textContent;
+  btn.classList.add('isDone');
+  if (label) label.textContent = text;
+  else btn.textContent = text;
+  setTimeout(() => {
+    btn.classList.remove('isDone');
+    if (label) label.textContent = prev;
+    else btn.textContent = prev;
+  }, 1600);
 }
 
 /** 카톡 피드 카드 한 장 — 비어스택스 공유와 같은 모양(사진·매장명·요약·[매장 보기]) */
@@ -1311,6 +1328,7 @@ function openModal(html, cls = '') {
   $('#modalCard').innerHTML = html;
   m.classList.add('isOpen');
   m.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('isModal'); // 모달 위로 토스트가 보이도록
   m.onclick = (e) => {
     if (e.target === m) closeModal();
   };
@@ -1319,6 +1337,7 @@ function closeModal() {
   const m = $('#modal');
   m.classList.remove('isOpen');
   m.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('isModal');
   $('#modalCard').innerHTML = '';
   S.pin = { code: '', digits: '', coupon: null, fromOwner: false };
 }
