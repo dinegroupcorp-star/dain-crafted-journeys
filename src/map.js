@@ -18,7 +18,7 @@ export const SOUTH_KOREA = { south: 32.9, north: 38.34, west: 124.2, east: 132.3
 export const MAP_MIN_ZOOM = 8;
 export const MAP_MAX_LEVEL = 12;
 /* 첫 화면 — 수도권(서울) 중심. 전국 기준으로 맞추면 화면 위로 북한이 들어온다. */
-export const HOME_VIEW = { lat: 37.5535, lng: 127.009, zoom: 11.9 };
+export const HOME_VIEW = { lat: 37.5447, lng: 127.012, zoom: 11.9 };
 
 export const TILE_PROVIDERS = {
   /* 기본: OpenStreetMap 표준 타일 (API 키 불필요) + CSS 톤 보정으로 고대비·저채도 처리 */
