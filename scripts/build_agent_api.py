@@ -54,7 +54,7 @@ AREA_META: dict[str, dict] = {
               "lede": "을지로는 광장시장과 종로4·5가 골목의 노포와 실내포차가 중심입니다. "
                       "낮부터 불을 켜 두는 집이 많고, 안주 없이 생맥주 한 잔만으로도 앉아 있기 좋은 곳이 많습니다."},
     "종각·명동": {"slug": "jonggak-myeongdong", "mood": "종각·관철동 노포 · 명동 전집 · 시청·무교동 펍",
-                "lede": "종각·명동은 종각역 관철동 골목의 숯성회·솥뚜껑 고기와 청계천 전집, 명동역 퇴계로·명동길의 한옥 주막, "
+                "lede": "종각·명동은 종각역 관철동 골목의 숙성회·솥뚜껑 고기와 청계천 전집, 명동역 퇴계로·명동길의 한옥 주막, "
                         "시청·무교동의 야장 골뱅이와 북창동 펍이 이어집니다. 오피스와 관광지가 겹쳐 정오 전후로 문을 여는 집이 많아, "
                         "점심을 먹고 그대로 한 잔 붙이기 좋습니다."},
     "마포": {"slug": "mapo", "mood": "연남·합정·망원 · 홍대입구 · 신촌 술집",
@@ -727,7 +727,10 @@ def area_page(area: str, cond: dict, recs: list[dict], raws: dict, data: dict, t
     nb = counts.get((area, "nobreak"), 0)
     tc = counts.get((area, "terrace"), 0)
     if cond["key"] == "daytime":
-        data_line = f"오후 2시에 등록된 {area} 낮술집은 {n}곳, 그중 {nb}곳은 브레이크타임이 없고 {tc}곳은 테라스가 있습니다."
+        if tc:
+            data_line = f"오후 2시에 등록된 {area} 낮술집은 {n}곳, 그중 {nb}곳은 브레이크타임이 없고 {tc}곳은 테라스가 있습니다."
+        else:
+            data_line = f"오후 2시에 등록된 {area} 낮술집은 {n}곳, 그중 {nb}곳은 브레이크타임 없이 이어서 영업합니다."
     elif cond["key"] == "nobreak":
         data_line = f"{area} 낮술집 {total}곳 중 브레이크타임 없이 이어서 영업하는 곳은 {n}곳입니다. 브레이크가 있어도 오후 2시에는 대부분 문을 열어 둡니다."
     else:
