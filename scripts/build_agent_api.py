@@ -38,7 +38,7 @@ DAY_EN = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursda
 DAY_INDEX = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
 
 # 앱(src/app.js)이 실사 사진을 가진 매장으로 쓰는 목록과 같아야 한다.
-PHOTO_IDS = [1, 2, 4, 12, 14, 21, 44, 87, 94, 208, 209, 220, 228, 231]
+PHOTO_IDS = [1, 2, 4, 12, 14, 21, 44, 87, 94, 208, 209, 220, 228, 231, 237, 238, 243, 245, 249, 250, 254, 256, 259, 264]
 
 REGIONS = {"서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종",
            "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"}
@@ -46,15 +46,17 @@ REGIONS = {"서울", "부산", "대구", "인천", "광주", "대전", "울산",
 # ── 상권 착지 페이지 (/area/...) ──────────────────────────────────────
 # 상권별 슬러그·성격·2~3줄 소개. 매장 수·브레이크 없음·테라스 수치는 데이터에서 계산해 붙인다.
 AREA_META: dict[str, dict] = {
-    "성수": {"slug": "seongsu", "mood": "수제맥주 브루어리 · 내추럴 와인바 · 감성 공간",
-             "lede": "성수는 연무장길·성덕정길 골목마다 수제맥주 브루어리와 와인바가 붙어 있는 동네입니다. "
-                     "정오 전후로 문을 여는 곳이 많아, 점심을 조금 늦게 먹고 그대로 한 잔 이어가기 좋습니다."},
+    "성수": {"slug": "seongsu", "mood": "성수 브루어리 · 건대입구 갈빗살 · 왕십리 골뱅이",
+             "lede": "성수는 연무장길·성덕정길 골목마다 수제맥주 브루어리와 와인바가 붙어 있고, 한 정거장 거리인 "
+                     "건대입구는 갈빗살·숙성고기, 왕십리는 닭한마리와 골뱅이 골목이 이어집니다. "
+                     "세 곳 모두 정오 전후로 문을 여는 집이 있어 점심을 늦게 먹고 그대로 한 잔 이어가기 좋습니다."}, 
     "을지로": {"slug": "euljiro", "mood": "노포 · 실내포차 · 생맥주",
               "lede": "을지로는 광장시장과 종로4·5가 골목의 노포와 실내포차가 중심입니다. "
                       "낮부터 불을 켜 두는 집이 많고, 안주 없이 생맥주 한 잔만으로도 앉아 있기 좋은 곳이 많습니다."},
-    "마포": {"slug": "mapo", "mood": "연남·합정·망원 와인바 · 요리주점",
-            "lede": "마포는 연남동·합정·망원 골목의 와인바와 요리주점이 중심입니다. "
-                    "골목 안쪽 작은 가게가 많아, 낮 시간에는 예약 없이도 한적하게 앉을 수 있는 곳이 있습니다."},
+    "마포": {"slug": "mapo", "mood": "연남·합정·망원 · 홍대입구 · 신촌 술집",
+            "lede": "마포는 연남동·합정·망원 골목의 와인바와 요리주점이 중심이고, 홍대입구역과 신촌역 곁에는 "
+                    "숯불닭갈비·숙성고기·닭한마리부터 이자카야·막걸리 주막까지 낮부터 여는 집이 촘촘합니다. "
+                    "골목 안쪽 작은 가게가 많아, 낮 시간에는 예약 없이도 한적하게 앉을 수 있는 곳이 있습니다."}, 
     "안양": {"slug": "anyang", "mood": "평촌·범계·인덕원 수제맥주 · 칵테일 · 와인",
             "lede": "안양은 평촌·범계·인덕원·관양·안양1번가에 수제맥주집과 칵테일 바가 흩어져 있습니다. "
                     "주거지 곁이라 낮 시간에도 부담 없이 들를 수 있는 동네 술집이 많습니다."},
@@ -76,8 +78,9 @@ AREA_META: dict[str, dict] = {
     "선릉": {"slug": "seolleung", "mood": "선릉역 수제맥주 · 재즈라운지 · 화덕피자",
             "lede": "선릉은 테헤란로 오피스 골목에 수제맥주 바와 재즈 라운지, 화덕피자 펍이 흩어져 있습니다. "
                     "평일 11시 전후로 열어 점심시간 낮술과 이른 퇴근 후 한 잔에 모두 맞습니다."},
-    "용산·종로": {"slug": "yongsan-jongno", "mood": "서촌·한남·해방촌 와인바 · 브런치",
-                 "lede": "용산·종로는 서촌·한남·해방촌의 와인바와 브런치를 겸하는 가게가 중심입니다. "
+    "용산·종로": {"slug": "yongsan-jongno", "mood": "서촌·한남·해방촌 · 혜화 대학로 술집",
+                 "lede": "용산·종로는 서촌·한남·해방촌의 와인바와 브런치를 겸하는 가게가 중심이고, "
+                         "혜화역 대학로에는 등갈비·김치찜·순대국·오리구이처럼 안주가 확실한 낮술집이 이어집니다. "
                          "낮에 골목과 뷰를 즐기며 한 잔 하기 좋은 동네입니다."},
     "분당·판교": {"slug": "bundang-pangyo", "mood": "서현·정자동·판교 펍 · 다이닝",
                  "lede": "분당·판교는 서현·정자동·판교의 펍과 다이닝이 중심입니다. "
@@ -215,7 +218,8 @@ def parse_break(raw: str | None, day: str) -> dict | None:
 
 
 def day_hours(store: dict, day: str) -> str:
-    override = {"mon": "hoursMon", "fri": "hoursFri", "sat": "hoursSat", "sun": "hoursSun"}.get(day)
+    override = {"mon": "hoursMon", "tue": "hoursTue", "wed": "hoursWed", "thu": "hoursThu",
+                "fri": "hoursFri", "sat": "hoursSat", "sun": "hoursSun"}.get(day)
     if override and store.get(override):
         return store[override]
     weekend = day in ("sat", "sun")
@@ -253,6 +257,9 @@ def build_hours(store: dict) -> dict:
         "weekday": store.get("hoursWeekday"),
         "weekend": store.get("hoursWeekend"),
         "mon": store.get("hoursMon"),
+        "tue": store.get("hoursTue"),
+        "wed": store.get("hoursWed"),
+        "thu": store.get("hoursThu"),
         "fri": store.get("hoursFri"),
         "sat": store.get("hoursSat"),
         "sun": store.get("hoursSun"),

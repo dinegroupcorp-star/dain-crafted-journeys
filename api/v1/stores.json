@@ -3,8 +3,8 @@
  "description": "서울·전국의 낮술(낮 시간 음주) 가능 매장 목록. 영업시간·권역·카테고리·좌표·낮술패스 혜택 포함.",
  "site": "https://owhoo2.com",
  "version": "1.0",
- "generated_at": "2026-12-08T13:58:10+09:00",
- "count": 233,
+ "generated_at": "2026-12-08T14:15:49+09:00",
+ "count": 261,
  "license": "공개 데이터. 출처(오후 2시 · https://owhoo2.com)를 표시하면 자유롭게 사용할 수 있습니다.",
  "updated_daily": true,
  "stores": [
@@ -24,6 +24,9 @@
     "weekday": "11:30 ~ 21:30",
     "weekend": "11:30 ~ 21:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -132,6 +135,9 @@
     "weekday": "11:00 ~ 01:00",
     "weekend": "16:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -259,6 +265,9 @@
     "weekday": "12:00 ~ 22:00",
     "weekend": "12:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -367,6 +376,9 @@
     "weekday": "12:00 ~ 06:00",
     "weekend": "12:00 ~ 06:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": "13:00 ~ 06:00",
@@ -477,6 +489,9 @@
     "weekday": "12:00 ~ 23:00 (휴무 월·화)",
     "weekend": "12:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -578,6 +593,9 @@
     "weekday": "11:00 ~ 24:00 (휴무 월)",
     "weekend": "11:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -682,6 +700,9 @@
     "weekday": "11:30 ~ 00:30 (휴무 일)",
     "weekend": "17:00 ~ 00:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -808,6 +829,9 @@
     "weekday": "11:00 ~ 00:50 (휴무 일)",
     "weekend": "11:00 ~ 00:50",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -917,6 +941,9 @@
     "weekday": "12:00 ~ 03:30",
     "weekend": "12:00 ~ 04:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -1025,6 +1052,9 @@
     "weekday": "12:00 ~ 24:00",
     "weekend": "12:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -1133,6 +1163,9 @@
     "weekday": "11:00 ~ 21:00",
     "weekend": "11:00 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -1242,6 +1275,9 @@
     "weekday": "11:00 ~ 23:00",
     "weekend": "11:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": "11:00 ~ 24:00",
     "sat": null,
     "sun": "11:00 ~ 23:00",
@@ -1352,6 +1388,9 @@
     "weekday": "12:30 ~ 22:00 (휴무 화)",
     "weekend": "13:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -1458,6 +1497,9 @@
     "weekday": "11:30 ~ 01:30",
     "weekend": "11:30 ~ 01:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -1567,6 +1609,9 @@
     "weekday": "00:00 ~ 24:00",
     "weekend": "00:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -1674,6 +1719,9 @@
     "weekday": "16:00 ~ 24:00 (휴무 월)",
     "weekend": "11:30 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -1779,6 +1827,9 @@
     "weekday": "11:30 ~ 21:30 (휴무 월)",
     "weekend": "12:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -1907,6 +1958,9 @@
     "weekday": "11:30 ~ 22:30",
     "weekend": "11:30 ~ 22:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -2042,6 +2096,9 @@
     "weekday": "11:00 ~ 23:00",
     "weekend": "11:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -2176,6 +2233,9 @@
     "weekday": "17:00 ~ 23:00 (휴무 일)",
     "weekend": "11:30 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -2290,6 +2350,9 @@
     "weekday": "11:00 ~ 22:00 (휴무 일)",
     "weekend": "11:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -2426,6 +2489,9 @@
     "weekday": "12:00 ~ 24:00",
     "weekend": "17:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -2553,6 +2619,9 @@
     "weekday": "18:00 ~ 23:30 (휴무 월·일)",
     "weekend": "12:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -2666,6 +2735,9 @@
     "weekday": "11:30 ~ 24:00 (휴무 일)",
     "weekend": "17:30 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -2793,6 +2865,9 @@
     "weekday": "11:30 ~ 23:00 (휴무 일)",
     "weekend": "12:30 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -2928,6 +3003,9 @@
     "weekday": "11:30 ~ 21:00",
     "weekend": "11:30 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -3054,6 +3132,9 @@
     "weekday": "11:30 ~ 21:00",
     "weekend": "11:30 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -3161,6 +3242,9 @@
     "weekday": "11:30 ~ 21:00",
     "weekend": "11:30 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -3268,6 +3352,9 @@
     "weekday": "11:00 ~ 21:15",
     "weekend": "11:00 ~ 20:45",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -3375,6 +3462,9 @@
     "weekday": "11:00 ~ 21:30",
     "weekend": "12:00 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -3501,6 +3591,9 @@
     "weekday": "11:30 ~ 23:30",
     "weekend": "12:00 ~ 23:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -3628,6 +3721,9 @@
     "weekday": "11:30 ~ 23:00",
     "weekend": "11:30 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -3736,6 +3832,9 @@
     "weekday": "11:00 ~ 24:00",
     "weekend": "16:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -3843,6 +3942,9 @@
     "weekday": "12:00 ~ 02:00",
     "weekend": "12:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -3969,6 +4071,9 @@
     "weekday": "10:00 ~ 24:00",
     "weekend": "11:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -4076,6 +4181,9 @@
     "weekday": "12:00 ~ 23:00",
     "weekend": "12:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -4183,6 +4291,9 @@
     "weekday": "12:00 ~ 05:00",
     "weekend": "12:00 ~ 05:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -4291,6 +4402,9 @@
     "weekday": "11:00 ~ 24:00",
     "weekend": "11:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -4399,6 +4513,9 @@
     "weekday": "11:00 ~ 23:00",
     "weekend": "11:00 ~ 23:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -4507,6 +4624,9 @@
     "weekday": "11:00 ~ 05:30",
     "weekend": "11:00 ~ 06:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -4615,6 +4735,9 @@
     "weekday": "11:30 ~ 22:00",
     "weekend": "12:00 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -4750,6 +4873,9 @@
     "weekday": "10:30 ~ 23:00",
     "weekend": "10:30 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -4856,6 +4982,9 @@
     "weekday": "11:50 ~ 23:00",
     "weekend": "11:50 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -4964,6 +5093,9 @@
     "weekday": "12:30 ~ 23:30",
     "weekend": "13:00 ~ 23:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -5072,6 +5204,9 @@
     "weekday": "11:00 ~ 24:00",
     "weekend": "11:30 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -5179,6 +5314,9 @@
     "weekday": "11:30 ~ 01:00",
     "weekend": "11:30 ~ 03:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -5286,6 +5424,9 @@
     "weekday": "11:00 ~ 23:00",
     "weekend": "12:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -5393,6 +5534,9 @@
     "weekday": "10:00 ~ 22:00",
     "weekend": "10:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -5500,6 +5644,9 @@
     "weekday": "11:00 ~ 22:00 (휴무 일)",
     "weekend": "11:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -5627,6 +5774,9 @@
     "weekday": "11:00 ~ 24:00",
     "weekend": "13:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -5754,6 +5904,9 @@
     "weekday": "11:30 ~ 23:00",
     "weekend": "11:30 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -5888,6 +6041,9 @@
     "weekday": "11:00 ~ 23:00 (휴무 토·일)",
     "weekend": "휴무(토·일)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -5989,6 +6145,9 @@
     "weekday": "11:00 ~ 01:00",
     "weekend": "11:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -6096,6 +6255,9 @@
     "weekday": "09:00 ~ 23:00",
     "weekend": "09:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -6204,6 +6366,9 @@
     "weekday": "11:00 ~ 23:00",
     "weekend": "11:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -6312,6 +6477,9 @@
     "weekday": "13:00 ~ 01:00",
     "weekend": "13:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -6420,6 +6588,9 @@
     "weekday": "10:00 ~ 23:00",
     "weekend": "10:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -6527,6 +6698,9 @@
     "weekday": "13:00 ~ 22:00 (휴무 월)",
     "weekend": "13:00 ~ 22:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -6632,6 +6806,9 @@
     "weekday": "11:00 ~ 22:30",
     "weekend": "13:00 ~ 22:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -6739,6 +6916,9 @@
     "weekday": "12:00 ~ 01:30",
     "weekend": "12:00 ~ 01:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -6846,6 +7026,9 @@
     "weekday": "11:00 ~ 23:00",
     "weekend": "14:00 ~ 22:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -6953,6 +7136,9 @@
     "weekday": "00:00 ~ 24:00",
     "weekend": "12:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -7060,6 +7246,9 @@
     "weekday": "11:00 ~ 24:00 (휴무 일)",
     "weekend": "17:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -7167,6 +7356,9 @@
     "weekday": "12:00 ~ 22:00",
     "weekend": "12:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -7275,6 +7467,9 @@
     "weekday": "11:00 ~ 23:00",
     "weekend": "17:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -7401,6 +7596,9 @@
     "weekday": "12:00 ~ 05:00",
     "weekend": "12:00 ~ 05:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -7509,6 +7707,9 @@
     "weekday": "11:30 ~ 23:00 (휴무 토·일)",
     "weekend": "휴무(토·일)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -7610,6 +7811,9 @@
     "weekday": "12:00 ~ 23:00 (휴무 일)",
     "weekend": "12:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -7717,6 +7921,9 @@
     "weekday": "11:00 ~ 23:00 (휴무 월)",
     "weekend": "12:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -7836,6 +8043,9 @@
     "weekday": "11:00 ~ 22:00",
     "weekend": "11:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -7944,6 +8154,9 @@
     "weekday": "11:30 ~ 01:50",
     "weekend": "11:30 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -8079,6 +8292,9 @@
     "weekday": "11:30 ~ 02:00",
     "weekend": "11:30 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -8186,6 +8402,9 @@
     "weekday": "11:30 ~ 22:00 (휴무 일)",
     "weekend": "11:30 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -8293,6 +8512,9 @@
     "weekday": "00:00 ~ 24:00",
     "weekend": "00:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -8400,6 +8622,9 @@
     "weekday": "14:00 ~ 23:00",
     "weekend": "12:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -8507,6 +8732,9 @@
     "weekday": "12:00 ~ 21:30 (휴무 월)",
     "weekend": "12:00 ~ 21:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -8611,6 +8839,9 @@
     "weekday": "13:00 ~ 22:00",
     "weekend": "13:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -8718,6 +8949,9 @@
     "weekday": "11:10 ~ 04:00",
     "weekend": "00:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -8825,6 +9059,9 @@
     "weekday": "15:00 ~ 23:00",
     "weekend": "11:30 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -8933,6 +9170,9 @@
     "weekday": "10:00 ~ 19:00 (휴무 일)",
     "weekend": "10:00 ~ 19:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -9040,6 +9280,9 @@
     "weekday": "11:30 ~ 24:00 (휴무 일)",
     "weekend": "14:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -9166,6 +9409,9 @@
     "weekday": "12:00 ~ 22:00",
     "weekend": "12:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -9273,6 +9519,9 @@
     "weekday": "11:30 ~ 22:00",
     "weekend": "11:30 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -9380,6 +9629,9 @@
     "weekday": "12:00 ~ 23:00",
     "weekend": "12:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -9506,6 +9758,9 @@
     "weekday": "13:00 ~ 02:00",
     "weekend": "13:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": "13:00 ~ 01:00",
@@ -9614,6 +9869,9 @@
     "weekday": "11:00 ~ 03:00",
     "weekend": "11:00 ~ 03:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -9722,6 +9980,9 @@
     "weekday": "12:30 ~ 01:00",
     "weekend": "12:30 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -9830,6 +10091,9 @@
     "weekday": "10:00 ~ 20:40 (휴무 월)",
     "weekend": "10:00 ~ 20:40",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -9934,6 +10198,9 @@
     "weekday": "13:00 ~ 23:00",
     "weekend": "13:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -10041,6 +10308,9 @@
     "weekday": "12:00 ~ 24:00",
     "weekend": "12:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -10148,6 +10418,9 @@
     "weekday": "12:00 ~ 01:00",
     "weekend": "12:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -10256,6 +10529,9 @@
     "weekday": "10:00 ~ 24:00",
     "weekend": "10:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -10361,6 +10637,9 @@
     "weekday": "12:00 ~ 02:00",
     "weekend": "12:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -10469,6 +10748,9 @@
     "weekday": "12:00 ~ 24:00",
     "weekend": "12:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -10603,6 +10885,9 @@
     "weekday": "11:30 ~ 21:00",
     "weekend": "11:30 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -10729,6 +11014,9 @@
     "weekday": "11:30 ~ 21:30",
     "weekend": "11:30 ~ 21:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -10836,6 +11124,9 @@
     "weekday": "12:00 ~ 24:00",
     "weekend": "12:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -10943,6 +11234,9 @@
     "weekday": "12:00 ~ 21:30 (휴무 월)",
     "weekend": "12:00 ~ 21:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -11048,6 +11342,9 @@
     "weekday": "11:30 ~ 23:50",
     "weekend": "13:00 ~ 23:50",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -11184,6 +11481,9 @@
     "weekday": "10:30 ~ 21:30",
     "weekend": "10:30 ~ 21:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -11293,6 +11593,9 @@
     "weekday": "11:00 ~ 02:00",
     "weekend": "11:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -11401,6 +11704,9 @@
     "weekday": "15:00 ~ 23:00",
     "weekend": "12:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -11509,6 +11815,9 @@
     "weekday": "15:00 ~ 01:30",
     "weekend": "15:00 ~ 01:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -11617,6 +11926,9 @@
     "weekday": "15:00 ~ 02:00",
     "weekend": "15:00 ~ 03:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": "15:00 ~ 03:00",
     "sat": null,
     "sun": null,
@@ -11726,6 +12038,9 @@
     "weekday": "16:00 ~ 03:00",
     "weekend": "16:00 ~ 03:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -11834,6 +12149,9 @@
     "weekday": "17:00 ~ 01:00",
     "weekend": "16:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": "16:00 ~ 02:00",
     "sat": null,
     "sun": null,
@@ -11941,6 +12259,9 @@
     "weekday": "16:30 ~ 03:30",
     "weekend": "16:30 ~ 03:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -12048,6 +12369,9 @@
     "weekday": "14:00 ~ 05:00",
     "weekend": "14:00 ~ 05:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -12155,6 +12479,9 @@
     "weekday": "17:00 ~ 24:00",
     "weekend": "13:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": "13:00 ~ 24:00",
     "sun": null,
@@ -12262,6 +12589,9 @@
     "weekday": "17:00 ~ 02:00",
     "weekend": "16:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -12369,6 +12699,9 @@
     "weekday": "13:00 ~ 05:00",
     "weekend": "12:00 ~ 05:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": "13:00 ~ 06:00",
     "sat": "12:00 ~ 06:00",
     "sun": "12:00 ~ 05:00",
@@ -12484,6 +12817,9 @@
     "weekday": "14:00 ~ 23:00",
     "weekend": "14:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -12591,6 +12927,9 @@
     "weekday": "14:30 ~ 23:00",
     "weekend": "13:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -12698,6 +13037,9 @@
     "weekday": "16:00 ~ 04:00",
     "weekend": "12:00 ~ 05:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -12806,6 +13148,9 @@
     "weekday": "17:00 ~ 02:00",
     "weekend": "13:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": "13:00 ~ 03:00",
     "sun": null,
@@ -12915,6 +13260,9 @@
     "weekday": "13:00 ~ 24:00",
     "weekend": "13:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -13023,6 +13371,9 @@
     "weekday": "11:30 ~ 20:30",
     "weekend": "11:00 ~ 20:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -13130,6 +13481,9 @@
     "weekday": "11:00 ~ 21:00",
     "weekend": "11:00 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -13238,6 +13592,9 @@
     "weekday": "14:00 ~ 01:00",
     "weekend": "13:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": "14:00 ~ 02:00",
     "sat": "13:00 ~ 02:00",
     "sun": "13:00 ~ 01:00",
@@ -13357,6 +13714,9 @@
     "weekday": "11:50 ~ 23:00",
     "weekend": "11:30 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -13483,6 +13843,9 @@
     "weekday": "11:30 ~ 22:00",
     "weekend": "11:30 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -13590,6 +13953,9 @@
     "weekday": "14:30 ~ 00:30",
     "weekend": "12:30 ~ 00:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -13698,6 +14064,9 @@
     "weekday": "15:00 ~ 01:00",
     "weekend": "12:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -13805,6 +14174,9 @@
     "weekday": "17:00 ~ 01:00",
     "weekend": "12:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -13914,6 +14286,9 @@
     "weekday": "10:00 ~ 21:00",
     "weekend": "10:00 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -14018,6 +14393,9 @@
     "weekday": "09:30 ~ 22:30 (휴무 수)",
     "weekend": "09:30 ~ 22:30 (휴무 수)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -14126,6 +14504,9 @@
     "weekday": "10:30 ~ 01:00",
     "weekend": "10:30 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -14230,6 +14611,9 @@
     "weekday": "15:30 ~ 24:00",
     "weekend": "15:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -14346,6 +14730,9 @@
     "weekday": "11:30 ~ 21:10",
     "weekend": "11:30 ~ 21:10",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -14453,6 +14840,9 @@
     "weekday": "11:30 ~ 22:30 (휴무 월)",
     "weekend": "11:30 ~ 22:30 (휴무 월)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -14557,6 +14947,9 @@
     "weekday": "14:00 ~ 02:00",
     "weekend": "14:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -14661,6 +15054,9 @@
     "weekday": "11:00 ~ 05:00",
     "weekend": "11:00 ~ 05:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -14765,6 +15161,9 @@
     "weekday": "13:00 ~ 05:00",
     "weekend": "12:00 ~ 05:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -14873,6 +15272,9 @@
     "weekday": "11:00 ~ 03:00 (휴무 일)",
     "weekend": "18:00 ~ 02:00 (휴무 일)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -14984,6 +15386,9 @@
     "weekday": "11:30 ~ 22:50 (휴무 일)",
     "weekend": "15:00 ~ 22:50 (휴무 일)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -15094,6 +15499,9 @@
     "weekday": "14:00 ~ 02:00",
     "weekend": "14:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -15197,6 +15605,9 @@
     "weekday": "11:30 ~ 24:00",
     "weekend": "11:30 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -15304,6 +15715,9 @@
     "weekday": "11:50 ~ 23:50",
     "weekend": "11:50 ~ 23:50",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -15412,6 +15826,9 @@
     "weekday": "09:30 ~ 23:30",
     "weekend": "09:30 ~ 23:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -15516,6 +15933,9 @@
     "weekday": "11:30 ~ 21:30",
     "weekend": "11:30 ~ 21:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -15647,6 +16067,9 @@
     "weekday": "12:00 ~ 22:00",
     "weekend": "12:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -15755,6 +16178,9 @@
     "weekday": "15:00 ~ 24:00 (휴무 월)",
     "weekend": "15:00 ~ 24:00 (휴무 월)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -15867,6 +16293,9 @@
     "weekday": "12:00 ~ 22:00",
     "weekend": "12:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -15971,6 +16400,9 @@
     "weekday": "11:00 ~ 01:00",
     "weekend": "11:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -16083,6 +16515,9 @@
     "weekday": "12:00 ~ 01:00 (휴무 일)",
     "weekend": "12:00 ~ 01:00 (휴무 일)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -16187,6 +16622,9 @@
     "weekday": "12:00 ~ 23:00",
     "weekend": "12:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -16322,6 +16760,9 @@
     "weekday": "12:00 ~ 01:00",
     "weekend": "12:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -16453,6 +16894,9 @@
     "weekday": "14:00 ~ 02:00",
     "weekend": "14:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -16557,6 +17001,9 @@
     "weekday": "11:30 ~ 23:30",
     "weekend": "11:30 ~ 23:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -16665,6 +17112,9 @@
     "weekday": "11:30 ~ 03:00",
     "weekend": "15:00 ~ 03:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -16780,6 +17230,9 @@
     "weekday": "11:00 ~ 22:00",
     "weekend": "11:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -16888,6 +17341,9 @@
     "weekday": "11:30 ~ 24:00 (휴무 토·일)",
     "weekend": "11:30 ~ 24:00 (휴무 토·일)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -16991,6 +17447,9 @@
     "weekday": "11:30 ~ 21:30",
     "weekend": "11:30 ~ 21:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -17095,6 +17554,9 @@
     "weekday": "12:00 ~ 24:00",
     "weekend": "12:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -17207,6 +17669,9 @@
     "weekday": "14:00 ~ 24:00 (휴무 일)",
     "weekend": "14:00 ~ 24:00 (휴무 일)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -17312,6 +17777,9 @@
     "weekday": "13:00 ~ 02:00",
     "weekend": "13:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -17415,6 +17883,9 @@
     "weekday": "12:00 ~ 24:00",
     "weekend": "12:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -17527,6 +17998,9 @@
     "weekday": "11:30 ~ 24:00 (휴무 월)",
     "weekend": "11:30 ~ 24:00 (휴무 월)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -17632,6 +18106,9 @@
     "weekday": "10:30 ~ 24:00",
     "weekend": "10:30 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -17736,6 +18213,9 @@
     "weekday": "12:00 ~ 24:00 (휴무 월)",
     "weekend": "12:00 ~ 24:00 (휴무 월)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -17842,6 +18322,9 @@
     "weekday": "11:00 ~ 21:00 (휴무 수)",
     "weekend": "11:00 ~ 21:00 (휴무 수)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -17948,6 +18431,9 @@
     "weekday": "10:30 ~ 22:00",
     "weekend": "10:30 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -18052,6 +18538,9 @@
     "weekday": "11:30 ~ 22:00",
     "weekend": "11:30 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -18156,6 +18645,9 @@
     "weekday": "11:00 ~ 24:00",
     "weekend": "11:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -18260,6 +18752,9 @@
     "weekday": "14:00 ~ 24:00 (휴무 일)",
     "weekend": "14:00 ~ 24:00 (휴무 일)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -18364,6 +18859,9 @@
     "weekday": "11:00 ~ 21:00",
     "weekend": "11:00 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -18467,6 +18965,9 @@
     "weekday": "11:00 ~ 23:00",
     "weekend": "11:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -18570,6 +19071,9 @@
     "weekday": "11:00 ~ 22:00",
     "weekend": "11:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -18673,6 +19177,9 @@
     "weekday": "08:00 ~ 02:00",
     "weekend": "08:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -18777,6 +19284,9 @@
     "weekday": "13:00 ~ 02:00",
     "weekend": "13:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -18885,6 +19395,9 @@
     "weekday": "14:00 ~ 01:00",
     "weekend": "14:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -18988,6 +19501,9 @@
     "weekday": "12:00 ~ 01:00",
     "weekend": "12:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -19093,6 +19609,9 @@
     "weekday": "12:00 ~ 01:00",
     "weekend": "12:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -19206,6 +19725,9 @@
     "weekday": "13:00 ~ 24:00 (휴무 월)",
     "weekend": "13:00 ~ 24:00 (휴무 월)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -19316,6 +19838,9 @@
     "weekday": "11:30 ~ 05:00",
     "weekend": "11:30 ~ 05:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -19420,6 +19945,9 @@
     "weekday": "12:00 ~ 24:00",
     "weekend": "12:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -19527,6 +20055,9 @@
     "weekday": "10:00 ~ 01:00",
     "weekend": "10:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -19631,6 +20162,9 @@
     "weekday": "12:00 ~ 24:00",
     "weekend": "12:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -19734,6 +20268,9 @@
     "weekday": "11:30 ~ 22:10",
     "weekend": "11:30 ~ 22:10",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -19837,6 +20374,9 @@
     "weekday": "11:00 ~ 21:00",
     "weekend": "11:00 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -19940,6 +20480,9 @@
     "weekday": "13:00 ~ 00:30",
     "weekend": "12:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -20051,6 +20594,9 @@
     "weekday": "11:00 ~ 04:00",
     "weekend": "11:00 ~ 04:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -20154,6 +20700,9 @@
     "weekday": "12:00 ~ 22:00",
     "weekend": "12:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -20262,6 +20811,9 @@
     "weekday": "11:00 ~ 02:00",
     "weekend": "11:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -20367,6 +20919,9 @@
     "weekday": "12:00 ~ 21:00 (휴무 월)",
     "weekend": "12:00 ~ 21:00 (휴무 월)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -20473,6 +21028,9 @@
     "weekday": "11:00 ~ 21:00",
     "weekend": "11:00 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -20578,6 +21136,9 @@
     "weekday": "11:30 ~ 21:00 (휴무 일)",
     "weekend": "11:30 ~ 21:00 (휴무 일)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -20682,6 +21243,9 @@
     "weekday": "13:00 ~ 02:00",
     "weekend": "13:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -20785,6 +21349,9 @@
     "weekday": "12:00 ~ 02:00",
     "weekend": "12:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -20889,6 +21456,9 @@
     "weekday": "15:00 ~ 01:00",
     "weekend": "15:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -20993,6 +21563,9 @@
     "weekday": "10:00 ~ 01:00",
     "weekend": "10:00 ~ 01:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -21100,6 +21673,9 @@
     "weekday": "12:00 ~ 23:00",
     "weekend": "12:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -21204,6 +21780,9 @@
     "weekday": "11:00 ~ 24:00",
     "weekend": "11:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -21308,6 +21887,9 @@
     "weekday": "13:30 ~ 22:00",
     "weekend": "13:30 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -21412,6 +21994,9 @@
     "weekday": "10:30 ~ 23:50 (휴무 수)",
     "weekend": "10:30 ~ 23:50 (휴무 수)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -21517,6 +22102,9 @@
     "weekday": "11:00 ~ 23:00",
     "weekend": "11:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -21620,6 +22208,9 @@
     "weekday": "14:00 ~ 22:00",
     "weekend": "14:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -21724,6 +22315,9 @@
     "weekday": "09:00 ~ 21:30",
     "weekend": "09:00 ~ 21:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -21830,6 +22424,9 @@
     "weekday": "10:00 ~ 21:00",
     "weekend": "10:00 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -21936,6 +22533,9 @@
     "weekday": "12:30 ~ 21:00",
     "weekend": "12:30 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -22042,6 +22642,9 @@
     "weekday": "10:00 ~ 24:00 (휴무 화)",
     "weekend": "10:00 ~ 24:00 (휴무 화)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -22149,6 +22752,9 @@
     "weekday": "12:00 ~ 23:00 (월 ~19:00)",
     "weekend": "11:00 ~ 23:00 (일 ~19:00)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -22266,6 +22872,9 @@
     "weekday": "11:00 ~ 03:00 (일 휴무)",
     "weekend": "11:00 ~ 03:00 (일 휴무)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -22379,6 +22988,9 @@
     "weekday": "12:00 ~ 22:30",
     "weekend": "12:00 ~ 22:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -22485,6 +23097,9 @@
     "weekday": "12:00 ~ 23:00",
     "weekend": "12:00 ~ 23:00",
     "mon": "15:00 ~ 23:00",
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -22590,6 +23205,9 @@
     "weekday": "11:00 ~ 24:00",
     "weekend": "11:30 ~ 24:00 (일 휴무)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": "11:30 ~ 24:00",
     "sun": "휴무 (일)",
@@ -22694,6 +23312,9 @@
     "weekday": "11:00 ~ 23:00",
     "weekend": "17:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": "11:00 ~ 01:00",
     "sat": "17:00 ~ 23:00",
     "sun": "휴무 (일)",
@@ -22807,6 +23428,9 @@
     "weekday": "11:00 ~ 23:00",
     "weekend": "11:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -22911,6 +23535,9 @@
     "weekday": "10:30 ~ 22:00",
     "weekend": "10:30 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -23014,6 +23641,9 @@
     "weekday": "11:30 ~ 21:00",
     "weekend": "11:30 ~ 21:00 (일 휴무)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": "휴무 (일)",
@@ -23118,6 +23748,9 @@
     "weekday": "11:00 ~ 22:00",
     "weekend": "휴무 (토·일)",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": "휴무 (토)",
     "sun": "휴무 (일)",
@@ -23219,6 +23852,9 @@
     "weekday": "12:00 ~ 24:00 (휴무 월)",
     "weekend": "11:00 ~ 24:00",
     "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": "11:00 ~ 24:00",
     "sun": "11:00 ~ 24:00",
@@ -23323,6 +23959,9 @@
     "weekday": "11:30 ~ 23:00",
     "weekend": "11:45 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -23457,6 +24096,9 @@
     "weekday": "12:00 ~ 23:00",
     "weekend": "12:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -23560,6 +24202,9 @@
     "weekday": "07:00 ~ 21:00",
     "weekend": "07:00 ~ 21:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -23664,6 +24309,9 @@
     "weekday": "11:00 ~ 22:00",
     "weekend": "11:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -23768,6 +24416,9 @@
     "weekday": "12:00 ~ 22:00 (휴무 월)",
     "weekend": "12:00 ~ 22:00",
     "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -23891,6 +24542,9 @@
     "weekday": "14:00 ~ 00:50",
     "weekend": "14:00 ~ 01:50",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": "14:00 ~ 01:50",
     "sat": "14:00 ~ 01:50",
     "sun": "14:00 ~ 23:50",
@@ -23998,6 +24652,9 @@
     "weekday": "13:00 ~ 01:30",
     "weekend": "13:00 ~ 01:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": "12:00 ~ 23:00",
@@ -24101,6 +24758,9 @@
     "weekday": "11:00 ~ 22:00",
     "weekend": "12:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": "12:00 ~ 22:00",
     "sun": "12:00 ~ 22:00",
@@ -24208,6 +24868,9 @@
     "weekday": "11:00 ~ 23:00",
     "weekend": "11:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -24311,6 +24974,9 @@
     "weekday": "11:50 ~ 24:00",
     "weekend": "16:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": "16:00 ~ 24:00",
     "sun": "휴무 (일)",
@@ -24416,6 +25082,9 @@
     "weekday": "11:00 ~ 24:00",
     "weekend": "17:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": "17:00 ~ 23:00",
     "sun": "17:00 ~ 23:00",
@@ -24525,6 +25194,9 @@
     "weekday": "11:30 ~ 01:00",
     "weekend": "16:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": "16:00 ~ 24:00",
     "sun": "16:00 ~ 24:00",
@@ -24633,6 +25305,9 @@
     "weekday": "13:00 ~ 02:30",
     "weekend": "13:00 ~ 02:30",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -24736,6 +25411,9 @@
     "weekday": "11:00 ~ 05:00",
     "weekend": "17:00 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": "17:00 ~ 23:00",
     "sun": "17:00 ~ 23:00",
@@ -24862,6 +25540,9 @@
     "weekday": "11:00 ~ 22:00",
     "weekend": "11:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": "11:00 ~ 22:00",
     "sun": "휴무 (일)",
@@ -24981,6 +25662,9 @@
     "weekday": "11:30 ~ 01:00",
     "weekend": "11:30 ~ 03:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": "11:30 ~ 03:00",
     "sat": "11:30 ~ 03:00",
     "sun": "11:30 ~ 02:00",
@@ -25089,6 +25773,9 @@
     "weekday": "11:00 ~ 02:00",
     "weekend": "11:00 ~ 02:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -25221,6 +25908,9 @@
     "weekday": "11:00 ~ 24:00",
     "weekend": "11:00 ~ 24:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": null,
     "sat": null,
     "sun": null,
@@ -25353,6 +26043,9 @@
     "weekday": "11:30 ~ 23:00",
     "weekend": "11:30 ~ 23:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": "11:30 ~ 24:00",
     "sat": "11:30 ~ 24:00",
     "sun": "11:30 ~ 23:00",
@@ -25488,6 +26181,9 @@
     "weekday": "11:00 ~ 22:00",
     "weekend": "15:00 ~ 22:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": "11:00 ~ 23:00",
     "sat": "15:00 ~ 22:00",
     "sun": "휴무 (일)",
@@ -25600,6 +26296,9 @@
     "weekday": "13:00 ~ 02:00",
     "weekend": "13:00 ~ 03:00",
     "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
     "fri": "13:00 ~ 03:00",
     "sat": "13:00 ~ 03:00",
     "sun": "13:00 ~ 02:00",
@@ -25689,6 +26388,3139 @@
    "verified_at": "2026-12-08",
    "basis_at": "2026-12-08",
    "telephone": "02-3482-0111",
+   "instagram": null
+  },
+  {
+   "id": 237,
+   "name": "반가 숯불닭갈비 홍대본점",
+   "area": "마포",
+   "zone": "홍대입구역",
+   "category": "숯불닭갈비·고기",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 마포구 어울마당로 147-1 1층",
+   "lat": 37.556702,
+   "lng": 126.926281,
+   "hours": {
+    "weekday": "11:00 ~ 01:00",
+    "weekend": "11:00 ~ 01:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 01:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "반가 소금구이 닭갈비, 간장구이 닭갈비, 닭목살, 평일 냉면 세트",
+   "description": "홍대입구역 8번 출구 4분, 어울마당로 큰길. 숯불에 소금·간장 닭갈비를 구워 내는 30테이블 규모 매장. 매일 11시부터 새벽 1시까지 브레이크 없이 이어가고, 평일 점심엔 냉면 세트가 나온다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": "https://owhoo2.com/assets/stores/store-237-1200.jpg",
+   "url": "https://owhoo2.com/store/237/",
+   "app_url": "https://owhoo2.com/#store=237",
+   "map_url": "https://map.naver.com/p/search/%EB%B0%98%EA%B0%80%20%EC%88%AF%EB%B6%88%EB%8B%AD%EA%B0%88%EB%B9%84%20%ED%99%8D%EB%8C%80%EB%B3%B8%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1341-3545",
+   "instagram": null
+  },
+  {
+   "id": 238,
+   "name": "냐냐쿤 홍대 이자카야",
+   "area": "마포",
+   "zone": "홍대입구역",
+   "category": "이자카야·솥밥",
+   "drinks": [
+    "사케",
+    "하이볼"
+   ],
+   "address": "서울 마포구 월드컵북로2길 97 2층",
+   "lat": 37.558824,
+   "lng": 126.925018,
+   "hours": {
+    "weekday": "11:00 ~ 23:30",
+    "weekend": "11:00 ~ 01:30",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "11:00 ~ 01:30",
+    "sat": "11:00 ~ 01:30",
+    "sun": "11:00 ~ 01:30",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 23:30"
+     },
+     {
+      "days": "주말",
+      "time": "11:00 ~ 01:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 23:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 23:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 23:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 23:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 01:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:30",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "11:00 ~ 01:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:30",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "11:00 ~ 01:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:30",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "바질새우솥밥, 모둠 사시미, 이자카야 안주",
+   "description": "홍대입구역 3번 출구 1분, 2층 이자카야. 솥밥으로 끼니를 때우고 사케·하이볼로 넘어가기 좋다. 월~목은 11시~23:30, 금~일은 새벽 1:30까지.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": "https://owhoo2.com/assets/stores/store-238-1200.jpg",
+   "url": "https://owhoo2.com/store/238/",
+   "app_url": "https://owhoo2.com/#store=238",
+   "map_url": "https://map.naver.com/p/search/%EB%83%90%EB%83%90%EC%BF%A4%20%ED%99%8D%EB%8C%80%20%EC%9D%B4%EC%9E%90%EC%B9%B4%EC%95%BC",
+   "drinks_tags": [
+    "사케",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "010-3347-2224",
+   "instagram": null
+  },
+  {
+   "id": 239,
+   "name": "초필살돼지구이 홍대점",
+   "area": "마포",
+   "zone": "홍대입구역",
+   "category": "돼지구이·고기",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 마포구 동교로 172 1·2층",
+   "lat": 37.555967,
+   "lng": 126.920972,
+   "hours": {
+    "weekday": "12:00 ~ 24:00",
+    "weekend": "12:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "12:00 ~ 02:00",
+    "sat": "12:00 ~ 02:00",
+    "sun": "12:00 ~ 24:00",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "12:00 ~ 24:00"
+     },
+     {
+      "days": "주말",
+      "time": "12:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "필살껍데기, 소금 오겹살, 돼지갈비",
+   "description": "홍대입구역 1번 출구 3분, 1·2층을 쓰는 돼지고기 전문점. 껍데기와 소금 오겹살을 직원이 구워 준다. 매일 12시 오픈, 금·토는 새벽 2시까지.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/239/",
+   "app_url": "https://owhoo2.com/#store=239",
+   "map_url": "https://map.naver.com/p/search/%EC%B4%88%ED%95%84%EC%82%B4%EB%8F%BC%EC%A7%80%EA%B5%AC%EC%9D%B4%20%ED%99%8D%EB%8C%80%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1338-3754",
+   "instagram": null
+  },
+  {
+   "id": 240,
+   "name": "연남주막1987",
+   "area": "마포",
+   "zone": "홍대입구역",
+   "category": "막걸리 주막",
+   "drinks": [
+    "전통주"
+   ],
+   "address": "서울 마포구 동교로 212-5 1층",
+   "lat": 37.559266,
+   "lng": 126.92383,
+   "hours": {
+    "weekday": "15:00 ~ 03:00",
+    "weekend": "12:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "14:00 ~ 03:00",
+    "sat": "12:00 ~ 03:00",
+    "sun": "12:00 ~ 03:00",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "15:00 ~ 03:00"
+     },
+     {
+      "days": "주말",
+      "time": "12:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "15:00 ~ 03:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "15:00 ~ 03:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "15:00 ~ 03:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "15:00 ~ 03:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "14:00 ~ 03:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "12:00 ~ 03:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "12:00 ~ 03:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "03:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "알밤 막걸리, 간장게장 한상, 곱도리탕",
+   "description": "홍대입구역 3번 출구 3분, 연트럴파크 초입. 뉴트로 주막 콘셉트로 알밤 막걸리와 게장 한상을 낸다. 평일 15시 오픈(금 14시), 주말은 12시부터 새벽 3시까지.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/240/",
+   "app_url": "https://owhoo2.com/#store=240",
+   "map_url": "https://map.naver.com/p/search/%EC%97%B0%EB%82%A8%EC%A3%BC%EB%A7%891987",
+   "drinks_tags": [
+    "전통주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "070-4143-1987",
+   "instagram": null
+  },
+  {
+   "id": 241,
+   "name": "김숙성 홍대점",
+   "area": "마포",
+   "zone": "홍대입구역",
+   "category": "숙성고기·BBQ",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 마포구 홍익로3길 32 1층",
+   "lat": 37.553086,
+   "lng": 126.921591,
+   "hours": {
+    "weekday": "12:00 ~ 02:00",
+    "weekend": "12:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "12:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "교차숙성 삼겹·특목살(480시간), 한우 육회, 양념게장밥",
+   "description": "홍대입구역 8분, 홍대 골목 안. 드라이·웻 교차숙성으로 480시간 재운 두툼한 삼겹·목살을 직원이 구워 낸다. 매일 12시부터 새벽 2시까지 브레이크 없음.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/241/",
+   "app_url": "https://owhoo2.com/#store=241",
+   "map_url": "https://map.naver.com/p/search/%EA%B9%80%EC%88%99%EC%84%B1%20%ED%99%8D%EB%8C%80%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-6487-9950",
+   "instagram": null
+  },
+  {
+   "id": 242,
+   "name": "동강해물찜",
+   "area": "마포",
+   "zone": "홍대입구역",
+   "category": "해물찜·노포",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 마포구 와우산로23길 15",
+   "lat": 37.553594,
+   "lng": 126.924196,
+   "hours": {
+    "weekday": "11:00 ~ 22:00",
+    "weekend": "11:00 ~ 22:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "해물찜, 생선구이, 해물탕",
+   "description": "홍대입구역 5분, 홍대 정문 앞 가정집 같은 공간. 해물찜과 생선구이에 소주 한 잔. 월~토 11시부터 22시까지, 일요일은 쉰다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/242/",
+   "app_url": "https://owhoo2.com/#store=242",
+   "map_url": "https://map.naver.com/p/search/%EB%8F%99%EA%B0%95%ED%95%B4%EB%AC%BC%EC%B0%9C",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-333-0053",
+   "instagram": null
+  },
+  {
+   "id": 243,
+   "name": "유닭스토리 닭한마리 신촌본점",
+   "area": "마포",
+   "zone": "신촌역",
+   "category": "닭한마리·백숙",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 서대문구 연세로4길 7 1층",
+   "lat": 37.557036,
+   "lng": 126.93744,
+   "hours": {
+    "weekday": "11:00 ~ 21:50",
+    "weekend": "11:00 ~ 21:50",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 21:50"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 21:50",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:50",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 21:50",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:50",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 21:50",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:50",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 21:50",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:50",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 21:50",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:50",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 21:50",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:50",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 21:50",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:50",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "닭한마리, 얼큰닭한마리, 닭칼국수",
+   "description": "신촌역 3번 출구 3분. 닭한마리 한 냄비에 소주 한 잔, 마무리는 칼국수. 매일 11시~21:50(라스트오더 20:50), 연중무휴.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": "https://owhoo2.com/assets/stores/store-243-1200.jpg",
+   "url": "https://owhoo2.com/store/243/",
+   "app_url": "https://owhoo2.com/#store=243",
+   "map_url": "https://map.naver.com/p/search/%EC%9C%A0%EB%8B%AD%EC%8A%A4%ED%86%A0%EB%A6%AC%20%EB%8B%AD%ED%95%9C%EB%A7%88%EB%A6%AC%20%EC%8B%A0%EC%B4%8C%EB%B3%B8%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-6012-9563",
+   "instagram": null
+  },
+  {
+   "id": 244,
+   "name": "끼로끼로부엉이",
+   "area": "마포",
+   "zone": "신촌역",
+   "category": "돼지갈비·고기",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 마포구 신촌로16길 16",
+   "lat": 37.554964,
+   "lng": 126.934576,
+   "hours": {
+    "weekday": "11:00 ~ 24:00",
+    "weekend": "11:00 ~ 24:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "국내산 돼지갈비 1kg, 소갈비살 900g",
+   "description": "신촌역 8번 출구 3분. 통 돼지갈비와 소갈비살을 숯불에 구워 주는 갈비집. 매일 11시부터 24시까지 브레이크 없이 이어간다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/244/",
+   "app_url": "https://owhoo2.com/#store=244",
+   "map_url": "https://map.naver.com/p/search/%EB%81%BC%EB%A1%9C%EB%81%BC%EB%A1%9C%EB%B6%80%EC%97%89%EC%9D%B4",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-332-5154",
+   "instagram": null
+  },
+  {
+   "id": 245,
+   "name": "쟁반집8292 신촌점",
+   "area": "마포",
+   "zone": "신촌역",
+   "category": "쟁반 고기·한식주점",
+   "drinks": [
+    "맥주",
+    "전통주"
+   ],
+   "address": "서울 서대문구 연세로4길 27 1층",
+   "lat": 37.558553,
+   "lng": 126.939767,
+   "hours": {
+    "weekday": "11:00 ~ 24:00",
+    "weekend": "11:00 ~ 24:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "돈쟁반, 냉삼, 된장말이밥",
+   "description": "신촌역 3번 출구 4분. 숙성 고기를 쟁반에 담아 내는 단체 고깃집. 매일 11시부터 24시까지 브레이크 없이, 낮술 테이블로도 무리 없다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": "https://owhoo2.com/assets/stores/store-245-1200.jpg",
+   "url": "https://owhoo2.com/store/245/",
+   "app_url": "https://owhoo2.com/#store=245",
+   "map_url": "https://map.naver.com/p/search/%EC%9F%81%EB%B0%98%EC%A7%918292%20%EC%8B%A0%EC%B4%8C%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "전통주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1326-0313",
+   "instagram": null
+  },
+  {
+   "id": 246,
+   "name": "설레임삼겹살 신촌점",
+   "area": "마포",
+   "zone": "신촌역",
+   "category": "삼겹살·고기",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 서대문구 연세로5가길 31 낙원빌딩",
+   "lat": 37.557155,
+   "lng": 126.934888,
+   "hours": {
+    "weekday": "12:00 ~ 02:00",
+    "weekend": "12:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "12:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "설레임 삼겹살 8,900원, 파워양념갈비",
+   "description": "신촌역 1번 출구 6분, 1994년부터 이어진 노포 느낌의 삼겹살집. 8,900원 삼겹살에 소주·맥주. 매일 12시부터 새벽 2시까지.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/246/",
+   "app_url": "https://owhoo2.com/#store=246",
+   "map_url": "https://map.naver.com/p/search/%EC%84%A4%EB%A0%88%EC%9E%84%EC%82%BC%EA%B2%B9%EC%82%B4%20%EC%8B%A0%EC%B4%8C%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-3144-1727",
+   "instagram": null
+  },
+  {
+   "id": 247,
+   "name": "돈뼈공방",
+   "area": "마포",
+   "zone": "신촌역",
+   "category": "뼈찜·감자탕",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 서대문구 연세로11길 30 1층",
+   "lat": 37.558972,
+   "lng": 126.935169,
+   "hours": {
+    "weekday": "11:00 ~ 22:30",
+    "weekend": "11:00 ~ 22:30",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:30",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:30",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:30",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:30",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:30",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 22:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:30",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 22:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:30",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "치즈뼈구이, 뼈찜",
+   "description": "신촌역 2번 출구 7분. 뼈찜과 치즈뼈구이에 소주를 곁들이는 전문점. 매일 11시~22:30(라스트오더 22시), 브레이크 없음.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/247/",
+   "app_url": "https://owhoo2.com/#store=247",
+   "map_url": "https://map.naver.com/p/search/%EB%8F%88%EB%BC%88%EA%B3%B5%EB%B0%A9",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1320-8064",
+   "instagram": null
+  },
+  {
+   "id": 248,
+   "name": "하나마토 신촌점",
+   "area": "마포",
+   "zone": "신촌역",
+   "category": "이자카야·오뎅",
+   "drinks": [
+    "하이볼",
+    "사케"
+   ],
+   "address": "서울 서대문구 연세로9길 10-1 1층",
+   "lat": 37.558633,
+   "lng": 126.936178,
+   "hours": {
+    "weekday": "13:00 ~ 05:00",
+    "weekend": "13:00 ~ 05:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "13:00 ~ 05:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "13:00 ~ 05:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "13:00 ~ 05:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "13:00 ~ 05:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "13:00 ~ 05:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "13:00 ~ 05:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "13:00 ~ 05:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "13:00 ~ 05:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "05:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "야끼토리, 오뎅, 하이볼",
+   "description": "신촌역 2번 출구 4분. 13시에 문을 여는 신촌 이자카야. 오뎅·꼬치에 생맥주와 하이볼이 저렴해 낮술 한 잔에 부담이 없다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/248/",
+   "app_url": "https://owhoo2.com/#store=248",
+   "map_url": "https://map.naver.com/p/search/%ED%95%98%EB%82%98%EB%A7%88%ED%86%A0%20%EC%8B%A0%EC%B4%8C%EC%A0%90",
+   "drinks_tags": [
+    "하이볼",
+    "사케",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1479-0457",
+   "instagram": null
+  },
+  {
+   "id": 249,
+   "name": "육일관 본점",
+   "area": "성수",
+   "zone": "건대입구역",
+   "category": "숙성고기·한우",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 광진구 아차산로31길 10 1·2층",
+   "lat": 37.54138,
+   "lng": 127.069482,
+   "hours": {
+    "weekday": "12:00 ~ 24:00",
+    "weekend": "12:00 ~ 24:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "12:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "혼합숙성 삼겹·목살 150g, 한우 혼합숙성 등심",
+   "description": "건대입구역 2번 출구 4분, 1·2층 규모. 21일 숙성한 한돈과 한우를 직원이 구워 주는 고깃집. 매일 12시부터 24시까지.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": "https://owhoo2.com/assets/stores/store-249-1200.jpg",
+   "url": "https://owhoo2.com/store/249/",
+   "app_url": "https://owhoo2.com/#store=249",
+   "map_url": "https://map.naver.com/p/search/%EC%9C%A1%EC%9D%BC%EA%B4%80%20%EB%B3%B8%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1324-5666",
+   "instagram": null
+  },
+  {
+   "id": 250,
+   "name": "서울낙업 건대본점",
+   "area": "성수",
+   "zone": "건대입구역",
+   "category": "이자카야·카이센동",
+   "drinks": [
+    "사케",
+    "하이볼"
+   ],
+   "address": "서울 광진구 동일로22길 117-23 지하1층",
+   "lat": 37.541614,
+   "lng": 127.070846,
+   "hours": {
+    "weekday": "11:30 ~ 01:00",
+    "weekend": "13:00 ~ 01:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:30 ~ 01:00"
+     },
+     {
+      "days": "주말",
+      "time": "13:00 ~ 01:00"
+     }
+    ],
+    "break": {
+     "weekday": "14:30 ~ 17:00",
+     "weekend": null,
+     "raw": "평일 14:30 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 01:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "01:00",
+      "close_next_day": true,
+      "break": {
+       "open": "14:30",
+       "close": "17:00"
+      }
+     },
+     "tue": {
+      "raw": "11:30 ~ 01:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "01:00",
+      "close_next_day": true,
+      "break": {
+       "open": "14:30",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:30 ~ 01:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "01:00",
+      "close_next_day": true,
+      "break": {
+       "open": "14:30",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:30 ~ 01:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "01:00",
+      "close_next_day": true,
+      "break": {
+       "open": "14:30",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:30 ~ 01:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "01:00",
+      "close_next_day": true,
+      "break": {
+       "open": "14:30",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "13:00 ~ 01:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "13:00 ~ 01:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "제철모둠사시미, 9첩사케동, 생연어후토마끼",
+   "description": "건대입구역 2번 출구 3분, 반지하 이자카야. 평일 11:30 오픈에 브레이크가 14:30~17시로 짧다. 점심은 사케동, 낮술엔 사시미에 사케.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": "https://owhoo2.com/assets/stores/store-250-1200.jpg",
+   "url": "https://owhoo2.com/store/250/",
+   "app_url": "https://owhoo2.com/#store=250",
+   "map_url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EB%82%99%EC%97%85%20%EA%B1%B4%EB%8C%80%EB%B3%B8%EC%A0%90",
+   "drinks_tags": [
+    "사케",
+    "하이볼"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1385-0071",
+   "instagram": null
+  },
+  {
+   "id": 251,
+   "name": "화기애애 본점",
+   "area": "성수",
+   "zone": "건대입구역",
+   "category": "갈빗살구이·고기",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 광진구 아차산로31길 16 1·2층",
+   "lat": 37.541771,
+   "lng": 127.069673,
+   "hours": {
+    "weekday": "13:00 ~ 24:00",
+    "weekend": "12:00 ~ 24:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "13:00 ~ 24:00"
+     },
+     {
+      "days": "주말",
+      "time": "12:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "13:00 ~ 24:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "13:00 ~ 24:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "13:00 ~ 24:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "13:00 ~ 24:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "13:00 ~ 24:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "갈빗살 구이, 소고기 모둠",
+   "description": "건대입구역 2번 출구 4분. 갈빗살만 구워 내는 1·2층 전문점으로 2005년부터 자리 지켰다. 평일 13시, 주말 12시 오픈.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/251/",
+   "app_url": "https://owhoo2.com/#store=251",
+   "map_url": "https://map.naver.com/p/search/%ED%99%94%EA%B8%B0%EC%95%A0%EC%95%A0%20%EB%B3%B8%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1355-7585",
+   "instagram": null
+  },
+  {
+   "id": 252,
+   "name": "고기대통령 본점",
+   "area": "성수",
+   "zone": "건대입구역",
+   "category": "소고기 무한리필",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 광진구 능동로 91 2층",
+   "lat": 37.539238,
+   "lng": 127.070026,
+   "hours": {
+    "weekday": "11:30 ~ 00:30",
+    "weekend": "11:30 ~ 00:30",
+    "mon": null,
+    "tue": "16:00 ~ 00:30",
+    "wed": null,
+    "thu": null,
+    "fri": "11:30 ~ 00:30",
+    "sat": "11:30 ~ 00:30",
+    "sun": "11:30 ~ 00:30",
+    "lines": [
+     {
+      "days": "월·수~일",
+      "time": "11:30 ~ 00:30"
+     },
+     {
+      "days": "화",
+      "time": "16:00 ~ 00:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 00:30",
+      "closed": false,
+      "open": "11:30",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "16:00 ~ 00:30",
+      "closed": false,
+      "open": "16:00",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "11:30 ~ 00:30",
+      "closed": false,
+      "open": "11:30",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "11:30 ~ 00:30",
+      "closed": false,
+      "open": "11:30",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "11:30 ~ 00:30",
+      "closed": false,
+      "open": "11:30",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "11:30 ~ 00:30",
+      "closed": false,
+      "open": "11:30",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "11:30 ~ 00:30",
+      "closed": false,
+      "open": "11:30",
+      "close": "00:30",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "소고기 무한리필, 한돈 생삼겹",
+   "description": "건대입구역 5번 출구 1분, 2층. 2만원대 소고기 무한리필로 낮부터 배를 채우고 한 잔. 화요일만 16시에 연다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/252/",
+   "app_url": "https://owhoo2.com/#store=252",
+   "map_url": "https://map.naver.com/p/search/%EA%B3%A0%EA%B8%B0%EB%8C%80%ED%86%B5%EB%A0%B9%20%EB%B3%B8%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-462-9080",
+   "instagram": null
+  },
+  {
+   "id": 253,
+   "name": "겨울나그네",
+   "area": "성수",
+   "zone": "건대입구역",
+   "category": "경양식 호프·노포",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 광진구 능동로 147-1 지하1층",
+   "lat": 37.544115,
+   "lng": 127.072134,
+   "hours": {
+    "weekday": "15:00 ~ 04:00",
+    "weekend": "15:00 ~ 04:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "15:00 ~ 04:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "15:00 ~ 04:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "15:00 ~ 04:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "15:00 ~ 04:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "15:00 ~ 04:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "15:00 ~ 04:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "15:00 ~ 04:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "15:00 ~ 04:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "04:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "돈까스, 훈제치킨, 김치찌개, 레몬소주",
+   "description": "건대입구역 5번 출구 6분, 지하 1층 8090 감성 호프집. 돈까스에 레몬소주 한 잔, 커튼 부스 자리도 있다. 매일 15시부터 새벽 4시까지.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/253/",
+   "app_url": "https://owhoo2.com/#store=253",
+   "map_url": "https://map.naver.com/p/search/%EA%B2%A8%EC%9A%B8%EB%82%98%EA%B7%B8%EB%84%A4",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-498-3650",
+   "instagram": null
+  },
+  {
+   "id": 254,
+   "name": "끄트머리집 왕십리점",
+   "area": "성수",
+   "zone": "왕십리역",
+   "category": "돼지김치구이·한식",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 성동구 마조로3길 8 1층",
+   "lat": 37.558613,
+   "lng": 127.03996,
+   "hours": {
+    "weekday": "11:00 ~ 21:30",
+    "weekend": "11:00 ~ 21:30",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 21:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 21:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:30",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 21:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:30",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 21:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:30",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 21:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:30",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 21:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:30",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 21:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:30",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 21:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:30",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "돼지김치구이, 볶음밥, 혼밥 세트",
+   "description": "왕십리역 6번 출구 4분, 골목 끄트머리. 돼지김치구이를 볶음밥까지 비벼 먹는 가성비 한식집. 매일 11시~21:30(라스트오더 20:40), 브레이크 없음.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": "https://owhoo2.com/assets/stores/store-254-1200.jpg",
+   "url": "https://owhoo2.com/store/254/",
+   "app_url": "https://owhoo2.com/#store=254",
+   "map_url": "https://map.naver.com/p/search/%EB%81%84%ED%8A%B8%EB%A8%B8%EB%A6%AC%EC%A7%91%20%EC%99%95%EC%8B%AD%EB%A6%AC%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1326-8574",
+   "instagram": null
+  },
+  {
+   "id": 255,
+   "name": "왕십리오리사냥",
+   "area": "성수",
+   "zone": "왕십리역",
+   "category": "오리구이",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 성동구 행당로17길 7",
+   "lat": 37.559033,
+   "lng": 127.033383,
+   "hours": {
+    "weekday": "11:30 ~ 21:30 (월 휴무)",
+    "weekend": "11:30 ~ 21:30",
+    "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:30 ~ 21:30 (월 휴무)"
+     },
+     {
+      "days": "주말",
+      "time": "11:30 ~ 21:30"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 16:30",
+     "weekend": "15:00 ~ 16:30",
+     "raw": "매일 15:00 ~ 16:30"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "11:30 ~ 21:30 (월 휴무)",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:30",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "wed": {
+      "raw": "11:30 ~ 21:30 (월 휴무)",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:30",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "thu": {
+      "raw": "11:30 ~ 21:30 (월 휴무)",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:30",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "fri": {
+      "raw": "11:30 ~ 21:30 (월 휴무)",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:30",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "sat": {
+      "raw": "11:30 ~ 21:30",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:30",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "sun": {
+      "raw": "11:30 ~ 21:30",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:30",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     }
+    }
+   },
+   "signature": "오리 생구이, 훈제오리, 버섯",
+   "description": "왕십리역 10번 출구 5분, 행당시장 곁. 오리 생구이·훈제에 소주 한 잔. 브레이크 15~16:30, 월요일 휴무.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/255/",
+   "app_url": "https://owhoo2.com/#store=255",
+   "map_url": "https://map.naver.com/p/search/%EC%99%95%EC%8B%AD%EB%A6%AC%EC%98%A4%EB%A6%AC%EC%82%AC%EB%83%A5",
+   "drinks_tags": [
+    "맥주"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-2282-2838",
+   "instagram": null
+  },
+  {
+   "id": 256,
+   "name": "한방닭한마리",
+   "area": "성수",
+   "zone": "왕십리역",
+   "category": "닭한마리·백숙",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 성동구 왕십리로24길 1-1 1층",
+   "lat": 37.562812,
+   "lng": 127.033575,
+   "hours": {
+    "weekday": "11:00 ~ 23:00",
+    "weekend": "11:00 ~ 23:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "한방 닭한마리, 삼계탕, 닭도리탕",
+   "description": "왕십리역 1번 출구 5분, 도선동 골목. 한방 육수 닭한마리에 소주 한 잔, 마무리는 칼국수. 매일 11시~23시(라스트오더 22:20).",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": "https://owhoo2.com/assets/stores/store-256-1200.jpg",
+   "url": "https://owhoo2.com/store/256/",
+   "app_url": "https://owhoo2.com/#store=256",
+   "map_url": "https://map.naver.com/p/search/%ED%95%9C%EB%B0%A9%EB%8B%AD%ED%95%9C%EB%A7%88%EB%A6%AC",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-2299-0200",
+   "instagram": null
+  },
+  {
+   "id": 257,
+   "name": "왕십리통골뱅이",
+   "area": "성수",
+   "zone": "왕십리역",
+   "category": "골뱅이·포차",
+   "drinks": [
+    "맥주",
+    "전통주"
+   ],
+   "address": "서울 성동구 왕십리로24길 7-1",
+   "lat": 37.563167,
+   "lng": 127.033914,
+   "hours": {
+    "weekday": "15:00 ~ 01:00",
+    "weekend": "15:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "15:00 ~ 02:00",
+    "sat": "13:00 ~ 02:00",
+    "sun": "15:00 ~ 01:00",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "15:00 ~ 01:00"
+     },
+     {
+      "days": "주말",
+      "time": "15:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "15:00 ~ 01:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "15:00 ~ 01:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "15:00 ~ 01:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "15:00 ~ 01:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "15:00 ~ 02:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "13:00 ~ 02:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "15:00 ~ 01:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "통골뱅이, 골뱅이탕, 골뱅이무침",
+   "description": "왕십리역 1번 출구 2분. 13년째 골뱅이만 하는 집. 평일 15시, 토요일은 13시에 열어 늦은 점심 술자리로 좋다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/257/",
+   "app_url": "https://owhoo2.com/#store=257",
+   "map_url": "https://map.naver.com/p/search/%EC%99%95%EC%8B%AD%EB%A6%AC%ED%86%B5%EA%B3%A8%EB%B1%85%EC%9D%B4",
+   "drinks_tags": [
+    "맥주",
+    "전통주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-2236-9292",
+   "instagram": null
+  },
+  {
+   "id": 258,
+   "name": "쭈꾸미도사 한양대점",
+   "area": "성수",
+   "zone": "왕십리역",
+   "category": "쭈꾸미·고기",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 성동구 마조로1길 40 1층",
+   "lat": 37.560843,
+   "lng": 127.039409,
+   "hours": {
+    "weekday": "11:30 ~ 23:00",
+    "weekend": "11:30 ~ 23:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:30 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "쭈삼, 대창쭈꾸미, 차돌쭈꾸미",
+   "description": "왕십리역 6번 출구 1분. 매콤 쭈꾸미에 삼겹·대창을 얹어 볶아 먹는다. 매일 11:30~23시, 브레이크 없음.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/258/",
+   "app_url": "https://owhoo2.com/#store=258",
+   "map_url": "https://map.naver.com/p/search/%EC%AD%88%EA%BE%B8%EB%AF%B8%EB%8F%84%EC%82%AC%20%ED%95%9C%EC%96%91%EB%8C%80%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-3395-8200",
+   "instagram": null
+  },
+  {
+   "id": 259,
+   "name": "순대실록 대학로본점",
+   "area": "용산·종로",
+   "zone": "혜화역",
+   "category": "순대국·노포",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 종로구 동숭길 113 1층",
+   "lat": 37.582978,
+   "lng": 127.003658,
+   "hours": {
+    "weekday": "10:00 ~ 23:30",
+    "weekend": "10:00 ~ 23:30",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "10:00 ~ 23:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "10:00 ~ 23:30",
+      "closed": false,
+      "open": "10:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "10:00 ~ 23:30",
+      "closed": false,
+      "open": "10:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "10:00 ~ 23:30",
+      "closed": false,
+      "open": "10:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "10:00 ~ 23:30",
+      "closed": false,
+      "open": "10:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "10:00 ~ 23:30",
+      "closed": false,
+      "open": "10:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "10:00 ~ 23:30",
+      "closed": false,
+      "open": "10:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "10:00 ~ 23:30",
+      "closed": false,
+      "open": "10:00",
+      "close": "23:30",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "모둠순대, 순댓국, 순대전골",
+   "description": "혜화역 1번 출구 2분, 동숭길. 아침 10시부터 순대와 순댓국에 소주 한 잔. 매일 23:30까지(라스트오더 23시), 연중무휴.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": "https://owhoo2.com/assets/stores/store-259-1200.jpg",
+   "url": "https://owhoo2.com/store/259/",
+   "app_url": "https://owhoo2.com/#store=259",
+   "map_url": "https://map.naver.com/p/search/%EC%88%9C%EB%8C%80%EC%8B%A4%EB%A1%9D%20%EB%8C%80%ED%95%99%EB%A1%9C%EB%B3%B8%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-742-5338",
+   "instagram": null
+  },
+  {
+   "id": 260,
+   "name": "혜화도담",
+   "area": "용산·종로",
+   "zone": "혜화역",
+   "category": "김치찜·한식주점",
+   "drinks": [
+    "전통주"
+   ],
+   "address": "서울 종로구 대명1길 16-6",
+   "lat": 37.58296,
+   "lng": 127.000427,
+   "hours": {
+    "weekday": "11:00 ~ 22:00",
+    "weekend": "11:00 ~ 22:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": "15:00 ~ 17:00",
+     "raw": "매일 15:00 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sun": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     }
+    }
+   },
+   "signature": "김치찜, 돼지갈비찜, 대파전, 막걸리",
+   "description": "혜화역 4번 출구 2분. 평일 점심 김치찜에 막걸리를 서비스로, 저녁엔 갈비찜·대파전. 브레이크 15~17시, 정기 휴무 없음.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/260/",
+   "app_url": "https://owhoo2.com/#store=260",
+   "map_url": "https://map.naver.com/p/search/%ED%98%9C%ED%99%94%EB%8F%84%EB%8B%B4",
+   "drinks_tags": [
+    "전통주"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-744-9850",
+   "instagram": null
+  },
+  {
+   "id": 261,
+   "name": "또오리",
+   "area": "용산·종로",
+   "zone": "혜화역",
+   "category": "오리구이·백숙",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 종로구 성균관로 6-4",
+   "lat": 37.583514,
+   "lng": 126.998504,
+   "hours": {
+    "weekday": "11:00 ~ 22:00",
+    "weekend": "11:00 ~ 22:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": "15:00 ~ 17:00",
+     "raw": "매일 15:00 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sun": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     }
+    }
+   },
+   "signature": "오리 생구이, 훈제오리, 능이백숙",
+   "description": "혜화역 4번 출구 7분, 성균관대 초입. 20년 넘게 오리만 구워 온 집으로 주차 2시간을 지원한다. 브레이크 15~17시.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/261/",
+   "app_url": "https://owhoo2.com/#store=261",
+   "map_url": "https://map.naver.com/p/search/%EB%98%90%EC%98%A4%EB%A6%AC",
+   "drinks_tags": [
+    "맥주"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1430-5293",
+   "instagram": null
+  },
+  {
+   "id": 262,
+   "name": "다발김치찌개 대학로점",
+   "area": "용산·종로",
+   "zone": "혜화역",
+   "category": "김치찌개·한식",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 종로구 성균관로 8 2층",
+   "lat": 37.583618,
+   "lng": 126.998323,
+   "hours": {
+    "weekday": "11:00 ~ 22:00",
+    "weekend": "11:00 ~ 22:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "11:00 ~ 21:00",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "김치찌개, 김치찜, 계란말이",
+   "description": "혜화역 4번 출구 7분, 2층. 김치찌개 한 뚝배기에 소주 한 잔, 계란말이 곁들이기 좋다. 월~토 22시, 일요일만 21시까지.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/262/",
+   "app_url": "https://owhoo2.com/#store=262",
+   "map_url": "https://map.naver.com/p/search/%EB%8B%A4%EB%B0%9C%EA%B9%80%EC%B9%98%EC%B0%8C%EA%B0%9C%20%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1339-0190",
+   "instagram": null
+  },
+  {
+   "id": 263,
+   "name": "춘천집무한철판닭갈비 대학로점",
+   "area": "용산·종로",
+   "zone": "혜화역",
+   "category": "닭갈비 무한리필",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 종로구 대학로10길 5 2층",
+   "lat": 37.581811,
+   "lng": 127.002624,
+   "hours": {
+    "weekday": "11:30 ~ 23:00",
+    "weekend": "11:30 ~ 23:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:30 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "닭갈비 무한리필 15,900원, 삼겹살, 라면 사리",
+   "description": "혜화역 2번 출구 2분, 2층. 1인 15,900원에 닭갈비·삼겹살·라면까지 무한리필. 매일 11:30~23시, 브레이크 없음.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/263/",
+   "app_url": "https://owhoo2.com/#store=263",
+   "map_url": "https://map.naver.com/p/search/%EC%B6%98%EC%B2%9C%EC%A7%91%EB%AC%B4%ED%95%9C%EC%B2%A0%ED%8C%90%EB%8B%AD%EA%B0%88%EB%B9%84%20%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1470-1620",
+   "instagram": null
+  },
+  {
+   "id": 264,
+   "name": "고봉당 혜화대학로본점",
+   "area": "용산·종로",
+   "zone": "혜화역",
+   "category": "등갈비·한식주점",
+   "drinks": [
+    "전통주",
+    "맥주"
+   ],
+   "address": "서울 종로구 대명1길 8 1층",
+   "lat": 37.583224,
+   "lng": 127.000786,
+   "hours": {
+    "weekday": "11:30 ~ 23:00",
+    "weekend": "12:00 ~ 23:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:30 ~ 23:00"
+     },
+     {
+      "days": "주말",
+      "time": "12:00 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": "15:00 ~ 17:00",
+     "raw": "매일 15:00 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "tue": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "12:00 ~ 23:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sun": {
+      "raw": "12:00 ~ 23:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     }
+    }
+   },
+   "signature": "치즈 돌판 양념 등갈비, 인절미, 떡구이",
+   "description": "혜화역 4번 출구 1분. 치즈 돌판 등갈비에 인절미·떡구이를 곁들여 술이 술술 넘어간다. 평일 11:30, 주말 12시 오픈, 브레이크 15~17시.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": "https://owhoo2.com/assets/stores/store-264-1200.jpg",
+   "url": "https://owhoo2.com/store/264/",
+   "app_url": "https://owhoo2.com/#store=264",
+   "map_url": "https://map.naver.com/p/search/%EA%B3%A0%EB%B4%89%EB%8B%B9%20%ED%98%9C%ED%99%94%EB%8C%80%ED%95%99%EB%A1%9C%EB%B3%B8%EC%A0%90",
+   "drinks_tags": [
+    "전통주",
+    "맥주"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1396-7864",
    "instagram": null
   }
  ]

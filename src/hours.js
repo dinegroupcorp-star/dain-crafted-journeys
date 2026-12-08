@@ -60,8 +60,11 @@ export function parseBreak(str, day) {
 }
 
 export function dayHours(store, day) {
-  // 요일별 예외(hoursSun / hoursSat / hoursFri / hoursMon) → 주말 → 평일 순으로 사용
+  // 요일별 예외(hoursMon/Tue/Wed/Thu/Fri/Sat/Sun) → 주말 → 평일 순으로 사용
   if (day === 1 && store.hoursMon) return store.hoursMon;
+  if (day === 2 && store.hoursTue) return store.hoursTue;
+  if (day === 3 && store.hoursWed) return store.hoursWed;
+  if (day === 4 && store.hoursThu) return store.hoursThu;
   if (day === 0 && store.hoursSun) return store.hoursSun;
   if (day === 6 && store.hoursSat) return store.hoursSat;
   if (day === 5 && store.hoursFri) return store.hoursFri;

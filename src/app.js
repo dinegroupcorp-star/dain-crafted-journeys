@@ -1,15 +1,15 @@
 /* 오후 2시 v2.0 — 낮술 지도 + 낮술패스
  * Vanilla ES module. No build step.
  */
-import DATA from './data.js?v=26';
-import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines } from './hours.js?v=24';
+import DATA from './data.js?v=27';
+import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines } from './hours.js?v=25';
 import { createBackend, REASON_TEXT } from './backend.js?v=29';
 import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=31';
 import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from './config.js?v=29';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=40';
+} from './i18n.js?v=41';
 import { createOwnerCenter } from './owner.js?v=6';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -304,7 +304,7 @@ function drinkMatch(s) {
 function textMatch(s) {
   const q = S.q.trim().toLowerCase();
   if (!q) return true;
-  const hay = [s.name, s.short, s.area, s.category, s.signature, s.point, s.address, s.drinks.join(' '), s.terrace === 'O' ? '테라스' : '']
+  const hay = [s.name, s.short, s.area, s.zone || '', s.category, s.signature, s.point, s.address, s.drinks.join(' '), s.terrace === 'O' ? '테라스' : '']
     .join(' ')
     .toLowerCase();
   return q.split(/\s+/).every((t) => !t || hay.includes(t));
@@ -373,7 +373,7 @@ function activeFilterCount() {
  * 구글 플레이스에서 받은 실제 매장 사진을 assets/stores/store-{id}-*.jpg 로 저장한 매장만 사진을 쓴다.
  * 사진이 없는 매장은 가짜 이미지·회색 플레이스홀더 없이 텍스트 카드로 보여준다.
  */
-const STORE_PHOTO_IDS = [1, 2, 4, 12, 14, 21, 44, 87, 94, 208, 209, 220, 228, 231];
+const STORE_PHOTO_IDS = [1, 2, 4, 12, 14, 21, 44, 87, 94, 208, 209, 220, 228, 231, 237, 238, 243, 245, 249, 250, 254, 256, 259, 264];
 const STORE_PHOTO = {};
 STORE_PHOTO_IDS.forEach((id) => { STORE_PHOTO[id] = 'assets/stores/store-' + id; });
 function storeImage(s, size) {
