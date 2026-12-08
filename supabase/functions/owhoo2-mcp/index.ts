@@ -119,7 +119,9 @@ function matches(s: Store, f: {
   if (f.q) {
     const hay = [s.name, s.area, s.zone, s.category, s.address, s.signature, s.description,
       (s.drinks || []).join(' '), s.benefit?.title].map(norm).join('|');
-    if (!norm(f.q).split('|').every((token) => hay.includes(token))) return false;
+    // 띄어쓰기로 나눈 검색어가 모두 들어 있어야 한다 ("성수 맥주" → 성수 + 맥주)
+    const tokens = String(f.q).toLowerCase().split(/\s+/).filter(Boolean).map(norm);
+    if (!tokens.every((token) => hay.includes(token))) return false;
   }
   return true;
 }
