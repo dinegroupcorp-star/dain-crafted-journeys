@@ -1046,11 +1046,18 @@ function shareOrigin() {
 function storeShareUrl(s) {
   return new URL('store/' + encodeURIComponent(s.id) + '/', shareOrigin() + '/').href;
 }
-/** 카톡 카드 이미지 — https 절대 주소만 허용, 없으면 대표 OG 이미지 */
+/** https 절대 주소 — 카톡은 http 이미지·링크를 받지 않는다(로컬 프리뷰에서도 운영 도메인으로) */
+function absShareUrl(path) {
+  const base = /^https:/i.test(location.origin) ? location.origin : 'https://owhoo2.com';
+  return new URL(String(path).replace(/^\//, ''), base + '/').href;
+}
+/** 사진 없는 매장의 기본 카드 이미지 — 정사각 800×800 (카톡 피드 카드는 정사각 틀이라 가로형은 양옆이 잘린다) */
+const SHARE_DEFAULT_IMAGE = { path: 'assets/share-default-800.jpg', width: 800, height: 800 };
+/** 카톡 카드 이미지 — 매장 사진이 있으면 그 사진(1200×800), 없으면 정사각 브랜드 카드 */
 function shareImage(s) {
   const p = storeImage(s, 1200);
-  const abs = p ? new URL(p, location.origin + '/').href : '';
-  return /^https:\/\//i.test(abs) ? abs : 'https://owhoo2.com/og-image.jpg';
+  if (p) return { url: absShareUrl(p), width: 1200, height: 800 };
+  return { url: absShareUrl(SHARE_DEFAULT_IMAGE.path), width: SHARE_DEFAULT_IMAGE.width, height: SHARE_DEFAULT_IMAGE.height };
 }
 /** 카드 설명 한 줄 — 상권 · 영업시간 · 대표 혜택 */
 function shareSummary(s) {
@@ -1223,9 +1230,13 @@ function flashDone(btn, text) {
   }, 1600);
 }
 
-/** 카톡 피드 카드 한 장 — 비어스택스 공유와 같은 모양(사진·매장명·요약·[매장 보기]) */
+/** 카톡 피드 카드 한 장 — 비어스택스 공유와 같은 모양(사진·매장명·요약·[매장 보기])
+ *  imageWidth/imageHeight 를 같이 보내야 카드가 그 비율로 그려진다.
+ *  (안 보내면 카톡이 400×400 정사각으로 잘라 버린다 — 가로 사진의 양끝이 날아간다)
+ */
 function sendKakaoFeed(Kakao, s) {
   const url = storeShareUrl(s);
+  const img = shareImage(s);
   if (!Kakao.isInitialized()) Kakao.init(CONFIG.KAKAO_JS_KEY);
   if (!Kakao.Share || !Kakao.Share.sendDefault) throw new Error('Kakao.Share unavailable');
   Kakao.Share.sendDefault({
@@ -1233,7 +1244,9 @@ function sendKakaoFeed(Kakao, s) {
     content: {
       title: s.name,
       description: shareSummary(s),
-      imageUrl: shareImage(s),
+      imageUrl: img.url,
+      imageWidth: img.width,
+      imageHeight: img.height,
       link: { mobileWebUrl: url, webUrl: url },
     },
     buttons: [{ title: t('share.more'), link: { mobileWebUrl: url, webUrl: url } }],
