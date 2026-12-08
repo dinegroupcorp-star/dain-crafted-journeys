@@ -373,7 +373,7 @@ function activeFilterCount() {
  * 구글 플레이스에서 받은 실제 매장 사진을 assets/stores/store-{id}-*.jpg 로 저장한 매장만 사진을 쓴다.
  * 사진이 없는 매장은 가짜 이미지·회색 플레이스홀더 없이 텍스트 카드로 보여준다.
  */
-const STORE_PHOTO_IDS = [1, 2, 4, 12, 14, 21, 44, 87, 94, 208];
+const STORE_PHOTO_IDS = [1, 2, 4, 12, 14, 21, 44, 87, 94, 208, 209, 220, 228, 231];
 const STORE_PHOTO = {};
 STORE_PHOTO_IDS.forEach((id) => { STORE_PHOTO[id] = 'assets/stores/store-' + id; });
 function storeImage(s, size) {

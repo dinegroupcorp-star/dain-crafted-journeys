@@ -3,8 +3,8 @@
  "description": "서울·전국의 낮술(낮 시간 음주) 가능 매장 목록. 영업시간·권역·카테고리·좌표·낮술패스 혜택 포함.",
  "site": "https://owhoo2.com",
  "version": "1.0",
- "generated_at": "2026-12-08T10:44:21+09:00",
- "count": 205,
+ "generated_at": "2026-12-08T13:50:47+09:00",
+ "count": 233,
  "license": "공개 데이터. 출처(오후 2시 · https://owhoo2.com)를 표시하면 자유롭게 사용할 수 있습니다.",
  "updated_daily": true,
  "stores": [
@@ -111,7 +111,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-461-0201",
    "instagram": "@spring__garden_"
   },
@@ -239,7 +239,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-498-5180",
    "instagram": "@mokroe_official"
   },
@@ -346,7 +346,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": null,
    "instagram": "@sapporo_beerstand"
   },
@@ -558,7 +558,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-2124-0924, 02-3445-0924",
    "instagram": "@yournakedcheese"
   },
@@ -662,7 +662,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0503-7152-9101",
    "instagram": "@ardor_seongsu"
   },
@@ -788,7 +788,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0503-7153-9850",
    "instagram": "@izakaya_akiyama"
   },
@@ -896,7 +896,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-467-5009",
    "instagram": null
   },
@@ -1005,7 +1005,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0503-7151-3472",
    "instagram": "@seongsuilgu"
   },
@@ -1113,7 +1113,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-3409-7910",
    "instagram": "@seoulbrewery"
   },
@@ -1221,7 +1221,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0503-7153-2946",
    "instagram": null
   },
@@ -1437,7 +1437,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": null,
    "instagram": "@can.n.cork"
   },
@@ -1547,7 +1547,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-464-9498, 010-5521-9498",
    "instagram": null
   },
@@ -1654,7 +1654,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-499-7772",
    "instagram": null
   },
@@ -1759,7 +1759,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": null,
    "instagram": "-"
   },
@@ -1886,7 +1886,7 @@
     "칵테일"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0507-1372-4348",
    "instagram": null
   },
@@ -2022,7 +2022,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "010-3449-8662",
    "instagram": "@musaek_official"
   },
@@ -2156,7 +2156,7 @@
     "전통주"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-462-2200",
    "instagram": "@daelimchanggobar"
   },
@@ -2270,7 +2270,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-6953-0804",
    "instagram": null
   },
@@ -2405,7 +2405,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-465-7306",
    "instagram": "@mamalee_vingle"
   },
@@ -2533,7 +2533,7 @@
     "칵테일"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0502-5554-0864",
    "instagram": "@gingergrandpa_"
   },
@@ -2645,7 +2645,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0503-7151-0281",
    "instagram": "@leeho_seoul"
   },
@@ -2773,7 +2773,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-461-9548",
    "instagram": "@teppan_osakaya_sungsu"
   },
@@ -2908,7 +2908,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0503-7150-0449",
    "instagram": "@bistro_ryu"
   },
@@ -3034,7 +3034,7 @@
     "하이볼"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0507-1308-2905",
    "instagram": "@daylit.seoul"
   },
@@ -3141,7 +3141,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "010-6668-7786",
    "instagram": "@seongsu_onsil"
   },
@@ -3248,7 +3248,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-464-4484",
    "instagram": "@jinjak_dining"
   },
@@ -3355,7 +3355,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-464-6674",
    "instagram": "@basburger_"
   },
@@ -3481,7 +3481,7 @@
     "하이볼"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-420-1193",
    "instagram": "@junjabang.sungsu"
   },
@@ -3607,7 +3607,7 @@
     "맥주"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-466-6662",
    "instagram": "@gozip132_seongsu"
   },
@@ -3716,7 +3716,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-499-9293",
    "instagram": null
   },
@@ -3823,7 +3823,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0503-7152-9908",
    "instagram": "@seong.su.jeon"
   },
@@ -3949,7 +3949,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-2263-7575",
    "instagram": "@le_temple_euljiro"
   },
@@ -4056,7 +4056,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "010-9592-1860",
    "instagram": null
   },
@@ -4163,7 +4163,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "070-7766-3133",
    "instagram": "@alepub_seoul"
   },
@@ -4271,7 +4271,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-2274-1040",
    "instagram": null
   },
@@ -4379,7 +4379,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0507-1389-0233",
    "instagram": null
   },
@@ -4487,7 +4487,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-743-8687",
    "instagram": "@yeonliji"
   },
@@ -4595,7 +4595,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-744-4440",
    "instagram": null
   },
@@ -4729,7 +4729,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0507-1496-7226",
    "instagram": null
   },
@@ -4944,7 +4944,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-733-1825",
    "instagram": "@kiwataproom"
   },
@@ -5052,7 +5052,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-2273-2288",
    "instagram": null
   },
@@ -5159,7 +5159,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "010-7662-2550",
    "instagram": "@yasumi_kitchen"
   },
@@ -5266,7 +5266,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": null,
    "instagram": "-"
   },
@@ -5373,7 +5373,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-2272-2060",
    "instagram": "@theranchbrewing_euljiro"
   },
@@ -5480,7 +5480,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-2277-0240",
    "instagram": null
   },
@@ -5607,7 +5607,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-762-6964",
    "instagram": "@cosmos.nakwon"
   },
@@ -5734,7 +5734,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-2274-1456",
    "instagram": "@bar420_official"
   },
@@ -5868,7 +5868,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0507-1351-5683",
    "instagram": "@onirique_wine"
   },
@@ -5969,7 +5969,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0507-1411-8409",
    "instagram": "@mardigras_official"
   },
@@ -6076,7 +6076,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-738-0122",
    "instagram": null
   },
@@ -6184,7 +6184,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-2273-2445",
    "instagram": null
   },
@@ -6292,7 +6292,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": null,
    "instagram": "-"
   },
@@ -6400,7 +6400,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-744-8785",
    "instagram": null
   },
@@ -6507,7 +6507,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-2265-5039",
    "instagram": null
   },
@@ -6612,7 +6612,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "010-5465-9154",
    "instagram": null
   },
@@ -6719,7 +6719,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-735-7778",
    "instagram": "@joseonsalon"
   },
@@ -6826,7 +6826,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": null,
    "instagram": "-"
   },
@@ -6933,7 +6933,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-734-2849",
    "instagram": null
   },
@@ -7040,7 +7040,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-2268-0001",
    "instagram": "@gookilgwa._.pub"
   },
@@ -7147,7 +7147,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-764-2344",
    "instagram": null
   },
@@ -7255,7 +7255,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0507-1431-1513",
    "instagram": "@alexroom_euljiro"
   },
@@ -7381,7 +7381,7 @@
     "맥주"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "070-8833-1593",
    "instagram": "@re.fine_myeongdong"
   },
@@ -7489,7 +7489,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": null,
    "instagram": "-"
   },
@@ -7590,7 +7590,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-732-2622",
    "instagram": null
   },
@@ -7697,7 +7697,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "010-7319-7119, 0507-1398-4113",
    "instagram": "@changsin.zip"
   },
@@ -7816,7 +7816,7 @@
     "전통주"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0502-5552-2340",
    "instagram": "@yanghwa.jootaek"
   },
@@ -7923,7 +7923,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-336-5564",
    "instagram": null
   },
@@ -8059,7 +8059,7 @@
     "하이볼"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-6354-0809, 0507-1471-0827",
    "instagram": "@hoyo_hongdae"
   },
@@ -8166,7 +8166,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0502-5550-0549",
    "instagram": "@doran_hapjung"
   },
@@ -8273,7 +8273,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0507-1435-7739",
    "instagram": null
   },
@@ -8380,7 +8380,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0507-1471-7948",
    "instagram": null
   },
@@ -8487,7 +8487,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0507-1386-1365",
    "instagram": "@passion_tako"
   },
@@ -8591,7 +8591,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-6080-4681",
    "instagram": "@sunkitchen_seoul"
   },
@@ -8698,7 +8698,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-336-8943",
    "instagram": "@marne_wine_shop"
   },
@@ -8805,7 +8805,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-337-7092",
    "instagram": null
   },
@@ -8913,7 +8913,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-332-8663",
    "instagram": "@alecrew_pizzapub"
   },
@@ -9020,7 +9020,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "010-4283-9115",
    "instagram": "@after9nwine"
   },
@@ -9146,7 +9146,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "010-8255-0800, 02-792-1688",
    "instagram": null
   },
@@ -9253,7 +9253,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "070-4045-8387",
    "instagram": "@38docisikdang"
   },
@@ -9360,7 +9360,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "010-7232-7486",
    "instagram": "@omakase_bongsunhwabit"
   },
@@ -9486,7 +9486,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": null,
    "instagram": "@kyoho.seoul"
   },
@@ -9701,7 +9701,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0507-1367-3576",
    "instagram": null
   },
@@ -9810,7 +9810,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0502-5552-9437",
    "instagram": "@yawning_3f"
   },
@@ -9914,7 +9914,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "010-8112-9879",
    "instagram": null
   },
@@ -10021,7 +10021,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "070-7757-9018",
    "instagram": "@salon_de_solnae"
   },
@@ -10128,7 +10128,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-6348-1777",
    "instagram": "@bobsbarbie_yn"
   },
@@ -10236,7 +10236,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-330-7900",
    "instagram": null
   },
@@ -10449,7 +10449,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "070-4643-2457, 010-8549-2457",
    "instagram": null
   },
@@ -10583,7 +10583,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0507-1448-0494",
    "instagram": "@mull__yeonnam"
   },
@@ -10709,7 +10709,7 @@
     "요리주점"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "0507-1336-0394",
    "instagram": "@hamban393"
   },
@@ -10816,7 +10816,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-2088-3309",
    "instagram": "@langt.official"
   },
@@ -10923,7 +10923,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-322-6110",
    "instagram": "@raymond.official2023"
   },
@@ -11027,7 +11027,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-11-28",
+   "basis_at": "2026-12-08",
    "telephone": "02-322-4303",
    "instagram": "@peridot_mangwon"
   },
@@ -22573,6 +22573,3103 @@
    "basis_at": "2026-12-03",
    "telephone": "02-498-2211",
    "instagram": "@htdpsk"
+  },
+  {
+   "id": 209,
+   "name": "탭퍼블릭 여의도점",
+   "area": "여의도",
+   "zone": "여의도역",
+   "category": "수제맥주·다이닝펍",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 영등포구 의사당대로 83",
+   "lat": 37.523183,
+   "lng": 126.923496,
+   "hours": {
+    "weekday": "11:00 ~ 24:00",
+    "weekend": "11:30 ~ 24:00 (일 휴무)",
+    "mon": null,
+    "fri": null,
+    "sat": "11:30 ~ 24:00",
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 24:00"
+     },
+     {
+      "days": "주말",
+      "time": "11:30 ~ 24:00 (일 휴무)"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:30 ~ 24:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "셀프 수제맥주 60여 종, 피자·파스타·치킨",
+   "description": "여의도역 1번 출구 앞. RFID 팔찌로 60여 종 수제맥주를 원하는 만큼 따라 마시는 셀프 탭 다이닝펍. 평일 11시 오픈, 일요일 휴무.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": "https://owhoo2.com/assets/stores/store-209-1200.jpg",
+   "url": "https://owhoo2.com/store/209/",
+   "app_url": "https://owhoo2.com/#store=209",
+   "map_url": "https://map.naver.com/p/search/%ED%83%AD%ED%8D%BC%EB%B8%94%EB%A6%AD%20%EC%97%AC%EC%9D%98%EB%8F%84%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-785-7588",
+   "instagram": null
+  },
+  {
+   "id": 210,
+   "name": "와인주막차차 여의도역점",
+   "area": "여의도",
+   "zone": "여의도역",
+   "category": "한식 주점·와인",
+   "drinks": [
+    "와인"
+   ],
+   "address": "서울 영등포구 국제금융로2길 37 2층 203호",
+   "lat": 37.522898,
+   "lng": 126.924101,
+   "hours": {
+    "weekday": "11:00 ~ 23:00 (목·금 ~01:00)",
+    "weekend": "17:00 ~ 23:00",
+    "mon": null,
+    "fri": "11:00 ~ 01:00",
+    "sat": "17:00 ~ 23:00",
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 23:00 (목·금 ~01:00)"
+     },
+     {
+      "days": "주말",
+      "time": "17:00 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 23:00 (목·금 ~01:00)",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 23:00 (목·금 ~01:00)",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 23:00 (목·금 ~01:00)",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 23:00 (목·금 ~01:00)",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "17:00 ~ 23:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "한식 안주, 와인 한 잔",
+   "description": "여의도역 3번 출구 2분, 2층 주막 콘셉트 와인바. 한식 안주에 와인을 곁들인다. 평일 11시 오픈, 토요일은 17시부터, 일요일 휴무.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/210/",
+   "app_url": "https://owhoo2.com/#store=210",
+   "map_url": "https://map.naver.com/p/search/%EC%99%80%EC%9D%B8%EC%A3%BC%EB%A7%89%EC%B0%A8%EC%B0%A8%20%EC%97%AC%EC%9D%98%EB%8F%84%EC%97%AD%EC%A0%90",
+   "drinks_tags": [
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-786-3378",
+   "instagram": null
+  },
+  {
+   "id": 211,
+   "name": "케이펍 IFC점",
+   "area": "여의도",
+   "zone": "여의도역",
+   "category": "치킨·맥주 펍",
+   "drinks": [
+    "맥주",
+    "하이볼"
+   ],
+   "address": "서울 영등포구 국제금융로 10 Three IFC 1층",
+   "lat": 37.524945,
+   "lng": 126.92581,
+   "hours": {
+    "weekday": "11:00 ~ 23:00",
+    "weekend": "11:00 ~ 23:00",
+    "mon": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "케이 치킨콤보, 케이나초, 트러플 프렌치프라이",
+   "description": "IFC몰 1층, 삼거리푸줏간·쓰리버즈와 이어진 펍. 드래프트 비어와 치킨·나초로 낮부터 한 잔. 매일 11시 오픈.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/211/",
+   "app_url": "https://owhoo2.com/#store=211",
+   "map_url": "https://map.naver.com/p/search/%EC%BC%80%EC%9D%B4%ED%8E%8D%20IFC%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-6137-3032",
+   "instagram": null
+  },
+  {
+   "id": 212,
+   "name": "테이스팅룸 IFC몰",
+   "area": "여의도",
+   "zone": "여의도역",
+   "category": "이탈리안 브런치·와인",
+   "drinks": [
+    "와인"
+   ],
+   "address": "서울 영등포구 국제금융로 10 IFC몰 L3층",
+   "lat": 37.524978,
+   "lng": 126.925298,
+   "hours": {
+    "weekday": "10:30 ~ 22:00",
+    "weekend": "10:30 ~ 22:00",
+    "mon": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "10:30 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "10:30 ~ 22:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "10:30 ~ 22:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "10:30 ~ 22:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "10:30 ~ 22:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "10:30 ~ 22:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "10:30 ~ 22:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "10:30 ~ 22:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "22:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "브런치 파스타, 스테이크, 와인",
+   "description": "IFC몰 L3층 이탈리안 다이닝. 10:30부터 브런치와 와인을 함께 즐긴다. 브레이크 없이 매일 22시까지.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/212/",
+   "app_url": "https://owhoo2.com/#store=212",
+   "map_url": "https://map.naver.com/p/search/%ED%85%8C%EC%9D%B4%EC%8A%A4%ED%8C%85%EB%A3%B8%20IFC%EB%AA%B0",
+   "drinks_tags": [
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-6137-5654",
+   "instagram": null
+  },
+  {
+   "id": 213,
+   "name": "교동전선생 에스트레뉴점",
+   "area": "여의도",
+   "zone": "여의도역",
+   "category": "전·막걸리",
+   "drinks": [
+    "전통주"
+   ],
+   "address": "서울 영등포구 국제금융로2길 37",
+   "lat": 37.522906,
+   "lng": 126.924273,
+   "hours": {
+    "weekday": "11:30 ~ 21:00",
+    "weekend": "11:30 ~ 21:00 (일 휴무)",
+    "mon": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:30 ~ 21:00"
+     },
+     {
+      "days": "주말",
+      "time": "11:30 ~ 21:00 (일 휴무)"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 21:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:30 ~ 21:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:30 ~ 21:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:30 ~ 21:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:30 ~ 21:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:30 ~ 21:00 (일 휴무)",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "모둠전, 해물파전, 막걸리",
+   "description": "여의도역 3번 출구 2분. 부쳐 낸 전과 막걸리로 점심부터 한 잔. 평일·토요일 11:30~21:00, 일요일 휴무.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/213/",
+   "app_url": "https://owhoo2.com/#store=213",
+   "map_url": "https://map.naver.com/p/search/%EA%B5%90%EB%8F%99%EC%A0%84%EC%84%A0%EC%83%9D%20%EC%97%90%EC%8A%A4%ED%8A%B8%EB%A0%88%EB%89%B4%EC%A0%90",
+   "drinks_tags": [
+    "전통주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-6404-4042",
+   "instagram": null
+  },
+  {
+   "id": 214,
+   "name": "삼태기삼겹살",
+   "area": "여의도",
+   "zone": "여의도역",
+   "category": "삼겹살·노포",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 영등포구 의사당대로 108",
+   "lat": 37.521069,
+   "lng": 126.924076,
+   "hours": {
+    "weekday": "11:00 ~ 22:00",
+    "weekend": "휴무 (토·일)",
+    "mon": null,
+    "fri": null,
+    "sat": "휴무 (토)",
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:00"
+     },
+     {
+      "days": "주말",
+      "time": "휴무 (토·일)"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "휴무 (토)",
+      "closed": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "생삼겹살, 김치찌개",
+   "description": "여의도역 5번 출구 바로 앞 삼겹살 노포. 평일 11시부터 고기와 소주·맥주. 주말은 쉰다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/214/",
+   "app_url": "https://owhoo2.com/#store=214",
+   "map_url": "https://map.naver.com/p/search/%EC%82%BC%ED%83%9C%EA%B8%B0%EC%82%BC%EA%B2%B9%EC%82%B4",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-786-4579",
+   "instagram": null
+  },
+  {
+   "id": 215,
+   "name": "와빈",
+   "area": "영등포",
+   "zone": "영등포역",
+   "category": "브런치·와인바",
+   "drinks": [
+    "와인"
+   ],
+   "address": "서울 영등포구 영등포로42길 9 2층",
+   "lat": 37.518655,
+   "lng": 126.906952,
+   "hours": {
+    "weekday": "12:00 ~ 24:00 (휴무 월)",
+    "weekend": "11:00 ~ 24:00",
+    "mon": "휴무 (월)",
+    "fri": null,
+    "sat": "11:00 ~ 24:00",
+    "sun": "11:00 ~ 24:00",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "12:00 ~ 24:00 (휴무 월)"
+     },
+     {
+      "days": "주말",
+      "time": "11:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "12:00 ~ 24:00 (휴무 월)",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "12:00 ~ 24:00 (휴무 월)",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "12:00 ~ 24:00 (휴무 월)",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "12:00 ~ 24:00 (휴무 월)",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "화이트 라구 파스타, 한우 카르파치오, 오리 스테이크",
+   "description": "영등포역 5번 출구 5분, 2층 브런치 와인바. 12시부터 파스타·스테이크와 와인 한 잔. 월요일 휴무.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/215/",
+   "app_url": "https://owhoo2.com/#store=215",
+   "map_url": "https://map.naver.com/p/search/%EC%99%80%EB%B9%88",
+   "drinks_tags": [
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1377-7011",
+   "instagram": null
+  },
+  {
+   "id": 216,
+   "name": "형제정육식당",
+   "area": "영등포",
+   "zone": "영등포역",
+   "category": "정육식당·고기",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 영등포구 영등포로50길 12 1층",
+   "lat": 37.517904,
+   "lng": 126.90915,
+   "hours": {
+    "weekday": "11:30 ~ 23:00",
+    "weekend": "11:45 ~ 23:00",
+    "mon": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:30 ~ 23:00"
+     },
+     {
+      "days": "주말",
+      "time": "11:45 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 16:30",
+     "weekend": "15:00 ~ 16:30",
+     "raw": "매일 15:00 ~ 16:30"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "tue": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "wed": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "thu": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "fri": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "sat": {
+      "raw": "11:45 ~ 23:00",
+      "closed": false,
+      "open": "11:45",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "sun": {
+      "raw": "11:45 ~ 23:00",
+      "closed": false,
+      "open": "11:45",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     }
+    }
+   },
+   "signature": "돼지한판, 와규한판, 생고기 김치찌개",
+   "description": "영등포역 5번 출구 6분, 1976년부터 이어온 정육식당. 점심엔 1만원 생고기 김치찌개, 낮술엔 돼지한판. 브레이크 15~16:30.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/216/",
+   "app_url": "https://owhoo2.com/#store=216",
+   "map_url": "https://map.naver.com/p/search/%ED%98%95%EC%A0%9C%EC%A0%95%EC%9C%A1%EC%8B%9D%EB%8B%B9",
+   "drinks_tags": [
+    "맥주"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-2632-9294",
+   "instagram": null
+  },
+  {
+   "id": 217,
+   "name": "1988평화숯불구이 영등포점",
+   "area": "영등포",
+   "zone": "영등포역",
+   "category": "숯불구이·고기",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 영등포구 영중로10길 35 2층",
+   "lat": 37.518633,
+   "lng": 126.909247,
+   "hours": {
+    "weekday": "12:00 ~ 23:00",
+    "weekend": "12:00 ~ 23:00",
+    "mon": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "12:00 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "12:00 ~ 23:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "12:00 ~ 23:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "12:00 ~ 23:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "12:00 ~ 23:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "12:00 ~ 23:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "12:00 ~ 23:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "12:00 ~ 23:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "시그니처 1kg, 마늘양념 통갈비살, 차돌박이 육회쌈",
+   "description": "영등포역 5번 출구 7분, 숯불구이 전문. 12시부터 브레이크 없이 23시까지 이어간다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/217/",
+   "app_url": "https://owhoo2.com/#store=217",
+   "map_url": "https://map.naver.com/p/search/1988%ED%8F%89%ED%99%94%EC%88%AF%EB%B6%88%EA%B5%AC%EC%9D%B4%20%EC%98%81%EB%93%B1%ED%8F%AC%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-2636-1988",
+   "instagram": null
+  },
+  {
+   "id": 218,
+   "name": "영등포아바이순대국",
+   "area": "영등포",
+   "zone": "영등포역",
+   "category": "순대국·노포",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 영등포구 영중로14길 22",
+   "lat": 37.519836,
+   "lng": 126.907576,
+   "hours": {
+    "weekday": "07:00 ~ 21:00",
+    "weekend": "07:00 ~ 21:00",
+    "mon": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "07:00 ~ 21:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "07:00 ~ 21:00",
+      "closed": false,
+      "open": "07:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "07:00 ~ 21:00",
+      "closed": false,
+      "open": "07:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "07:00 ~ 21:00",
+      "closed": false,
+      "open": "07:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "07:00 ~ 21:00",
+      "closed": false,
+      "open": "07:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "07:00 ~ 21:00",
+      "closed": false,
+      "open": "07:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "07:00 ~ 21:00",
+      "closed": false,
+      "open": "07:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "07:00 ~ 21:00",
+      "closed": false,
+      "open": "07:00",
+      "close": "21:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "아바이순대, 순대국, 모둠수육",
+   "description": "영등포중앙시장 순대골목 안쪽. 아침 7시부터 순대국·수육에 소주 한 잔. 셋째 주 일요일만 쉰다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/218/",
+   "app_url": "https://owhoo2.com/#store=218",
+   "map_url": "https://map.naver.com/p/search/%EC%98%81%EB%93%B1%ED%8F%AC%EC%95%84%EB%B0%94%EC%9D%B4%EC%88%9C%EB%8C%80%EA%B5%AD",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-2676-5323",
+   "instagram": null
+  },
+  {
+   "id": 219,
+   "name": "여로집 영등포점",
+   "area": "영등포",
+   "zone": "영등포역",
+   "category": "오징어볶음·노포",
+   "drinks": [
+    "맥주",
+    "전통주"
+   ],
+   "address": "서울 영등포구 영중로10길 26 1층",
+   "lat": 37.518655,
+   "lng": 126.908174,
+   "hours": {
+    "weekday": "11:00 ~ 22:00",
+    "weekend": "11:00 ~ 22:00",
+    "mon": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "오징어초무침, 오징어볶음, 오징어순대",
+   "description": "영등포시장 먹자골목 40년 노포. 매운 오징어볶음·초무침에 소주를 곁들인다. 11시부터 22시까지.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/219/",
+   "app_url": "https://owhoo2.com/#store=219",
+   "map_url": "https://map.naver.com/p/search/%EC%97%AC%EB%A1%9C%EC%A7%91%20%EC%98%81%EB%93%B1%ED%8F%AC%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "전통주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-2678-8934",
+   "instagram": null
+  },
+  {
+   "id": 220,
+   "name": "사당헌상",
+   "area": "사당",
+   "zone": "사당역",
+   "category": "한식 주점·막걸리",
+   "drinks": [
+    "전통주"
+   ],
+   "address": "서울 서초구 방배천로2안길 17 2층",
+   "lat": 37.477767,
+   "lng": 126.983725,
+   "hours": {
+    "weekday": "12:00 ~ 22:00 (휴무 월)",
+    "weekend": "12:00 ~ 22:00",
+    "mon": "휴무 (월)",
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "매일",
+      "time": "12:00 ~ 15:00, 17:00 ~ 22:00 (월 휴무)"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": "15:00 ~ 17:00",
+     "raw": "매일 15:00 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "12:00 ~ 22:00 (휴무 월)",
+      "closed": false,
+      "open": "12:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "12:00 ~ 22:00 (휴무 월)",
+      "closed": false,
+      "open": "12:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "12:00 ~ 22:00 (휴무 월)",
+      "closed": false,
+      "open": "12:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "12:00 ~ 22:00 (휴무 월)",
+      "closed": false,
+      "open": "12:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "12:00 ~ 22:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sun": {
+      "raw": "12:00 ~ 22:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     }
+    }
+   },
+   "signature": "2인 헌상대표(제철사시미·보쌈·김치찜), 호랑이 막걸리",
+   "description": "사당역 11번 출구 3분, 한옥 한식주점. 점심 12시부터 헌상차림에 막걸리, 15~17시 브레이크. 월요일 휴무.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": "https://owhoo2.com/assets/stores/store-220-1200.jpg",
+   "url": "https://owhoo2.com/store/220/",
+   "app_url": "https://owhoo2.com/#store=220",
+   "map_url": "https://map.naver.com/p/search/%EC%82%AC%EB%8B%B9%ED%97%8C%EC%83%81",
+   "drinks_tags": [
+    "전통주"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1314-1908",
+   "instagram": null
+  },
+  {
+   "id": 221,
+   "name": "전주전집",
+   "area": "사당",
+   "zone": "사당역",
+   "category": "전·막걸리",
+   "drinks": [
+    "전통주"
+   ],
+   "address": "서울 동작구 동작대로7길 19",
+   "lat": 37.479653,
+   "lng": 126.980655,
+   "hours": {
+    "weekday": "14:00 ~ 00:50",
+    "weekend": "14:00 ~ 01:50",
+    "mon": null,
+    "fri": "14:00 ~ 01:50",
+    "sat": "14:00 ~ 01:50",
+    "sun": "14:00 ~ 23:50",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "14:00 ~ 00:50"
+     },
+     {
+      "days": "주말",
+      "time": "14:00 ~ 01:50"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "14:00 ~ 00:50",
+      "closed": false,
+      "open": "14:00",
+      "close": "00:50",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "14:00 ~ 00:50",
+      "closed": false,
+      "open": "14:00",
+      "close": "00:50",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "14:00 ~ 00:50",
+      "closed": false,
+      "open": "14:00",
+      "close": "00:50",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "14:00 ~ 00:50",
+      "closed": false,
+      "open": "14:00",
+      "close": "00:50",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "14:00 ~ 01:50",
+      "closed": false,
+      "open": "14:00",
+      "close": "01:50",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "14:00 ~ 01:50",
+      "closed": false,
+      "open": "14:00",
+      "close": "01:50",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "14:00 ~ 23:50",
+      "closed": false,
+      "open": "14:00",
+      "close": "23:50",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "모듬전, 소고기육전, 팔도 막걸리",
+   "description": "사당 전 골목에서 23년. 주문 즉시 부쳐 내는 모둠전과 전국 팔도 막걸리. 14시 오픈, 1~2층·지하까지 넓다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/221/",
+   "app_url": "https://owhoo2.com/#store=221",
+   "map_url": "https://map.naver.com/p/search/%EC%A0%84%EC%A3%BC%EC%A0%84%EC%A7%91",
+   "drinks_tags": [
+    "전통주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-581-1419",
+   "instagram": null
+  },
+  {
+   "id": 222,
+   "name": "동래모듬전",
+   "area": "사당",
+   "zone": "사당역",
+   "category": "전·막걸리",
+   "drinks": [
+    "전통주"
+   ],
+   "address": "서울 동작구 동작대로7길 20",
+   "lat": 37.479702,
+   "lng": 126.980495,
+   "hours": {
+    "weekday": "13:00 ~ 01:30",
+    "weekend": "13:00 ~ 01:30",
+    "mon": null,
+    "fri": null,
+    "sat": null,
+    "sun": "12:00 ~ 23:00",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "13:00 ~ 01:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "13:00 ~ 01:30",
+      "closed": false,
+      "open": "13:00",
+      "close": "01:30",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "13:00 ~ 01:30",
+      "closed": false,
+      "open": "13:00",
+      "close": "01:30",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "13:00 ~ 01:30",
+      "closed": false,
+      "open": "13:00",
+      "close": "01:30",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "13:00 ~ 01:30",
+      "closed": false,
+      "open": "13:00",
+      "close": "01:30",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "13:00 ~ 01:30",
+      "closed": false,
+      "open": "13:00",
+      "close": "01:30",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "13:00 ~ 01:30",
+      "closed": false,
+      "open": "13:00",
+      "close": "01:30",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "12:00 ~ 23:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "모듬전, 파전, 막걸리 28종",
+   "description": "사당 전집 거리 노포. 28종 막걸리에 모듬전·김치찌개를 곁들인다. 13시 오픈, 일요일은 12시부터 23시까지.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/222/",
+   "app_url": "https://owhoo2.com/#store=222",
+   "map_url": "https://map.naver.com/p/search/%EB%8F%99%EB%9E%98%EB%AA%A8%EB%93%AC%EC%A0%84",
+   "drinks_tags": [
+    "전통주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-583-2022",
+   "instagram": null
+  },
+  {
+   "id": 223,
+   "name": "계림닭한마리",
+   "area": "사당",
+   "zone": "사당역",
+   "category": "닭한마리·노포",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 동작구 사당로30길 103",
+   "lat": 37.480112,
+   "lng": 126.98088,
+   "hours": {
+    "weekday": "11:00 ~ 22:00",
+    "weekend": "12:00 ~ 22:00",
+    "mon": null,
+    "fri": null,
+    "sat": "12:00 ~ 22:00",
+    "sun": "12:00 ~ 22:00",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:00"
+     },
+     {
+      "days": "주말",
+      "time": "12:00 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "12:00 ~ 22:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "12:00 ~ 22:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "22:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "한방 닭한마리, 닭볶음탕, 초계무침",
+   "description": "1980년부터 사당에서. 엄나무·헛개나무 한방 육수 닭한마리에 소주 한 잔. 평일 11시, 주말 12시 오픈.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/223/",
+   "app_url": "https://owhoo2.com/#store=223",
+   "map_url": "https://map.naver.com/p/search/%EA%B3%84%EB%A6%BC%EB%8B%AD%ED%95%9C%EB%A7%88%EB%A6%AC",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-3486-7766",
+   "instagram": null
+  },
+  {
+   "id": 224,
+   "name": "이고집쭈꾸미",
+   "area": "사당",
+   "zone": "사당역",
+   "category": "쭈꾸미·해산물",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 서초구 방배천로2길 39-14",
+   "lat": 37.477332,
+   "lng": 126.984842,
+   "hours": {
+    "weekday": "11:00 ~ 23:00",
+    "weekend": "11:00 ~ 23:00",
+    "mon": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "삼겹쭈꾸미, 차돌쭈꾸미, 볶음밥",
+   "description": "사당역 11번 출구 5분. 숯불 삼겹쭈꾸미에 소주, 마무리는 볶음밥. 11시부터 22:30 라스트오더.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/224/",
+   "app_url": "https://owhoo2.com/#store=224",
+   "map_url": "https://map.naver.com/p/search/%EC%9D%B4%EA%B3%A0%EC%A7%91%EC%AD%88%EA%BE%B8%EB%AF%B8",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-585-5879",
+   "instagram": null
+  },
+  {
+   "id": 225,
+   "name": "맥주를 듣는 사람들 ARK",
+   "area": "선릉",
+   "zone": "선릉역",
+   "category": "수제맥주·뮤직바",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 강남구 테헤란로55길 17 지하1층",
+   "lat": 37.5056,
+   "lng": 127.047051,
+   "hours": {
+    "weekday": "11:50 ~ 24:00",
+    "weekend": "16:00 ~ 24:00",
+    "mon": null,
+    "fri": null,
+    "sat": "16:00 ~ 24:00",
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:50 ~ 24:00"
+     },
+     {
+      "days": "주말",
+      "time": "16:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:50 ~ 24:00",
+      "closed": false,
+      "open": "11:50",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:50 ~ 24:00",
+      "closed": false,
+      "open": "11:50",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:50 ~ 24:00",
+      "closed": false,
+      "open": "11:50",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:50 ~ 24:00",
+      "closed": false,
+      "open": "11:50",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:50 ~ 24:00",
+      "closed": false,
+      "open": "11:50",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "16:00 ~ 24:00",
+      "closed": false,
+      "open": "16:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "국산 수제맥주, 윙프라이즈, 마른안주 플레이트",
+   "description": "선릉역 7번 출구 200m 지하. LP 음악이 흐르는 수제맥주 바. 평일 11:50 오픈, 토요일 16시부터, 일요일 휴무.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/225/",
+   "app_url": "https://owhoo2.com/#store=225",
+   "map_url": "https://map.naver.com/p/search/%EB%A7%A5%EC%A3%BC%EB%A5%BC%20%EB%93%A3%EB%8A%94%20%EC%82%AC%EB%9E%8C%EB%93%A4%20ARK",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "010-2504-2667",
+   "instagram": null
+  },
+  {
+   "id": 226,
+   "name": "잼라운지",
+   "area": "선릉",
+   "zone": "선릉역",
+   "category": "이탈리안·재즈라운지",
+   "drinks": [
+    "와인",
+    "칵테일"
+   ],
+   "address": "서울 강남구 테헤란로51길 16 지하1·2층",
+   "lat": 37.505119,
+   "lng": 127.04653,
+   "hours": {
+    "weekday": "11:00 ~ 24:00",
+    "weekend": "17:00 ~ 23:00",
+    "mon": null,
+    "fri": null,
+    "sat": "17:00 ~ 23:00",
+    "sun": "17:00 ~ 23:00",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 24:00"
+     },
+     {
+      "days": "주말",
+      "time": "17:00 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "17:00 ~ 23:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "17:00 ~ 23:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "23:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "런치 파스타, 잼 플래터, 칵테일",
+   "description": "선릉역 5번 출구 3분. 낮엔 파스타 런치, 밤엔 재즈·DJ가 흐르는 라운지. 주말은 17시부터.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/226/",
+   "app_url": "https://owhoo2.com/#store=226",
+   "map_url": "https://map.naver.com/p/search/%EC%9E%BC%EB%9D%BC%EC%9A%B4%EC%A7%80",
+   "drinks_tags": [
+    "와인",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-565-2201",
+   "instagram": null
+  },
+  {
+   "id": 227,
+   "name": "카발",
+   "area": "선릉",
+   "zone": "선릉역",
+   "category": "화덕피자·벨기에 맥주",
+   "drinks": [
+    "맥주",
+    "와인"
+   ],
+   "address": "서울 강남구 선릉로82길 7 1층",
+   "lat": 37.502643,
+   "lng": 127.050682,
+   "hours": {
+    "weekday": "11:30 ~ 01:00",
+    "weekend": "16:00 ~ 24:00",
+    "mon": null,
+    "fri": null,
+    "sat": "16:00 ~ 24:00",
+    "sun": "16:00 ~ 24:00",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:30 ~ 01:00"
+     },
+     {
+      "days": "주말",
+      "time": "16:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 01:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "11:30 ~ 01:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "11:30 ~ 01:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "11:30 ~ 01:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "11:30 ~ 01:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "16:00 ~ 24:00",
+      "closed": false,
+      "open": "16:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "16:00 ~ 24:00",
+      "closed": false,
+      "open": "16:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "마르게리타 피자, 봉골레 파스타, 벨기에 맥주",
+   "description": "선릉역 골목의 화덕피자 & 펍. 점심 파스타·피자에 벨기에 맥주를 곁들인다. 평일 11:30 오픈, 주말 16시부터.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/227/",
+   "app_url": "https://owhoo2.com/#store=227",
+   "map_url": "https://map.naver.com/p/search/%EC%B9%B4%EB%B0%9C",
+   "drinks_tags": [
+    "맥주",
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-565-4688",
+   "instagram": null
+  },
+  {
+   "id": 228,
+   "name": "기네스하우스",
+   "area": "선릉",
+   "zone": "선릉역",
+   "category": "기네스 펍",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 강남구 테헤란로43길 18 101호",
+   "lat": 37.504422,
+   "lng": 127.044027,
+   "hours": {
+    "weekday": "13:00 ~ 02:30",
+    "weekend": "13:00 ~ 02:30",
+    "mon": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "13:00 ~ 02:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "13:00 ~ 02:30",
+      "closed": false,
+      "open": "13:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "13:00 ~ 02:30",
+      "closed": false,
+      "open": "13:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "13:00 ~ 02:30",
+      "closed": false,
+      "open": "13:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "13:00 ~ 02:30",
+      "closed": false,
+      "open": "13:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "13:00 ~ 02:30",
+      "closed": false,
+      "open": "13:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "13:00 ~ 02:30",
+      "closed": false,
+      "open": "13:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "13:00 ~ 02:30",
+      "closed": false,
+      "open": "13:00",
+      "close": "02:30",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "기네스 생맥주, 피시앤칩스, 순살치킨",
+   "description": "선릉역 5번 출구 5분. 13시에 문을 여는 기네스 전문 펍. 안주를 안 시켜도 되는 가벼운 가격.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": "https://owhoo2.com/assets/stores/store-228-1200.jpg",
+   "url": "https://owhoo2.com/store/228/",
+   "app_url": "https://owhoo2.com/#store=228",
+   "map_url": "https://map.naver.com/p/search/%EA%B8%B0%EB%84%A4%EC%8A%A4%ED%95%98%EC%9A%B0%EC%8A%A4",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-555-7179",
+   "instagram": null
+  },
+  {
+   "id": 229,
+   "name": "김돈이 선릉본점",
+   "area": "선릉",
+   "zone": "선릉역",
+   "category": "흑돼지·고기",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 강남구 선릉로94길 9 1층",
+   "lat": 37.506046,
+   "lng": 127.049263,
+   "hours": {
+    "weekday": "11:00 ~ 05:00",
+    "weekend": "17:00 ~ 23:00",
+    "mon": null,
+    "fri": null,
+    "sat": "17:00 ~ 23:00",
+    "sun": "17:00 ~ 23:00",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 15:00, 17:00 ~ 05:00"
+     },
+     {
+      "days": "주말",
+      "time": "17:00 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": null,
+     "raw": "평일 15:00 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 05:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "05:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 05:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "05:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 05:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "05:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 05:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "05:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 05:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "05:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "17:00 ~ 23:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "17:00 ~ 23:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "23:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "흑도새기, 백도새기, 김치찌개",
+   "description": "선릉역 8번 출구 4분. 연탄불에 제주 흑돼지를 구워 주는 집. 평일 11시 오픈(브레이크 15~17시), 주말은 17시부터.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/229/",
+   "app_url": "https://owhoo2.com/#store=229",
+   "map_url": "https://map.naver.com/p/search/%EA%B9%80%EB%8F%88%EC%9D%B4%20%EC%84%A0%EB%A6%89%EB%B3%B8%EC%A0%90",
+   "drinks_tags": [
+    "맥주"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1469-5261",
+   "instagram": null
+  },
+  {
+   "id": 230,
+   "name": "육가온 선릉점",
+   "area": "선릉",
+   "zone": "선릉역",
+   "category": "정육·고기",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 강남구 테헤란로52길 15 B101호",
+   "lat": 37.50314,
+   "lng": 127.04795,
+   "hours": {
+    "weekday": "11:00 ~ 22:00",
+    "weekend": "11:00 ~ 22:00",
+    "mon": null,
+    "fri": null,
+    "sat": "11:00 ~ 22:00",
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": null,
+     "raw": "평일 15:00 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "한우 꽃등심, 돼지 숄더랙, 뚝배기 닭도리탕",
+   "description": "선릉역 6번 출구. 1만원대 직장인 점심과 120시간 숙성 고기를 함께. 평일 브레이크 15~17시, 일요일 휴무.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/230/",
+   "app_url": "https://owhoo2.com/#store=230",
+   "map_url": "https://map.naver.com/p/search/%EC%9C%A1%EA%B0%80%EC%98%A8%20%EC%84%A0%EB%A6%89%EC%A0%90",
+   "drinks_tags": [
+    "맥주"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1433-6890",
+   "instagram": null
+  },
+  {
+   "id": 231,
+   "name": "주도락 강남점",
+   "area": "강남·잠실",
+   "zone": "강남역",
+   "category": "한식 요리주점",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 강남구 강남대로96길 18 1층 101호",
+   "lat": 37.499847,
+   "lng": 127.028473,
+   "hours": {
+    "weekday": "11:30 ~ 01:00",
+    "weekend": "11:30 ~ 03:00",
+    "mon": null,
+    "fri": "11:30 ~ 03:00",
+    "sat": "11:30 ~ 03:00",
+    "sun": "11:30 ~ 02:00",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:30 ~ 01:00"
+     },
+     {
+      "days": "주말",
+      "time": "11:30 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 01:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "11:30 ~ 01:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "11:30 ~ 01:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "11:30 ~ 01:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "11:30 ~ 03:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "11:30 ~ 03:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "11:30 ~ 02:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "소꼬리수육, 육전담은 수육전골, 들기름 막국수",
+   "description": "강남역 11번 출구 3분. 점심부터 소꼬리수육·육전에 술 한 잔. 금·토는 새벽 3시까지 이어간다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": "https://owhoo2.com/assets/stores/store-231-1200.jpg",
+   "url": "https://owhoo2.com/store/231/",
+   "app_url": "https://owhoo2.com/#store=231",
+   "map_url": "https://map.naver.com/p/search/%EC%A3%BC%EB%8F%84%EB%9D%BD%20%EA%B0%95%EB%82%A8%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "010-7271-7099",
+   "instagram": null
+  },
+  {
+   "id": 232,
+   "name": "주신당 강남점",
+   "area": "강남·잠실",
+   "zone": "강남역",
+   "category": "한식 다이닝바·칵테일",
+   "drinks": [
+    "칵테일",
+    "전통주"
+   ],
+   "address": "서울 강남구 강남대로96길 9 지하1층",
+   "lat": 37.49988,
+   "lng": 127.027735,
+   "hours": {
+    "weekday": "11:00 ~ 02:00",
+    "weekend": "11:00 ~ 02:00",
+    "mon": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "매일",
+      "time": "11:00 ~ 15:00, 17:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": "15:00 ~ 17:00",
+     "raw": "매일 15:00 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 02:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 02:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 02:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 02:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 02:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "11:00 ~ 02:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sun": {
+      "raw": "11:00 ~ 02:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     }
+    }
+   },
+   "signature": "수비드 우대갈비, 십이지신 칵테일, 오방떡볶이",
+   "description": "강남역 11번 출구 3분, 한옥 콘셉트 지하 다이닝바. 점심 코스와 십이지신 칵테일. 15~17시 브레이크.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/232/",
+   "app_url": "https://owhoo2.com/#store=232",
+   "map_url": "https://map.naver.com/p/search/%EC%A3%BC%EC%8B%A0%EB%8B%B9%20%EA%B0%95%EB%82%A8%EC%A0%90",
+   "drinks_tags": [
+    "칵테일",
+    "전통주"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1349-4225",
+   "instagram": null
+  },
+  {
+   "id": 233,
+   "name": "더몰트하우스 강남역점",
+   "area": "강남·잠실",
+   "zone": "강남역",
+   "category": "크래프트비어·스테이크",
+   "drinks": [
+    "맥주",
+    "와인"
+   ],
+   "address": "서울 서초구 서초대로73길 9 1·2층",
+   "lat": 37.498321,
+   "lng": 127.025224,
+   "hours": {
+    "weekday": "11:00 ~ 24:00",
+    "weekend": "11:00 ~ 24:00",
+    "mon": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": "15:30 ~ 16:30",
+     "raw": "평일 15:00 ~ 17:00 / 주말 15:30 ~ 16:30"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "16:30"
+      }
+     },
+     "sun": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "16:30"
+      }
+     }
+    }
+   },
+   "signature": "생맥주 20여 종, 포터하우스 스테이크, 파스타",
+   "description": "강남역 11번 출구 4분. 20여 종 생맥주와 스테이크·파스타를 함께 내는 비어 펍. 11시 오픈, 15~17시 브레이크.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/233/",
+   "app_url": "https://owhoo2.com/#store=233",
+   "map_url": "https://map.naver.com/p/search/%EB%8D%94%EB%AA%B0%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EA%B0%95%EB%82%A8%EC%97%AD%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "와인"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-534-5818",
+   "instagram": null
+  },
+  {
+   "id": 234,
+   "name": "소보키 강남점",
+   "area": "강남·잠실",
+   "zone": "강남역",
+   "category": "퓨전한식·전통주",
+   "drinks": [
+    "전통주",
+    "하이볼"
+   ],
+   "address": "서울 강남구 봉은사로18길 80 1층",
+   "lat": 37.501642,
+   "lng": 127.027314,
+   "hours": {
+    "weekday": "11:30 ~ 23:00",
+    "weekend": "11:30 ~ 23:00",
+    "mon": null,
+    "fri": "11:30 ~ 24:00",
+    "sat": "11:30 ~ 24:00",
+    "sun": "11:30 ~ 23:00",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:30 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": "14:00 ~ 15:00",
+     "weekend": "14:00 ~ 15:00",
+     "raw": "매일 14:00 ~ 15:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:00",
+       "close": "15:00"
+      }
+     },
+     "tue": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:00",
+       "close": "15:00"
+      }
+     },
+     "wed": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:00",
+       "close": "15:00"
+      }
+     },
+     "thu": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:00",
+       "close": "15:00"
+      }
+     },
+     "fri": {
+      "raw": "11:30 ~ 24:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:00",
+       "close": "15:00"
+      }
+     },
+     "sat": {
+      "raw": "11:30 ~ 24:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:00",
+       "close": "15:00"
+      }
+     },
+     "sun": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:00",
+       "close": "15:00"
+      }
+     }
+    }
+   },
+   "signature": "미나리 누룽지 닭전골, 차돌 마라전골, 치즈 베이컨 감자채전",
+   "description": "신논현·강남 사이 100평 퓨전한식 주점. 평일 11:30~14시 전 메뉴 15% 해피아워, 14~15시 브레이크.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/234/",
+   "app_url": "https://owhoo2.com/#store=234",
+   "map_url": "https://map.naver.com/p/search/%EC%86%8C%EB%B3%B4%ED%82%A4%20%EA%B0%95%EB%82%A8%EC%A0%90",
+   "drinks_tags": [
+    "전통주",
+    "하이볼"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1353-0094",
+   "instagram": null
+  },
+  {
+   "id": 235,
+   "name": "바틀드 샵앤바",
+   "area": "강남·잠실",
+   "zone": "강남역",
+   "category": "와인숍&바",
+   "drinks": [
+    "와인"
+   ],
+   "address": "서울 강남구 논현로85길 70 103호",
+   "lat": 37.49771,
+   "lng": 127.032541,
+   "hours": {
+    "weekday": "11:00 ~ 22:00",
+    "weekend": "15:00 ~ 22:00",
+    "mon": null,
+    "fri": "11:00 ~ 23:00",
+    "sat": "15:00 ~ 22:00",
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:00"
+     },
+     {
+      "days": "주말",
+      "time": "15:00 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "15:00 ~ 22:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "글라스 와인, 병 와인",
+   "description": "강남역·논현 사이 와인숍 겸 바. 낮 11시부터 글라스 와인 한 잔. 수~금은 23시까지, 토요일 15시부터, 일요일 휴무.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/235/",
+   "app_url": "https://owhoo2.com/#store=235",
+   "map_url": "https://map.naver.com/p/search/%EB%B0%94%ED%8B%80%EB%93%9C%20%EC%83%B5%EC%95%A4%EB%B0%94",
+   "drinks_tags": [
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-566-3309",
+   "instagram": null
+  },
+  {
+   "id": 236,
+   "name": "카페슬로우",
+   "area": "강남·잠실",
+   "zone": "강남역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "서울 서초구 서초대로77길 35 1층",
+   "lat": 37.500904,
+   "lng": 127.025294,
+   "hours": {
+    "weekday": "13:00 ~ 02:00",
+    "weekend": "13:00 ~ 03:00",
+    "mon": null,
+    "fri": "13:00 ~ 03:00",
+    "sat": "13:00 ~ 03:00",
+    "sun": "13:00 ~ 02:00",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "13:00 ~ 02:00"
+     },
+     {
+      "days": "주말",
+      "time": "13:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "13:00 ~ 02:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "13:00 ~ 02:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "13:00 ~ 02:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "13:00 ~ 02:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "13:00 ~ 03:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "13:00 ~ 03:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "13:00 ~ 02:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 하이볼",
+   "description": "강남역 11번 출구 5분, 13시부터 여는 칵테일 바. 서초대로75길 골목 1층.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/236/",
+   "app_url": "https://owhoo2.com/#store=236",
+   "map_url": "https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%EC%8A%AC%EB%A1%9C%EC%9A%B0",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-3482-0111",
+   "instagram": null
   }
  ]
 }

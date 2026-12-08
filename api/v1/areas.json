@@ -1,9 +1,9 @@
 {
  "name": "오후 2시 권역 목록",
  "site": "https://owhoo2.com",
- "generated_at": "2026-12-08T10:44:21+09:00",
- "total_stores": 205,
- "total_areas": 17,
+ "generated_at": "2026-12-08T13:50:47+09:00",
+ "total_stores": 233,
+ "total_areas": 21,
  "areas": [
   {
    "key": "을지로",
@@ -36,6 +36,20 @@
    "zones": []
   },
   {
+   "key": "강남·잠실",
+   "store_count": 17,
+   "declared_count": 17,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=강남·잠실",
+   "zones": [
+    "강남역",
+    "대치",
+    "신사·가로수길",
+    "역삼",
+    "잠실·석촌"
+   ]
+  },
+  {
    "key": "수원",
    "store_count": 15,
    "declared_count": 15,
@@ -60,20 +74,6 @@
     "안양1번가",
     "인덕원",
     "평촌"
-   ]
-  },
-  {
-   "key": "강남·잠실",
-   "store_count": 11,
-   "declared_count": 11,
-   "stores_url": "https://owhoo2.com/api/v1/stores.json",
-   "app_url": "https://owhoo2.com/#area=강남·잠실",
-   "zones": [
-    "강남역",
-    "대치",
-    "신사·가로수길",
-    "역삼",
-    "잠실·석촌"
    ]
   },
   {
@@ -149,6 +149,26 @@
    ]
   },
   {
+   "key": "여의도",
+   "store_count": 6,
+   "declared_count": 6,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=여의도",
+   "zones": [
+    "여의도역"
+   ]
+  },
+  {
+   "key": "선릉",
+   "store_count": 6,
+   "declared_count": 6,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=선릉",
+   "zones": [
+    "선릉역"
+   ]
+  },
+  {
    "key": "분당·판교",
    "store_count": 5,
    "declared_count": 5,
@@ -186,6 +206,26 @@
    ]
   },
   {
+   "key": "영등포",
+   "store_count": 5,
+   "declared_count": 5,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=영등포",
+   "zones": [
+    "영등포역"
+   ]
+  },
+  {
+   "key": "사당",
+   "store_count": 5,
+   "declared_count": 5,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=사당",
+   "zones": [
+    "사당역"
+   ]
+  },
+  {
    "key": "대전·세종",
    "store_count": 4,
    "declared_count": 4,
@@ -211,7 +251,7 @@
    ]
   }
  ],
- "no_break_stores": 174,
- "benefit_stores": 204,
- "photo_stores": 10
+ "no_break_stores": 195,
+ "benefit_stores": 232,
+ "photo_stores": 14
 }
