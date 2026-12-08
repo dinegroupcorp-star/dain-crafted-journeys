@@ -1175,7 +1175,7 @@ function renderPass() {
       '<div class="loginCard">' +
       '<div class="loginEmoji" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a2.5 2.5 0 0 0 0 5v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2.5 2.5 0 0 0 0-5V8z"/><path d="M10 7v10" stroke-dasharray="2 2.4"/></svg></div>' +
       '<div class="loginTitle">' + esc(t('pass.loginTitle2')) + '</div>' +
-      '<div class="loginDesc">' + esc(t('pass.loginDesc2')) + '</div>' + +
+      '<div class="loginDesc">' + esc(t('pass.loginDesc2')) + '</div>' +
       '<div class="loginSns">' + snsButtonsHtml() + '</div>' +
       '<div class="loginNote">' + esc(demo ? t('pass.loginNoteDemo', { pin: CONFIG.DEMO_PIN }) : t('pass.loginNoteKakao', { sns: snsPhrase() })) + '</div>' +
       '</div>' +
