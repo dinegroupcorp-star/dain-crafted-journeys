@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=36';
+} from './i18n.js?v=37';
 import { createOwnerCenter } from './owner.js?v=6';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -2034,18 +2034,129 @@ function setMode(mode) {
 
 function locate() {
   if (!navigator.geolocation) {
-    toast(t('toast.noGeo'));
+    openLocHelp({ kind: 'unsupported' });
     return;
   }
-  toast(t('toast.locating'), 1500);
+  const env = browserEnv();
+  toast(t('toast.locating'), env.inapp ? 1200 : 1500);
   navigator.geolocation.getCurrentPosition(
     (pos) => applyMyLocation(pos.coords.latitude, pos.coords.longitude),
     (err) => {
       // 1 = 사용자가 거부·브라우저 차단, 그 외는 일시적 확인 실패
-      toast(t(err && err.code === 1 ? 'toast.locDenied' : 'toast.locUnavailable'), 3400);
+      // 인앱 브라우저(카카오톡·네이버 등)는 권한창 자체가 막혀 있으므로 그 환경에 맞는 안내를 띄운다
+      if (env.inapp) openLocHelp({ kind: env.ios ? 'ios' : 'android', app: env.app });
+      else openLocHelp({ kind: err && err.code === 1 ? 'denied' : 'unavailable' });
     },
-    { timeout: 9000, maximumAge: 60000, enableHighAccuracy: false }
+    { timeout: env.inapp ? 4000 : 9000, maximumAge: 60000, enableHighAccuracy: false }
   );
+}
+
+/* ─── 위치 권한 도움 시트 ───
+ * 위치가 막혔을 때 토스트 한 줄로 끝내지 않고, ① 지금 환경에 맞는 해결 방법
+ * ② 위치 없이 바로 이동하는 상권 바로가기를 한 화면에서 보여준다.
+ */
+const INAPP_APPS = [
+  [/KAKAOTALK/i, 'locHelp.appKakao'],
+  [/NAVER\(inapp|NAVER\(search|NaverSearch/i, 'locHelp.appNaver'],
+  [/Instagram/i, 'locHelp.appInstagram'],
+  [/FBAN|FBAV|FB_IAB/i, 'locHelp.appFacebook'],
+  [/\bLine\//i, 'locHelp.appLine'],
+];
+/** 위치 없이 바로 갈 상권 — 국내에서 가장 많이 찾는 순서 */
+const LOC_HELP_AREAS = ['성수', '을지로', '마포', '강남·잠실', '용산·종로', '분당·판교'];
+
+/** 지금 브라우저가 어떤 앱 안에 떠 있는지 — 인앱이면 열 이름과 iOS 여부를 돌려준다 */
+function browserEnv() {
+  const ua = navigator.userAgent || '';
+  const ios = /iPhone|iPad|iPod/i.test(ua);
+  const android = /Android/i.test(ua);
+  const named = INAPP_APPS.find(([re]) => re.test(ua));
+  const iosInapp = ios && !/Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
+  const androidWebview = android && /; wv\)/.test(ua);
+  return {
+    ios,
+    android,
+    inapp: !!(named || iosInapp || androidWebview),
+    app: named ? t(named[1]) : t('locHelp.appInapp'),
+  };
+}
+
+/** 안드로이드에서 현재 화면을 크롬으로 다시 여는 intent:// 링크 (크롬이 없으면 원래 URL로 폴백) */
+function chromeIntentUrl() {
+  const u = new URL(location.href);
+  const target = u.host + u.pathname + u.search + u.hash;
+  return (
+    'intent://' + target + '#Intent;scheme=' + u.protocol.replace(':', '') +
+    ';package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u.href) + ';end'
+  );
+}
+
+function openLocHelp(opts = {}) {
+  const kind = opts.kind || 'denied';
+  const app = opts.app || t('locHelp.appInapp');
+  let title = t('locHelp.titleDenied');
+  let desc = t('locHelp.descDenied');
+  let actions = '';
+  if (kind === 'android') {
+    title = t('locHelp.titleAndroid', { app });
+    desc = t('locHelp.descAndroid', { app });
+    actions =
+      '<a class="btn btn--primary locHelpOpen" id="locHelpChrome" href="' + esc(chromeIntentUrl()) + '" rel="noopener">' +
+      '<span aria-hidden="true">🌐</span>' + esc(t('locHelp.openChrome')) + '</a>' +
+      '<p class="locHelpHint">' + esc(t('locHelp.hintAndroid')) + '</p>';
+  } else if (kind === 'ios') {
+    title = t('locHelp.titleIos', { app });
+    desc = t('locHelp.descIos', { app });
+    actions = '<p class="locHelpHint locHelpHint--ios">' + esc(t('locHelp.hintIos')) + '</p>';
+  } else if (kind === 'unavailable') {
+    title = t('locHelp.titleUnavailable');
+    desc = t('locHelp.descUnavailable');
+  } else if (kind === 'unsupported') {
+    title = t('locHelp.titleUnsupported');
+    desc = t('locHelp.descUnsupported');
+  }
+
+  const chips = LOC_HELP_AREAS.filter((k) => DATA.areas.some((a) => a.key === k))
+    .map((k) => '<button class="locChip" type="button" data-loc-area="' + esc(k) + '">' + esc(translateArea(k)) + '</button>')
+    .join('');
+
+  const html =
+    '<div class="locHelp">' +
+    '<div class="locHelpIcon" aria-hidden="true">📍</div>' +
+    '<h2 class="modalTitle">' + esc(title) + '</h2>' +
+    '<p class="modalDesc">' + esc(desc) + '</p>' +
+    actions +
+    '<div class="locHelpAlt">' +
+    '<b>' + esc(t('locHelp.areaTitle')) + '</b>' +
+    '<p>' + esc(t('locHelp.areaDesc')) + '</p>' +
+    '<div class="locChips">' + chips + '</div>' +
+    '<button class="locHelpAll" id="locHelpAll" type="button">' + esc(t('locHelp.allAreas')) + '</button>' +
+    '</div>' +
+    '<div class="modalActions">' +
+    '<button class="btn btn--ghost" id="locHelpRetry" type="button">' + esc(t('locHelp.retry')) + '</button>' +
+    '<button class="btn btn--primary" id="locHelpClose" type="button">' + esc(t('locHelp.close')) + '</button>' +
+    '</div>' +
+    '</div>';
+  openModal(html, 'modalCard--locHelp');
+
+  $$('#modalCard [data-loc-area]').forEach((b) => {
+    b.onclick = () => {
+      const a = b.getAttribute('data-loc-area');
+      S.area = a;
+      S.near = false;
+      closeModal();
+      renderAreaRow();
+      renderRail();
+      refreshAll({ fit: true });
+      toast(t('locHelp.areaToast', { area: translateArea(a) }));
+    };
+  });
+  const all = $('#locHelpAll');
+  if (all) all.onclick = () => { closeModal(); openAreaPicker(); };
+  const retry = $('#locHelpRetry');
+  if (retry) retry.onclick = () => { closeModal(); locate(); };
+  const close = $('#locHelpClose');
+  if (close) close.onclick = closeModal;
 }
 
 /** 지도 표시 범위(남한) 안의 좌표인지 — 해외에서는 지도를 옮기지 않는다 */
@@ -2347,12 +2458,9 @@ async function boot() {
   syncTourBtn();
   const ownerLink = OWNER.hasLink();
   if (!ownerLink && !tourSeen() && !/store=(\d+)/.test(location.hash || '')) {
-    // 첫 방문: 가이드가 먼저, 끝나면(건너뛰면) 인근 위치 카드가 이어진다
-    setTimeout(() => {
-      openTour({ onDone: () => setTimeout(maybeAskLocation, 340) });
-    }, 520);
-  } else {
-    maybeAskLocation();
+    // 첫 방문: 가이드만 띄운다. '인근 위치를 확인할까요?' 카드는 첫 화면 지도를 가려
+    // 답답해 보였으므로 자동으로 띄우지 않는다 — 위치는 지도의 ⌖ 버튼을 눌렀을 때만 확인한다.
+    setTimeout(() => openTour(), 520);
   }
 
   // 기준 시각 30초마다 갱신 (지금 모드)

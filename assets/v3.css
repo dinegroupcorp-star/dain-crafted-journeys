@@ -927,3 +927,63 @@ body { display: block; }
 .obStatus span { font-size: 15px; line-height: 1; }
 .obStatus.isOn { border-color: var(--amber); background: var(--amber-soft); color: var(--amber-deep); box-shadow: inset 0 0 0 1px var(--amber); }
 .obAppliedHint { margin-top: 9px; font-size: 11.5px; color: var(--ink-3); }
+
+/* ───────── 위치 권한 도움 시트 (인앱 브라우저·권한 거부) ───────── */
+.modalCard--locHelp { padding-top: 18px; }
+.locHelp { display: flex; flex-direction: column; }
+.locHelpIcon { font-size: 28px; line-height: 1; margin-bottom: 10px; }
+.locHelp .modalTitle { font-size: 19px; line-height: 1.35; word-break: keep-all; }
+.locHelp .modalDesc { margin-top: 7px; word-break: keep-all; }
+.locHelpOpen {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 50px; margin-top: 14px;
+  border-radius: 14px; font-size: 15.5px; font-weight: 800;
+  text-decoration: none; color: #fff;
+}
+.locHelpHint { margin: 9px 2px 0; font-size: 12px; font-weight: 600; line-height: 1.55; color: var(--ink-3); text-align: center; word-break: keep-all; }
+.locHelpHint--ios { margin-top: 12px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: #FAFAFA; text-align: left; color: var(--ink-2); font-size: 12.5px; }
+.locHelpAlt { margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--line); }
+.locHelpAlt > b { display: block; font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: -.3px; }
+.locHelpAlt > p { margin: 3px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.55; color: var(--ink-3); word-break: keep-all; }
+.locChips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+.locChip {
+  height: 42px; padding: 0 8px;
+  background: #fff; border: 1px solid var(--line); border-radius: 11px;
+  font-size: 13.5px; font-weight: 700; color: var(--ink-2); letter-spacing: -.35px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.locChip:active { background: #F4F1EC; }
+.locHelpAll {
+  width: 100%; height: 38px; margin-top: 6px;
+  border: 0; background: transparent; cursor: pointer;
+  font-size: 13px; font-weight: 700; color: var(--ink-3);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* ───────── 모바일 상단 3단(로고·검색·필터칩) 슬림화 ─────────
+ * 첫 화면에서 상단 컨트롤이 지도를 절반 가까이 가려 답답했다 → 여백·높이를 줄여 지도가 더 넓게 보이게 한다.
+ */
+@media (max-width: 899px) {
+  .topbar { padding: calc(6px + var(--safe-top)) 10px 0; }
+  .brand { gap: 6px; padding: 2px 10px 2px 3px; }
+  .logoMark { width: 28px; height: 28px; border-radius: 8px; font-size: 15px; }
+  .brandName { font-size: 15.5px; gap: 5px; letter-spacing: -.5px; }
+  .brandEn { font-size: 10px; }
+  .brandActions { gap: 5px; }
+  .iconBtn { width: 32px; height: 32px; }
+  .iconBtn svg { width: 16px; height: 16px; }
+  .langBtn { height: 32px; padding: 0 9px; font-size: 12px; }
+  .passBadge, .meDot { top: -2px; right: -2px; }
+
+  .searchRow { margin-top: 6px; gap: 6px; }
+  .searchBox { height: 42px; padding: 0 12px; border-radius: 13px; }
+  .searchBox input { font-size: 14.5px; }
+  .sIcon { width: 16px; height: 16px; }
+  .filterBtn { width: 42px; height: 42px; border-radius: 13px; }
+  .filterBtn svg { width: 17px; height: 17px; }
+
+  .chipRow { margin: 6px -10px 0; padding: 1px 10px 2px; gap: 5px; }
+  .chip { height: 30px; padding: 0 11px; font-size: 12.5px; gap: 4px; }
+  .chip b { font-size: 11.5px; }
+  .chip--area { padding-right: 9px; }
+}
