@@ -421,5 +421,5 @@ export const REASON_TEXT = {
   locked: 'PIN 입력 횟수를 초과했어요. 매장에 문의해 주세요.',
   pin_required: '4자리 PIN을 입력해 주세요.',
   pin_mismatch: 'PIN이 맞지 않아요.',
-  login_required: '카카오 로그인 후 이용할 수 있어요.',
+  login_required: '로그인 후 이용할 수 있어요.',
 };
