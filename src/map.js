@@ -6,7 +6,7 @@
  * 카카오: KAKAO_JS_KEY + 도메인 등록 후 CONFIG.TILE_PROVIDER='kakao' 로 전환.
  *        (미등록 상태에서는 자동으로 Leaflet으로 폴백하고 안내 로그만 남긴다)
  */
-import { CONFIG, isKakaoConfigured } from './config.js?v=28';
+import { CONFIG, isKakaoConfigured } from './config.js?v=29';
 import { t, getLang, translateArea, translateRegion, REGION_OF } from './i18n.js?v=35';
 
 /* ─── 지도 표시 범위 ───

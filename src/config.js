@@ -29,10 +29,14 @@ const DEFAULTS = {
   // 네이버 로그인 노출 스위치.
   // Supabase Auth 는 네이버를 OAuth provider 로 지원하지 않는다(provider=naver → "Unsupported provider").
   // 그래서 네이버 OAuth ↔ Supabase 세션 교환을 Edge Function(naver-auth)이 처리한다.
-  // NAVER_LOGIN=true && NAVER_AUTH_URL 이 채워져 있을 때만 '네이버 계속하기' 버튼이 나타난다.
-  // (네이버 앱 키는 Supabase 시크릿에만 있고, 프론트엔드는 함수 주소만 안다 — Client Secret 없음)
-  NAVER_LOGIN: false,
+  // 코드 교환에는 NAVER_CLIENT_SECRET 이 필요해 함수 시크릿에만 두고, 프론트엔드는 아래 공개값만 안다.
+  NAVER_LOGIN: true,
+  // 네이버 개발자센터 앱 '오후 2시' Client ID (공개값 — authorize 주소에 그대로 둔다)
+  NAVER_CLIENT_ID: 'ckW4RGjzTnwoVmRM_G5t',
+  // 네이버 code ↔ Supabase 세션 교환 Edge Function
   NAVER_AUTH_URL: 'https://haoneatvwiliwueuunds.supabase.co/functions/v1/naver-auth',
+  // 네이버 개발자센터에 등록한 Callback URL (이 주소로 돌아온다)
+  NAVER_CALLBACK_URL: 'https://owhoo2.com/auth/naver/callback.html',
 };
 
 function readStored() {
@@ -65,7 +69,7 @@ export function isKakaoConfigured() {
 
 /** 네이버 로그인이 실제로 동작할 수 있는 상태인지 (네이버 계속하기 버튼 노출 조건) */
 export function isNaverConfigured() {
-  return !!CONFIG.NAVER_LOGIN && !!(CONFIG.NAVER_AUTH_URL || '').trim();
+  return !!CONFIG.NAVER_LOGIN && !!(CONFIG.NAVER_CLIENT_ID || '').trim();
 }
 
 export const APP = {

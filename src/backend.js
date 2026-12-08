@@ -12,7 +12,7 @@
  *   issueCoupon(store)     {coupon, reused}
  *   redeemCoupon(code,pin) {ok, reason, attemptsLeft, coupon, storeName}
  */
-import { CONFIG, isSupabaseConfigured } from './config.js?v=28';
+import { CONFIG, isSupabaseConfigured } from './config.js?v=29';
 
 const SESSION_KEY = 'owhoo2.session';
 const DEMO_USER_KEY = 'owhoo2.demo.user';
@@ -269,11 +269,12 @@ class SupabaseBackend {
     };
   }
   /** 네이버 로그인 — Supabase Auth 에 provider 가 없어 Edge Function(naver-auth)이 코드↔세션을 교환한다.
-   *  ?start=1 로 가면 함수가 네이버 인증 화면으로 302 하고, 돌아오는 곳은 auth/naver/callback.html 이다.
+   *  Client ID·Callback URL 은 공개값이라 여기서 바로 authorize 주소를 만들어 이동하고,
+   *  돌아오는 곳은 auth/naver/callback.html (네이버 개발자센터에 등록된 Callback URL).
    */
   signInWithNaver() {
-    const base = (CONFIG.NAVER_AUTH_URL || '').trim().replace(/\/+$/, '');
-    if (!base) throw new Error('네이버 로그인이 아직 준비되지 않았습니다.');
+    const clientId = (CONFIG.NAVER_CLIENT_ID || '').trim();
+    const callback = (CONFIG.NAVER_CALLBACK_URL || location.origin + '/auth/naver/callback.html').trim();
     const state = (() => {
       try {
         const b = new Uint8Array(16);
@@ -287,6 +288,18 @@ class SupabaseBackend {
       sessionStorage.setItem('owhoo2.naver.state', state);
       sessionStorage.setItem('owhoo2.naver.next', location.pathname + location.search);
     } catch (e) {}
+
+    if (clientId) {
+      location.href =
+        'https://nid.naver.com/oauth2.0/authorize?response_type=code' +
+        '&client_id=' + encodeURIComponent(clientId) +
+        '&redirect_uri=' + encodeURIComponent(callback) +
+        '&state=' + encodeURIComponent(state);
+      return;
+    }
+    // Client ID 를 프론트에 두지 않는 환경에서는 함수가 authorize 주소로 302 한다.
+    const base = (CONFIG.NAVER_AUTH_URL || '').trim().replace(/\/+$/, '');
+    if (!base) throw new Error('네이버 로그인이 아직 준비되지 않았습니다.');
     location.href = base + '?start=1&state=' + encodeURIComponent(state);
   }
   /** OAuth 로그인 — provider: 'kakao' | 'google' | 'naver' (기본 kakao) */
