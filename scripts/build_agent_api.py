@@ -114,15 +114,17 @@ def day_hours(store: dict, day: str) -> str:
 
 def build_hours(store: dict) -> dict:
     by_day: dict[str, dict] = {}
-    closed_anywhere = parse_closed(store.get("hoursWeekday")) | parse_closed(store.get("hoursWeekend"))
     for day in DAYS:
         raw = day_hours(store, day)
-        closed = day in closed_anywhere or "휴무" in raw
-        r = None if closed else parse_range(raw)
+        # 휴무는 그 요일의 영업시간 문자열 안의 "(휴무 토·일)" 처럼 요일이 지정된 경우와,
+        # 시간 없이 "휴무(토·일)" 만 적힌 경우로 판단한다. 문자열에 '휴무'가 있다고 그 요일이
+        # 쉬는 것은 아니다 (예: "11:00 ~ 23:00 (휴무 토·일)" 의 월요일은 영업).
+        r = parse_range(raw)
+        closed = day in parse_closed(raw) or (r is None and "휴무" in raw)
         brk = None if closed else (parse_break(store.get("breakRaw") or store.get("breakWeekday"), day)
                                    or parse_break(store.get("breakWeekday") if day not in ("sat", "sun") else store.get("breakWeekend"), day))
         entry = {"raw": raw or None, "closed": closed}
-        if r:
+        if r and not closed:
             entry["open"] = min_to_clock(r["open"])
             # 24:00 종료는 그날 자정, 그보다 늦으면(01:00·02:00) 다음 날 새벽 마감
             entry["close"] = "24:00" if r["close"] == 1440 else min_to_clock(r["close"])
@@ -484,7 +486,7 @@ def store_page(r: dict) -> str:
     desc = f"{r['name']}은 오후 2시에 등록된 {r['address']}의 낮술 매장입니다. {desc}. 지도에서 위치와 영업 중 여부를 확인하세요."
 
     hours_rows = "".join(
-        f'<tr><th>{DAY_KO[d]}</th><td>{esc(v["raw"] if v.get("raw") else ("휴무" if v.get("closed") else "—"))}'
+        f'<tr><th>{DAY_KO[d]}</th><td>{esc("휴무" if v.get("closed") else (v.get("raw") or "—"))}'
         + (f' <span class="sub">브레이크 {esc(v["break"]["open"])}~{esc(v["break"]["close"])}</span>' if v.get("break") else "")
         + "</td></tr>"
         for d, v in h["by_day"].items()

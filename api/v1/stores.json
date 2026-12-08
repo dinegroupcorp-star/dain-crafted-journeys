@@ -3,7 +3,7 @@
  "description": "서울·전국의 낮술(낮 시간 음주) 가능 매장 목록. 영업시간·권역·카테고리·좌표·낮술패스 혜택 포함.",
  "site": "https://owhoo2.com",
  "version": "1.0",
- "generated_at": "2026-12-08T10:02:01+09:00",
+ "generated_at": "2026-12-08T10:14:26+09:00",
  "count": 205,
  "license": "공개 데이터. 출처(오후 2시 · https://owhoo2.com)를 표시하면 자유롭게 사용할 수 있습니다.",
  "updated_daily": true,
@@ -503,15 +503,24 @@
      },
      "wed": {
       "raw": "12:00 ~ 23:00 (휴무 월·화)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "12:00 ~ 23:00 (휴무 월·화)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "12:00 ~ 23:00 (휴무 월·화)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "12:00 ~ 23:00",
@@ -590,19 +599,31 @@
      },
      "tue": {
       "raw": "11:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "11:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "11:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "11:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "11:00 ~ 24:00",
@@ -677,23 +698,58 @@
     "by_day": {
      "mon": {
       "raw": "11:30 ~ 00:30 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "00:30",
+      "close_next_day": true,
+      "break": {
+       "open": "14:00",
+       "close": "17:00"
+      }
      },
      "tue": {
       "raw": "11:30 ~ 00:30 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "00:30",
+      "close_next_day": true,
+      "break": {
+       "open": "14:00",
+       "close": "17:00"
+      }
      },
      "wed": {
       "raw": "11:30 ~ 00:30 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "00:30",
+      "close_next_day": true,
+      "break": {
+       "open": "14:00",
+       "close": "17:00"
+      }
      },
      "thu": {
       "raw": "11:30 ~ 00:30 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "00:30",
+      "close_next_day": true,
+      "break": {
+       "open": "14:00",
+       "close": "17:00"
+      }
      },
      "fri": {
       "raw": "11:30 ~ 00:30 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "00:30",
+      "close_next_day": true,
+      "break": {
+       "open": "14:00",
+       "close": "17:00"
+      }
      },
      "sat": {
       "raw": "17:00 ~ 00:30",
@@ -704,7 +760,10 @@
      },
      "sun": {
       "raw": "17:00 ~ 00:30",
-      "closed": true
+      "closed": false,
+      "open": "17:00",
+      "close": "00:30",
+      "close_next_day": true
      }
     }
    },
@@ -764,23 +823,38 @@
     "by_day": {
      "mon": {
       "raw": "11:00 ~ 00:50 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "00:50",
+      "close_next_day": true
      },
      "tue": {
       "raw": "11:00 ~ 00:50 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "00:50",
+      "close_next_day": true
      },
      "wed": {
       "raw": "11:00 ~ 00:50 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "00:50",
+      "close_next_day": true
      },
      "thu": {
       "raw": "11:00 ~ 00:50 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "00:50",
+      "close_next_day": true
      },
      "fri": {
       "raw": "11:00 ~ 00:50 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "00:50",
+      "close_next_day": true
      },
      "sat": {
       "raw": "11:00 ~ 00:50",
@@ -791,7 +865,10 @@
      },
      "sun": {
       "raw": "11:00 ~ 00:50",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "00:50",
+      "close_next_day": true
      }
     }
    },
@@ -1285,7 +1362,10 @@
     "by_day": {
      "mon": {
       "raw": "12:30 ~ 22:00 (휴무 화)",
-      "closed": true
+      "closed": false,
+      "open": "12:30",
+      "close": "22:00",
+      "close_next_day": false
      },
      "tue": {
       "raw": "12:30 ~ 22:00 (휴무 화)",
@@ -1293,15 +1373,24 @@
      },
      "wed": {
       "raw": "12:30 ~ 22:00 (휴무 화)",
-      "closed": true
+      "closed": false,
+      "open": "12:30",
+      "close": "22:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "12:30 ~ 22:00 (휴무 화)",
-      "closed": true
+      "closed": false,
+      "open": "12:30",
+      "close": "22:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "12:30 ~ 22:00 (휴무 화)",
-      "closed": true
+      "closed": false,
+      "open": "12:30",
+      "close": "22:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "13:00 ~ 22:00",
@@ -1596,19 +1685,31 @@
      },
      "tue": {
       "raw": "16:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "16:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "16:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "16:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "16:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "16:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "16:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "16:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "11:30 ~ 01:00",
@@ -1688,19 +1789,47 @@
      },
      "tue": {
       "raw": "11:30 ~ 21:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "21:30",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:00"
+      }
      },
      "wed": {
       "raw": "11:30 ~ 21:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "21:30",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:00"
+      }
      },
      "thu": {
       "raw": "11:30 ~ 21:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "21:30",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:00"
+      }
      },
      "fri": {
       "raw": "11:30 ~ 21:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "21:30",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:00"
+      }
      },
      "sat": {
       "raw": "12:00 ~ 22:00",
@@ -2050,23 +2179,38 @@
     "by_day": {
      "mon": {
       "raw": "17:00 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "17:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "tue": {
       "raw": "17:00 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "17:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "17:00 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "17:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "17:00 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "17:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "17:00 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "17:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "11:30 ~ 24:00",
@@ -2081,7 +2225,14 @@
      },
      "sun": {
       "raw": "11:30 ~ 24:00",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
      }
     }
    },
@@ -2141,23 +2292,58 @@
     "by_day": {
      "mon": {
       "raw": "11:00 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
      },
      "tue": {
       "raw": "11:00 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
      },
      "wed": {
       "raw": "11:00 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
      },
      "thu": {
       "raw": "11:00 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
      },
      "fri": {
       "raw": "11:00 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
      },
      "sat": {
       "raw": "11:00 ~ 22:00",
@@ -2172,7 +2358,14 @@
      },
      "sun": {
       "raw": "11:00 ~ 22:00",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
      }
     }
    },
@@ -2364,19 +2557,31 @@
      },
      "tue": {
       "raw": "18:00 ~ 23:30 (휴무 월·일)",
-      "closed": true
+      "closed": false,
+      "open": "18:00",
+      "close": "23:30",
+      "close_next_day": false
      },
      "wed": {
       "raw": "18:00 ~ 23:30 (휴무 월·일)",
-      "closed": true
+      "closed": false,
+      "open": "18:00",
+      "close": "23:30",
+      "close_next_day": false
      },
      "thu": {
       "raw": "18:00 ~ 23:30 (휴무 월·일)",
-      "closed": true
+      "closed": false,
+      "open": "18:00",
+      "close": "23:30",
+      "close_next_day": false
      },
      "fri": {
       "raw": "18:00 ~ 23:30 (휴무 월·일)",
-      "closed": true
+      "closed": false,
+      "open": "18:00",
+      "close": "23:30",
+      "close_next_day": false
      },
      "sat": {
       "raw": "12:00 ~ 23:00",
@@ -2391,7 +2596,14 @@
      },
      "sun": {
       "raw": "12:00 ~ 23:00",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "18:00"
+      }
      }
     }
    },
@@ -2453,23 +2665,58 @@
     "by_day": {
      "mon": {
       "raw": "11:30 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:30"
+      }
      },
      "tue": {
       "raw": "11:30 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:30"
+      }
      },
      "wed": {
       "raw": "11:30 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:30"
+      }
      },
      "thu": {
       "raw": "11:30 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:30"
+      }
      },
      "fri": {
       "raw": "11:30 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:30"
+      }
      },
      "sat": {
       "raw": "17:30 ~ 01:00",
@@ -2480,7 +2727,10 @@
      },
      "sun": {
       "raw": "17:30 ~ 01:00",
-      "closed": true
+      "closed": false,
+      "open": "17:30",
+      "close": "01:00",
+      "close_next_day": true
      }
     }
    },
@@ -2541,23 +2791,58 @@
     "by_day": {
      "mon": {
       "raw": "11:30 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "17:30"
+      }
      },
      "tue": {
       "raw": "11:30 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "17:30"
+      }
      },
      "wed": {
       "raw": "11:30 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "17:30"
+      }
      },
      "thu": {
       "raw": "11:30 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "17:30"
+      }
      },
      "fri": {
       "raw": "11:30 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "17:30"
+      }
      },
      "sat": {
       "raw": "12:30 ~ 22:00",
@@ -2572,7 +2857,14 @@
      },
      "sun": {
       "raw": "12:30 ~ 22:00",
-      "closed": true
+      "closed": false,
+      "open": "12:30",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "17:30"
+      }
      }
     }
    },
@@ -5182,23 +5474,58 @@
     "by_day": {
      "mon": {
       "raw": "11:00 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "16:00",
+       "close": "17:00"
+      }
      },
      "tue": {
       "raw": "11:00 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "16:00",
+       "close": "17:00"
+      }
      },
      "wed": {
       "raw": "11:00 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "16:00",
+       "close": "17:00"
+      }
      },
      "thu": {
       "raw": "11:00 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "16:00",
+       "close": "17:00"
+      }
      },
      "fri": {
       "raw": "11:00 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "16:00",
+       "close": "17:00"
+      }
      },
      "sat": {
       "raw": "11:00 ~ 22:00",
@@ -5209,7 +5536,10 @@
      },
      "sun": {
       "raw": "11:00 ~ 22:00",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false
      }
     }
    },
@@ -5529,23 +5859,38 @@
     "by_day": {
      "mon": {
       "raw": "11:00 ~ 23:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "tue": {
       "raw": "11:00 ~ 23:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "11:00 ~ 23:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "11:00 ~ 23:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "11:00 ~ 23:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "휴무(토·일)",
@@ -6151,19 +6496,31 @@
      },
      "tue": {
       "raw": "13:00 ~ 22:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "13:00",
+      "close": "22:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "13:00 ~ 22:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "13:00",
+      "close": "22:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "13:00 ~ 22:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "13:00",
+      "close": "22:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "13:00 ~ 22:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "13:00",
+      "close": "22:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "13:00 ~ 22:30",
@@ -6663,23 +7020,38 @@
     "by_day": {
      "mon": {
       "raw": "11:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "tue": {
       "raw": "11:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "11:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "11:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "11:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "17:00 ~ 24:00",
@@ -6690,7 +7062,10 @@
      },
      "sun": {
       "raw": "17:00 ~ 24:00",
-      "closed": true
+      "closed": false,
+      "open": "17:00",
+      "close": "24:00",
+      "close_next_day": false
      }
     }
    },
@@ -7090,23 +7465,38 @@
     "by_day": {
      "mon": {
       "raw": "11:30 ~ 23:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
      },
      "tue": {
       "raw": "11:30 ~ 23:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "11:30 ~ 23:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "11:30 ~ 23:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "11:30 ~ 23:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "휴무(토·일)",
@@ -7175,23 +7565,38 @@
     "by_day": {
      "mon": {
       "raw": "12:00 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "tue": {
       "raw": "12:00 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "12:00 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "12:00 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "12:00 ~ 23:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "12:00 ~ 23:00",
@@ -7202,7 +7607,10 @@
      },
      "sun": {
       "raw": "12:00 ~ 23:00",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "23:00",
+      "close_next_day": false
      }
     }
    },
@@ -7267,19 +7675,47 @@
      },
      "tue": {
       "raw": "11:00 ~ 23:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
      },
      "wed": {
       "raw": "11:00 ~ 23:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
      },
      "thu": {
       "raw": "11:00 ~ 23:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
      },
      "fri": {
       "raw": "11:00 ~ 23:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
      },
      "sat": {
       "raw": "12:00 ~ 23:00",
@@ -7700,23 +8136,38 @@
     "by_day": {
      "mon": {
       "raw": "11:30 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
      },
      "tue": {
       "raw": "11:30 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "11:30 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "11:30 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "11:30 ~ 22:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "11:30 ~ 22:00",
@@ -7727,7 +8178,10 @@
      },
      "sun": {
       "raw": "11:30 ~ 22:00",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
      }
     }
    },
@@ -8004,19 +8458,31 @@
      },
      "tue": {
       "raw": "12:00 ~ 21:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "21:30",
+      "close_next_day": false
      },
      "wed": {
       "raw": "12:00 ~ 21:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "21:30",
+      "close_next_day": false
      },
      "thu": {
       "raw": "12:00 ~ 21:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "21:30",
+      "close_next_day": false
      },
      "fri": {
       "raw": "12:00 ~ 21:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "21:30",
+      "close_next_day": false
      },
      "sat": {
       "raw": "12:00 ~ 21:30",
@@ -8410,23 +8876,38 @@
     "by_day": {
      "mon": {
       "raw": "10:00 ~ 19:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "19:00",
+      "close_next_day": false
      },
      "tue": {
       "raw": "10:00 ~ 19:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "19:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "10:00 ~ 19:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "19:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "10:00 ~ 19:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "19:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "10:00 ~ 19:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "19:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "10:00 ~ 19:00",
@@ -8437,7 +8918,10 @@
      },
      "sun": {
       "raw": "10:00 ~ 19:00",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "19:00",
+      "close_next_day": false
      }
     }
    },
@@ -8498,23 +8982,58 @@
     "by_day": {
      "mon": {
       "raw": "11:30 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "17:00"
+      }
      },
      "tue": {
       "raw": "11:30 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "17:00"
+      }
      },
      "wed": {
       "raw": "11:30 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "17:00"
+      }
      },
      "thu": {
       "raw": "11:30 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "17:00"
+      }
      },
      "fri": {
       "raw": "11:30 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "17:00"
+      }
      },
      "sat": {
       "raw": "14:00 ~ 24:00",
@@ -8525,7 +9044,10 @@
      },
      "sun": {
       "raw": "14:00 ~ 24:00",
-      "closed": true
+      "closed": false,
+      "open": "14:00",
+      "close": "24:00",
+      "close_next_day": false
      }
     }
    },
@@ -9247,19 +9769,31 @@
      },
      "tue": {
       "raw": "10:00 ~ 20:40 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "20:40",
+      "close_next_day": false
      },
      "wed": {
       "raw": "10:00 ~ 20:40 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "20:40",
+      "close_next_day": false
      },
      "thu": {
       "raw": "10:00 ~ 20:40 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "20:40",
+      "close_next_day": false
      },
      "fri": {
       "raw": "10:00 ~ 20:40 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "20:40",
+      "close_next_day": false
      },
      "sat": {
       "raw": "10:00 ~ 20:40",
@@ -10338,19 +10872,31 @@
      },
      "tue": {
       "raw": "12:00 ~ 21:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "21:30",
+      "close_next_day": false
      },
      "wed": {
       "raw": "12:00 ~ 21:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "21:30",
+      "close_next_day": false
      },
      "thu": {
       "raw": "12:00 ~ 21:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "21:30",
+      "close_next_day": false
      },
      "fri": {
       "raw": "12:00 ~ 21:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "21:30",
+      "close_next_day": false
      },
      "sat": {
       "raw": "12:00 ~ 21:30",
@@ -13373,11 +13919,17 @@
     "by_day": {
      "mon": {
       "raw": "09:30 ~ 22:30 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "09:30",
+      "close": "22:30",
+      "close_next_day": false
      },
      "tue": {
       "raw": "09:30 ~ 22:30 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "09:30",
+      "close": "22:30",
+      "close_next_day": false
      },
      "wed": {
       "raw": "09:30 ~ 22:30 (휴무 수)",
@@ -13385,19 +13937,31 @@
      },
      "thu": {
       "raw": "09:30 ~ 22:30 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "09:30",
+      "close": "22:30",
+      "close_next_day": false
      },
      "fri": {
       "raw": "09:30 ~ 22:30 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "09:30",
+      "close": "22:30",
+      "close_next_day": false
      },
      "sat": {
       "raw": "09:30 ~ 22:30 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "09:30",
+      "close": "22:30",
+      "close_next_day": false
      },
      "sun": {
       "raw": "09:30 ~ 22:30 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "09:30",
+      "close": "22:30",
+      "close_next_day": false
      }
     }
    },
@@ -13786,27 +14350,45 @@
      },
      "tue": {
       "raw": "11:30 ~ 22:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:30",
+      "close_next_day": false
      },
      "wed": {
       "raw": "11:30 ~ 22:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:30",
+      "close_next_day": false
      },
      "thu": {
       "raw": "11:30 ~ 22:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:30",
+      "close_next_day": false
      },
      "fri": {
       "raw": "11:30 ~ 22:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:30",
+      "close_next_day": false
      },
      "sat": {
       "raw": "11:30 ~ 22:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:30",
+      "close_next_day": false
      },
      "sun": {
       "raw": "11:30 ~ 22:30 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:30",
+      "close_next_day": false
      }
     }
    },
@@ -14184,27 +14766,45 @@
     "by_day": {
      "mon": {
       "raw": "11:00 ~ 03:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
      },
      "tue": {
       "raw": "11:00 ~ 03:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
      },
      "wed": {
       "raw": "11:00 ~ 03:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
      },
      "thu": {
       "raw": "11:00 ~ 03:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
      },
      "fri": {
       "raw": "11:00 ~ 03:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
      },
      "sat": {
       "raw": "18:00 ~ 02:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
      },
      "sun": {
       "raw": "18:00 ~ 02:00 (휴무 일)",
@@ -14276,27 +14876,45 @@
     "by_day": {
      "mon": {
       "raw": "11:30 ~ 22:50 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:50",
+      "close_next_day": false
      },
      "tue": {
       "raw": "11:30 ~ 22:50 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:50",
+      "close_next_day": false
      },
      "wed": {
       "raw": "11:30 ~ 22:50 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:50",
+      "close_next_day": false
      },
      "thu": {
       "raw": "11:30 ~ 22:50 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:50",
+      "close_next_day": false
      },
      "fri": {
       "raw": "11:30 ~ 22:50 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "22:50",
+      "close_next_day": false
      },
      "sat": {
       "raw": "15:00 ~ 22:50 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "15:00",
+      "close": "22:50",
+      "close_next_day": false
      },
      "sun": {
       "raw": "15:00 ~ 22:50 (휴무 일)",
@@ -15030,27 +15648,45 @@
      },
      "tue": {
       "raw": "15:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "15:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "15:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "15:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "15:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "15:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "15:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "15:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "15:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "15:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sun": {
       "raw": "15:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "15:00",
+      "close": "24:00",
+      "close_next_day": false
      }
     }
    },
@@ -15325,27 +15961,45 @@
     "by_day": {
      "mon": {
       "raw": "12:00 ~ 01:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "01:00",
+      "close_next_day": true
      },
      "tue": {
       "raw": "12:00 ~ 01:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "01:00",
+      "close_next_day": true
      },
      "wed": {
       "raw": "12:00 ~ 01:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "01:00",
+      "close_next_day": true
      },
      "thu": {
       "raw": "12:00 ~ 01:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "01:00",
+      "close_next_day": true
      },
      "fri": {
       "raw": "12:00 ~ 01:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "01:00",
+      "close_next_day": true
      },
      "sat": {
       "raw": "12:00 ~ 01:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "01:00",
+      "close_next_day": true
      },
      "sun": {
       "raw": "12:00 ~ 01:00 (휴무 일)",
@@ -16105,23 +16759,38 @@
     "by_day": {
      "mon": {
       "raw": "11:30 ~ 24:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false
      },
      "tue": {
       "raw": "11:30 ~ 24:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "11:30 ~ 24:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "11:30 ~ 24:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "11:30 ~ 24:00 (휴무 토·일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "11:30 ~ 24:00 (휴무 토·일)",
@@ -16406,27 +17075,45 @@
     "by_day": {
      "mon": {
       "raw": "14:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "14:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "tue": {
       "raw": "14:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "14:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "14:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "14:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "14:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "14:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "14:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "14:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "14:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "14:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sun": {
       "raw": "14:00 ~ 24:00 (휴무 일)",
@@ -16709,27 +17396,45 @@
      },
      "tue": {
       "raw": "11:30 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "11:30 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "11:30 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "11:30 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "11:30 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sun": {
       "raw": "11:30 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false
      }
     }
    },
@@ -16898,27 +17603,45 @@
      },
      "tue": {
       "raw": "12:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "12:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "12:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "12:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "12:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sun": {
       "raw": "12:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
      }
     }
    },
@@ -16981,11 +17704,17 @@
     "by_day": {
      "mon": {
       "raw": "11:00 ~ 21:00 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false
      },
      "tue": {
       "raw": "11:00 ~ 21:00 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "11:00 ~ 21:00 (휴무 수)",
@@ -16993,19 +17722,31 @@
      },
      "thu": {
       "raw": "11:00 ~ 21:00 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "11:00 ~ 21:00 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "11:00 ~ 21:00 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false
      },
      "sun": {
       "raw": "11:00 ~ 21:00 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false
      }
     }
    },
@@ -17377,27 +18118,45 @@
     "by_day": {
      "mon": {
       "raw": "14:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "14:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "tue": {
       "raw": "14:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "14:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "14:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "14:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "14:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "14:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "14:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "14:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "14:00 ~ 24:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "14:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sun": {
       "raw": "14:00 ~ 24:00 (휴무 일)",
@@ -18304,27 +19063,45 @@
      },
      "tue": {
       "raw": "13:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "13:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "13:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "13:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "13:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "13:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "13:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "13:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "13:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "13:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sun": {
       "raw": "13:00 ~ 24:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "13:00",
+      "close": "24:00",
+      "close_next_day": false
      }
     }
    },
@@ -19432,27 +20209,45 @@
      },
      "tue": {
       "raw": "12:00 ~ 21:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "21:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "12:00 ~ 21:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "21:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "12:00 ~ 21:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "21:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "12:00 ~ 21:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "21:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "12:00 ~ 21:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "21:00",
+      "close_next_day": false
      },
      "sun": {
       "raw": "12:00 ~ 21:00 (휴무 월)",
-      "closed": true
+      "closed": false,
+      "open": "12:00",
+      "close": "21:00",
+      "close_next_day": false
      }
     }
    },
@@ -19619,27 +20414,45 @@
     "by_day": {
      "mon": {
       "raw": "11:30 ~ 21:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false
      },
      "tue": {
       "raw": "11:30 ~ 21:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false
      },
      "wed": {
       "raw": "11:30 ~ 21:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "11:30 ~ 21:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "11:30 ~ 21:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "11:30 ~ 21:00 (휴무 일)",
-      "closed": true
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false
      },
      "sun": {
       "raw": "11:30 ~ 21:00 (휴무 일)",
@@ -20427,11 +21240,17 @@
     "by_day": {
      "mon": {
       "raw": "10:30 ~ 23:50 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "10:30",
+      "close": "23:50",
+      "close_next_day": false
      },
      "tue": {
       "raw": "10:30 ~ 23:50 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "10:30",
+      "close": "23:50",
+      "close_next_day": false
      },
      "wed": {
       "raw": "10:30 ~ 23:50 (휴무 수)",
@@ -20439,19 +21258,31 @@
      },
      "thu": {
       "raw": "10:30 ~ 23:50 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "10:30",
+      "close": "23:50",
+      "close_next_day": false
      },
      "fri": {
       "raw": "10:30 ~ 23:50 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "10:30",
+      "close": "23:50",
+      "close_next_day": false
      },
      "sat": {
       "raw": "10:30 ~ 23:50 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "10:30",
+      "close": "23:50",
+      "close_next_day": false
      },
      "sun": {
       "raw": "10:30 ~ 23:50 (휴무 수)",
-      "closed": true
+      "closed": false,
+      "open": "10:30",
+      "close": "23:50",
+      "close_next_day": false
      }
     }
    },
@@ -21033,7 +21864,10 @@
     "by_day": {
      "mon": {
       "raw": "10:00 ~ 24:00 (휴무 화)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "tue": {
       "raw": "10:00 ~ 24:00 (휴무 화)",
@@ -21041,23 +21875,38 @@
      },
      "wed": {
       "raw": "10:00 ~ 24:00 (휴무 화)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "thu": {
       "raw": "10:00 ~ 24:00 (휴무 화)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "fri": {
       "raw": "10:00 ~ 24:00 (휴무 화)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sat": {
       "raw": "10:00 ~ 24:00 (휴무 화)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "24:00",
+      "close_next_day": false
      },
      "sun": {
       "raw": "10:00 ~ 24:00 (휴무 화)",
-      "closed": true
+      "closed": false,
+      "open": "10:00",
+      "close": "24:00",
+      "close_next_day": false
      }
     }
    },
@@ -21241,31 +22090,52 @@
     "by_day": {
      "mon": {
       "raw": "11:00 ~ 03:00 (일 휴무)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
      },
      "tue": {
       "raw": "11:00 ~ 03:00 (일 휴무)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
      },
      "wed": {
       "raw": "11:00 ~ 03:00 (일 휴무)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
      },
      "thu": {
       "raw": "11:00 ~ 03:00 (일 휴무)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
      },
      "fri": {
       "raw": "11:00 ~ 03:00 (일 휴무)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
      },
      "sat": {
       "raw": "11:00 ~ 03:00 (일 휴무)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
      },
      "sun": {
       "raw": "11:00 ~ 03:00 (일 휴무)",
-      "closed": true
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
      }
     }
    },
