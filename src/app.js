@@ -2276,16 +2276,27 @@ function setMode(mode) {
   refreshAll();
 }
 
-function locate() {
+function locate(opts) {
+  const auto = !!(opts && opts.silent);
   if (!navigator.geolocation) {
+    if (auto) return;
     openLocHelp({ kind: 'unsupported' });
     return;
   }
+  // http 로 열린 페이지는 브라우저가 위치를 아예 주지 않는다 (권한창도 뜨지 않음) — 원인을 짚어 안내
+  if (!window.isSecureContext) {
+    if (auto) return;
+    openLocHelp({ kind: 'insecure' });
+    return;
+  }
   const env = browserEnv();
-  toast(t('toast.locating'), env.inapp ? 1200 : 1500);
+  // 자동으로 잡을 때(이미 허용된 방문자)는 토스트를 띄우지 않는다
+  if (!auto) toast(t('toast.locating'), env.inapp ? 1200 : 1500);
   navigator.geolocation.getCurrentPosition(
     (pos) => applyMyLocation(pos.coords.latitude, pos.coords.longitude),
     (err) => {
+      // 자동으로 잡던 중이면 안내 시트를 띄우지 않는다 (⌖ 를 눌렀을 때만 안내)
+      if (auto) return;
       // 1 = 사용자가 거부·브라우저 차단, 그 외는 일시적 확인 실패
       // 인앱 브라우저(카카오톡·네이버 등)는 권한창 자체가 막혀 있으므로 그 환경에 맞는 안내를 띄운다
       if (env.inapp) openLocHelp({ kind: env.ios ? 'ios' : 'android', app: env.app });
@@ -2335,6 +2346,23 @@ function chromeIntentUrl() {
   );
 }
 
+/* 이미 위치 권한을 허용해 둔 방문자라면 묻지도 팝업도 없이 바로 내 주변으로 이동한다.
+ * (prompt·denied 에서는 아무것도 띄우지 않는다 — 위치는 ⌖ 버튼을 눌렀을 때만 확인한다)
+ */
+function autoLocateIfGranted() {
+  if (!navigator.geolocation) return;
+  if (!window.isSecureContext) return;
+  if (OWNER.hasLink()) return;
+  if (/store=(\d+)/.test(location.hash || '')) return;
+  if (!(navigator.permissions && navigator.permissions.query)) return;
+  navigator.permissions
+    .query({ name: 'geolocation' })
+    .then((st) => {
+      if (st.state === 'granted') locate({ silent: true });
+    })
+    .catch(() => {});
+}
+
 function openLocHelp(opts = {}) {
   const kind = opts.kind || 'denied';
   const app = opts.app || t('locHelp.appInapp');
@@ -2352,6 +2380,10 @@ function openLocHelp(opts = {}) {
     title = t('locHelp.titleIos', { app });
     desc = t('locHelp.descIos', { app });
     actions = '<p class="locHelpHint locHelpHint--ios">' + esc(t('locHelp.hintIos')) + '</p>';
+  } else if (kind === 'insecure') {
+    title = t('locHelp.titleInsecure');
+    desc = t('locHelp.descInsecure');
+    actions = '<a class="btn btn--primary" href="https://owhoo2.com" rel="noopener">' + esc(t('locHelp.openSecure')) + '</a>';
   } else if (kind === 'unavailable') {
     title = t('locHelp.titleUnavailable');
     desc = t('locHelp.descUnavailable');
@@ -2700,6 +2732,8 @@ async function boot() {
 
   bindUI();
   syncTourBtn();
+  // 권한을 이미 허용한 방문자는 접속 즉시 내 주변으로 (팝업 없음)
+  autoLocateIfGranted();
   const ownerLink = OWNER.hasLink();
   if (!ownerLink && !tourSeen() && !/store=(\d+)/.test(location.hash || '')) {
     // 첫 방문: 가이드만 띄운다. '인근 위치를 확인할까요?' 카드는 첫 화면 지도를 가려

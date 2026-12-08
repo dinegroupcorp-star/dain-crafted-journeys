@@ -2,6 +2,16 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
+<script>
+/* http 로 들어오면 곧바로 https 로 넘긴다 — 브라우저는 보안 연결(https)에서만 위치 권한을 허용한다.
+   (로컬 개발 주소는 제외) */
+(function () {
+  if (location.protocol !== 'http:') return;
+  var h = location.hostname;
+  if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '0.0.0.0') return;
+  location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+})();
+</script>
 <title>오후 2시 | 지금 열려 있는 낮술 매장 지도</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
 <meta name="theme-color" content="#FFFFFF" />
@@ -371,6 +381,6 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" src="src/app.js?v=54"></script>
+<script type="module" src="src/app.js?v=55"></script>
 </body>
 </html>
