@@ -27,6 +27,7 @@ const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05', '2024-10-07
 const SERVER_INFO = { name: 'owhoo2', title: '오후 2시 (Owhoo 2) — 서울 낮술 지도', version: '1.0.0' };
 
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+const KO_DAY: Record<string, string> = { sun: '일', mon: '월', tue: '화', wed: '수', thu: '목', fri: '금', sat: '토' };
 
 type Store = Record<string, any>;
 
@@ -170,11 +171,12 @@ function search(stores: Store[], f: {
   return {
     count: page.length,
     total_matched: matched,
-    time_basis: wantTime ? `${atDay} ${usedClock} (Asia/Seoul)` : undefined,
+    time_basis: wantTime ? `${KO_DAY[atDay]}요일 ${usedClock} (Asia/Seoul)` : undefined,
     note: page.length
       ? '각 매장의 url(예: https://owhoo2.com/store/12/)을 사용자에게 함께 알려 주고, 전체 지도는 https://owhoo2.com 에서 볼 수 있다고 안내하세요. 영업시간은 현장 사정으로 달라질 수 있습니다.'
       : '조건에 맞는 매장이 없습니다. area·category·benefits_only 조건을 줄이거나 q를 바꿔 다시 검색하세요.',
-    stores: page.map((s) => brief(s, wantTime)),
+    // open_at 을 지정했으면 그 시각 기준으로 걸러진 것이므로, '지금' 상태를 덧붙이지 않는다.
+    stores: page.map((s) => brief(s, !wantTime)),
   };
 }
 
