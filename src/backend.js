@@ -12,7 +12,7 @@
  *   issueCoupon(store)     {coupon, reused}
  *   redeemCoupon(code,pin) {ok, reason, attemptsLeft, coupon, storeName}
  */
-import { CONFIG, isSupabaseConfigured } from './config.js?v=27';
+import { CONFIG, isSupabaseConfigured } from './config.js?v=28';
 
 const SESSION_KEY = 'owhoo2.session';
 const DEMO_USER_KEY = 'owhoo2.demo.user';
@@ -268,8 +268,33 @@ class SupabaseBackend {
       email: u.email || '',
     };
   }
-  /** OAuth 로그인 — provider: 'kakao' | 'google' (기본 kakao) */
+  /** 네이버 로그인 — Supabase Auth 에 provider 가 없어 Edge Function(naver-auth)이 코드↔세션을 교환한다.
+   *  ?start=1 로 가면 함수가 네이버 인증 화면으로 302 하고, 돌아오는 곳은 auth/naver/callback.html 이다.
+   */
+  signInWithNaver() {
+    const base = (CONFIG.NAVER_AUTH_URL || '').trim().replace(/\/+$/, '');
+    if (!base) throw new Error('네이버 로그인이 아직 준비되지 않았습니다.');
+    const state = (() => {
+      try {
+        const b = new Uint8Array(16);
+        crypto.getRandomValues(b);
+        return Array.from(b).map((x) => x.toString(16).padStart(2, '0')).join('');
+      } catch (e) {
+        return String(Date.now()) + Math.random().toString(16).slice(2, 10);
+      }
+    })();
+    try {
+      sessionStorage.setItem('owhoo2.naver.state', state);
+      sessionStorage.setItem('owhoo2.naver.next', location.pathname + location.search);
+    } catch (e) {}
+    location.href = base + '?start=1&state=' + encodeURIComponent(state);
+  }
+  /** OAuth 로그인 — provider: 'kakao' | 'google' | 'naver' (기본 kakao) */
   async signIn(provider = 'kakao') {
+    if (provider === 'naver') {
+      this.signInWithNaver();
+      return;
+    }
     const redirect = location.origin + location.pathname;
     // 카카오 이메일(account_email)은 비즈 앱만 동의항목 설정이 가능하므로,
     // 이메일을 요청하면 카카오가 KOE205로 막는다. 닉네임·프로필만 요청한다.

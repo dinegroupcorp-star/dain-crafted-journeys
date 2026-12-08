@@ -3,13 +3,13 @@
  */
 import DATA from './data.js?v=25';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines } from './hours.js?v=24';
-import { createBackend, REASON_TEXT } from './backend.js?v=27';
+import { createBackend, REASON_TEXT } from './backend.js?v=28';
 import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=30';
-import { CONFIG, APP, isSupabaseConfigured, saveConfig } from './config.js?v=27';
+import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from './config.js?v=28';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=34';
+} from './i18n.js?v=35';
 import { createOwnerCenter } from './owner.js?v=5';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -1001,8 +1001,8 @@ function requireLogin(next) {
 }
 
 /* SNS 로그인 버튼 — 낮술패스 카드와 로그인/가입 모달이 같은 버튼을 함께 쓴다.
- * 네이버는 Supabase OAuth 에 아직 없어(CONFIG.NAVER_LOGIN=false) 눌러도 동작하지 않는
- * 가짜 버튼을 달지 않는다. 네이버 앱 키·연동이 붙으면 플래그만 켜면 그대로 노출된다.
+ * 네이버는 Supabase Auth 기본 provider 가 아니라 Edge Function(naver-auth)이 세션을 교환한다.
+ * CONFIG.NAVER_LOGIN 이 켜지고 NAVER_AUTH_URL 이 채워져 있을 때만 버튼을 낸다(눌러도 안 되는 버튼 방지).
  */
 const SNS_ICONS = {
   kakao:
@@ -1012,7 +1012,13 @@ const SNS_ICONS = {
 };
 
 function snsProviders() {
-  return CONFIG.NAVER_LOGIN ? ['kakao', 'naver', 'google'] : ['kakao', 'google'];
+  return isNaverConfigured() ? ['kakao', 'naver', 'google'] : ['kakao', 'google'];
+}
+
+/** 문구용 SNS 이름 — 네이버가 켜지면 세 개로 안내한다 */
+function snsPhrase() {
+  if (isNaverConfigured()) return isKo() ? '카카오·네이버·구글' : t('login.snsPhrase3');
+  return isKo() ? '카카오·구글' : t('login.snsPhrase2');
 }
 
 function snsButtonsHtml() {
@@ -1049,7 +1055,7 @@ function openLoginModal(purpose) {
     '<div class="loginHead">' +
       '<div class="loginEmojiLogin" aria-hidden="true"><span class="loginMark">2</span></div>' +
       '<h2 class="modalTitle">' + esc(isKo() ? t('pass.loginTitle') : t('login.titleIntl')) + '</h2>' +
-      '<p class="modalDesc">' + esc(isKo() ? t('pass.loginDesc') : t('login.descIntl')) + '</p>' +
+      '<p class="modalDesc">' + esc(isKo() ? t('pass.loginDesc', { sns: snsPhrase() }) : t('login.descIntl')) + '</p>' +
       '</div>' +
       '<div class="loginStack loginSns">' +
       snsButtonsHtml() +
@@ -1169,9 +1175,9 @@ function renderPass() {
       '<div class="loginCard">' +
       '<div class="loginEmoji" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a2.5 2.5 0 0 0 0 5v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2.5 2.5 0 0 0 0-5V8z"/><path d="M10 7v10" stroke-dasharray="2 2.4"/></svg></div>' +
       '<div class="loginTitle">' + esc(t('pass.loginTitle2')) + '</div>' +
-      '<div class="loginDesc">' + esc(t('pass.loginDesc2')) + '</div>' +
+      '<div class="loginDesc">' + esc(t('pass.loginDesc2')) + '</div>' + +
       '<div class="loginSns">' + snsButtonsHtml() + '</div>' +
-      '<div class="loginNote">' + esc(demo ? t('pass.loginNoteDemo', { pin: CONFIG.DEMO_PIN }) : t('pass.loginNoteKakao')) + '</div>' +
+      '<div class="loginNote">' + esc(demo ? t('pass.loginNoteDemo', { pin: CONFIG.DEMO_PIN }) : t('pass.loginNoteKakao', { sns: snsPhrase() })) + '</div>' +
       '</div>' +
       ownerRowHtml();
     bindSnsButtons('#passBody');
@@ -1425,7 +1431,7 @@ function openInfo() {
       '</div>' +
       '<div class="infoList">' +
       '<div class="infoListItem"><span>' + esc(t('info.backend')) + '</span><span class="state ' + (demoBackend ? 'state--demo' : 'state--on') + '">' + esc(demoBackend ? t('info.demoLocal') : t('info.supabase')) + '</span></div>' +
-      '<div class="infoListItem"><span>' + esc(t('info.login')) + '</span><span class="state ' + (demoBackend ? 'state--demo' : 'state--on') + '">' + esc(S.user ? S.user.nickname : demoBackend ? t('info.demoLogin') : t('info.kakaoLogin')) + '</span></div>' +
+      '<div class="infoListItem"><span>' + esc(t('info.login')) + '</span><span class="state ' + (demoBackend ? 'state--demo' : 'state--on') + '">' + esc(S.user ? S.user.nickname : demoBackend ? t('info.demoLogin') : t('info.kakaoLogin', { sns: snsPhrase() })) + '</span></div>' +
       '<div class="infoListItem"><span>' + esc(t('info.map')) + '</span><span class="state state--on">' + esc(CONFIG.TILE_PROVIDER === 'kakao' && kakao ? t('info.kakaoMap') : CONFIG.TILE_PROVIDER === 'osm' || !CONFIG.TILE_PROVIDER ? t('info.osm') : t('info.carto')) + '</span></div>' +
       '<div class="infoListItem"><span>' + esc(t('info.data')) + '</span><span class="state state--on">' + esc(t('info.dataCount', { n: S.stores.length })) + '</span></div>' +
       '</div>' +

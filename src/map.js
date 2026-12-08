@@ -6,8 +6,8 @@
  * 카카오: KAKAO_JS_KEY + 도메인 등록 후 CONFIG.TILE_PROVIDER='kakao' 로 전환.
  *        (미등록 상태에서는 자동으로 Leaflet으로 폴백하고 안내 로그만 남긴다)
  */
-import { CONFIG, isKakaoConfigured } from './config.js?v=27';
-import { t, getLang, translateArea, translateRegion, REGION_OF } from './i18n.js?v=34';
+import { CONFIG, isKakaoConfigured } from './config.js?v=28';
+import { t, getLang, translateArea, translateRegion, REGION_OF } from './i18n.js?v=35';
 
 /* ─── 지도 표시 범위 ───
  * 기본 화면과 이동·축소에서 북한 지역이 나오지 않도록 남한 범위로 묶는다.

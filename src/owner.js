@@ -6,7 +6,7 @@
  * 저장은 localStorage 기반 데모. 실서비스에서는 사업자등록증 OCR·국세청 진위확인 API와
  * Supabase(매장·혜택·쿠폰 테이블)로 같은 화면 흐름을 그대로 연결하면 된다.
  */
-import { CONFIG, isSupabaseConfigured } from './config.js?v=27';
+import { CONFIG, isSupabaseConfigured } from './config.js?v=28';
 
 export function createOwnerCenter(ctx) {
   const { S, $, $$, esc, benefitTitle, openPanel, openModal, closeModal, toast, refreshAll, renderDetail, storeById, openDetail } = ctx;
