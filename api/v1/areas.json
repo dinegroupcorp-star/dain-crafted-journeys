@@ -1,7 +1,7 @@
 {
  "name": "오후 2시 권역 목록",
  "site": "https://owhoo2.com",
- "generated_at": "2026-12-08T14:15:49+09:00",
+ "generated_at": "2026-12-08T14:19:49+09:00",
  "total_stores": 261,
  "total_areas": 21,
  "areas": [
@@ -12,7 +12,6 @@
    "stores_url": "https://owhoo2.com/api/v1/stores.json",
    "app_url": "https://owhoo2.com/#area=성수",
    "zones": [
-    "건대입구",
     "건대입구역",
     "왕십리역"
    ]
