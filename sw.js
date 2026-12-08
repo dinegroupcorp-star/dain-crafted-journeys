@@ -1,5 +1,5 @@
 /* 오후 2시 v2 — 앱 셸 캐시 (지도 타일은 캐시하지 않음) */
-const CACHE = 'owhoo2-v3.1.5';
+const CACHE = 'owhoo2-v3.1.6';
 const SHELL = [
   './',
   'index.html',
@@ -16,6 +16,8 @@ const SHELL = [
   'manifest.json',
   'icons/icon-192.png',
   'icons/icon-512.png',
+  'icons/logo-192.png',
+  'favicon.ico',
 ];
 
 self.addEventListener('install', (e) => {

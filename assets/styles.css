@@ -1173,10 +1173,11 @@ body { display: flex; flex-direction: column; }
 .footInner { display: flex; flex-direction: column; gap: 6px; }
 .footBrand { display: flex; align-items: center; gap: 5px; font-weight: 900; color: var(--ink-2); }
 .footMark {
-  width: 15px; height: 15px; line-height: 15px; text-align: center;
-  border-radius: 5px; background: var(--amber); color: #fff;
+  width: 18px; height: 18px; line-height: 18px; text-align: center;
+  border-radius: 6px; background: var(--amber); color: #fff;
   font-size: 12px; font-weight: 900; flex: 0 0 auto;
 }
+img.footMark { display: block; background: none; padding: 0; object-fit: cover; }
 .footName { color: var(--ink); font-size: 12px; letter-spacing: -.3px; }
 .footBy { font-weight: 700; color: var(--ink-3); font-size: 11px; }
 .footBy::before { content: '·'; margin-right: 5px; color: var(--line-2); }

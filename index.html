@@ -105,12 +105,14 @@
   ]
 }
 </script>
-<link rel="icon" href="icons/favicon-32.png" />
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png" />
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="preconnect" href="https://unpkg.com" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="assets/styles.css?v=21" />
-<link rel="stylesheet" href="assets/v3.css?v=5" />
+<link rel="stylesheet" href="assets/styles.css?v=22" />
+<link rel="stylesheet" href="assets/v3.css?v=6" />
 </head>
 <body>
 <div id="app" aria-busy="true">
@@ -120,7 +122,7 @@
     <header class="topbar">
       <div class="brandRow">
         <div class="brand">
-          <div class="logoMark" aria-hidden="true">2</div>
+          <img class="logoMark" src="icons/logo-192.png" alt="" width="30" height="30" aria-hidden="true" />
           <div class="brandText">
             <h1 class="brandName">오후 2시<span class="brandEn">Owhoo 2</span></h1>
           </div>
@@ -340,7 +342,7 @@
   <div class="footInner">
     <div class="footMain">
       <div class="footBrand">
-        <span class="footMark" aria-hidden="true">2</span>
+        <img class="footMark" src="/icons/logo-96.png" alt="" width="16" height="16" aria-hidden="true" />
         <span class="footName">오후 2시</span>
         <span class="footBy" data-i18n="foot.by">다인그룹 주식회사</span>
       </div>
@@ -361,6 +363,6 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" src="src/app.js?v=39"></script>
+<script type="module" src="src/app.js?v=40"></script>
 </body>
 </html>

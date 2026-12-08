@@ -1053,7 +1053,7 @@ function openLoginModal(purpose) {
 
   openModal(
     '<div class="loginHead">' +
-      '<div class="loginEmojiLogin" aria-hidden="true"><span class="loginMark">2</span></div>' +
+      '<div class="loginEmojiLogin" aria-hidden="true"><img class="loginMark" src="icons/logo-192.png" alt="" width="52" height="52" /></div>' +
       '<h2 class="modalTitle">' + esc(isKo() ? t('pass.loginTitle') : t('login.titleIntl')) + '</h2>' +
       '<p class="modalDesc">' + esc(isKo() ? t('pass.loginDesc', { sns: snsPhrase() }) : t('login.descIntl')) + '</p>' +
       '</div>' +
@@ -1425,7 +1425,7 @@ function openInfo() {
   const kakao = !!CONFIG.KAKAO_JS_KEY;
   openModal(
     '<div class="infoHero">' +
-      '<div class="logoMark">2</div>' +
+      '<img class="logoMark" src="icons/logo-192.png" alt="" width="46" height="46" aria-hidden="true" />' +
       '<h2>' + esc(t('info.title')) + '</h2>' +
       '<p>' + esc(t('app.slogan')) + '<br>' + esc(t('info.count', { n: S.stores.length, version: APP.version })) + '</p>' +
       '</div>' +
