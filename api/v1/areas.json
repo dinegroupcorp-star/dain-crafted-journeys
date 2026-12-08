@@ -1,9 +1,9 @@
 {
  "name": "오후 2시 권역 목록",
  "site": "https://owhoo2.com",
- "generated_at": "2026-12-08T14:20:13+09:00",
- "total_stores": 261,
- "total_areas": 21,
+ "generated_at": "2026-12-08T14:30:36+09:00",
+ "total_stores": 288,
+ "total_areas": 24,
  "areas": [
   {
    "key": "성수",
@@ -80,6 +80,20 @@
    ]
   },
   {
+   "key": "분당·판교",
+   "store_count": 14,
+   "declared_count": 14,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=분당·판교",
+   "zones": [
+    "서현",
+    "정자동",
+    "정자역",
+    "판교",
+    "판교역"
+   ]
+  },
+  {
    "key": "안양",
    "store_count": 12,
    "declared_count": 12,
@@ -115,6 +129,17 @@
     "부평",
     "송도",
     "인천 남동"
+   ]
+  },
+  {
+   "key": "부천",
+   "store_count": 7,
+   "declared_count": 7,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=부천",
+   "zones": [
+    "부천역",
+    "중동"
    ]
   },
   {
@@ -174,15 +199,14 @@
    ]
   },
   {
-   "key": "분당·판교",
-   "store_count": 5,
-   "declared_count": 5,
+   "key": "군포",
+   "store_count": 6,
+   "declared_count": 6,
    "stores_url": "https://owhoo2.com/api/v1/stores.json",
-   "app_url": "https://owhoo2.com/#area=분당·판교",
+   "app_url": "https://owhoo2.com/#area=군포",
    "zones": [
-    "서현",
-    "정자동",
-    "판교"
+    "금정역",
+    "산본역"
    ]
   },
   {
@@ -231,6 +255,17 @@
    ]
   },
   {
+   "key": "광명",
+   "store_count": 5,
+   "declared_count": 5,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=광명",
+   "zones": [
+    "광명사거리역",
+    "철산역"
+   ]
+  },
+  {
    "key": "대전·세종",
    "store_count": 4,
    "declared_count": 4,
@@ -256,7 +291,7 @@
    ]
   }
  ],
- "no_break_stores": 218,
- "benefit_stores": 260,
+ "no_break_stores": 238,
+ "benefit_stores": 287,
  "photo_stores": 24
 }

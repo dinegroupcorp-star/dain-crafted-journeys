@@ -82,9 +82,22 @@ AREA_META: dict[str, dict] = {
                  "lede": "용산·종로는 서촌·한남·해방촌의 와인바와 브런치를 겸하는 가게가 중심이고, "
                          "혜화역 대학로에는 등갈비·김치찜·순대국·오리구이처럼 안주가 확실한 낮술집이 이어집니다. "
                          "낮에 골목과 뷰를 즐기며 한 잔 하기 좋은 동네입니다."},
-    "분당·판교": {"slug": "bundang-pangyo", "mood": "서현·정자동·판교 펍 · 다이닝",
-                 "lede": "분당·판교는 서현·정자동·판교의 펍과 다이닝이 중심입니다. "
-                         "판교는 오피스 곁이라 이른 저녁 전 낮 시간대에 한적하게 앉기 좋습니다."},
+    "분당·판교": {"slug": "bundang-pangyo", "mood": "판교역·정자역 · 서현 펍 · 다이닝 · 고기",
+                 "lede": "분당·판교는 판교역과 정자역 곁의 고기집·화덕피자·와인바, 서현 펍과 다이닝이 중심입니다. "
+                         "판교는 오피스, 정자역은 주거·오피스가 섞여 있어 정오부터 문을 여는 집이 많고, "
+                         "점심을 먹고 3시 브레이크 전에 한 잔 붙이기 좋습니다."},
+    "부천": {"slug": "bucheon", "mood": "부천역 로데오 · 중동(신중동) 고기·초밥·불고기",
+            "lede": "부천은 부천역 로데오거리와 심곡동 골목에 불고기·소고기·냉삼집이 촘촘하고, "
+                    "한 정거장 거리인 중동·신중동에는 숯불 고기와 솥밥, 초밥집이 이어집니다. "
+                    "정오 전후로 문을 여는 집이 많아 점심 뒤 그대로 한 잔 이어가기 좋습니다."},
+    "광명": {"slug": "gwangmyeong", "mood": "광명사거리 · 철산 상업지구 고기 · 카페&바",
+            "lede": "광명은 광명사거리역 곁 광명동 골목과 철산역 상업지구에 고기집과 카페&바가 모여 있습니다. "
+                    "냉동삼겹·양념갈비·대창처럼 안주가 확실한 집이 11시 전후로 열고, "
+                    "낮엔 카페로 쓰다 저녁에 펍이 되는 곳도 있습니다."},
+    "군포": {"slug": "gunpo", "mood": "금정역 · 산본 로데오 고기 · 요리주점 · 노포",
+            "lede": "군포는 금정역 먹자골목과 산본역 로데오거리에 고기집·요리주점·노포가 붙어 있습니다. "
+                    "정오부터 여는 고기집과 주인 혼자 하는 대폿집이 있어, "
+                    "점심을 겸해 소주 한 잔 하러 앉기 좋은 동네입니다."}, 
     "일산·파주": {"slug": "ilsan-paju", "mood": "라페스타·대화·주엽·운정 주점 · 브루어리",
                  "lede": "일산·파주는 라페스타·대화·주엽·장항과 파주 운정에 주점과 브루어리가 있습니다. "
                          "넓은 좌석과 주차가 편한 가게가 많아 가족·모임 낮술에도 무리가 없습니다."},
@@ -119,8 +132,8 @@ AREA_NEIGHBORS: dict[str, list[str]] = {
     "성수": ["강남·잠실", "용산·종로", "마포"],
     "을지로": ["용산·종로", "마포", "성수"],
     "마포": ["용산·종로", "을지로", "성수"],
-    "안양": ["수원", "동탄", "강남·잠실"],
-    "수원": ["안양", "동탄", "분당·판교"],
+    "안양": ["군포", "수원", "동탄"],
+    "수원": ["군포", "안양", "동탄"],
     "강남·잠실": ["선릉", "여의도", "분당·판교"],
     "여의도": ["영등포", "마포", "강남·잠실"],
     "영등포": ["여의도", "마포", "사당"],
@@ -128,6 +141,9 @@ AREA_NEIGHBORS: dict[str, list[str]] = {
     "선릉": ["강남·잠실", "여의도", "분당·판교"],
     "용산·종로": ["을지로", "마포", "성수"],
     "분당·판교": ["강남·잠실", "수원", "성수"],
+    "부천": ["인천·송도", "광명", "안양"],
+    "광명": ["부천", "안양", "영등포"],
+    "군포": ["안양", "수원", "광명"],
     "일산·파주": ["인천·송도", "마포", "강남·잠실"],
     "인천·송도": ["일산·파주", "안양", "수원"],
     "동탄": ["수원", "안양", "강남·잠실"],
@@ -696,6 +712,8 @@ def area_page(area: str, cond: dict, recs: list[dict], raws: dict, data: dict, t
     title = cond["title"].format(area=area, n=n)
     desc = cond["desc"].format(area=area, n=n, mood=meta["mood"], date=today)
     total = counts[(area, "daytime")]
+    area_count = sum(1 for (a, c), v in counts.items() if c == "daytime" and v > 0)
+    area_pages = sum(1 for (a, c), v in counts.items() if v > 0)
     nb = counts.get((area, "nobreak"), 0)
     tc = counts.get((area, "terrace"), 0)
     if cond["key"] == "daytime":
@@ -812,7 +830,7 @@ def area_page(area: str, cond: dict, recs: list[dict], raws: dict, data: dict, t
 <section class="next">
 <h2>인접 상권</h2>
 <div class="nextGrid">{''.join(nxt)}</div>
-<p class="allAreas"><a href="/area/">17개 상권 · 51개 낮술 페이지 한눈에 보기 →</a></p>
+<p class="allAreas"><a href="/area/">{area_count}개 상권 · {area_pages}개 낮술 페이지 한눈에 보기 →</a></p>
 </section>
 <section class="cta">
 <h2>지도에서 지금 열린 곳만 보기</h2>
@@ -848,8 +866,11 @@ def area_hub_page(groups: dict, counts: dict, total: int, today: str) -> str:
             f'<b>{esc(area)}</b><span>{esc(meta["mood"])}</span></a>'
             f'<div class="miniRow">{"".join(links)}</div></article>'
         )
-    title = f"전국 상권별 낮술집 — 17개 상권 · 낮술·브레이크 없음·테라스 | 오후 2시"
-    desc = (f"낮술 마시기 좋은 상권 17곳을 낮술·브레이크타임 없는 술집·테라스 조건으로 나눠 정리했습니다. "
+    live = [a for a in AREA_META if counts.get((a, "daytime"), 0) > 0]
+    n_area = len(live)
+    n_page = sum(1 for a in live for c in CONDITIONS if counts.get((a, c["key"]), 0) > 0)
+    title = f"전국 상권별 낮술집 — {n_area}개 상권 · 낮술·브레이크 없음·테라스 | 오후 2시"
+    desc = (f"낮술 마시기 좋은 상권 {n_area}곳을 낮술·브레이크타임 없는 술집·테라스 조건으로 나눠 정리했습니다. "
             f"전체 {total}곳 — {today} 갱신.")
     itemlist = {
         "@context": "https://schema.org", "@type": "ItemList", "@id": f"{SITE}/area/#areas",

@@ -3,8 +3,8 @@
  "description": "서울·전국의 낮술(낮 시간 음주) 가능 매장 목록. 영업시간·권역·카테고리·좌표·낮술패스 혜택 포함.",
  "site": "https://owhoo2.com",
  "version": "1.0",
- "generated_at": "2026-12-08T14:20:13+09:00",
- "count": 261,
+ "generated_at": "2026-12-08T14:30:36+09:00",
+ "count": 288,
  "license": "공개 데이터. 출처(오후 2시 · https://owhoo2.com)를 표시하면 자유롭게 사용할 수 있습니다.",
  "updated_daily": true,
  "stores": [
@@ -29521,6 +29521,3085 @@
    "verified_at": "2026-12-08",
    "basis_at": "2026-12-08",
    "telephone": "0507-1396-7864",
+   "instagram": null
+  },
+  {
+   "id": 265,
+   "name": "역전불고기",
+   "area": "부천",
+   "zone": "부천역",
+   "category": "소·오리불고기",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 부천시 원미구 부천로29번길 17 1층",
+   "lat": 37.48697,
+   "lng": 126.78242,
+   "hours": {
+    "weekday": "11:00 ~ 22:50",
+    "weekend": "11:00 ~ 22:50",
+    "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월",
+      "time": "휴무"
+     },
+     {
+      "days": "화~금",
+      "time": "11:00 ~ 15:00, 17:00 ~ 22:50"
+     },
+     {
+      "days": "토·일",
+      "time": "11:00 ~ 22:50"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": null,
+     "raw": "평일 15:00 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:50",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:50",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:50",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:50",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:50",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:50",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:50",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:50",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "11:00 ~ 22:50",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:50",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 22:50",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:50",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "오리불고기, 소불고기, 오징어불고기, 점심특선 오징어볶음",
+   "description": "부천역 로데오에서 도보 5분, 부천로29번길 큰길가 1층. 오리·소·오징어불고기를 한 냄비에 끓여 내고 평일 점심특선(오징어볶음·돼지불고기)이 있다. 11시에 열어 3시까지 점심, 5시부터 다시 10시50분까지 이어간다. 월요일만 쉰다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/265/",
+   "app_url": "https://owhoo2.com/#store=265",
+   "map_url": "https://map.naver.com/p/search/%EC%97%AD%EC%A0%84%EB%B6%88%EA%B3%A0%EA%B8%B0",
+   "drinks_tags": [
+    "맥주"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1458-3046",
+   "instagram": null
+  },
+  {
+   "id": 266,
+   "name": "뻥쟁이네 부천역점",
+   "area": "부천",
+   "zone": "부천역",
+   "category": "제주 흑돼지 오겹살·목살",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 부천시 소사구 성주로 261 1층",
+   "lat": 37.481617,
+   "lng": 126.781867,
+   "hours": {
+    "weekday": "13:00 ~ 23:00",
+    "weekend": "13:00 ~ 23:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "12:00 ~ 22:00",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "13:00 ~ 23:00"
+     },
+     {
+      "days": "일",
+      "time": "12:00 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "13:00 ~ 23:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "13:00 ~ 23:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "13:00 ~ 23:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "13:00 ~ 23:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "13:00 ~ 23:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "13:00 ~ 23:00",
+      "closed": false,
+      "open": "13:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "12:00 ~ 22:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "22:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "제주 오겹살·목살, 낙엽살, 천겹살, 한라산 볶음밥",
+   "description": "부천역 남부광장에서 3분, 성주로 1층 2층 규모 매장. 제주산 오겹살·목살을 직원이 처음부터 끝까지 구워 주고 낙엽살·천겹살 같은 특수부위와 우도 막걸리도 있다. 1시에 열어 11시까지, 일요일은 12시부터 10시까지.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/266/",
+   "app_url": "https://owhoo2.com/#store=266",
+   "map_url": "https://map.naver.com/p/search/%EB%BB%A5%EC%9F%81%EC%9D%B4%EB%84%A4%20%EB%B6%80%EC%B2%9C%EC%97%AD%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "032-656-1002",
+   "instagram": null
+  },
+  {
+   "id": 267,
+   "name": "우한판",
+   "area": "부천",
+   "zone": "부천역",
+   "category": "소고기 구이·한식",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 부천시 소사구 경인로234번길 29 1층",
+   "lat": 37.48181,
+   "lng": 126.78153,
+   "hours": {
+    "weekday": "11:00 ~ 22:30",
+    "weekend": "11:00 ~ 22:30",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:30",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:30",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:30",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:30",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:30",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 22:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:30",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 22:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:30",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "소고기 모둠구이, 육회(고기 주문 시 서비스), 한우 국밥",
+   "description": "부천역 1번 출구 쪽 경인로234번길. 소고기를 숯불에 올려 주고 고기를 시키면 육회를 서비스로 낸다. 연중무휴로 11시부터 10시30분까지, 가족·회식 단체 손님이 많은 동네 소고기집.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/267/",
+   "app_url": "https://owhoo2.com/#store=267",
+   "map_url": "https://map.naver.com/p/search/%EC%9A%B0%ED%95%9C%ED%8C%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "032-654-7664",
+   "instagram": null
+  },
+  {
+   "id": 268,
+   "name": "연탄석쇠불고기",
+   "area": "부천",
+   "zone": "부천역",
+   "category": "연탄 석쇠불고기",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 부천시 원미구 부천로65번길 40",
+   "lat": 37.49136,
+   "lng": 126.782545,
+   "hours": {
+    "weekday": "11:00 ~ 21:00",
+    "weekend": "11:00 ~ 21:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 21:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "석쇠구이 정식, 고등어구이, 두루치기",
+   "description": "부천역 3번 출구에서 걸어 10분 남짓, 부천로65번길 골목. 연탄불 석쇠에 불고기를 올려 내는 2012년부터 자리 잡은 집으로 9,000원 석쇠구이 정식이 대표. 월~토 11시~21시, 일요일은 쉰다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/268/",
+   "app_url": "https://owhoo2.com/#store=268",
+   "map_url": "https://map.naver.com/p/search/%EC%97%B0%ED%83%84%EC%84%9D%EC%87%A0%EB%B6%88%EA%B3%A0%EA%B8%B0",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "032-611-6409",
+   "instagram": null
+  },
+  {
+   "id": 269,
+   "name": "산촌숯불정",
+   "area": "부천",
+   "zone": "중동",
+   "category": "참숯 돼지·소고기",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 부천시 원미구 중동로254번길 43",
+   "lat": 37.50235,
+   "lng": 126.77137,
+   "hours": {
+    "weekday": "11:00 ~ 23:00",
+    "weekend": "11:00 ~ 23:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "참숯 삼겹살, 된장찌개, 솥밥",
+   "description": "신중동역 곁 중동로254번길. 참숯 화로에 돼지고기를 구워 내고 솥밥과 찌개를 곁들인다. 매일 11시부터 11시까지 브레이크 없이 이어가 점심 뒤 낮술 테이블로도 무리가 없다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/269/",
+   "app_url": "https://owhoo2.com/#store=269",
+   "map_url": "https://map.naver.com/p/search/%EC%82%B0%EC%B4%8C%EC%88%AF%EB%B6%88%EC%A0%95",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "031-710-1303",
+   "instagram": null
+  },
+  {
+   "id": 270,
+   "name": "빛뜰화로구이 부천중동점",
+   "area": "부천",
+   "zone": "중동",
+   "category": "화로 돼지갈비·한우",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 부천시 원미구 소향로 135 1~2층",
+   "lat": 37.50233,
+   "lng": 126.76301,
+   "hours": {
+    "weekday": "11:00 ~ 23:00",
+    "weekend": "11:00 ~ 23:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "돼지갈비 600g, 한우 모둠, 점심 솥밥 정식, 샐러드바",
+   "description": "부천시청역 2번 출구에서 도보 2분, 소향로 1~2층 건물. 숯불 돼지갈비와 한우 모둠에 샐러드바·후식까지 붙는다. 평일 점심에는 갈비·불고기 솥밥 정식이 나오고, 11시부터 11시까지 이어간다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/270/",
+   "app_url": "https://owhoo2.com/#store=270",
+   "map_url": "https://map.naver.com/p/search/%EB%B9%9B%EB%9C%B0%ED%99%94%EB%A1%9C%EA%B5%AC%EC%9D%B4%20%EB%B6%80%EC%B2%9C%EC%A4%91%EB%8F%99%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "032-324-8686",
+   "instagram": null
+  },
+  {
+   "id": 271,
+   "name": "은행골 신중동역점",
+   "area": "부천",
+   "zone": "중동",
+   "category": "초밥·사시미",
+   "drinks": [
+    "맥주",
+    "사케"
+   ],
+   "address": "경기 부천시 원미구 길주로 276 무광오피스텔 1층 104호",
+   "lat": 37.502945,
+   "lng": 126.77286,
+   "hours": {
+    "weekday": "11:00 ~ 22:00",
+    "weekend": "11:00 ~ 22:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": "15:30 ~ 17:00",
+     "weekend": "15:30 ~ 17:00",
+     "raw": "매일 15:30 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:00"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:00"
+      }
+     },
+     "sun": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:00"
+      }
+     }
+    }
+   },
+   "signature": "특선 초밥, 활어·연어 초밥, 뚝배기 우동 서비스",
+   "description": "신중동역 2번 출구 곁 길주로 무광오피스텔 1층. 초밥 한 그릇에 생맥주 한 잔, 마무리로 뚝배기 우동이 따라온다. 11시~10시(라스트오더 9시40분), 브레이크는 3시30분~5시.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/271/",
+   "app_url": "https://owhoo2.com/#store=271",
+   "map_url": "https://map.naver.com/p/search/%EC%9D%80%ED%96%89%EA%B3%A8%20%EC%8B%A0%EC%A4%91%EB%8F%99%EC%97%AD%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "사케"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1388-4991",
+   "instagram": null
+  },
+  {
+   "id": 272,
+   "name": "해미옥 판교본점",
+   "area": "분당·판교",
+   "zone": "판교역",
+   "category": "해물찜·전골",
+   "drinks": [
+    "맥주",
+    "전통주"
+   ],
+   "address": "경기 성남시 분당구 대왕판교로606번길 41 지하 1층 B01호",
+   "lat": 37.396481,
+   "lng": 127.111991,
+   "hours": {
+    "weekday": "11:00 ~ 24:00",
+    "weekend": "11:00 ~ 24:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": "15:00 ~ 17:00",
+     "raw": "매일 15:00 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "해미회, 해미전골, 해미찜, 점심 해물칼국수·연어덮밥",
+   "description": "판교역 1번 출구에서 250m, 대왕판교로606번길 지하 1층. 해물찜·전골을 큰 상에 내는 회식형 해물집으로 빔프로젝터와 단체석이 있다. 월~토 11시~24시(라스트오더 23시), 브레이크 3~5시, 일요일 휴무.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/272/",
+   "app_url": "https://owhoo2.com/#store=272",
+   "map_url": "https://map.naver.com/p/search/%ED%95%B4%EB%AF%B8%EC%98%A5%20%ED%8C%90%EA%B5%90%EB%B3%B8%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "전통주"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1372-0732",
+   "instagram": null
+  },
+  {
+   "id": 273,
+   "name": "우슴 판교점",
+   "area": "분당·판교",
+   "zone": "판교역",
+   "category": "한우·한돈 구이",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 성남시 분당구 대왕판교로606번길 31 1층",
+   "lat": 37.396682,
+   "lng": 127.110677,
+   "hours": {
+    "weekday": "11:00 ~ 23:30",
+    "weekend": "11:00 ~ 23:30",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 23:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 23:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 23:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 23:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 23:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 23:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 23:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 23:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:30",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "한우 등심·살치, 한돈 삼겹, 된장찌개",
+   "description": "판교역 1번 출구 200m, 대왕판교로606번길 1층. 한우와 한돈을 함께 다루는 구이집으로 점심부터 밤 11시30분까지 브레이크 없이 이어간다. 오피스 곁이라 12시대 점심과 4시 이후 접대 자리가 모두 붐빈다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/273/",
+   "app_url": "https://owhoo2.com/#store=273",
+   "map_url": "https://map.naver.com/p/search/%EC%9A%B0%EC%8A%B4%20%ED%8C%90%EA%B5%90%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "031-705-6001",
+   "instagram": null
+  },
+  {
+   "id": 274,
+   "name": "우몽 판교본점",
+   "area": "분당·판교",
+   "zone": "판교역",
+   "category": "숙성 소고기",
+   "drinks": [
+    "맥주",
+    "와인"
+   ],
+   "address": "경기 성남시 분당구 판교역로192번길 12 판교미래에셋센터 2층 204호",
+   "lat": 37.397457,
+   "lng": 127.11075,
+   "hours": {
+    "weekday": "11:00 ~ 22:00",
+    "weekend": "11:00 ~ 22:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": "15:00 ~ 17:00",
+     "raw": "매일 15:00 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sun": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     }
+    }
+   },
+   "signature": "숙성 특안심, 숙성 채끝등심, 한우 육회",
+   "description": "판교역 1번 출구 260m, 판교미래에셋센터 2층. 숙성 안심·채끝을 다루는 소고기 전문점으로 룸과 단체석을 갖춰 상견례·회식에 쓰인다. 매일 11시~10시, 브레이크 3~5시.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/274/",
+   "app_url": "https://owhoo2.com/#store=274",
+   "map_url": "https://map.naver.com/p/search/%EC%9A%B0%EB%AA%BD%20%ED%8C%90%EA%B5%90%EB%B3%B8%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "와인"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1315-0726",
+   "instagram": null
+  },
+  {
+   "id": 275,
+   "name": "이가네양갈비 판교직영점",
+   "area": "분당·판교",
+   "zone": "판교역",
+   "category": "양갈비·양꼬치",
+   "drinks": [
+    "맥주",
+    "하이볼"
+   ],
+   "address": "경기 성남시 분당구 판교역로 145 알파리움 2동 1층 114·115호",
+   "lat": 37.393622,
+   "lng": 127.108974,
+   "hours": {
+    "weekday": "11:00 ~ 22:45",
+    "weekend": "11:00 ~ 22:45",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:45"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:45",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:45",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:45",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:45",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:45",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:45",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:45",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:45",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:45",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:45",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 22:45",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:45",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "숯불 양갈비, 양꼬치, 양갈비 살치살",
+   "description": "판교역 3번 출구 쪽 판교역로 145 알파리움 2동 1층. 숯불에 양갈비와 양꼬치를 구워 내는 집으로 점심 12시대 대기가 길다. 월~토 11시~10시45분, 일요일 휴무.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/275/",
+   "app_url": "https://owhoo2.com/#store=275",
+   "map_url": "https://map.naver.com/p/search/%EC%9D%B4%EA%B0%80%EB%84%A4%EC%96%91%EA%B0%88%EB%B9%84%20%ED%8C%90%EA%B5%90%EC%A7%81%EC%98%81%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "031-701-9998",
+   "instagram": null
+  },
+  {
+   "id": 276,
+   "name": "숙성도 판교점",
+   "area": "분당·판교",
+   "zone": "판교역",
+   "category": "숙성 삼겹·목살",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 성남시 분당구 판교역로 136",
+   "lat": 37.392106,
+   "lng": 127.110565,
+   "hours": {
+    "weekday": "11:30 ~ 22:00",
+    "weekend": "11:30 ~ 22:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:30 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 22:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:30 ~ 22:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:30 ~ 22:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:30 ~ 22:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:30 ~ 22:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:30 ~ 22:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:30 ~ 22:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "숙성 삼겹살, 숙성 목살, 김치말이국수",
+   "description": "판교역 2번 출구 250m, 판교역로 큰길가. 숙성 삼겹·목살을 직원이 구워 주는 체인 본점급 매장으로 연중무휴 11시30분~10시. 웨이팅이 있어 점심 12시 전이나 2시 이후가 낫다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/276/",
+   "app_url": "https://owhoo2.com/#store=276",
+   "map_url": "https://map.naver.com/p/search/%EC%88%99%EC%84%B1%EB%8F%84%20%ED%8C%90%EA%B5%90%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "031-8023-9233",
+   "instagram": null
+  },
+  {
+   "id": 277,
+   "name": "한소헌",
+   "area": "분당·판교",
+   "zone": "정자역",
+   "category": "한돈 양념구이·한우",
+   "drinks": [
+    "맥주",
+    "와인"
+   ],
+   "address": "경기 성남시 분당구 성남대로331번길 3-3 젤존타워3 2층 206호",
+   "lat": 37.365308,
+   "lng": 127.107724,
+   "hours": {
+    "weekday": "11:00 ~ 22:00",
+    "weekend": "11:00 ~ 22:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": "15:00 ~ 17:00",
+     "raw": "매일 15:00 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "11:00 ~ 22:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "22:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "한돈 양념구이 정식, 양념 소갈비, 가래떡구이",
+   "description": "정자역 3번 출구 바로 앞, 성남대로331번길 젤존타워3 2층. 한돈 양념구이와 한우 갈비를 함께 내고 점심엔 양념구이 정식(후식 냉면·된장찌개)이 나온다. 월~토 11시~10시, 브레이크 3~5시, 일요일 휴무.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/277/",
+   "app_url": "https://owhoo2.com/#store=277",
+   "map_url": "https://map.naver.com/p/search/%ED%95%9C%EC%86%8C%ED%97%8C",
+   "drinks_tags": [
+    "맥주",
+    "와인"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1318-9220",
+   "instagram": null
+  },
+  {
+   "id": 278,
+   "name": "은박집",
+   "area": "분당·판교",
+   "zone": "정자역",
+   "category": "급냉삼겹·목살",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 성남시 분당구 정자일로 135 푸르지오시티3차 상가동 123호",
+   "lat": 37.362277,
+   "lng": 127.105217,
+   "hours": {
+    "weekday": "11:30 ~ 23:00",
+    "weekend": "15:00 ~ 23:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~금",
+      "time": "11:30 ~ 23:00"
+     },
+     {
+      "days": "토·일",
+      "time": "15:00 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "15:00 ~ 23:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "15:00 ~ 23:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "23:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "급냉삼겹살, 생삼겹살, 급냉목살, 생고기김치찌개(점심)",
+   "description": "정자역 3번 출구에서 8분, 정자일로 135 푸르지오시티3차 상가 1층. -45℃로 급냉한 보성녹돈을 얇게 썰어 은쟁반에 내는 냉삼집. 평일 11시30분~11시(점심특선 1시30분까지), 주말은 3시부터.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/278/",
+   "app_url": "https://owhoo2.com/#store=278",
+   "map_url": "https://map.naver.com/p/search/%EC%9D%80%EB%B0%95%EC%A7%91",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1483-1671",
+   "instagram": null
+  },
+  {
+   "id": 279,
+   "name": "우대포 정자점",
+   "area": "분당·판교",
+   "zone": "정자역",
+   "category": "양념 소갈비·한우",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 성남시 분당구 정자일로 120 삼성아데나루체 A동 1층 102호",
+   "lat": 37.361916,
+   "lng": 127.105981,
+   "hours": {
+    "weekday": "11:00 ~ 23:00",
+    "weekend": "11:00 ~ 23:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 23:00"
+     }
+    ],
+    "break": {
+     "weekday": "14:30 ~ 16:30",
+     "weekend": "14:30 ~ 16:30",
+     "raw": "매일 14:30 ~ 16:30"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "16:30"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "16:30"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "16:30"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "16:30"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "16:30"
+      }
+     },
+     "sat": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "16:30"
+      }
+     },
+     "sun": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false,
+      "break": {
+       "open": "14:30",
+       "close": "16:30"
+      }
+     }
+    }
+   },
+   "signature": "양념소갈비살, 왕갈비, 깍둑꽃살, 들기름 한우육회비빔밥",
+   "description": "정자역 3번 출구에서 10분 남짓, 정자일로 120 삼성아데나루체 A동 1층. 주문 즉시 버무리는 양념 소갈비살과 깍둑꽃살이 대표. 점심엔 갈비살 주문 시 된장찌개·냉면이 따라오고, 매일 11시~11시(브레이크 2시30분~4시30분).",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/279/",
+   "app_url": "https://owhoo2.com/#store=279",
+   "map_url": "https://map.naver.com/p/search/%EC%9A%B0%EB%8C%80%ED%8F%AC%20%EC%A0%95%EC%9E%90%EC%A0%90",
+   "drinks_tags": [
+    "맥주"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1359-8971",
+   "instagram": null
+  },
+  {
+   "id": 280,
+   "name": "핌리코",
+   "area": "분당·판교",
+   "zone": "정자역",
+   "category": "화덕 피자·와인",
+   "drinks": [
+    "와인",
+    "맥주"
+   ],
+   "address": "경기 성남시 분당구 정자일로 146 엠코헤리츠 101동 107호",
+   "lat": 37.363093,
+   "lng": 127.106523,
+   "hours": {
+    "weekday": "11:00 ~ 01:00",
+    "weekend": "11:00 ~ 01:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "11:00 ~ 24:00",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "11:00 ~ 01:00"
+     },
+     {
+      "days": "일",
+      "time": "11:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 16:30",
+     "weekend": "15:00 ~ 16:30",
+     "raw": "매일 15:00 ~ 16:30"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "sat": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     },
+     "sun": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:30"
+      }
+     }
+    }
+   },
+   "signature": "부라타 & 파르마햄 피자, 프로슈토 루꼴라 폴드피자, 하우스 와인",
+   "description": "정자역 3번 출구에서 6분, 정자일로 146 엠코헤리츠 101동 107호. 화덕 피자와 와인을 함께 내는 와인바로 파르마햄·부라타 피자가 대표. 11시에 열어 브레이크 3~4시30분을 빼고 밤 1시까지(일요일 12시까지) 이어간다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/280/",
+   "app_url": "https://owhoo2.com/#store=280",
+   "map_url": "https://map.naver.com/p/search/%ED%95%8C%EB%A6%AC%EC%BD%94",
+   "drinks_tags": [
+    "와인",
+    "맥주"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "070-7720-2312",
+   "instagram": null
+  },
+  {
+   "id": 281,
+   "name": "클클 광명사거리점",
+   "area": "광명",
+   "zone": "광명사거리역",
+   "category": "카페&바(위스키·하이볼)",
+   "drinks": [
+    "칵테일",
+    "와인"
+   ],
+   "address": "경기 광명시 광명로832번길 19 2층 201호",
+   "lat": 37.47291,
+   "lng": 126.85376,
+   "hours": {
+    "weekday": "15:00 ~ 01:00",
+    "weekend": "11:00 ~ 24:00",
+    "mon": "17:00 ~ 24:00",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": "11:00 ~ 01:00",
+    "sun": "11:00 ~ 24:00",
+    "lines": [
+     {
+      "days": "월",
+      "time": "17:00 ~ 24:00"
+     },
+     {
+      "days": "화~금",
+      "time": "15:00 ~ 01:00"
+     },
+     {
+      "days": "토",
+      "time": "11:00 ~ 01:00"
+     },
+     {
+      "days": "일",
+      "time": "11:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "17:00 ~ 24:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "15:00 ~ 01:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "15:00 ~ 01:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "15:00 ~ 01:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "15:00 ~ 01:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "클클 뉴 플래터, 하우스 와인, 가쿠빈 하이볼, 파스타",
+   "description": "광명사거리역에서 10분, 광명로832번길 19 2층. 낮에는 카페, 저녁부터는 펍으로 바뀌는 공간으로 커피와 위스키·하이볼·와인을 한 자리에서 낸다. 주말은 11시부터, 평일은 3시(월요일 5시)에 연다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/281/",
+   "app_url": "https://owhoo2.com/#store=281",
+   "map_url": "https://map.naver.com/p/search/%ED%81%B4%ED%81%B4%20%EA%B4%91%EB%AA%85%EC%82%AC%EA%B1%B0%EB%A6%AC%EC%A0%90",
+   "drinks_tags": [
+    "칵테일",
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1386-7737",
+   "instagram": null
+  },
+  {
+   "id": 282,
+   "name": "삼목집 광명사거리역점",
+   "area": "광명",
+   "zone": "광명사거리역",
+   "category": "숯불 삼겹·목살",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 광명시 오리로985번안길 8",
+   "lat": 37.47953,
+   "lng": 126.85236,
+   "hours": {
+    "weekday": "14:00 ~ 01:00",
+    "weekend": "12:00 ~ 01:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~금",
+      "time": "14:00 ~ 01:00"
+     },
+     {
+      "days": "토·일",
+      "time": "12:00 ~ 01:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "14:00 ~ 01:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "14:00 ~ 01:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "14:00 ~ 01:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "14:00 ~ 01:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "14:00 ~ 01:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "12:00 ~ 01:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "12:00 ~ 01:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "숯불 삼겹살, 목살, 된장찌개, 볶음밥",
+   "description": "광명사거리역 1번 출구 3분, 오리로985번안길. 숯불에 삼겹·목살을 올려 주는 골목 고기집으로 네이버 평점 4.9. 평일 2시, 주말 12시에 열어 늦은 점심술과 이른 저녁을 모두 잡는다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/282/",
+   "app_url": "https://owhoo2.com/#store=282",
+   "map_url": "https://map.naver.com/p/search/%EC%82%BC%EB%AA%A9%EC%A7%91%20%EA%B4%91%EB%AA%85%EC%82%AC%EA%B1%B0%EB%A6%AC%EC%97%AD%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1398-1735",
+   "instagram": null
+  },
+  {
+   "id": 283,
+   "name": "철산회관 철산본점",
+   "area": "광명",
+   "zone": "철산역",
+   "category": "냉동삼겹·셀프바",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 광명시 오리로856번길 12 2층",
+   "lat": 37.475059,
+   "lng": 126.868224,
+   "hours": {
+    "weekday": "11:00 ~ 23:00",
+    "weekend": "11:00 ~ 23:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "11:00 ~ 24:00",
+    "sat": "11:00 ~ 24:00",
+    "sun": null,
+    "lines": [
+     {
+      "days": "일~목",
+      "time": "11:00 ~ 23:00"
+     },
+     {
+      "days": "금·토",
+      "time": "11:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 23:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "냉동삼겹살, 꽃삼겹, 된장찌개, 셀프바",
+   "description": "철산역 2번 출구 150m, 오리로856번길 12 2층. 얇은 냉동삼겹을 빠르게 구워 먹고 쌈채소·기본찬은 셀프 코너에서 가져오는 가성비 고기집. 11시부터 11시까지(금·토 12시), 점심 손님이 많다.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/283/",
+   "app_url": "https://owhoo2.com/#store=283",
+   "map_url": "https://map.naver.com/p/search/%EC%B2%A0%EC%82%B0%ED%9A%8C%EA%B4%80%20%EC%B2%A0%EC%82%B0%EB%B3%B8%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1345-2216",
+   "instagram": null
+  },
+  {
+   "id": 284,
+   "name": "소들녘 광명점",
+   "area": "광명",
+   "zone": "철산역",
+   "category": "양념갈비·전통불고기",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 광명시 오리로876번길 6",
+   "lat": 37.476347,
+   "lng": 126.865985,
+   "hours": {
+    "weekday": "11:20 ~ 22:00",
+    "weekend": "11:20 ~ 22:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:20 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:20 ~ 22:00",
+      "closed": false,
+      "open": "11:20",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:20 ~ 22:00",
+      "closed": false,
+      "open": "11:20",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:20 ~ 22:00",
+      "closed": false,
+      "open": "11:20",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:20 ~ 22:00",
+      "closed": false,
+      "open": "11:20",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:20 ~ 22:00",
+      "closed": false,
+      "open": "11:20",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:20 ~ 22:00",
+      "closed": false,
+      "open": "11:20",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:20 ~ 22:00",
+      "closed": false,
+      "open": "11:20",
+      "close": "22:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "양념 왕갈비, 소들녘 양념갈비, 전통불고기, 갈비탕",
+   "description": "철산역 3번 출구 150m, 오리로876번길. 1993년부터 이어온 숯불 양념갈비집으로 룸이 많아 상견례·가족 모임이 잦다. 점심특선 갈비탕·냉면이 있고 매일 11시20분~10시까지.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/284/",
+   "app_url": "https://owhoo2.com/#store=284",
+   "map_url": "https://map.naver.com/p/search/%EC%86%8C%EB%93%A4%EB%85%98%20%EA%B4%91%EB%AA%85%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1410-0660",
+   "instagram": null
+  },
+  {
+   "id": 285,
+   "name": "광명 대창집 철산점",
+   "area": "광명",
+   "zone": "철산역",
+   "category": "대창·곱창",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 광명시 철산로30번길 14 1층",
+   "lat": 37.47499,
+   "lng": 126.86969,
+   "hours": {
+    "weekday": "11:00 ~ 02:00",
+    "weekend": "11:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 02:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "11:00 ~ 02:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "11:00 ~ 02:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "11:00 ~ 02:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "11:00 ~ 02:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "11:00 ~ 02:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "11:00 ~ 02:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "대창구이, 막창, 곱창전골",
+   "description": "철산역 1번 출구 3분, 철산로30번길 14 1층. 대창과 막창을 숯불에 구워 내는 곱창집으로 낮 11시부터 새벽 2시까지 이어간다. 점심 뒤 늦은 한 잔, 퇴근 뒤 곱창 모두 같은 자리에서.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/285/",
+   "app_url": "https://owhoo2.com/#store=285",
+   "map_url": "https://map.naver.com/p/search/%EA%B4%91%EB%AA%85%20%EB%8C%80%EC%B0%BD%EC%A7%91%20%EC%B2%A0%EC%82%B0%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "02-2612-7962",
+   "instagram": null
+  },
+  {
+   "id": 286,
+   "name": "남원집",
+   "area": "군포",
+   "zone": "금정역",
+   "category": "남원식 노포(가오리찜·생선구이)",
+   "drinks": [
+    "맥주",
+    "전통주"
+   ],
+   "address": "경기 군포시 군포로745번길 40 1층",
+   "lat": 37.370492,
+   "lng": 126.940785,
+   "hours": {
+    "weekday": "12:00 ~ 21:00",
+    "weekend": "12:00 ~ 21:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "평일",
+      "time": "12:00 ~ 21:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "12:00 ~ 21:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "12:00 ~ 21:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "12:00 ~ 21:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "12:00 ~ 21:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "12:00 ~ 21:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "12:00 ~ 21:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "불근가오리찜, 만땅구이(생선 모둠구이), 국수사리",
+   "description": "금정역 먹자골목에서 산본 방향 200m, 군포로745번길 40 1층. 테이블 다섯 개짜리 주인 혼자 하는 남원식 대폿집으로 밑반찬과 국물이 푸짐하다. 정오부터 9시까지 점심·저녁 겸 장사, 일요일 휴무.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/286/",
+   "app_url": "https://owhoo2.com/#store=286",
+   "map_url": "https://map.naver.com/p/search/%EB%82%A8%EC%9B%90%EC%A7%91",
+   "drinks_tags": [
+    "맥주",
+    "전통주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "031-393-4629",
+   "instagram": null
+  },
+  {
+   "id": 287,
+   "name": "묵호항세꼬시",
+   "area": "군포",
+   "zone": "금정역",
+   "category": "세꼬시·물회",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 군포시 금정동 41-1 1층",
+   "lat": 37.370171,
+   "lng": 126.943048,
+   "hours": {
+    "weekday": "11:30 ~ 22:00",
+    "weekend": "11:30 ~ 22:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:30 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 22:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:30 ~ 22:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:30 ~ 22:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:30 ~ 22:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:30 ~ 22:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:30 ~ 22:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:30 ~ 22:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "22:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "세꼬시, 물회, 생선회",
+   "description": "금정역 2번 출구에서 1분, 금정동 41-1 1층. 동해 묵호항식 세꼬시와 물회를 내는 해물집으로 11시30분부터 10시까지. 점심엔 물회, 오후엔 회에 소주·맥주 한 잔.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "웰컴 하이볼 1잔 무료",
+    "note": "2인 이상 방문 시"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/287/",
+   "app_url": "https://owhoo2.com/#store=287",
+   "map_url": "https://map.naver.com/p/search/%EB%AC%B5%ED%98%B8%ED%95%AD%EC%84%B8%EA%BC%AC%EC%8B%9C",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "031-399-8806",
+   "instagram": null
+  },
+  {
+   "id": 288,
+   "name": "유가네양꼬치 산본점",
+   "area": "군포",
+   "zone": "금정역",
+   "category": "양꼬치·중식 요리",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 군포시 산본천로214번길 12 1층",
+   "lat": 37.370677,
+   "lng": 126.94146,
+   "hours": {
+    "weekday": "11:00 ~ 23:55",
+    "weekend": "11:00 ~ 23:55",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 23:55"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 23:55",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:55",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 23:55",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:55",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 23:55",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:55",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 23:55",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:55",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 23:55",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:55",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 23:55",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:55",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 23:55",
+      "closed": false,
+      "open": "11:00",
+      "close": "23:55",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "양꼬치, 쯔란양고기, 향라대하, 궈버러우",
+   "description": "금정역 3번 출구 250m, 산본천로214번길 12 1층. 숯불 양꼬치와 쯔란양고기·향라대하 같은 중국 요리를 함께 내고 주말에도 점심부터 연다. 매일 11시~11시55분, 주차 가능.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "병맥주 1병 20% 할인",
+    "note": "안주 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/288/",
+   "app_url": "https://owhoo2.com/#store=288",
+   "map_url": "https://map.naver.com/p/search/%EC%9C%A0%EA%B0%80%EB%84%A4%EC%96%91%EA%BC%AC%EC%B9%98%20%EC%82%B0%EB%B3%B8%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1447-1898",
+   "instagram": null
+  },
+  {
+   "id": 289,
+   "name": "석암생소금구이 산본점",
+   "area": "군포",
+   "zone": "산본역",
+   "category": "생소금구이·삼겹",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 군포시 광정로 78 1층 107~110·124~132호",
+   "lat": 37.35989,
+   "lng": 126.92982,
+   "hours": {
+    "weekday": "11:00 ~ 24:00",
+    "weekend": "11:00 ~ 24:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "평일",
+      "time": "11:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 24:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "생소금구이, 삼겹살, 돌판 짜파게티",
+   "description": "산본역 3번 출구 380m, 광정로 78 1층. 돌판에 삼겹을 구워 내고 마무리로 돌판 짜파게티를 볶아 먹는 집으로 네이버 방문자 리뷰 4,700건이 넘는다. 매일 11시~24시.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "전통주 1잔 서비스",
+    "note": "안주 주문 시 1잔"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/289/",
+   "app_url": "https://owhoo2.com/#store=289",
+   "map_url": "https://map.naver.com/p/search/%EC%84%9D%EC%95%94%EC%83%9D%EC%86%8C%EA%B8%88%EA%B5%AC%EC%9D%B4%20%EC%82%B0%EB%B3%B8%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1442-1755",
+   "instagram": null
+  },
+  {
+   "id": 290,
+   "name": "맛찬들왕소금구이 산본직영점",
+   "area": "군포",
+   "zone": "산본역",
+   "category": "336시간 숙성 생삼겹",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경기 군포시 산본로323번길 27",
+   "lat": 37.358162,
+   "lng": 126.931358,
+   "hours": {
+    "weekday": "11:30 ~ 23:00",
+    "weekend": "11:30 ~ 23:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "11:30 ~ 24:00",
+    "sat": "11:30 ~ 24:00",
+    "sun": null,
+    "lines": [
+     {
+      "days": "일~목",
+      "time": "11:30 ~ 23:00"
+     },
+     {
+      "days": "금·토",
+      "time": "11:30 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "11:30 ~ 24:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:30 ~ 24:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:30 ~ 23:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "23:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "336시간 숙성 생삼겹살, 차돌된장찌개, 점심특선 돌솥밥",
+   "description": "산본역 3번 출구 로데오거리 성원빌딩 1층. 336시간 숙성한 생삼겹을 직원이 구워 주고 점심특선엔 돌솥밥과 찌개가 붙는다. 11시30분~11시(금·토 12시)까지, 단골 136명이 등록된 동네 단골집.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "생맥주 1잔 20% 할인",
+    "note": "전 메뉴 주문 시 · 테이블당 1회"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/290/",
+   "app_url": "https://owhoo2.com/#store=290",
+   "map_url": "https://map.naver.com/p/search/%EB%A7%9B%EC%B0%AC%EB%93%A4%EC%99%95%EC%86%8C%EA%B8%88%EA%B5%AC%EC%9D%B4%20%EC%82%B0%EB%B3%B8%EC%A7%81%EC%98%81%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "031-396-6692",
+   "instagram": null
+  },
+  {
+   "id": 291,
+   "name": "와르르맨숀 산본역점",
+   "area": "군포",
+   "zone": "산본역",
+   "category": "요리주점·이자카야",
+   "drinks": [
+    "맥주",
+    "하이볼"
+   ],
+   "address": "경기 군포시 산본로323번길 16-25 2층 1호",
+   "lat": 37.359751,
+   "lng": 126.931299,
+   "hours": {
+    "weekday": "14:00 ~ 02:00",
+    "weekend": "14:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "14:00 ~ 04:00",
+    "sat": "14:00 ~ 04:00",
+    "sun": null,
+    "lines": [
+     {
+      "days": "월·화·수·목·일",
+      "time": "14:00 ~ 02:00"
+     },
+     {
+      "days": "금·토",
+      "time": "14:00 ~ 04:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "14:00 ~ 02:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "14:00 ~ 02:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "14:00 ~ 02:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "14:00 ~ 02:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "14:00 ~ 04:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "14:00 ~ 04:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "14:00 ~ 02:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "와르르불닭오믈렛, 동해초코오징어찜, 하이볼",
+   "description": "산본역 3번 출구 190m, 산본로323번길 16-25 2층. 불닭오믈렛·오징어찜 같은 안주에 하이볼을 내는 요리주점으로 네이버 방문자 리뷰 1,600건대. 2시에 열어 평일 새벽 2시, 금·토 새벽 4시까지.",
+   "benefit": {
+    "program": "낮술패스 (Owhoo 2 Daytime Pass)",
+    "title": "안주 1접시 서비스",
+    "note": "9,000원 이하 안주 중 1종"
+   },
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/291/",
+   "app_url": "https://owhoo2.com/#store=291",
+   "map_url": "https://map.naver.com/p/search/%EC%99%80%EB%A5%B4%EB%A5%B4%EB%A7%A8%EC%88%80%20%EC%82%B0%EB%B3%B8%EC%97%AD%EC%A0%90",
+   "drinks_tags": [
+    "맥주",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-08",
+   "basis_at": "2026-12-08",
+   "telephone": "0507-1352-9648",
    "instagram": null
   }
  ]
