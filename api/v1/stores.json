@@ -3,8 +3,8 @@
  "description": "서울·전국의 낮술(낮 시간 음주) 가능 매장 목록. 영업시간·권역·카테고리·좌표·낮술패스 혜택 포함.",
  "site": "https://owhoo2.com",
  "version": "1.0",
- "generated_at": "2026-12-09T09:57:40+09:00",
- "count": 316,
+ "generated_at": "2026-12-09T12:04:42+09:00",
+ "count": 318,
  "license": "공개 데이터. 출처(오후 2시 · https://owhoo2.com)를 표시하면 자유롭게 사용할 수 있습니다.",
  "updated_daily": true,
  "stores": [
@@ -35828,6 +35828,233 @@
    "basis_at": "2026-12-09",
    "telephone": "02-3785-0801",
    "instagram": "@judorak_official"
+  },
+  {
+   "id": 320,
+   "name": "주도락 마곡발산점",
+   "area": "마곡·발산",
+   "zone": "발산역",
+   "category": "한식 요리주점",
+   "drinks": [
+    "전통주",
+    "맥주",
+    "하이볼"
+   ],
+   "address": "서울 강서구 마곡중앙6로 85 2층 202호",
+   "lat": 37.5602461,
+   "lng": 126.8368842,
+   "hours": {
+    "weekday": "14:00 ~ 01:00",
+    "weekend": "12:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "14:00 ~ 02:00",
+    "sat": "12:00 ~ 02:00",
+    "sun": "12:00 ~ 24:00",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "14:00 ~ 01:00"
+     },
+     {
+      "days": "금",
+      "time": "14:00 ~ 02:00"
+     },
+     {
+      "days": "토",
+      "time": "12:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "12:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "14:00 ~ 01:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "14:00 ~ 01:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "14:00 ~ 01:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "14:00 ~ 01:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "14:00 ~ 02:00",
+      "closed": false,
+      "open": "14:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "12:00 ~ 02:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "12:00 ~ 24:00",
+      "closed": false,
+      "open": "12:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "육전담은 수육전골, 소꼬리수육, 불타는 꽃게와 곱도리탕, 소고기육전",
+   "description": "발산역 2번 출구에서 250m, 마곡사이언스파크뷰 2층의 한옥 감성 한식 주점. 평일은 오후 2시에 문을 열어 점심 겸 낮술로 이어가고 주말은 12시부터다. 테이블마다 주문 키오스크가 있고 테라스석과 단체룸이 있다.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/320/",
+   "app_url": "https://owhoo2.com/#store=320",
+   "map_url": "https://map.naver.com/p/entry/place/1545768679",
+   "drinks_tags": [
+    "전통주",
+    "맥주",
+    "하이볼",
+    "테라스",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-09",
+   "basis_at": "2026-12-09",
+   "telephone": "0507-1382-2702",
+   "instagram": null
+  },
+  {
+   "id": 321,
+   "name": "주도락 부산동래점",
+   "area": "부산",
+   "zone": "동래역",
+   "category": "한식 요리주점",
+   "drinks": [
+    "전통주",
+    "맥주"
+   ],
+   "address": "부산 동래구 명륜로139번길 45 1층",
+   "lat": 35.2061879,
+   "lng": 129.0794958,
+   "hours": {
+    "weekday": "11:30 ~ 04:00",
+    "weekend": "11:30 ~ 05:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "11:30 ~ 05:00",
+    "sat": "11:30 ~ 05:00",
+    "sun": "11:30 ~ 04:00",
+    "lines": [
+     {
+      "days": "일~목",
+      "time": "11:30 ~ 04:00"
+     },
+     {
+      "days": "금·토",
+      "time": "11:30 ~ 05:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 04:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "11:30 ~ 04:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "11:30 ~ 04:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "11:30 ~ 04:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "11:30 ~ 05:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "11:30 ~ 05:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "11:30 ~ 04:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "04:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "육전담은 수육전골, 소꼬리수육, 불타는 꽃게와 곱도리탕, 육전곰탕",
+   "description": "동래역 4번 출구에서 90m, 명륜동 골목의 한식 주점. 11:30에 열어 점심 특선(육전곰탕·한우육회비빔밥)부터 소꼬리수육 안주까지 이어가고, 일~목은 새벽 4시, 금·토는 새벽 5시까지.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/321/",
+   "app_url": "https://owhoo2.com/#store=321",
+   "map_url": "https://map.naver.com/p/entry/place/2013823236",
+   "drinks_tags": [
+    "전통주",
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-09",
+   "basis_at": "2026-12-09",
+   "telephone": "010-6393-3023",
+   "instagram": "@judorak_dongnae"
   }
  ]
 }
