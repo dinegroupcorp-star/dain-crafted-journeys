@@ -830,7 +830,15 @@ export function createOwnerCenter(ctx) {
         row.hours_json = res.hours;
         const s = localStore(row.store_id);
         if (s) applyHoursToStore(s, res.hours);
+        const prev = st.hours;
         st.hours = hoursFromStore({ id: row.store_id, hoursJson: res.hours });
+        // 휴무로 바꾼 요일도 원래 시간을 기억해 둔다(다시 영업으로 돌릴 때 그대로)
+        Object.keys(st.hours).forEach((k) => {
+          if (st.hours[k].closed && prev && prev[k] && !prev[k].closed) {
+            st.hours[k].open = prev[k].open;
+            st.hours[k].close = prev[k].close;
+          }
+        });
         st.hoursDirty = false;
         refreshAll();
         if (S.selectedId) {

@@ -10,7 +10,7 @@ import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
 } from './i18n.js?v=44';
-import { createOwnerCenter } from './owner.js?v=7';
+import { createOwnerCenter } from './owner.js?v=8';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -410,7 +410,10 @@ async function loadStoreOverrides() {
     const base = String(CONFIG.SUPABASE_URL || '').trim().replace(/\/+$/, '');
     const r = await fetch(
       base + '/rest/v1/stores?select=id,hours_json,photos,pass_benefit_title,pass_benefit_note,pass_enabled,verified_at&limit=1000',
-      { headers: { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + CONFIG.SUPABASE_ANON_KEY } }
+      {
+        cache: 'no-store', // 점주가 방금 고친 값이 브라우저 캐시에 가리지 않게
+        headers: { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + CONFIG.SUPABASE_ANON_KEY },
+      }
     );
     if (!r.ok) return 0;
     const rows = await r.json();

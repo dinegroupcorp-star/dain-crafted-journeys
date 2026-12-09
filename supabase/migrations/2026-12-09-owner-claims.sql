@@ -794,4 +794,16 @@ grant execute on function public.admin_unlink_owner(integer, text) to anon, auth
 revoke execute on function public.update_store_benefit(integer, text, text, text) from public, anon, authenticated;
 revoke execute on function public.register_owner_store(jsonb)                          from public, anon, authenticated;
 
+-- ── 19. 점주 RPC 는 로그인 사용자(authenticated)만 실행 ─────────────
+--    (기본 PUBLIC 실행 권한을 되돌려, anon 키로는 호출 자체가 막힌다)
+revoke execute on function public.owner_center_state()                                     from public, anon;
+revoke execute on function public.owner_claim_store(integer, text, text, text, text, text) from public, anon;
+revoke execute on function public.owner_claim_new_store(jsonb)                             from public, anon;
+revoke execute on function public.owner_update_hours(integer, jsonb)                        from public, anon;
+revoke execute on function public.owner_set_benefit(integer, text, text)                   from public, anon;
+revoke execute on function public.owner_add_photo(integer, text)                            from public, anon;
+revoke execute on function public.owner_remove_photo(integer, text)                         from public, anon;
+revoke execute on function public.owner_set_status(integer, text, text)                     from public, anon;
+revoke execute on function public.owner_redeem_coupon(text)                                 from public, anon;
+
 -- 끝.
