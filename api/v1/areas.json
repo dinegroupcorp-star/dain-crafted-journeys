@@ -1,8 +1,8 @@
 {
  "name": "오후 2시 권역 목록",
  "site": "https://owhoo2.com",
- "generated_at": "2026-12-08T15:10:06+09:00",
- "total_stores": 315,
+ "generated_at": "2026-12-09T09:57:40+09:00",
+ "total_stores": 316,
  "total_areas": 26,
  "areas": [
   {
@@ -58,13 +58,14 @@
   },
   {
    "key": "용산·종로",
-   "store_count": 19,
-   "declared_count": 19,
+   "store_count": 20,
+   "declared_count": 20,
    "stores_url": "https://owhoo2.com/api/v1/stores.json",
    "app_url": "https://owhoo2.com/#area=용산·종로",
    "zones": [
     "삼각지역",
     "서촌",
+    "신용산역",
     "용산역",
     "한남",
     "해방촌",
@@ -319,7 +320,7 @@
    ]
   }
  ],
- "no_break_stores": 258,
+ "no_break_stores": 259,
  "benefit_stores": 314,
  "photo_stores": 78
 }

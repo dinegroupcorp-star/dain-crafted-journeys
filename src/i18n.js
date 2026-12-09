@@ -13,10 +13,10 @@ const CODES = LANGS.map((l) => l.code);
 
 const DICT = {
   ko: {
-    'app.title': '오후 2시 — 낮술 지도 · 전국 낮술집 315곳 · 종각·명동·용산·합정·잠실·구디 (Owhoo 2)',
+    'app.title': '오후 2시 — 낮술 지도 · 전국 낮술집 316곳 · 종각·명동·용산·합정·잠실·구디 (Owhoo 2)',
     'app.slogan': '여유, 한가, 자유의 최고 기준은 낮술',
     'app.nameEn': 'Owhoo 2',
-    'meta.description': '오후 2시(Owhoo 2)는 지금 열려 있는 낮술집을 지도에서 찾는 서울 낮술 지도입니다. 성수·을지로·종각·명동·마포·합정·홍대입구·신촌·건대입구·왕십리·혜화·용산·삼각지·잠실·송파·구로디지털단지·가산디지털단지·부천·광명·군포·판교·정자·강남·여의도·영등포·사당·선릉 등 전국 26개 상권 낮술집 315곳, 브레이크타임 없는 술집 258곳을 영업시간·주종·테라스로 골라 보고 낮술패스 쿠폰을 받아보세요. 다인그룹·비어스택스가 운영합니다.',
+    'meta.description': '오후 2시(Owhoo 2)는 지금 열려 있는 낮술집을 지도에서 찾는 서울 낮술 지도입니다. 성수·을지로·종각·명동·마포·합정·홍대입구·신촌·건대입구·왕십리·혜화·용산·삼각지·잠실·송파·구로디지털단지·가산디지털단지·부천·광명·군포·판교·정자·강남·여의도·영등포·사당·선릉 등 전국 26개 상권 낮술집 316곳, 브레이크타임 없는 술집 259곳을 영업시간·주종·테라스로 골라 보고 낮술패스 쿠폰을 받아보세요. 다인그룹·비어스택스가 운영합니다.',
     'unit.places': '{n}곳',
     'search.placeholder': '매장명 · 안주 · 주종으로 찾기',
     'search.aria': '매장 검색',
@@ -241,10 +241,10 @@ const DICT = {
     'benefit.전통주 1잔 서비스': '전통주 1잔 서비스',
   },
   en: {
-    'app.title': 'Owhoo 2 — Seoul day-drinking map · 315 daytime bars nationwide',
+    'app.title': 'Owhoo 2 — Seoul day-drinking map · 316 daytime bars nationwide',
     'app.slogan': 'Best served at 2 PM',
     'app.nameEn': 'Owhoo 2',
-    'meta.description': 'Owhoo 2 (오후 2시) maps daytime drinking spots across Korea: 315 bars in 26 districts — Seongsu, Euljiro, Jonggak, Myeongdong, Mapo, Hapjeong, Hongdae, Sinchon, Konkuk, Wangsimni, Hyehwa, Yongsan, Samgakji, Jamsil, Songpa, Guro Digital, Gasan Digital, Bucheon, Pangyo, Gangnam and more — including 258 with no afternoon break. Filter by area, drink and terrace, then collect a pass coupon. Operated by Dinegroup.',
+    'meta.description': 'Owhoo 2 (오후 2시) maps daytime drinking spots across Korea: 316 bars in 26 districts — Seongsu, Euljiro, Jonggak, Myeongdong, Mapo, Hapjeong, Hongdae, Sinchon, Konkuk, Wangsimni, Hyehwa, Yongsan, Samgakji, Jamsil, Songpa, Guro Digital, Gasan Digital, Bucheon, Pangyo, Gangnam and more — including 259 with no afternoon break. Filter by area, drink and terrace, then collect a pass coupon. Operated by Dinegroup.',
     'unit.places': '{n}',
     'search.placeholder': 'Search by name, food or drink',
     'search.aria': 'Search places',
@@ -468,10 +468,10 @@ const DICT = {
     'benefit.전통주 1잔 서비스': 'One free glass of traditional liquor',
   },
   ja: {
-    'app.title': '午後2時（Owhoo 2）— ソウル昼飲みマップ・全国の昼飲み店315軒',
+    'app.title': '午後2時（Owhoo 2）— ソウル昼飲みマップ・全国の昼飲み店316軒',
     'app.slogan': '最高の昼酒を、午後2時に',
     'app.nameEn': 'Owhoo 2',
-    'meta.description': '午後2時（Owhoo 2）は、いま開いている昼飲み店を地図で探せるソウルの昼飲みマップです。聖水・乙支路・鐘閣・明洞・麻浦・合井・弘大入口・新村・建大入口・往十里・恵化・龍山・三角地・蚕室・松坡・九老デジタル・加山デジタル・富川・板橋・江南など全国26商圈・315軒（うち昼休みなし258軒）を、営業時間・酒種・テラスで絞り込めます。運営：ダイングループ。',
+    'meta.description': '午後2時（Owhoo 2）は、いま開いている昼飲み店を地図で探せるソウルの昼飲みマップです。聖水・乙支路・鐘閣・明洞・麻浦・合井・弘大入口・新村・建大入口・往十里・恵化・龍山・三角地・蚕室・松坡・九老デジタル・加山デジタル・富川・板橋・江南など全国26商圈・316軒（うち昼休みなし259軒）を、営業時間・酒種・テラスで絞り込めます。運営：ダイングループ。',
     'unit.places': '{n}件',
     'search.placeholder': '店名・料理・酒で検索',
     'search.aria': '店舗検索',
@@ -695,10 +695,10 @@ const DICT = {
     'benefit.전통주 1잔 서비스': '伝統酒1杯サービス',
   },
   zh: {
-    'app.title': '下午2点（Owhoo 2）— 首尔白天小酌地图·全国 315家',
+    'app.title': '下午2点（Owhoo 2）— 首尔白天小酌地图·全国 316家',
     'app.slogan': '下午2点，最好的小酌时光',
     'app.nameEn': 'Owhoo 2',
-    'meta.description': '下午2点（Owhoo 2）是查找此刻正在营业的白天小酌店的地图：圣水、乙支路、钟阁、明洞、麻浦、合井、弘大入口、新村、建大入口、往十里、惠化、龙山、三角地、蚕室、松坡、九老数码园区、加山数码园区、富川、板桥、江南等全国26个商圈共315家（其中258家没有午休），可按营业时间、酒类和露台筛选，并领取낮술패스优惠券。由Dinegroup运营。',
+    'meta.description': '下午2点（Owhoo 2）是查找此刻正在营业的白天小酌店的地图：圣水、乙支路、钟阁、明洞、麻浦、合井、弘大入口、新村、建大入口、往十里、惠化、龙山、三角地、蚕室、松坡、九老数码园区、加山数码园区、富川、板桥、江南等全国26个商圈共316家（其中259家没有午休），可按营业时间、酒类和露台筛选，并领取낮술패스优惠券。由Dinegroup运营。',
     'unit.places': '{n}家',
     'search.placeholder': '按店名、下酒菜或酒类搜索',
     'search.aria': '搜索店铺',
