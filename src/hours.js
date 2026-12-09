@@ -59,6 +59,30 @@ export function parseBreak(str, day) {
   return null;
 }
 
+/** 점주가 요일별로 정한 브레이크(store.breakByDay = {0:{open,close}|null, ...}) → 해당 요일 구간 */
+export function breakByDayFor(store, day) {
+  const bd = store && store.breakByDay;
+  if (!bd || !Object.prototype.hasOwnProperty.call(bd, day)) return undefined;
+  const v = bd[day];
+  if (!v) return null;
+  if (typeof v === 'object') {
+    const open = clockToMin(v.open);
+    let close = clockToMin(v.close);
+    if (open == null || close == null) return null;
+    if (close <= open) close += 1440;
+    return { open, close };
+  }
+  return parseBreak(String(v), day);
+}
+
+/** 해당 요일의 브레이크 구간 (요일별 설정 → 평일/주말 문자열 순) */
+export function breakFor(store, day) {
+  const byDay = breakByDayFor(store, day);
+  if (byDay !== undefined) return byDay;
+  const raw = day === 0 || day === 6 ? store.breakWeekend : store.breakWeekday;
+  return parseBreak(raw, day);
+}
+
 export function dayHours(store, day) {
   // 요일별 예외(hoursMon/Tue/Wed/Thu/Fri/Sat/Sun) → 주말 → 평일 순으로 사용
   if (day === 1 && store.hoursMon) return store.hoursMon;
@@ -94,7 +118,7 @@ export function statusAt(store, date) {
   }
   const t = date.getHours() * 60 + date.getMinutes();
   const inHours = h.close > 1440 ? (t >= h.open || t < h.close - 1440) : (t >= h.open && t < h.close);
-  const brk = parseBreak(store.breakWeekday && day < 6 ? store.breakWeekday : store.breakWeekend, day);
+  const brk = breakFor(store, day);
   if (!inHours) {
     // 전날 영업이 자정을 넘겨 이어지는 경우(예: 금 18:00~02:00 → 토 00:30)
     const prevDay = (day + 6) % 7;
@@ -129,8 +153,75 @@ export function statusAt(store, date) {
 }
 
 export function hasBreakToday(store, day) {
-  const raw = day === 0 || day === 6 ? store.breakWeekend : store.breakWeekday;
-  return !!parseBreak(raw || (day === 0 || day === 6 ? store.breakWeekend : store.breakWeekday), day);
+  return !!breakFor(store, day);
+}
+
+/* ───────────── 점주가 정한 요일별 영업시간(hours_json) 표시 도우미 ───────────── */
+const DAY_PROP = { sun: 'hoursSun', mon: 'hoursMon', tue: 'hoursTue', wed: 'hoursWed', thu: 'hoursThu', fri: 'hoursFri', sat: 'hoursSat' };
+const DAY_INDEX = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+const DAY_KO = { mon: '월', tue: '화', wed: '수', thu: '목', fri: '금', sat: '토', sun: '일' };
+export const HOURS_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+export const HOURS_DAY = [
+  { k: 'mon', ko: '월' }, { k: 'tue', ko: '화' }, { k: 'wed', ko: '수' }, { k: 'thu', ko: '목' },
+  { k: 'fri', ko: '금' }, { k: 'sat', ko: '토' }, { k: 'sun', ko: '일' },
+];
+
+/** {"closed":false,"open":"12:00","close":"22:00"} → "12:00 ~ 22:00" (휴무면 '휴무') */
+export function hoursTextOf(v) {
+  if (!v) return '';
+  if (v.closed) return '휴무';
+  return (v.open || '') + ' ~ ' + (v.close || '');
+}
+
+/** hours_json → 상세 화면용 줄 [{days:'월~목', time:'12:00 ~ 01:00'}] */
+export function hoursLinesFrom(hj) {
+  const groups = [];
+  HOURS_ORDER.forEach((k) => {
+    const v = hj[k] || {};
+    const sig = JSON.stringify([!!v.closed, v.open || '', v.close || '', v.break_start || '', v.break_end || '']);
+    const last = groups[groups.length - 1];
+    if (last && last.sig === sig) last.days.push(k);
+    else groups.push({ sig: sig, days: [k], v: v });
+  });
+  return groups.map((g) => {
+    const v = g.v;
+    const days = g.days.map((k) => DAY_KO[k]).join('·');
+    let time = hoursTextOf(v) || '—';
+    if (!v.closed && v.break_start && v.break_end) time += ' (브레이크 ' + v.break_start + '~' + v.break_end + ')';
+    return { days: days, time: time };
+  });
+}
+
+/** 매장 객체에 hours_json 을 적용한다(앱·점주 센터 공통) */
+export function applyHoursToStore(s, hj) {
+  if (!hj || typeof hj !== 'object') return false;
+  s.hoursJson = hj;
+  s.breakByDay = {};
+  HOURS_ORDER.forEach((k) => {
+    const v = hj[k];
+    if (!v) return;
+    const txt = hoursTextOf(v);
+    if (txt) s[DAY_PROP[k]] = txt;
+    if (!v.closed && v.break_start && v.break_end) {
+      s.breakByDay[DAY_INDEX[k]] = { open: v.break_start, close: v.break_end };
+    }
+  });
+  s.hoursLines = hoursLinesFrom(hj);
+  const wd = hoursTextOf(hj.mon);
+  const we = hoursTextOf(hj.sat);
+  if (wd) s.hoursWeekday = wd;
+  if (we) s.hoursWeekend = we;
+  s.breakRaw = Object.keys(s.breakByDay).length ? '점주 설정' : '없음';
+  return true;
+}
+
+/** Storage 경로 → 공개 URL (매장 사진) */
+export function photoUrl(path, base) {
+  if (!path) return '';
+  if (/^https?:/i.test(path)) return path;
+  const root = String(base || '').trim().replace(/\/+$/, '');
+  if (!root) return path;
+  return root + '/storage/v1/object/public/store-photos/' + path.split('/').map(encodeURIComponent).join('/');
 }
 
 export function dayLabel(date) {

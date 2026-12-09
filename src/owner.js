@@ -1,19 +1,25 @@
 /* 오후 2시 — 사장님 센터 (점주 전용)
- * · 점주 로그인(사업자번호 / 데모 PIN) · 사업자등록증 1장 초간단 가입(AI 매니저)
- * · 고객 혜택 원클릭 설정 → 지도·목록 카드에 즉시 반영
- * · 쿠폰 PIN 사용 처리 · 비어스택스 연계
  *
- * 저장은 localStorage 기반 데모. 실서비스에서는 사업자등록증 OCR·국세청 진위확인 API와
- * Supabase(매장·혜택·쿠폰 테이블)로 같은 화면 흐름을 그대로 연결하면 된다.
+ * 인증: ③ 카카오/구글 로그인 + 매장 소유 확인
+ *   1) 점주가 카카오·구글(또는 네이버)로 로그인한다
+ *   2) 「내 매장 연결」에서 우리 매장을 고르고 사업자등록증 1장을 올려 신청한다
+ *   3) 어드민(admin.html)에서 승인하면 그 계정이 그 매장의 소유자로 연결된다
+ *   4) 승인된 계정만 혜택·오늘 영업상태·요일별 영업시간·사진을 고칠 수 있다
+ *
+ * 저장은 전부 Supabase RPC(owner_*)로만 한다. 서버가 auth.uid() 와 store_owners 를
+ * 확인하므로, 남의 매장 id 를 넣어도 거절된다. 이 기기(localStorage)에는 아무 권한도 없다.
+ * 「둘러보기 체험」은 로그인 없이 화면만 보는 모드로, 어떤 저장도 하지 않는다.
  */
-import { CONFIG, isSupabaseConfigured } from './config.js?v=29';
+import { CONFIG, isSupabaseConfigured, isNaverConfigured } from './config.js?v=30';
+import { dayHours, breakFor, hm, applyHoursToStore, photoUrl, HOURS_DAY } from './hours.js?v=27';
 
 export function createOwnerCenter(ctx) {
   const { S, $, $$, esc, benefitTitle, openPanel, openModal, closeModal, toast, refreshAll, renderDetail, storeById, openDetail } = ctx;
 
   const OWNER_KEY = 'owhoo2.owner';
-  const CUSTOM_KEY = 'owhoo2.owner.store';
   const BEERSTACKS = 'https://www.beerstacks.com/signup';
+  const MAX_PHOTOS = 3;
+  const AUTH_NEXT_KEY = 'owhoo2.auth.next';
 
   const CHIPS = [
     { key: 'beer', emoji: '🍺', title: '웰컴 미니 생맥주 1잔' },
@@ -22,378 +28,443 @@ export function createOwnerCenter(ctx) {
     { key: 'custom', emoji: '✏️', title: '직접 입력' },
   ];
   const TIMES = ['12:00~17:00', '14:00~17:00', '상시'];
-  const SAMPLE = {
-    bizName: '성수 골목집',
-    repName: '홍길동',
-    bizNo: '123-45-67890',
-    address: '서울 성동구 성수동2가 315-12 1층',
-  };
+  const STATUS_OPTS = [
+    { key: 'normal', emoji: '🟢', label: '정상영업' },
+    { key: 'closed', emoji: '⚪', label: '오늘 휴무' },
+    { key: 'no_break', emoji: '🟠', label: '브레이크 없이' },
+  ];
   const REASON = {
     not_found: '쿠폰을 찾을 수 없어요',
     already_used: '이미 사용된 쿠폰이에요',
     expired: '사용 기간이 지난 쿠폰이에요',
-    locked: '시도 횟수를 넘었어요',
-    pin_mismatch: 'PIN이 맞지 않아요',
-    pin_required: 'PIN 4자리를 입력해 주세요',
+    not_owner: '이 매장의 점주 계정이 아니에요',
+    login_required: '로그인 후 이용할 수 있어요',
+  };
+  const CLAIM_REASON = {
+    login_required: '로그인 후 신청할 수 있어요',
+    store_not_found: '매장을 찾을 수 없어요',
+    store_taken: '이미 다른 점주가 확인된 매장이에요. 1:1 문의로 알려주세요.',
+    already_owner: '이미 내 매장으로 연결돼 있어요',
+    too_many: '오늘 신청이 너무 많아요. 내일 다시 시도해 주세요',
+    not_owner: '이 매장의 점주 계정이 아니에요',
+    bad_path: '사진 경로가 올바르지 않아요',
+    file_not_found: '업로드한 사진을 찾을 수 없어요. 다시 올려주세요',
+    too_many_photos: '사진은 최대 3장까지 올릴 수 있어요',
   };
 
   const st = {
-    profile: null,
-    storeId: null,
-    benefits: {},
-    joinedAt: null,
+    ready: false,
+    loading: false,
+    error: '',
     tab: 'benefit',
-    ai: 'idle', // idle | scanning | filled | done
-    fields: null,
-    fileName: '',
-    previewUrl: '',
+    demo: false,
+    stores: [],          // 서버가 확인한 내 매장(store_owners)
+    claims: [],          // 내가 낸 신청
+    storeId: null,
+    benefits: {},        // 이 기기에 마지막으로 반영한 혜택(목록 카드용 힌트)
     selected: 'beer',
     time: '14:00~17:00',
-    pin: '1234',
     custom: '',
-    chat: [],
-    appliedAt: null,
-    justJoined: false,
+    pin: '1234',
+    formFor: null,
+    hours: null,
+    hoursDirty: false,
+    hoursFor: null,
+    photos: [],
+    photoBusy: false,
+    busy: false,
     ownerCheck: null,
     ownerCheckFor: null,
+    justApproved: false,
   };
-  let scanTimer = null;
-  let pendingFile = null;   // 가입 시 Supabase Storage 로 올릴 사업자등록증 원본
 
-  /* ───────────── 실서버(Supabase) 어댑터 ───────────── */
+  /* ───────────── 실서버(Supabase) ───────────── */
   function sbOn() {
     return isSupabaseConfigured();
   }
   function sbBase() {
     return String(CONFIG.SUPABASE_URL || '').trim().replace(/\/+$/, '');
   }
-  async function sbRpc(fn, body) {
+  function logged() {
+    return !!(S.backend && S.backend.user);
+  }
+  async function accessToken() {
+    if (!S.backend || typeof S.backend.getToken !== 'function') return null;
+    try {
+      return await S.backend.getToken();
+    } catch (e) {
+      return null;
+    }
+  }
+  async function sbRpcAuth(fn, body) {
+    const t = await accessToken();
+    if (!t) throw new Error('login_required');
     const r = await fetch(sbBase() + '/rest/v1/rpc/' + fn, {
       method: 'POST',
-      headers: { apikey: CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+      headers: { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
       body: JSON.stringify(body || {}),
     });
     const j = await r.json().catch(() => null);
-    if (!r.ok) throw new Error((j && (j.message || j.error_description)) || 'HTTP ' + r.status);
+    if (!r.ok) throw new Error((j && (j.message || j.hint || j.error_description)) || 'HTTP ' + r.status);
+    if (!j) throw new Error('empty');
     return j;
   }
-  async function uploadLicense(file) {
-    const safe = String(file.name || 'license').replace(/[^\w.\-가-힣]/g, '_').slice(-60);
-    const path = 'owner/' + Date.now() + '-' + Math.random().toString(16).slice(2, 8) + '-' + safe;
-    const r = await fetch(sbBase() + '/storage/v1/object/business-licenses/' + encodeURIComponent(path), {
+  /** 로그인 사용자 폴더({uid}/...)에만 올릴 수 있다 */
+  async function uploadObject(bucket, file, dir) {
+    const t = await accessToken();
+    if (!t) throw new Error('login_required');
+    const uid = (S.backend.user && S.backend.user.id) || '';
+    if (!uid) throw new Error('login_required');
+    const ext = (/\.([a-z0-9]+)$/i.exec(file.name || '') || [])[1] || (file.type === 'image/png' ? 'png' : 'jpg');
+    const path = uid + '/' + (dir ? dir + '-' : '') + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext.toLowerCase();
+    const r = await fetch(sbBase() + '/storage/v1/object/' + bucket + '/' + path.split('/').map(encodeURIComponent).join('/'), {
       method: 'POST',
       headers: {
         apikey: CONFIG.SUPABASE_ANON_KEY,
-        Authorization: 'Bearer ' + CONFIG.SUPABASE_ANON_KEY,
+        Authorization: 'Bearer ' + t,
         'Content-Type': file.type || 'application/octet-stream',
-        'x-upsert': 'true',
+        'x-upsert': 'false',
       },
       body: file,
     });
-    if (!r.ok) throw new Error('storage ' + r.status);
-    return path;   // 버킷은 비공개 — 경로만 DB에 저장한다
+    if (!r.ok) {
+      const j = await r.json().catch(() => null);
+      throw new Error((j && (j.message || j.error)) || '업로드 실패 (' + r.status + ')');
+    }
+    return path;
+  }
+  /** 큰 사진은 올리기 전에 줄인다(가로 1400px, JPEG). 실패하면 원본 그대로 */
+  function shrink(file) {
+    return new Promise((resolve) => {
+      if (!/^image\//.test(file.type) || !window.FileReader || !document.createElement('canvas').toBlob) return resolve(file);
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxSide = Math.max(img.width, img.height);
+          const scale = Math.min(1, 1400 / maxSide);
+          if (scale >= 1 && file.size < 500000) {
+            URL.revokeObjectURL(url);
+            return resolve(file);
+          }
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          const g = c.getContext('2d');
+          g.drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(
+            (b) => {
+              URL.revokeObjectURL(url);
+              resolve(b ? new File([b], (file.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }) : file);
+            },
+            'image/jpeg',
+            0.82
+          );
+        } catch (e) {
+          URL.revokeObjectURL(url);
+          resolve(file);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        resolve(file);
+      };
+      img.src = url;
+    });
   }
 
-  /* ───────────── 저장 · 불러오기 ───────────── */
+  /* ───────────── 이 기기 기억(권한 아님) ───────────── */
   function load() {
     try {
       const raw = JSON.parse(localStorage.getItem(OWNER_KEY) || 'null');
       if (raw && typeof raw === 'object') {
-        st.profile = raw.profile || null;
-        st.storeId = raw.storeId != null ? raw.storeId : null;
         st.benefits = raw.benefits || {};
-        st.joinedAt = raw.joinedAt || null;
+        st.storeId = raw.storeId != null ? raw.storeId : null;
       }
     } catch (e) {}
-    try {
-      const cs = JSON.parse(localStorage.getItem(CUSTOM_KEY) || 'null');
-      if (cs && cs.id != null && !S.stores.some((x) => x.id === cs.id)) S.stores.push(cs);
-    } catch (e) {}
-    if (st.profile && st.storeId == null && st.profile.demo) st.storeId = 4;
-    if (st.profile) st.ai = 'done';
-    // 저장된 혜택을 매장 대표 혜택과 맞춰 상세 화면도 일관되게
-    Object.keys(st.benefits).forEach((id) => {
-      const b = st.benefits[id];
-      const s = S.stores.find((x) => x.id === +id);
-      if (s && b && b.title) s.passBenefit = { title: b.title, note: b.time + ' 적용 · 사장님 설정' };
-    });
-    const b = st.benefits[st.storeId];
-    if (b) applyBenefitToForm(b);
   }
-
-  function save() {
+  function saveLocal() {
     try {
-      localStorage.setItem(
-        OWNER_KEY,
-        JSON.stringify({ profile: st.profile, storeId: st.storeId, benefits: st.benefits, joinedAt: st.joinedAt })
-      );
+      localStorage.setItem(OWNER_KEY, JSON.stringify({ storeId: st.storeId, benefits: st.benefits }));
     } catch (e) {}
   }
 
-  function applyBenefitToForm(b) {
-    if (!b) return;
-    const byTitle = CHIPS.find((c) => c.title === b.title);
-    st.selected = b.chip || (byTitle ? byTitle.key : 'custom');
-    st.time = b.time || '14:00~17:00';
-    st.pin = b.pin || '1234';
-    st.custom = st.selected === 'custom' ? b.title : '';
-    st.appliedAt = b.updatedAt || null;
+  /* ───────────── 상태 조회 ───────────── */
+  function localStore(id) {
+    return S.stores.find((x) => x.id === id) || null;
+  }
+  function rowOf(id) {
+    return st.stores.find((x) => x.store_id === id) || null;
+  }
+  function activeRow() {
+    return rowOf(st.storeId) || st.stores[0] || null;
+  }
+  function activeStore() {
+    if (st.demo) return localStore(st.storeId) || S.stores[0] || null;
+    const row = activeRow();
+    if (!row) return null;
+    return localStore(row.store_id) || {
+      id: row.store_id,
+      name: row.name,
+      area: row.area,
+      address: row.address,
+      phone: row.phone,
+      passBenefit: { title: row.benefit_title || '', note: row.benefit_note || '' },
+    };
+  }
+  function pendingClaims() {
+    return st.claims.filter((c) => c.status === 'pending');
   }
 
-  /* ───────────── 조회 헬퍼 ───────────── */
-  function norm(v) {
-    return String(v || '').replace(/\(주\)|주식회사|\s/g, '').toLowerCase();
+  async function refresh() {
+    st.error = '';
+    if (!logged()) {
+      st.stores = [];
+      st.claims = [];
+      st.storeId = null;
+      st.ready = true;
+      render();
+      return;
+    }
+    st.loading = true;
+    render();
+    try {
+      const res = await sbRpcAuth('owner_center_state');
+      if (res && res.ok) {
+        const before = st.stores.length;
+        st.stores = res.stores || [];
+        st.claims = res.claims || [];
+        if (!st.storeId || !st.stores.some((x) => x.store_id === st.storeId)) {
+          st.storeId = st.stores.length ? st.stores[0].store_id : null;
+        }
+        if (before === 0 && st.stores.length > 0) st.justApproved = true;
+        if (st.tab === 'link' && st.stores.length) st.tab = 'benefit';
+      }
+    } catch (e) {
+      st.error = e && e.message === 'login_required' ? '' : String((e && e.message) || e);
+      st.stores = [];
+      st.claims = [];
+    }
+    st.loading = false;
+    st.ready = true;
+    render();
   }
-  function store() {
-    return S.stores.find((s) => s.id === st.storeId) || null;
+
+  function initBenefitForm() {
+    const row = activeRow();
+    const id = row ? row.store_id : null;
+    if (st.formFor === id) return;
+    st.formFor = id;
+    const title = (row && row.benefit_title) || '';
+    const chip = CHIPS.find((c) => c.title === title);
+    st.selected = chip ? chip.key : title ? 'custom' : 'beer';
+    st.custom = chip || !title ? '' : title;
+    const note = (row && row.benefit_note) || '';
+    const tm = TIMES.find((x) => note.indexOf(x) === 0);
+    st.time = tm || '14:00~17:00';
   }
-  /** ownerBody 안에서만 부드럽게 이동 (페이지·#app 스크롤을 건드리지 않는다) */
-  function scrollBodyTo(el) {
-    const body = $('#ownerBody');
-    if (!body || !el) return;
-    const br = body.getBoundingClientRect();
-    const er = el.getBoundingClientRect();
-    body.scrollTop += er.top - br.top - 10;
-  }
-  function chipDef(key) {
-    return CHIPS.find((c) => c.key === key) || CHIPS[0];
-  }
+
   function currentTitle() {
-    if (st.selected === 'custom') return (st.custom || '').trim() || '사장님 지정 혜택';
-    return chipDef(st.selected).title;
-  }
-  function fmt(iso) {
-    if (!iso) return '';
-    const d = new Date(iso);
-    if (isNaN(d.getTime())) return '';
-    return String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0') + ' ' +
-      String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-  }
-  /** 다른 화면(목록 카드·상세)에서 쓰는 혜택 조회 */
-  function benefitFor(id) {
-    return st.benefits[id] || null;
+    if (st.selected === 'custom') return (st.custom || '').trim();
+    const c = CHIPS.find((x) => x.key === st.selected) || CHIPS[0];
+    return c.title;
   }
 
-  function ensureChat() {
-    if (st.chat.length) return;
-    st.chat.push({
-      who: 'ai',
-      text: '사장님 안녕하세요! 복잡한 입력 없이 사업자등록증 사진 1장만 올려주세요. 주류 판매 가능 업소인지 확인하고 30초 만에 가입 끝내드릴게요!',
-    });
-  }
-
-  /* ───────────── 사장님 센터 열기 ───────────── */
+  /* ───────────── 열기 ───────────── */
   function openCenter(opts = {}) {
-    ensureChat();
     const appEl = $('#app');
     if (appEl) appEl.scrollTop = 0;
-    st.tab = opts.tab || (st.profile ? 'benefit' : 'ai');
-    if (st.profile) {
-      if (st.ai !== 'scanning' && st.ai !== 'filled') st.ai = 'done';
-    } else if (st.tab === 'ai') {
-      st.ai = 'idle';
-    }
-    if (opts.benefit) {
-      st.tab = 'benefit';
-      const c = CHIPS.find((x) => x.key === opts.benefit);
-      if (c) {
-        st.selected = c.key;
-        if (c.key === 'discount') st.time = '14:00~17:00';
-      }
-    }
+    st.demo = !!opts.demo;
+    const tab = opts.tab === 'ai' ? 'link' : opts.tab;
+    if (tab) st.tab = tab;
+    if (st.demo && st.storeId == null) st.storeId = (S.stores[3] || S.stores[0] || {}).id || null;
     render();
     openPanel('ownerPanel');
-    if (opts.cmd) setTimeout(() => runCmd(opts.cmd), 420);
+    if (logged() && !st.demo && (!st.ready || !st.stores.length) && !st.loading) refresh();
   }
 
-  function openLogin() {
-    openModal(
-      '<div class="obLoginHead">' +
-        '<div class="obLoginEmoji" aria-hidden="true">🏪</div>' +
-        '<h2 class="modalTitle">사장님 센터</h2>' +
-        '<p class="modalDesc">점주 로그인 · 초간단 가입<br>사업자등록증 1장이면 30초에 끝나요.</p>' +
-        '</div>' +
-        '<button class="btn btn--amber obLoginPrimary" id="obStartJoin">📄 사업자등록증 1장으로 시작하기</button>' +
-        '<button class="btn btn--ghostLine obLoginSecond" id="obBizLogin">사업자번호로 로그인</button>' +
-        '<button class="obTextBtn" id="obDemoLogin">데모 PIN 1234로 먼저 둘러보기</button>' +
-        '<div class="loginNote">사업자등록증은 주류판매 가능 업소(일반음식점·주점) 확인에만 사용해요.</div>' +
-        '<a class="beerJoin" href="' + BEERSTACKS + '" target="_blank" rel="noopener">' +
-        '<span class="beerJoinBadge" aria-hidden="true">🍺</span>' +
-        '<span class="beerJoinText"><b>비어스택스(BEERSTACKS)도 함께 가입</b>' +
-        '<em>사업자등록증 하나로 주류를 도매가에 직발주</em></span>' +
-        '<span class="beerJoinChev" aria-hidden="true">↗</span></a>'
-    );
-    $('#obStartJoin').onclick = () => {
-      closeModal();
-      openCenter({ tab: 'ai' });
-    };
-    $('#obBizLogin').onclick = openBizLogin;
-    $('#obDemoLogin').onclick = () => {
-      closeModal();
-      demoLogin();
-    };
+  function openLogin(opts = {}) {
+    openCenter(Object.assign({ tab: 'link' }, opts));
   }
 
-  function openBizLogin() {
-    openModal(
-      '<h2 class="modalTitle">사업자번호로 로그인</h2>' +
-        '<p class="modalDesc">가입할 때 쓴 사업자등록번호 10자리와 매장 PIN 4자리를 입력해 주세요.</p>' +
-        '<div class="field"><label for="obLoginBiz">사업자등록번호</label>' +
-        '<input id="obLoginBiz" inputmode="numeric" autocomplete="off" placeholder="123-45-67890" /></div>' +
-        '<div class="field"><label for="obLoginPin">매장 PIN</label>' +
-        '<input id="obLoginPin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234" /></div>' +
-        '<div class="modalActions"><button class="btn btn--ghostLine" id="obLoginCancel">닫기</button>' +
-        '<button class="btn btn--primary" id="obLoginGo">로그인</button></div>' +
-        '<div class="loginNote">데모 모드: 사업자번호 10자리 + PIN 1234로 체험할 수 있어요.</div>'
-    );
-    $('#obLoginCancel').onclick = closeModal;
-    $('#obLoginGo').onclick = () => {
-      const digits = ($('#obLoginBiz').value || '').replace(/\D/g, '');
-      const pin = ($('#obLoginPin').value || '').trim();
-      if (digits.length !== 10) {
-        toast('사업자등록번호 10자리를 입력해 주세요');
-        $('#obLoginBiz').focus();
-        return;
-      }
-      if (pin !== '1234') {
-        toast('PIN이 맞지 않아요 · 데모 PIN은 1234예요');
-        $('#obLoginPin').focus();
-        return;
-      }
-      if (!st.profile || String(st.profile.bizNo || '').replace(/\D/g, '') !== digits) {
-        const s = S.stores.find((x) => x.id === 4) || S.stores[0];
-        st.profile = {
-          bizName: s.name,
-          repName: '데모 사장님',
-          bizNo: digits.replace(/^(\d{3})(\d{2})(\d{5})$/, '$1-$2-$3'),
-          address: s.address || '',
-          verifiedAt: null,
-          demo: true,
-        };
-        st.storeId = s.id;
-        st.joinedAt = new Date().toISOString();
-        st.ai = 'done';
-        save();
-        refreshAll();
-      }
-      closeModal();
-      openCenter({ tab: 'benefit' });
-      toast('사장님 센터에 로그인했어요');
-    };
-  }
-
-  function demoLogin() {
-    const s = S.stores.find((x) => x.id === 4) || S.stores[0];
-    st.profile = st.profile || {
-      bizName: s.name,
-      repName: '데모 사장님',
-      bizNo: '000-00-00000',
-      address: s.address || '',
-      verifiedAt: null,
-      demo: true,
-    };
-    st.storeId = s.id;
-    st.joinedAt = st.joinedAt || new Date().toISOString();
-    st.ai = 'done';
-    wseedDemoCoupon();
-    save();
-    openCenter({ tab: 'benefit' });
-    toast('데모 매장 \'' + s.name + '\' 카드로 혜택 반영을 확인할 수 있어요', 3200);
-  }
-
-  function bindTabs() {
-    $$('#ownerTabs [data-otab]').forEach((b) => {
-      b.onclick = () => {
-        const tab = b.getAttribute('data-otab');
-        if (tab === st.tab) return;
-        st.tab = tab;
-        if (tab === 'ai' && st.profile && st.ai !== 'scanning' && st.ai !== 'filled') st.ai = 'done';
-        render();
-      };
-    });
-  }
-
-  /* ───────────── 화면 렌더 ───────────── */
+  /* ───────────── 화면 ───────────── */
   function render() {
     const body = $('#ownerBody');
     if (!body) return;
-    bindTabs();
-    const s = store();
-    const verified = !!(st.profile && st.profile.verifiedAt);
-    $('#ownerHeadTitle').textContent = st.profile ? st.profile.bizName : '사장님 센터';
-    $('#ownerHeadSub').textContent = st.profile
-      ? s
-        ? [s.area, s.zone].filter((x, i, a) => x && a.indexOf(x) === i).join(' · ') + ' · ' + (verified ? '사업자등록증 확인 완료' : '데모 체험 모드')
-        : '내 매장을 골라주세요'
-      : '점주 로그인 · 사업자등록증 1장으로 30초 가입';
-    $$('#ownerTabs [data-otab]').forEach((b) => {
-      const on = b.getAttribute('data-otab') === st.tab;
-      b.classList.toggle('isOn', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
+    const tabs = $('#ownerTabs');
     const bar = $('#ownerBar');
+
+    const row = activeRow();
+    const sr = !st.demo ? activeStore() : null;
+    $('#ownerHeadTitle').textContent = st.demo
+      ? (localStore(st.storeId) ? localStore(st.storeId).name : '사장님 센터')
+      : row
+      ? row.name
+      : '사장님 센터';
+    $('#ownerHeadSub').textContent = st.demo
+      ? '둘러보기 체험 · 저장되지 않아요'
+      : !logged()
+      ? '카카오·구글 로그인 후 사업자등록증 1장으로 매장을 확인해요'
+      : row
+      ? [row.area, '✓ 매장 소유 확인'].filter(Boolean).join(' · ')
+      : '내 매장을 연결하면 혜택·영업시간·사진을 고칠 수 있어요';
+
+    if (tabs) {
+      const defs = tabDefs();
+      tabs.innerHTML = defs
+        .map(
+          (d) =>
+            '<button class="ownerTab' + (st.tab === d.k ? ' isOn' : '') + '" data-otab="' + d.k + '" role="tab" aria-selected="' +
+            (st.tab === d.k ? 'true' : 'false') + '">' + d.label + '</button>'
+        )
+        .join('');
+      tabs.hidden = !defs.length;
+      $$('#ownerTabs [data-otab]').forEach((b) => {
+        b.onclick = () => {
+          const t = b.getAttribute('data-otab');
+          if (t === st.tab) return;
+          st.tab = t;
+          render();
+        };
+      });
+    }
+
+    let html = '';
+    if (st.demo) html = manageHtml(true);
+    else if (!logged()) html = gateHtml();
+    else if (st.loading && !st.ready) html = '<div class="obCard"><div class="obCardDesc">사장님 매장을 불러오고 있어요…</div></div>';
+    else if (!st.stores.length) html = linkHtml();
+    else html = manageHtml(false);
+
+    body.innerHTML = html;
+    bindView();
     if (bar) {
-      const canApply = st.tab === 'benefit' && !!st.profile && !!store();
-      bar.hidden = !canApply;
+      const showBar = !st.demo && logged() && st.stores.length > 0 && st.tab === 'benefit';
+      bar.hidden = !showBar;
       const panel = $('#ownerPanel');
-      if (panel) panel.classList.toggle('hasBar', canApply);
-      if (canApply) {
-        const cur = store();
-        const applied = cur ? st.benefits[cur.id] : null;
-        const same = !!(applied && applied.chip === st.selected && applied.time === st.time && applied.pin === st.pin && applied.title === currentTitle());
-        $('#ownerBarTitle').textContent = '🎁 ' + currentTitle();
-        $('#ownerBarSub').textContent = same
-          ? '지도·목록에 표시 중 · PIN ' + st.pin
-          : st.time + ' · PIN ' + st.pin;
-        const btn = $('#ownerBarBtn');
-        btn.textContent = same ? '✓ 반영됨' : '내 매장에 바로 반영하기';
-        btn.classList.toggle('isApplied', same);
-        btn.onclick = () => { if (applyBenefit()) render(); };
-      }
+      if (panel) panel.classList.toggle('hasBar', showBar);
+      if (showBar) paintBar();
     }
-    if (st.tab === 'benefit' && s && sbOn() && st.ownerCheckFor !== s.id) {
-      st.ownerCheckFor = s.id;
-      loadOwnerCheck(s.id).then(() => { if (st.tab === 'benefit') render(); });
-    }
-    body.innerHTML = st.tab === 'ai' ? aiHtml() : benefitHtml();
-    if (st.tab === 'ai') {
-      bindAI();
-      const chat = $('#obChat');
-      if (chat) chat.scrollTop = chat.scrollHeight;
-    } else {
-      bindBenefit();
+    if (!st.demo && logged() && st.stores.length && st.tab === 'benefit' && row && st.ownerCheckFor !== row.store_id) {
+      st.ownerCheckFor = row.store_id;
+      loadOwnerCheck(row.store_id).then(() => {
+        if (st.tab === 'benefit') render();
+      });
     }
   }
 
-  function ownerChip() {    if (!st.profile) return '';
-    return st.profile.verifiedAt
-      ? '<span class="obStateChip">✓ 사업자등록증 확인</span>'
-      : '<span class="obStateChip obStateChip--demo">데모 체험</span>';
+  function tabDefs() {
+    if (st.demo) return [{ k: 'benefit', label: '혜택·영업상태' }, { k: 'hours', label: '영업시간' }, { k: 'photos', label: '사진' }];
+    if (!logged() || !st.stores.length) return [];
+    return [{ k: 'benefit', label: '혜택·영업상태' }, { k: 'hours', label: '영업시간' }, { k: 'photos', label: '사진' }];
   }
 
-  /* ───────────── 오늘 영업 상태(점주 보증) ───────────── */
-  function todayKst() {
-    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  /* ───────────── ① 로그인 안내 ───────────── */
+  function providersHtml() {
+    const list = isNaverConfigured() ? ['kakao', 'google', 'naver'] : ['kakao', 'google'];
+    return list
+      .map(
+        (p) =>
+          '<button class="obProv obProv--' + p + '" data-prov="' + p + '">' +
+          '<span class="obProvMark">' + (p === 'kakao' ? 'K' : p === 'google' ? 'G' : 'N') + '</span>' +
+          '<b>' + (p === 'kakao' ? '카카오로 시작하기' : p === 'google' ? '구글로 시작하기' : '네이버로 시작하기') + '</b>' +
+          '</button>'
+      )
+      .join('');
   }
 
-  async function loadOwnerCheck(id) {
-    if (!sbOn() || !id) return;
-    try {
-      const rows = await sbRpc('store_status', { p_store_ids: [id] });
-      st.ownerCheck = (rows && rows[0]) || null;
-    } catch (e) {
-      st.ownerCheck = null;
-    }
+  function gateHtml() {
+    const pending = pendingClaims();
+    return (
+      '<div class="obGate">' +
+      '<div class="obGateIcon" aria-hidden="true">🏪</div>' +
+      '<h3>사장님, 매장 주인 확인만 하면 돼요</h3>' +
+      '<p>카카오·구글로 로그인하고 <b>사업자등록증 1장</b>을 올리면, 확인 후 내 매장의 혜택·영업시간·사진을 직접 고칠 수 있어요.</p>' +
+      (sbOn()
+        ? '<div class="obProvList">' + providersHtml() + '</div>'
+        : '<div class="obDemoNote">지금은 실서버가 연결되지 않아 로그인할 수 없어요.</div>') +
+      '<button class="obTextBtn" id="obDemoStart">로그인 없이 화면만 둘러보기</button>' +
+      '<div class="obHint">점주 전용 화면이에요. 손님 계정으로는 수정할 수 없습니다.</div>' +
+      (pending.length
+        ? '<div class="obClaimRow"><b>' + esc(pending[0].store_name || '신청한 매장') + '</b><span>확인 중이에요</span></div>'
+        : '') +
+      '</div>' +
+      beerCardHtml()
+    );
   }
 
-  const STATUS_OPTS = [
-    { key: 'normal', emoji: '🟢', label: '정상영업' },
-    { key: 'closed', emoji: '⚪', label: '오늘 휴무' },
-    { key: 'no_break', emoji: '🟠', label: '브레이크 없이' },
-  ];
+  /* ───────────── ② 매장 연결(로그인 했지만 내 매장 없음) ───────────── */
+  function claimRowHtml(c) {
+    const badge =
+      c.status === 'pending'
+        ? '<span class="obClaimBadge obClaimBadge--wait">확인 중</span>'
+        : c.status === 'approved'
+        ? '<span class="obClaimBadge obClaimBadge--ok">승인</span>'
+        : '<span class="obClaimBadge obClaimBadge--no">반려</span>';
+    const when = c.created_at ? String(c.created_at).slice(0, 10) : '';
+    return (
+      '<div class="obClaimRow">' +
+      '<div class="obClaimText"><b>' + esc(c.store_name || '신청 매장') + '</b>' +
+      '<span>' + esc(when) + (c.status === 'rejected' && c.reject_reason ? ' · ' + esc(reasonText(c.reject_reason)) : '') + '</span></div>' +
+      badge +
+      '</div>'
+    );
+  }
+  function reasonText(r) {
+    const map = { approved_other: '다른 점주가 먼저 확인됐어요', '': '사업자등록증 확인이 되지 않았어요' };
+    return map[r] || r;
+  }
 
-  function statusCardHtml(s) {
-    if (!s) return '';
+  function linkHtml() {
+    const mine = st.claims.slice(0, 6);
+    return (
+      '<div class="obCard obCard--main">' +
+      '<div class="obCardTitle">내 매장 연결하기</div>' +
+      '<p class="obCardDesc">오후 2시에 등록된 매장을 고르고 사업자등록증을 올려 주세요. 확인되면 바로 수정할 수 있어요.</p>' +
+      '<button class="btn btn--amber" id="obFindStore">내 매장 찾기 · 소유 확인 신청</button>' +
+      '<button class="obTextBtn obTextBtn--small" id="obNewStore">오후 2시에 우리 매장이 없어요 (새로 등록)</button>' +
+      (st.error ? '<div class="obCouponMsg isErr">' + esc(st.error) + '</div>' : '') +
+      '</div>' +
+      (mine.length
+        ? '<div class="obCard"><div class="obCardTitle">내 신청</div>' + mine.map(claimRowHtml).join('') + '</div>'
+        : '') +
+      '<div class="obCard"><div class="obCardTitle">확인 절차</div>' +
+      '<ol class="obSteps"><li>카카오·구글 로그인</li><li>매장 고르기 + 사업자등록증 1장</li><li>오후 2시 운영팀 확인(영업일 기준 하루)</li><li>승인 후 혜택·영업시간·사진 수정</li></ol>' +
+      '<div class="obHint">올린 사업자등록증은 매장 확인에만 쓰고, 비공개 저장소에 보관해요.</div></div>' +
+      beerCardHtml()
+    );
+  }
+
+  /* ───────────── ③ 매장 관리 ───────────── */
+  function manageHtml(demo) {
+    const s = activeStore();
+    if (!s) return linkHtml();
+    if (demo && !localStore(s.id)) return linkHtml();
+    if (st.tab === 'hours') return hoursHtml(s, demo);
+    if (st.tab === 'photos') return photosHtml(s, demo);
+    return benefitHtml(s, demo);
+  }
+
+  function demoBanner() {
+    return (
+      '<div class="obDemoBanner">둘러보기 체험 중이에요 · 여기서 바꾼 내용은 <b>저장되지 않습니다</b>. ' +
+      '<button class="obInline" id="obDemoExit">로그인하기</button></div>'
+    );
+  }
+
+  function storeRowHtml(s, demo) {
+    const row = activeRow();
+    return (
+      '<div class="obStoreRow">' +
+      '<span class="obStoreIcon" aria-hidden="true">🏪</span>' +
+      '<div class="obStoreText"><em>내 매장</em><b>' + esc(s.name) + '</b>' +
+      '<span>' + esc((row && row.area) || s.area || '') + (demo ? ' · 체험' : ' · ✓ 소유 확인') + '</span></div>' +
+      (!demo && st.stores.length > 1 ? '<button class="obMiniBtn" id="obSwitchStore">변경</button>' : '') +
+      '</div>'
+    );
+  }
+
+  function statusCardHtml(s, demo) {
     const c = st.ownerCheck || {};
     const sameDay = c.owner_checked_on === todayKst();
     const cur = STATUS_OPTS.find((o) => o.key === c.owner_status);
@@ -410,91 +481,19 @@ export function createOwnerCenter(ctx) {
       '</div>' +
       (sameDay && cur
         ? '<div class="obApplied">✓ 점주 확인 · ' + esc(cur.label) + ' <em>' + esc(c.owner_checked_on) + '</em></div>'
-        : '<div class="obAppliedHint">' + (sbOn() ? '오늘 상태를 아직 확인하지 않았어요.' : '데모 모드에서는 저장되지 않아요.') + '</div>') +
+        : '<div class="obAppliedHint">' + (demo ? '체험 모드에서는 저장되지 않아요.' : '오늘 상태를 아직 확인하지 않았어요.') + '</div>') +
       '</div>'
     );
   }
 
-  async function setOwnerStatus(key) {
-    const s = store();
-    if (!st.profile) {
-      toast('먼저 사업자등록증 1장으로 가입해 주세요');
-      openCenter({ tab: 'ai' });
-      return;
-    }
-    if (!s) {
-      toast('내 매장을 먼저 골라주세요');
-      openStorePicker();
-      return;
-    }
-    if (!sbOn()) {
-      toast('데모 모드에서는 저장되지 않아요. 실서버 연결 후 사용할 수 있어요.', 3000);
-      return;
-    }
-    const pin = /^\d{4}$/.test(st.pin) ? st.pin : '1234';
-    try {
-      const res = await sbRpc('owner_set_status', { p_store_id: s.id, p_status: key, p_pin: pin, p_note: null });
-      if (res && res.ok) {
-        st.ownerCheckFor = s.id;
-        await loadOwnerCheck(s.id);
-        toast('오늘 영업 상태를 반영했어요');
-        render();
-      } else if (res && res.reason === 'pin_mismatch') {
-        toast('매장 PIN이 달라요', 3000);
-      } else {
-        toast('반영하지 못했어요', 3000);
-      }
-    } catch (e) {
-      toast('반영하지 못했어요 · ' + (e && e.message ? e.message : e), 3000);
-    }
-  }
-
-  function benefitHtml() {
-    if (!st.profile) {
-      return (
-        '<div class="obGate">' +
-        '<div class="obGateIcon" aria-hidden="true">🧑‍🍳</div>' +
-        '<h3>사장님, 30초면 시작할 수 있어요</h3>' +
-        '<p>사업자등록증 사진 1장만 올리면 주류 판매 가능 업소인지 확인하고 바로 가입돼요. 그다음 오늘 손님께 줄 혜택을 터치 한 번으로 정하면 끝!</p>' +
-        '<button class="btn btn--amber" id="obGateStart">사업자등록증 1장으로 시작하기</button>' +
-        '<button class="obTextBtn" id="obGateDemo">데모 PIN 1234로 먼저 둘러보기</button>' +
-        '<div class="obHint">이미 가입했다면 <button class="obInline" id="obGateBiz">사업자번호로 로그인</button></div>' +
-        '</div>' +
-        beerCardHtml()
-      );
-    }
-
-    const s = store();
-    const obApply = s ? st.benefits[s.id] : null;
-
-    let html = '<div class="obTopRow"><div class="obWelcome">' + ownerChip() +
-      '<span class="obWelcomeText">오늘도 좋은 하루예요, 사장님!</span></div>' +
-      '<button class="obAILink" id="obGoAI">💬 AI 매니저</button></div>';
-
-    if (st.justJoined) {
-      html += '<div class="obJoinDone">🎉 가입 완료! 사업자등록증 확인을 마쳤어요.<br>아래에서 오늘 손님께 줄 혜택만 골라주세요.</div>';
-    }
-
-    if (!s) {
-      html +=
-        '<div class="obCard obCard--warn">' +
-        '<div class="obCardTitle">내 매장을 골라주세요</div>' +
-        '<p class="obCardDesc">오후 2시에 등록된 매장을 고르면 그 카드에 혜택이 바로 반영돼요.</p>' +
-        '<button class="btn btn--amber" id="obPickStore">내 매장 고르기</button>' +
-        '</div>';
-    } else {
-      html +=
-        '<div class="obStoreRow">' +
-        '<span class="obStoreIcon" aria-hidden="true">🏪</span>' +
-        '<div class="obStoreText"><em>내 매장</em><b>' + esc(s.name) + '</b>' +
-        '<span>' + esc(s.area) + ' · 사업자 ' + esc((st.profile && st.profile.bizNo) || '—') + '</span></div>' +
-        '<button class="obMiniBtn" id="obStoreChange">변경</button>' +
-        '</div>';
-    }
-
-    if (s) html += statusCardHtml(s);
-
-    html +=
+  function benefitHtml(s, demo) {
+    initBenefitForm();
+    const row = activeRow();
+    const title = currentTitle();
+    return (
+      (demo ? demoBanner() : '') +
+      storeRowHtml(s, demo) +
+      statusCardHtml(s, demo) +
       '<div class="obCard obCard--main">' +
       '<div class="obCardTitle">오늘 손님께 줄 혜택 <span class="obCardTitleHint">터치 한 번</span></div>' +
       '<p class="obCardDesc">어렵게 생각 마세요. 하나만 골라도 손님이 바로 알아봐요.</p>' +
@@ -512,53 +511,44 @@ export function createOwnerCenter(ctx) {
         : '') +
       '<div class="obMiniLabel">적용 시간</div>' +
       '<div class="obTimeRow">' +
-      TIMES.map(
-        (tm) =>
-          '<button class="obTime' + (st.time === tm ? ' isOn' : '') + '" data-time="' + esc(tm) + '">' + esc(tm) + '</button>'
-      ).join('') +
+      TIMES.map((tm) => '<button class="obTime' + (st.time === tm ? ' isOn' : '') + '" data-time="' + esc(tm) + '">' + esc(tm) + '</button>').join('') +
       '</div>' +
-      '<div class="obPinRow">' +
-      '<div class="obPinText"><b>매장 확인 PIN</b><em>손님이 쿠폰을 쓸 때 필요한 4자리</em></div>' +
-      '<input id="obPin" inputmode="numeric" maxlength="4" value="' + esc(st.pin) + '" aria-label="매장 확인 PIN 4자리" />' +
-      '<button class="obPinReset" id="obPinReset" title="1234로 되돌리기">1234</button>' +
-      '</div>' +
-      '<div class="obApplyHint">아래 <b>내 매장에 바로 반영하기</b>를 누르면 손님 화면까지 바로 바뀌어요.</div>' +
-      (obApply
-        ? '<div class="obApplied">✓ 반영됨 · ' + esc(obApply.title) + ' <em>' + esc(obApply.time) + ' · PIN ' + esc(obApply.pin) + '</em>' +
+      '<div class="obApplyHint">' + (demo ? '체험 모드예요.' : '아래 <b>내 매장에 바로 반영하기</b>를 누르면 손님 화면까지 바로 바뀌어요.') + '</div>' +
+      (row && row.benefit_title && !demo
+        ? '<div class="obApplied">✓ 지금 손님 화면 · ' + esc(benefitTitle(row.benefit_title)) +
+          (row.benefit_note ? ' <em>' + esc(row.benefit_note) + '</em>' : '') +
           '<button id="obViewStore">손님 화면 보기 →</button></div>'
         : '') +
-      '</div>';
-
-    if (s) {
-      html +=
-        '<div class="obPreview">' +
-        '<div class="obPreviewLabel">손님 화면 미리보기</div>' +
-        '<div class="obPreviewCard">' +
-        '<div class="obPreviewTop"><b>' + esc(s.name) + '</b><span>지금 영업중</span></div>' +
-        '<div class="obPreviewBenefit">🎁 ' + esc(currentTitle()) + '<em>' + esc(st.time) + '</em></div>' +
-        '</div></div>';
-    }
-
-    html += couponCardHtml(s);
-    html += beerCardHtml();
-    html += '<div class="obFoot">' + (sbOn()
-      ? '점주 전용 화면 · 반영한 혜택은 Supabase 매장 정보(stores)에 저장돼요.'
-      : '점주 전용 화면 · 입력한 내용은 이 기기에만 저장돼요.') + '</div>';
-    return html;
+      '</div>' +
+      '<div class="obPreview">' +
+      '<div class="obPreviewLabel">손님 화면 미리보기</div>' +
+      '<div class="obPreviewCard">' +
+      '<div class="obPreviewTop"><b>' + esc(s.name) + '</b><span>지금 영업중</span></div>' +
+      '<div class="obPreviewBenefit">🎁 ' + esc(title || '혜택을 골라 주세요') + '<em>' + esc(st.time) + '</em></div>' +
+      '</div></div>' +
+      couponCardHtml(s, demo) +
+      beerCardHtml() +
+      '<div class="obFoot">' + footNote(s, demo) + '</div>'
+    );
   }
 
-  function couponCardHtml(s) {
+  function footNote(s, demo) {
+    if (demo) return '체험 모드 · 실제로 저장되지 않아요.';
+    const uid = (S.backend && S.backend.user && S.backend.user.id) || '';
+    return '점주 전용 화면 · 수정한 내용은 매장 정보(stores)에 저장되고 손님 화면에 바로 반영돼요.<br>로그인 계정 ' + esc(uid ? uid.slice(0, 8) + '…' : '');
+  }
+
+  function couponCardHtml(s, demo) {
     return (
       '<div class="obCard">' +
-      '<div class="obCardTitle">🎟️ 쿠폰 PIN 사용 처리</div>' +
-      '<p class="obCardDesc">손님이 보여준 쿠폰 번호와 PIN을 넣으면 사용 완료로 기록돼요.</p>' +
+      '<div class="obCardTitle">🎟️ 쿠폰 사용 처리</div>' +
+      '<p class="obCardDesc">손님이 보여준 쿠폰 번호를 넣으면 사용 완료로 기록돼요.' + (demo ? '' : ' 내 매장 쿠폰은 PIN 없이 처리됩니다.') + '</p>' +
       '<div class="obCouponRow">' +
       '<input id="obCode" placeholder="OW2-XXXXXX" maxlength="12" autocapitalize="characters" autocomplete="off" aria-label="쿠폰 번호" />' +
-      '<input id="obCouponPin" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off" aria-label="쿠폰 PIN" />' +
+      (demo ? '<input id="obCouponPin" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off" aria-label="쿠폰 PIN" />' : '') +
       '</div>' +
-      '<button class="btn btn--primary obCouponBtn" id="obRedeem"' + (s ? '' : ' disabled') + '>사용 처리</button>' +
+      '<button class="btn btn--primary obCouponBtn" id="obRedeem">사용 처리</button>' +
       '<div id="obCouponMsg" class="obCouponMsg" role="status" aria-live="polite"></div>' +
-      '<button class="obTextBtn obTextBtn--small" id="obDemoCoupon">체험용 쿠폰 코드 채우기 (데모)</button>' +
       '</div>'
     );
   }
@@ -573,15 +563,422 @@ export function createOwnerCenter(ctx) {
     );
   }
 
-  /* ───────────── 혜택 화면 이벤트 ───────────── */
-  function bindBenefit() {
-    const gateStart = $('#obGateStart');
-    if (gateStart) gateStart.onclick = () => openCenter({ tab: 'ai' });
-    const gateDemo = $('#obGateDemo');
-    if (gateDemo) gateDemo.onclick = demoLogin;
-    const gateBiz = $('#obGateBiz');
-    if (gateBiz) gateBiz.onclick = openBizLogin;
+  /* ───────────── 영업시간 ───────────── */
+  function pad2(v) {
+    return String(v).padStart(2, '0');
+  }
+  function minutesToHHMM(m) {
+    if (m == null || isNaN(m)) return '';
+    return pad2(Math.floor((m % 1440) / 60)) + ':' + pad2(m % 60);
+  }
+  function hoursFromStore(s) {
+    const out = {};
+    if (s && s.hoursJson) {
+      HOURS_DAY.forEach((d) => {
+        const v = s.hoursJson[d.k] || { closed: true };
+        out[d.k] = v.closed
+          ? { closed: true, open: '12:00', close: '22:00', break_start: '', break_end: '' }
+          : {
+              closed: false,
+              open: v.open || '12:00',
+              close: v.close || '22:00',
+              break_start: v.break_start || '',
+              break_end: v.break_end || '',
+            };
+      });
+      return out;
+    }
+    HOURS_DAY.forEach((d) => {
+      const idx = { mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6, sun: 0 }[d.k];
+      const raw = (s && dayHours(s, idx)) || '';
+      const m = /(\d{1,2}:\d{2})\s*[~\-–]\s*(\d{1,2}:\d{2})/.exec(raw);
+      const closed = !raw || /휴무/.test(raw) || !m;
+      const brk = closed ? null : breakFor(s, idx);
+      out[d.k] = {
+        closed: closed,
+        open: closed ? '12:00' : m[1].padStart(5, '0'),
+        close: closed ? '22:00' : m[2].padStart(5, '0'),
+        break_start: brk ? minutesToHHMM(brk.open) : '',
+        break_end: brk ? minutesToHHMM(brk.close) : '',
+      };
+    });
+    return out;
+  }
+  function ensureHours(s) {
+    const key = s ? s.id : null;
+    if (st.hoursFor !== key || !st.hours) {
+      st.hours = hoursFromStore(s);
+      st.hoursFor = key;
+      st.hoursDirty = false;
+    }
+    return st.hours;
+  }
 
+  function hoursHtml(s, demo) {
+    const h = ensureHours(s);
+    return (
+      (demo ? demoBanner() : '') +
+      storeRowHtml(s, demo) +
+      '<div class="obCard obCard--main">' +
+      '<div class="obCardTitle">요일별 영업시간 <span class="obCardTitleHint">저장하면 손님 화면에 바로</span></div>' +
+      '<p class="obCardDesc">요일마다 영업·휴무와 브레이크타임을 정할 수 있어요. 지금 영업중 표시도 이 시간으로 계산돼요.</p>' +
+      '<div class="obQuickRow">' +
+      '<button class="obQuick" data-quick="mon-thu">월~목 같게</button>' +
+      '<button class="obQuick" data-quick="fri-sun">금~일 같게</button>' +
+      '<button class="obQuick" data-quick="all">매일 같게</button>' +
+      '</div>' +
+      '<div class="obHourList">' +
+      HOURS_DAY.map((d) => {
+        const v = h[d.k];
+        return (
+          '<div class="obHourRow' + (v.closed ? ' isClosed' : '') + '" data-day="' + d.k + '">' +
+          '<div class="obHourTop">' +
+          '<b class="obHourDay">' + d.ko + '</b>' +
+          '<button class="obHourToggle" data-toggle="' + d.k + '" aria-pressed="' + (v.closed ? 'false' : 'true') + '">' +
+          (v.closed ? '휴무' : '영업') + '</button>' +
+          '<div class="obHourTime">' +
+          '<input type="time" data-open="' + d.k + '" value="' + esc(v.open) + '" aria-label="' + d.ko + '요일 오픈" />' +
+          '<span>~</span>' +
+          '<input type="time" data-close="' + d.k + '" value="' + esc(v.close) + '" aria-label="' + d.ko + '요일 마감" />' +
+          '</div>' +
+          '</div>' +
+          '<div class="obHourBreak">' +
+          '<label class="obCheck"><input type="checkbox" data-break-on="' + d.k + '"' + (v.break_start && v.break_end ? ' checked' : '') + ' /> 브레이크</label>' +
+          '<input type="time" data-bs="' + d.k + '" value="' + esc(v.break_start || '15:00') + '" aria-label="' + d.ko + '요일 브레이크 시작"' + (v.break_start && v.break_end ? '' : ' disabled') + ' />' +
+          '<span>~</span>' +
+          '<input type="time" data-be="' + d.k + '" value="' + esc(v.break_end || '17:00') + '" aria-label="' + d.ko + '요일 브레이크 끝"' + (v.break_start && v.break_end ? '' : ' disabled') + ' />' +
+          '</div>' +
+          '</div>'
+        );
+      }).join('') +
+      '</div>' +
+      '<div class="obApplyHint" id="obHoursHint">' + (demo ? '체험 모드예요.' : '고친 뒤 아래 저장을 눌러 주세요.') + '</div>' +
+      '<button class="btn btn--amber" id="obSaveHours">영업시간 저장</button>' +
+      '</div>' +
+      '<div class="obFoot">' + footNote(s, demo) + '</div>'
+    );
+  }
+
+  /* ───────────── 사진 ───────────── */
+  function photosHtml(s, demo) {
+    const row = activeRow();
+    const paths = (!demo && row && Array.isArray(row.photos) ? row.photos : st.photos) || [];
+    const urls = paths.map((p) => photoUrl(p, CONFIG.SUPABASE_URL));
+    let slots = '';
+    for (let i = 0; i < MAX_PHOTOS; i++) {
+      if (urls[i]) {
+        slots +=
+          '<div class="obPhotoSlot has">' +
+          '<img src="' + esc(urls[i]) + '" alt="' + esc(s.name) + ' 사진 ' + (i + 1) + '" />' +
+          (i === 0 ? '<span class="obPhotoMain">대표</span>' : '') +
+          (demo ? '' : '<button class="obPhotoDel" data-del-photo="' + esc(paths[i]) + '" aria-label="사진 삭제">✕</button>') +
+          '</div>';
+      } else {
+        slots +=
+          (demo ? '<div class="obPhotoSlot empty"><span>사진 ' + (i + 1) + '</span></div>' :
+          '<label class="obPhotoSlot empty" for="obPhotoFile"><span aria-hidden="true">＋</span><em>사진 추가</em>' +
+            '<input type="file" id="obPhotoFile" accept="image/*" hidden /></label>');
+      }
+    }
+    return (
+      (demo ? demoBanner() : '') +
+      storeRowHtml(s, demo) +
+      '<div class="obCard obCard--main">' +
+      '<div class="obCardTitle">매장 사진 <span class="obCardTitleHint">최대 3장</span></div>' +
+      '<p class="obCardDesc">가게 안·간판·대표 메뉴 사진을 올려 주세요. 첫 번째 사진이 지도 카드의 대표 사진이 돼요.</p>' +
+      '<div class="obPhotoGrid">' + slots + '</div>' +
+      '<div class="obApplyHint">' + (st.photoBusy ? '사진을 올리는 중이에요…' : demo ? '체험 모드에서는 올릴 수 없어요.' : 'JPG·PNG · 장당 최대 8MB (큰 사진은 자동으로 줄여 올려요)') + '</div>' +
+      '</div>' +
+      '<div class="obFoot">' + footNote(s, demo) + '</div>'
+    );
+  }
+
+  /* ───────────── 오늘 영업 상태 ───────────── */
+  function todayKst() {
+    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+  async function loadOwnerCheck(id) {
+    if (!sbOn() || !id) return;
+    try {
+      const r = await fetch(sbBase() + '/rest/v1/rpc/store_status', {
+        method: 'POST',
+        headers: { apikey: CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_store_ids: [id] }),
+      });
+      const rows = await r.json();
+      st.ownerCheck = (rows && rows[0]) || null;
+    } catch (e) {
+      st.ownerCheck = null;
+    }
+  }
+  async function setOwnerStatus(key) {
+    if (st.demo) return demoToast();
+    const row = activeRow();
+    if (!row) return;
+    try {
+      const res = await sbRpcAuth('owner_set_status', { p_store_id: row.store_id, p_status: key, p_note: null });
+      if (res && res.ok) {
+        await loadOwnerCheck(row.store_id);
+        toast('오늘 영업 상태를 반영했어요');
+        render();
+      } else {
+        toast(CLAIM_REASON[res && res.reason] || '반영하지 못했어요', 3000);
+      }
+    } catch (e) {
+      toast(failText(e), 3200);
+    }
+  }
+
+  /* ───────────── 혜택 저장 ───────────── */
+  function paintBar() {
+    const title = currentTitle() || '혜택을 골라 주세요';
+    const row = activeRow();
+    const el = $('#ownerBarTitle');
+    if (el) el.textContent = '🎁 ' + title;
+    const sub = $('#ownerBarSub');
+    if (sub) sub.textContent = (row && row.benefit_title === title ? '지금 손님 화면에 표시 중 · ' : '') + st.time;
+    const btn = $('#ownerBarBtn');
+    if (btn) {
+      const same = !!(row && row.benefit_title === title);
+      btn.textContent = same ? '✓ 반영됨 · 다시 저장' : '내 매장에 바로 반영하기';
+      btn.classList.toggle('isApplied', same);
+      btn.onclick = () => applyBenefit();
+    }
+  }
+
+  async function applyBenefit() {
+    if (st.demo) return demoToast();
+    const row = activeRow();
+    if (!row) return;
+    const title = currentTitle();
+    if (!title) {
+      toast('직접 입력할 혜택을 한 줄로 적어 주세요');
+      const inp = $('#obCustom');
+      if (inp) inp.focus();
+      return;
+    }
+    try {
+      const res = await sbRpcAuth('owner_set_benefit', { p_store_id: row.store_id, p_title: title, p_note: st.time + ' 적용' });
+      if (res && res.ok) {
+        row.benefit_title = res.title;
+        row.benefit_note = res.note;
+        const s = localStore(row.store_id);
+        if (s) s.passBenefit = { title: res.title, note: res.note || '' };
+        st.benefits[row.store_id] = { title: res.title, time: st.time, updatedAt: new Date().toISOString() };
+        saveLocal();
+        refreshAll();
+        if (S.selectedId) {
+          const sel = storeById(S.selectedId);
+          if (sel) renderDetail(sel);
+        }
+        toast('반영 완료! 손님 화면 카드에 혜택이 보여요');
+        render();
+      } else {
+        toast(CLAIM_REASON[res && res.reason] || '반영하지 못했어요', 3000);
+      }
+    } catch (e) {
+      toast(failText(e), 3200);
+    }
+  }
+
+  /* ───────────── 영업시간 저장 ───────────── */
+  function readHoursForm() {
+    const out = {};
+    HOURS_DAY.forEach((d) => {
+      const cur = st.hours[d.k];
+      out[d.k] = cur.closed
+        ? { closed: true }
+        : {
+            closed: false,
+            open: cur.open,
+            close: cur.close,
+            break_start: cur.break_start || '',
+            break_end: cur.break_end || '',
+          };
+    });
+    return out;
+  }
+
+  async function saveHours() {
+    if (st.demo) return demoToast();
+    const row = activeRow();
+    if (!row) return;
+    const payload = readHoursForm();
+    for (const d of HOURS_DAY) {
+      const v = payload[d.k];
+      if (!v.closed && !v.open) {
+        toast(d.ko + '요일 오픈 시간을 넣어 주세요');
+        return;
+      }
+      if (!v.closed && !v.close) {
+        toast(d.ko + '요일 마감 시간을 넣어 주세요');
+        return;
+      }
+      if (v.break_start && v.break_end && v.break_start >= v.break_end) {
+        toast(d.ko + '요일 브레이크 시간을 확인해 주세요');
+        return;
+      }
+    }
+    const btn = $('#obSaveHours');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '저장 중…';
+    }
+    try {
+      const res = await sbRpcAuth('owner_update_hours', { p_store_id: row.store_id, p_hours: payload });
+      if (res && res.ok) {
+        row.hours_json = res.hours;
+        const s = localStore(row.store_id);
+        if (s) applyHoursToStore(s, res.hours);
+        st.hours = hoursFromStore({ id: row.store_id, hoursJson: res.hours });
+        st.hoursDirty = false;
+        refreshAll();
+        if (S.selectedId) {
+          const sel = storeById(S.selectedId);
+          if (sel) renderDetail(sel);
+        }
+        toast('영업시간을 저장했어요 · 손님 화면에 바로 반영');
+        render();
+      } else {
+        toast(CLAIM_REASON[res && res.reason] || '저장하지 못했어요', 3000);
+      }
+    } catch (e) {
+      toast(failText(e), 3200);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '영업시간 저장';
+      }
+    }
+  }
+
+  /* ───────────── 사진 업로드 ───────────── */
+  async function addPhoto(file) {
+    if (st.demo) return demoToast();
+    const row = activeRow();
+    if (!row) return;
+    const have = (Array.isArray(row.photos) ? row.photos : []).length;
+    if (have >= MAX_PHOTOS) {
+      toast('사진은 최대 3장까지 올릴 수 있어요', 3000);
+      return;
+    }
+    st.photoBusy = true;
+    render();
+    try {
+      const small = await shrink(file);
+      const path = await uploadObject('store-photos', small, 'store' + row.store_id);
+      const res = await sbRpcAuth('owner_add_photo', { p_store_id: row.store_id, p_path: path });
+      if (res && res.ok) {
+        row.photos = res.photos || [];
+        const s = localStore(row.store_id);
+        if (s) s.photos = row.photos.map((p) => photoUrl(p, CONFIG.SUPABASE_URL));
+        refreshAll();
+        toast('사진을 올렸어요');
+      } else {
+        toast(CLAIM_REASON[res && res.reason] || '사진을 올리지 못했어요', 3200);
+      }
+    } catch (e) {
+      toast(failText(e), 3600);
+    } finally {
+      st.photoBusy = false;
+      render();
+    }
+  }
+
+  async function removePhoto(path) {
+    if (st.demo) return demoToast();
+    const row = activeRow();
+    if (!row || !path) return;
+    st.photoBusy = true;
+    render();
+    try {
+      const res = await sbRpcAuth('owner_remove_photo', { p_store_id: row.store_id, p_path: path });
+      if (res && res.ok) {
+        row.photos = res.photos || [];
+        const s = localStore(row.store_id);
+        if (s) s.photos = row.photos.map((p) => photoUrl(p, CONFIG.SUPABASE_URL));
+        refreshAll();
+        toast('사진을 지웠어요');
+      } else {
+        toast('사진을 지우지 못했어요', 3000);
+      }
+    } catch (e) {
+      toast(failText(e), 3200);
+    } finally {
+      st.photoBusy = false;
+      render();
+    }
+  }
+
+  /* ───────────── 쿠폰 사용 ───────────── */
+  async function redeemCoupon() {
+    const row = activeRow();
+    const code = ($('#obCode').value || '').trim().toUpperCase();
+    const msg = $('#obCouponMsg');
+    if (!row) {
+      toast('내 매장을 먼저 연결해 주세요');
+      return;
+    }
+    if (!/^OW2-[A-Z0-9]{4,8}$/.test(code)) {
+      msg.className = 'obCouponMsg isErr';
+      msg.textContent = '쿠폰 번호를 확인해 주세요 (예: OW2-ABC123)';
+      return;
+    }
+    if (st.demo) return demoToast();
+    msg.className = 'obCouponMsg';
+    msg.textContent = '확인 중…';
+    try {
+      const res = await sbRpcAuth('owner_redeem_coupon', { p_code: code });
+      if (res && res.ok) {
+        const c = res.coupon || {};
+        msg.className = 'obCouponMsg isOk';
+        msg.innerHTML = '✓ 사용 처리 완료 · <b>' + esc(res.store_name || '') + '</b><br>' + esc(benefitTitle(c.benefit_title || ''));
+        const el = $('#obCode');
+        if (el) el.value = '';
+      } else {
+        msg.className = 'obCouponMsg isErr';
+        msg.textContent = REASON[res && res.reason] || '사용 처리하지 못했어요';
+      }
+    } catch (e) {
+      msg.className = 'obCouponMsg isErr';
+      msg.textContent = failText(e);
+    }
+  }
+
+  /* ───────────── 화면 이벤트 ───────────── */
+  function demoToast() {
+    toast('체험 모드예요. 실제로 저장되지 않아요.', 2600);
+  }
+  function failText(e) {
+    const m = String((e && e.message) || e);
+    if (m === 'login_required' || /permission denied|JWT/i.test(m)) return '로그인이 풀렸어요. 다시 로그인해 주세요';
+    if (CLAIM_REASON[m]) return CLAIM_REASON[m];
+    return '처리하지 못했어요 · ' + m;
+  }
+
+  function bindView() {
+    // 로그인 / 체험
+    $$('#ownerBody [data-prov]').forEach((b) => {
+      b.onclick = () => startLogin(b.getAttribute('data-prov'));
+    });
+    const demoStart = $('#obDemoStart');
+    if (demoStart)
+      demoStart.onclick = () => {
+        closeModal && closeModal();
+        openCenter({ tab: 'benefit', demo: true });
+      };
+    const demoExit = $('#obDemoExit');
+    if (demoExit) demoExit.onclick = () => { st.demo = false; st.storeId = null; st.tab = 'link'; render(); };
+    const goLogin = $('#obGoLogin');
+    if (goLogin) goLogin.onclick = () => startLogin('kakao');
+
+    // 매장 연결
+    const find = $('#obFindStore');
+    if (find) find.onclick = openStorePicker;
+    const nw = $('#obNewStore');
+    if (nw) nw.onclick = () => openNewStoreForm();
+
+    // 혜택
     $$('#ownerBody [data-chip]').forEach((b) => {
       b.onclick = () => {
         st.selected = b.getAttribute('data-chip');
@@ -590,619 +987,361 @@ export function createOwnerCenter(ctx) {
       };
     });
     const custom = $('#obCustom');
-    if (custom) {
+    if (custom)
       custom.oninput = () => {
         st.custom = custom.value;
-        const pv = $('.obPreviewBenefit');
-        if (pv) pv.textContent = '🎁 ' + currentTitle() + st.time;
+        paintBar();
       };
-    }
-    $$('#ownerBody [data-ostatus]').forEach((b) => {
-      b.onclick = () => { setOwnerStatus(b.getAttribute('data-ostatus')); };
-    });
     $$('#ownerBody [data-time]').forEach((b) => {
       b.onclick = () => {
         st.time = b.getAttribute('data-time');
         $$('#ownerBody [data-time]').forEach((x) => x.classList.toggle('isOn', x === b));
-        const pv = $('.obPreviewBenefit');
-        if (pv) pv.innerHTML = '🎁 ' + esc(currentTitle()) + '<em>' + esc(st.time) + '</em>';
+        paintBar();
       };
     });
-    const pin = $('#obPin');
-    if (pin) {
-      pin.oninput = () => {
-        pin.value = pin.value.replace(/\D/g, '').slice(0, 4);
-        st.pin = pin.value;
-      };
-    }
-    const pinReset = $('#obPinReset');
-    if (pinReset) {
-      pinReset.onclick = () => {
-        st.pin = '1234';
-        if (pin) pin.value = '1234';
-      };
-    }
-    const apply = $('#obApply');
-    if (apply) apply.onclick = () => {
-      if (applyBenefit()) render();
-    };
-    const barBtn = $('#ownerBarBtn');
-    if (barBtn) barBtn.onclick = () => { if (applyBenefit()) render(); };
+    $$('#ownerBody [data-ostatus]').forEach((b) => {
+      b.onclick = () => setOwnerStatus(b.getAttribute('data-ostatus'));
+    });
     const view = $('#obViewStore');
-    if (view) view.onclick = () => { const s = store(); if (s) openDetail(s.id); };
-    const change = $('#obStoreChange');
-    if (change) change.onclick = openStorePicker;
-    const pick = $('#obPickStore');
-    if (pick) pick.onclick = openStorePicker;
-    const goAI = $('#obGoAI');
-    if (goAI) goAI.onclick = () => { st.tab = 'ai'; if (st.profile) st.ai = 'done'; render(); };
-
+    if (view)
+      view.onclick = () => {
+        const s = activeStore();
+        if (s) openDetail(s.id);
+      };
+    const sw = $('#obSwitchStore');
+    if (sw) sw.onclick = openSwitchStore;
     const redeem = $('#obRedeem');
     if (redeem) redeem.onclick = redeemCoupon;
-    const demoCoupon = $('#obDemoCoupon');
-    if (demoCoupon) demoCoupon.onclick = () => {
-      wseedDemoCoupon();
-      const c = $('#obCode');
-      const p = $('#obCouponPin');
-      if (c) c.value = 'OW2-DEMO12';
-      if (p) p.value = '1234';
-      toast('데모 쿠폰을 채웠어요. PIN 1234로 사용 처리해 보세요.');
-    };
     const code = $('#obCode');
     if (code) code.oninput = () => { code.value = code.value.toUpperCase(); };
+
+    // 영업시간
+    $$('#ownerBody [data-toggle]').forEach((b) => {
+      b.onclick = () => {
+        const k = b.getAttribute('data-toggle');
+        const v = st.hours[k];
+        v.closed = !v.closed;
+        st.hoursDirty = true;
+        render();
+      };
+    });
+    $$('#ownerBody [data-open]').forEach((inp) => {
+      inp.onchange = () => {
+        st.hours[inp.getAttribute('data-open')].open = inp.value;
+        st.hoursDirty = true;
+      };
+    });
+    $$('#ownerBody [data-close]').forEach((inp) => {
+      inp.onchange = () => {
+        st.hours[inp.getAttribute('data-close')].close = inp.value;
+        st.hoursDirty = true;
+      };
+    });
+    $$('#ownerBody [data-break-on]').forEach((cb) => {
+      cb.onchange = () => {
+        const k = cb.getAttribute('data-break-on');
+        const v = st.hours[k];
+        if (cb.checked) {
+          if (!v.break_start) v.break_start = '15:00';
+          if (!v.break_end) v.break_end = '17:00';
+        } else {
+          v.break_start = '';
+          v.break_end = '';
+        }
+        st.hoursDirty = true;
+        render();
+      };
+    });
+    $$('#ownerBody [data-bs]').forEach((inp) => {
+      inp.onchange = () => {
+        st.hours[inp.getAttribute('data-bs')].break_start = inp.value;
+        st.hoursDirty = true;
+      };
+    });
+    $$('#ownerBody [data-be]').forEach((inp) => {
+      inp.onchange = () => {
+        st.hours[inp.getAttribute('data-be')].break_end = inp.value;
+        st.hoursDirty = true;
+      };
+    });
+    $$('#ownerBody [data-quick]').forEach((b) => {
+      b.onclick = () => {
+        const mode = b.getAttribute('data-quick');
+        const src = st.hours.mon;
+        const targets = mode === 'mon-thu' ? ['mon', 'tue', 'wed', 'thu'] : mode === 'fri-sun' ? ['fri', 'sat', 'sun'] : HOURS_DAY.map((d) => d.k);
+        targets.forEach((k) => {
+          st.hours[k] = Object.assign({}, src);
+        });
+        st.hoursDirty = true;
+        toast(mode === 'all' ? '월요일 시간을 매일로 복사했어요' : mode === 'mon-thu' ? '월요일 시간을 월~목에 복사했어요' : '월요일 시간을 금~일에 복사했어요');
+        render();
+      };
+    });
+    const saveH = $('#obSaveHours');
+    if (saveH) saveH.onclick = saveHours;
+
+    // 사진
+    const file = $('#obPhotoFile');
+    if (file)
+      file.onchange = () => {
+        const f = file.files && file.files[0];
+        if (f) addPhoto(f);
+      };
+    $$('#ownerBody [data-del-photo]').forEach((b) => {
+      b.onclick = () => {
+        const p = b.getAttribute('data-del-photo');
+        if (window.confirm('이 사진을 지울까요?')) removePhoto(p);
+      };
+    });
   }
 
-  async function redeemCoupon() {
-    const s = store();
-    const code = ($('#obCode').value || '').trim().toUpperCase();
-    const pin = ($('#obCouponPin').value || '').trim();
-    const msg = $('#obCouponMsg');
-    if (!s) { toast('내 매장을 먼저 골라주세요'); return; }
-    if (!/^OW2-[A-Z0-9]{4,8}$/.test(code)) {
-      msg.className = 'obCouponMsg isErr';
-      msg.textContent = '쿠폰 번호를 확인해 주세요 (예: OW2-DEMO12)';
+  /* ───────────── 로그인 ───────────── */
+  function startLogin(provider) {
+    if (!S.backend || S.backend.mode !== 'supabase') {
+      toast('지금은 실서버가 연결되지 않아 로그인할 수 없어요', 3000);
       return;
     }
-    if (!/^\d{4}$/.test(pin)) {
-      msg.className = 'obCouponMsg isErr';
-      msg.textContent = 'PIN 4자리를 입력해 주세요';
-      return;
-    }
-    if (!S.backend) {
-      msg.className = 'obCouponMsg isErr';
-      msg.textContent = '잠시 후 다시 시도해 주세요';
-      return;
-    }
-    msg.className = 'obCouponMsg';
-    msg.textContent = '확인 중…';
     try {
-      const res = await S.backend.redeemCoupon(code, pin);
-      if (res.ok) {
-        const c = res.coupon || {};
-        msg.className = 'obCouponMsg isOk';
-        msg.innerHTML =
-          '✓ 사용 처리 완료 · <b>' + esc(res.storeName || s.name) + '</b><br>' +
-          esc(benefitTitle(c.benefitTitle || '')) + (c.usedAt ? ' · ' + esc(fmt(c.usedAt)) : '');
-        $('#obCode').value = '';
-        $('#obCouponPin').value = '';
-      } else {
-        msg.className = 'obCouponMsg isErr';
-        msg.textContent = (REASON[res.reason] || '사용 처리하지 못했어요') +
-          (res.attemptsLeft != null ? ' · 남은 시도 ' + res.attemptsLeft + '회' : '');
-      }
+      sessionStorage.setItem(AUTH_NEXT_KEY, 'owner');
+    } catch (e) {}
+    try {
+      S.backend.signIn(provider, 'owner');
     } catch (e) {
-      msg.className = 'obCouponMsg isErr';
-      msg.textContent = '사용 처리에 실패했어요: ' + e.message;
+      toast('로그인을 시작하지 못했어요 · ' + ((e && e.message) || e), 3200);
     }
   }
 
-  /* ───────────── 매장 고르기 ───────────── */
+  /** 로그인하고 돌아왔을 때 사장님 센터를 다시 열어 준다 */
+  function resumeAfterLogin() {
+    let next = null;
+    try {
+      next = sessionStorage.getItem(AUTH_NEXT_KEY);
+      sessionStorage.removeItem(AUTH_NEXT_KEY);
+    } catch (e) {}
+    if (next !== 'owner' || !S.backend || !S.backend.user) return false;
+    setTimeout(() => {
+      openCenter({ tab: 'link' });
+      setTimeout(() => {
+        if (st.stores.length) {
+          st.tab = 'benefit';
+          render();
+        }
+      }, 900);
+    }, 420);
+    return true;
+  }
+
+  /* ───────────── 매장 고르기 · 신청 ───────────── */
   function openStorePicker() {
     openModal(
-      '<h2 class="modalTitle">내 매장 고르기</h2>' +
-        '<p class="modalDesc">오후 2시에 등록된 매장을 고르면 그 카드에 혜택이 반영돼요.</p>' +
-        '<input id="obStoreQ" class="obSearch" placeholder="매장명으로 찾기" autocomplete="off" />' +
-        '<div id="obStoreList" class="obStoreList"></div>' +
-        '<button class="btn btn--ghostLine modalClose" id="obStoreCancel">닫기</button>'
+      '<h2 class="modalTitle">내 매장 찾기</h2>' +
+        '<p class="modalDesc">오후 2시에 등록된 매장 중 우리 가게를 골라 주세요.</p>' +
+        '<input id="obPickQ" class="obSearch" placeholder="매장명 · 주소로 찾기" autocomplete="off" />' +
+        '<div id="obPickList" class="obStoreList"></div>' +
+        '<button class="btn btn--ghostLine" id="obPickNew">찾는 매장이 없어요 · 새 매장 등록 신청</button>' +
+        '<button class="obTextBtn modalClose" id="obPickCancel">닫기</button>'
     );
     const paint = () => {
-      const q = ($('#obStoreQ').value || '').trim().toLowerCase();
+      const q = ($('#obPickQ').value || '').trim().toLowerCase();
       const list = S.stores
-        .filter((s) => !q || (s.name || '').toLowerCase().includes(q) || (s.area || '').toLowerCase().includes(q))
-        .sort((a, b) => (b.ownerDemo ? 1 : 0) - (a.ownerDemo ? 1 : 0) || a.name.localeCompare(b.name, 'ko'))
+        .filter((s) => !q || (s.name || '').toLowerCase().includes(q) || (s.area || '').toLowerCase().includes(q) || (s.address || '').toLowerCase().includes(q))
         .slice(0, 40);
-      $('#obStoreList').innerHTML = list.length
-        ? list.map(
-            (s) => '<button class="obStoreItem" data-pick="' + s.id + '">' +
-              '<b>' + esc(s.name) + '</b>' +
-              '<span>' + esc(s.area) + (s.ownerDemo ? ' · 내가 등록한 매장' : s.pilot ? ' · 파일럿' : '') + '</span></button>'
-          ).join('')
-        : '<div class="obStoreEmpty">찾는 매장이 없어요. AI 매니저에게 가입을 말하면 내 매장이 새로 등록돼요.</div>';
-      $$('#obStoreList [data-pick]').forEach((b) => {
+      $('#obPickList').innerHTML = list.length
+        ? list
+            .map(
+              (s) =>
+                '<button class="obStoreItem" data-pick="' + s.id + '"><b>' + esc(s.name) + '</b><span>' +
+                esc((s.area || '') + (s.address ? ' · ' + s.address : '')) + '</span></button>'
+            )
+            .join('')
+        : '<div class="obStoreEmpty">찾는 매장이 없어요. 아래 「새 매장 등록 신청」으로 알려 주세요.</div>';
+      $$('#obPickList [data-pick]').forEach((b) => {
         b.onclick = () => {
-          pickStore(+b.getAttribute('data-pick'));
-          closeModal();
+          const s = S.stores.find((x) => x.id === +b.getAttribute('data-pick'));
+          if (s) openClaimForm(s);
         };
       });
     };
     paint();
-    $('#obStoreQ').oninput = paint;
-    $('#obStoreCancel').onclick = closeModal;
+    $('#obPickQ').oninput = paint;
+    $('#obPickNew').onclick = () => openNewStoreForm();
+    $('#obPickCancel').onclick = closeModal;
   }
 
-  function pickStore(id) {
-    const s = S.stores.find((x) => x.id === id);
-    if (!s) return;
-    st.storeId = id;
-    const b = st.benefits[id];
-    if (b) applyBenefitToForm(b);
-    save();
-    render();
-    refreshAll();
-    if (S.selectedId) {
-      const sel = storeById(S.selectedId);
-      if (sel) renderDetail(sel);
-    }
-    toast('\'' + s.name + '\' 카드에 혜택을 반영할 준비가 됐어요');
-  }
-
-  /* ───────────── 혜택 저장 ───────────── */
-  function applyBenefit(opts = {}) {
-    const s = store();
-    if (!st.profile) {
-      toast('먼저 사업자등록증 1장으로 가입해 주세요');
-      openCenter({ tab: 'ai' });
-      return false;
-    }
-    if (!s) {
-      toast('내 매장을 먼저 골라주세요');
-      openStorePicker();
-      return false;
-    }
-    if (st.selected === 'custom' && !(st.custom || '').trim()) {
-      toast('직접 입력할 혜택을 한 줄로 적어 주세요');
-      const inp = $('#obCustom');
-      if (inp) inp.focus();
-      return false;
-    }
-    const title = currentTitle();
-    const pin = /^\d{4}$/.test(st.pin) ? st.pin : '1234';
-    st.pin = pin;
-    st.justJoined = false;
-    const at = new Date().toISOString();
-    st.benefits[s.id] = { chip: st.selected, title, time: st.time, pin, updatedAt: at, bizName: st.profile.bizName };
-    st.appliedAt = at;
-    // 데모 매장의 대표 혜택도 함께 맞춰 상세 화면과 일관되게 보여준다
-    s.passBenefit = { title, note: st.time + ' 적용 · 사장님 설정' };
-    save();
-    refreshAll();
-    if (S.selectedId) {
-      const sel = storeById(S.selectedId);
-      if (sel) renderDetail(sel);
-    }
-    if (!opts.silent) toast('반영 완료! 지도·목록 카드에 혜택이 보여요');
-    // 실서버 모드: Supabase stores 에도 저장 (점주 PIN 확인 RPC)
-    if (sbOn()) {
-      sbRpc('update_store_benefit', {
-        p_store_id: s.id, p_title: title, p_note: st.time + ' 적용', p_pin: pin,
-      })
-        .then((res) => {
-          if (res && res.ok) {
-            toast('실서버에도 저장했어요 · ' + title);
-          } else {
-            const why = res && res.reason === 'pin_mismatch' ? '매장 PIN이 달라요' : ((res && res.reason) || '알 수 없는 오류');
-            toast('실서버 저장 실패 · ' + why, 3200);
-          }
-        })
-        .catch((e) => toast('실서버 저장 실패 · ' + (e && e.message ? e.message : e), 3200));
-    }
-    return true;
-  }
-
-  /* ───────────── AI 가입 도우미 ───────────── */
-  function aiHtml() {
+  function licenseFieldHtml() {
     return (
-      '<div class="obAIHead">' +
-      '<span class="obAIAvatar" aria-hidden="true">🤖</span>' +
-      '<div><b>오후 2시 AI 매니저</b><em>' + (st.profile ? '가입 확인 완료 · 혜택도 말로 바꿔요' : '가입부터 혜택까지 30초') + '</em></div>' +
-      ownerChip() +
-      '</div>' +
-      cmdBarHtml() +
-      '<div class="obChat" id="obChat" aria-live="polite">' + chatHtml() + '</div>' +
-      aiActionHtml() +
-      '<div class="obFoot">' + (sbOn()
-        ? '사업자등록증은 주류판매 가능 업소 확인에만 써요. 올린 사진은 비공개 버킷(business-licenses)에 저장되고 대표만 확인합니다.'
-        : '사업자등록증은 주류판매 가능 업소 확인에만 써요. 데모에서는 서버로 전송되지 않아요.') + '</div>'
+      '<label class="obFileDrop" for="obLicenseFile">' +
+      '<input type="file" id="obLicenseFile" accept="image/*,.pdf" hidden />' +
+      '<span aria-hidden="true">📄</span><b>사업자등록증 사진 또는 PDF</b>' +
+      '<em id="obLicenseName">눌러서 올리기 · 매장 확인용으로만 써요</em>' +
+      '</label>'
     );
   }
+  function bindLicenseName() {
+    const f = $('#obLicenseFile');
+    if (!f) return;
+    f.onchange = () => {
+      const file = f.files && f.files[0];
+      const el = $('#obLicenseName');
+      if (el) el.textContent = file ? file.name : '눌러서 올리기 · 매장 확인용으로만 써요';
+    };
+  }
 
-  function cmdBarHtml() {
-    return (
-      '<div class="obCmdBar">' +
-      '<div class="obCmdLabel">🗣️ 한 줄로 말해보세요</div>' +
-      '<div class="obCmdRow">' +
-      '<input id="obCmd" placeholder="\'오후 2시 가입해줘\' 처럼 입력" autocomplete="off" enterkeyhint="send" />' +
-      '<button id="obCmdSend" aria-label="명령 실행">↑</button>' +
-      '</div>' +
-      '<div class="obCmdChips">' +
-      '<button data-cmd="오후 2시 가입해줘">오후 2시 가입해줘</button>' +
-      '<button data-cmd="혜택 설정하기">혜택 설정하기</button>' +
-      '<button data-cmd="비어스택스도 같이 가입">비어스택스도 같이 가입</button>' +
-      '</div>' +
-      '</div>'
+  function openClaimForm(store) {
+    openModal(
+      '<h2 class="modalTitle">매장 소유 확인 신청</h2>' +
+        '<p class="modalDesc"><b>' + esc(store.name) + '</b> · ' + esc(store.address || store.area || '') + '<br>사업자등록증 1장이면 확인 후 바로 수정할 수 있어요.</p>' +
+        '<div class="field"><label for="obClaimBizNo">사업자등록번호</label><input id="obClaimBizNo" inputmode="numeric" placeholder="123-45-67890" autocomplete="off" /></div>' +
+        '<div class="field"><label for="obClaimName">대표자명</label><input id="obClaimName" placeholder="홍길동" autocomplete="name" /></div>' +
+        '<div class="field"><label for="obClaimPhone">연락처</label><input id="obClaimPhone" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" /></div>' +
+        licenseFieldHtml() +
+        '<div class="modalActions"><button class="btn btn--ghostLine" id="obClaimCancel">취소</button>' +
+        '<button class="btn btn--amber" id="obClaimGo">소유 확인 신청</button></div>' +
+        '<div class="loginNote">올린 서류는 매장 확인 목적으로만 쓰고 비공개 저장소에 보관해요.</div>'
     );
+    bindLicenseName();
+    $('#obClaimCancel').onclick = closeModal;
+    $('#obClaimGo').onclick = () => submitClaim(store);
   }
 
-  function chatHtml() {
-    return st.chat
-      .map((m) => {
-        if (m.who === 'me') return '<div class="obMsg obMsg--me"><div class="obBubble">' + esc(m.text) + '</div></div>';
-        let extra = '';
-        if (m.card === 'hints') {
-          extra =
-            '<div class="obQuick">' +
-            '<button data-cmd="오후 2시 가입해줘">오후 2시 가입해줘</button>' +
-            '<button data-cmd="혜택 설정하기">혜택 설정하기</button>' +
-            '<button data-cmd="비어스택스도 같이 가입">비어스택스</button>' +
-            '</div>';
-        } else if (m.card === 'beer') {
-          extra =
-            '<a class="obBeerMini" href="' + BEERSTACKS + '" target="_blank" rel="noopener">' +
-            '🍺 비어스택스 무료 가입 ↗<em>사업자등록증 하나로 주류 도매 직발주</em></a>';
-        } else if (m.card === 'signupCta') {
-          extra = '<button class="obChatCta" data-ai-upload>사업자등록증 올리기 ↓</button>';
-        }
-        return (
-          '<div class="obMsg obMsg--ai"><span class="obMsgAvatar" aria-hidden="true">🤖</span>' +
-          '<div class="obBubbleWrap"><div class="obBubble">' + esc(m.text) + '</div>' + extra + '</div></div>'
-        );
-      })
-      .join('');
-  }
-
-  function aiActionHtml() {
-    if (st.ai === 'scanning') {
-      return '<div class="obScan"><span class="obSpinner" aria-hidden="true"></span><b>사업자등록증을 확인하고 있어요…</b><em>주류 판매 가능 업소인지 보고 있어요 (데모 2초)</em></div>';
+  async function submitClaim(store) {
+    const bizNo = ($('#obClaimBizNo').value || '').replace(/\D/g, '');
+    const name = ($('#obClaimName').value || '').trim();
+    const phone = ($('#obClaimPhone').value || '').trim();
+    const file = ($('#obLicenseFile').files || [])[0];
+    if (bizNo.length !== 10) {
+      toast('사업자등록번호 10자리를 입력해 주세요');
+      $('#obClaimBizNo').focus();
+      return;
     }
-    if (st.ai === 'filled' && st.fields) {
-      return (
-        '<div class="obAIForm">' +
-        '<div class="obVerifiedLine">✓ 주류 판매 가능 업소 확인 · 일반음식점/주점</div>' +
-        '<label>상호명<input id="obBizName" value="' + esc(st.fields.bizName) + '" autocomplete="organization" /></label>' +
-        '<label>대표자<input id="obRepName" value="' + esc(st.fields.repName) + '" autocomplete="name" /></label>' +
-        '<label>사업자등록번호<input id="obBizNo" inputmode="numeric" value="' + esc(st.fields.bizNo) + '" /></label>' +
-        '<label>사업장 주소<input id="obAddr" value="' + esc(st.fields.address) + '" autocomplete="street-address" /></label>' +
-        '<button class="btn btn--amber" id="obJoin">바로 가입 완료하기</button>' +
-        '<div class="obDemoNote">' + (sbOn()
-          ? 'OCR은 아직 샘플 값으로 채워요 — 필요하면 직접 고쳐 주세요. 가입을 누르면 매장과 신청서가 Supabase에 저장됩니다.'
-          : '데모 모드예요. 실제 OCR 전에는 샘플 값으로 채워요 — 필요하면 직접 고쳐 주세요. 실서비스에서는 OCR·국세청 진위확인 API로 자동 검증합니다.') + '</div>' +
-        '</div>'
-      );
+    if (!file) {
+      toast('사업자등록증 사진 1장을 올려 주세요');
+      return;
     }
-    if (st.ai === 'done' && st.profile) {
-      const s = store();
-      return (
-        '<div class="obDone">' +
-        '<div class="obDoneIcon" aria-hidden="true">🎉</div>' +
-        '<b>가입 완료!</b>' +
-        '<p><strong>' + esc(st.profile.bizName) + '</strong> 매장이 오후 2시에 등록됐어요.<br>이제 오늘 손님께 줄 혜택을 정해볼까요?</p>' +
-        '<div class="obDoneMeta"><span>사업자 ' + esc(st.profile.bizNo) + '</span>' +
-        '<span>' + (st.profile.verifiedAt ? '✓ 주류판매 가능 업소' : '데모 체험') + '</span>' +
-        (s ? '<span>' + esc(s.name) + '</span>' : '') + '</div>' +
-        '<button class="btn btn--amber" id="obGoBenefit">혜택 설정하러 가기 →</button>' +
-        '<button class="obTextBtn" id="obRecheck">다른 사업자등록증으로 다시 확인</button>' +
-        '</div>'
-      );
-    }
-    return (
-      '<div class="obDropWrap">' +
-      '<label class="obDrop" id="obDrop" for="obFile">' +
-      '<input type="file" id="obFile" accept="image/*,.pdf" hidden />' +
-      '<span class="obDropIcon" aria-hidden="true">📄</span>' +
-      '<b>사업자등록증 사진 1장 올리기</b>' +
-      '<em>주류판매 가능 업소(일반음식점·주점) 확인용 · 사진 촬영 또는 PDF</em>' +
-      '<span class="obDropFake">파일 선택</span>' +
-      '</label>' +
-      '<button class="obSample" id="obSample">샘플 사업자등록증으로 체험하기</button>' +
-      '<div class="obDropNote">가입은 사업자등록증 1장이면 끝. 따로 입력할 서류가 없어요.</div>' +
-      '</div>'
-    );
-  }
-
-  function bindAI() {
-    const cmd = $('#obCmd');
-    const send = () => {
-      const v = cmd ? cmd.value : '';
-      if (cmd) cmd.value = '';
-      runCmd(v);
-    };
-    if (cmd) {
-      cmd.onkeydown = (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          send();
-        }
-      };
-    }
-    const btn = $('#obCmdSend');
-    if (btn) btn.onclick = send;
-    $$('#ownerBody [data-cmd]').forEach((b) => {
-      b.onclick = () => runCmd(b.getAttribute('data-cmd'));
-    });
-    $$('#ownerBody [data-ai-upload]').forEach((b) => {
-      b.onclick = () => {
-        const drop = $('#obDrop');
-        if (drop) {
-          drop.classList.add('isPulse');
-          scrollBodyTo(drop);
-          setTimeout(() => drop.classList.remove('isPulse'), 1600);
-        }
-        const file = $('#obFile');
-        if (file) file.click();
-      };
-    });
-    const file = $('#obFile');
-    if (file) {
-      file.onchange = () => {
-        const f = file.files && file.files[0];
-        if (!f) return;
-        pendingFile = f;
-        let url = '';
-        if (/^image\//.test(f.type) && URL.createObjectURL) url = URL.createObjectURL(f);
-        startScan(f.name, url);
-      };
-    }
-    const sample = $('#obSample');
-    if (sample) sample.onclick = () => startScan('샘플_사업자등록증.png', '');
-    const join = $('#obJoin');
-    if (join) join.onclick = joinOwner;
-    const go = $('#obGoBenefit');
-    if (go) go.onclick = () => { st.tab = 'benefit'; render(); };
-    const re = $('#obRecheck');
-    if (re) re.onclick = () => {
-      st.ai = 'idle';
-      st.fields = null;
-      st.fileName = '';
-      st.previewUrl = '';
-      st.chat.push({ who: 'ai', text: '네, 다른 사업자등록증으로 다시 확인할게요. 사진 1장만 올려주세요!' });
-      render();
-    };
-  }
-
-  function startScan(fileName, previewUrl) {
-    if (scanTimer) clearTimeout(scanTimer);
-    st.ai = 'scanning';
-    st.fileName = fileName || '';
-    st.previewUrl = previewUrl || '';
-    st.chat.push({ who: 'me', text: fileName ? '사업자등록증 올렸어요 · ' + fileName : '샘플 사업자등록증으로 체험할게요' });
-    st.chat.push({ who: 'ai', text: '확인 중이에요… 사업자등록증에서 상호·사업자번호와 주류 판매 가능 업종을 보고 있어요.' });
-    render();
-    scanTimer = setTimeout(() => {
-      st.fields = Object.assign({}, SAMPLE);
-      st.ai = 'filled';
-      st.chat.push({
-        who: 'ai',
-        text: '확인 완료! 주류 판매 가능 업소(일반음식점/주점)로 확인됐어요. 상호·사업자번호 자동 입력을 마쳤습니다!',
-      });
-      render();
-      const form = $('.obAIForm');
-      if (form) scrollBodyTo(form);
-    }, 1600);
-  }
-
-  async function joinOwner() {
-    const bizName = ($('#obBizName').value || '').trim();
-    const repName = ($('#obRepName').value || '').trim();
-    let bizNo = ($('#obBizNo').value || '').replace(/[^\d]/g, '');
-    const address = ($('#obAddr').value || '').trim();
-    if (!bizName) { toast('상호명을 입력해 주세요'); $('#obBizName').focus(); return; }
-    if (bizNo.length !== 10) { toast('사업자등록번호 10자리를 입력해 주세요'); $('#obBizNo').focus(); return; }
-    bizNo = bizNo.replace(/^(\d{3})(\d{2})(\d{5})$/, '$1-$2-$3');
-
-    st.profile = {
-      bizName,
-      repName: repName || '대표자',
-      bizNo,
-      address,
-      verifiedAt: new Date().toISOString(),
-      demo: true,
-      source: 'license-1photo',
-    };
-    st.joinedAt = new Date().toISOString();
-
-    // 상호가 이미 오후 2시에 있으면 그 매장에 연결, 없으면 내 매장을 새로 등록한다
-    let s =
-      S.stores.find((x) => norm(x.name) === norm(bizName)) ||
-      S.stores.find((x) => norm(bizName).length >= 2 && (norm(x.name).includes(norm(bizName)) || norm(x.short) === norm(bizName)));
-    if (!s) s = createOwnerStore(bizName, address);
-
-    // 실서버 모드: 사업자등록증 Storage 저장 + 매장·가입신청을 Supabase 에 등록
-    if (sbOn()) {
-      try {
-        let licenseUrl = '';
-        if (pendingFile) licenseUrl = await uploadLicense(pendingFile);
-        const res = await sbRpc('register_owner_store', {
-          payload: {
-            name: bizName,
-            bizName,
-            ownerName: repName || '대표자',
-            businessNumber: bizNo,
-            address,
-            phone: '',
-            area: '신규',
-            category: '일반음식점·주점',
-            benefitTitle: currentTitle(),
-            benefitNote: (st.time || '14:00~17:00') + ' 적용',
-            licenseUrl,
-            note: '사장님 센터 가입',
-          },
-        });
-        if (res && res.ok && res.store_id) {
-          s.id = res.store_id;
-          s.pin = res.pin || '1234';
-          st.storeId = res.store_id;
-          st.pin = res.pin || st.pin;
-          st.profile.serverId = res.store_id;
-          st.profile.licenseUrl = licenseUrl;
-          st.profile.synced = true;
-          st.chat.push({
-            who: 'ai',
-            text: '서버에도 등록됐어요! 매장 번호 #' + res.store_id + ' · 점주 확인 PIN ' + res.pin + ' 로 쿠폰 사용 처리가 돼요.',
-          });
-        }
-      } catch (e) {
-        st.chat.push({
-          who: 'ai',
-          text: '서버 등록이 지연되고 있어요. 혜택 저장을 한 번 더 눌러 주세요. (' + (e && e.message ? e.message : e) + ')',
-        });
-      }
-    }
-    st.storeId = s.id;
-    st.selected = st.selected || 'beer';
-    st.time = st.time || '14:00~17:00';
-    st.pin = st.pin || '1234';
-    st.ai = 'done';
-    st.justJoined = true;
-    st.chat.push({
-      who: 'ai',
-      text: '가입 완료! \'' + bizName + '\' 매장을 오후 2시에 등록했어요. 이제 오늘 손님께 줄 혜택을 골라볼까요?',
-    });
-    save();
-    refreshAll();
-    // 가입 버튼 한 번으로 혜택 설정 화면까지 이동한다
-    st.tab = 'benefit';
-    render();
-    const body = $('#ownerBody');
-    if (body) body.scrollTop = 0;
-    toast('가입 완료! 이제 손님께 줄 혜택을 골라주세요', 3200);
-  }
-
-  function createOwnerStore(name, address) {
-    const maxId = S.stores.reduce((m, s) => (s.id >= 9000 ? Math.max(m, s.id) : m), 9000);
-    const s = {
-      id: maxId + 1,
-      area: '성수',
-      zone: '',
-      name,
-      short: name.slice(0, 10),
-      category: '일반음식점·주점',
-      drinks: ['맥주'],
-      hoursWeekday: '12:00 ~ 22:00',
-      hoursWeekend: '12:00 ~ 22:00',
-      breakWeekday: '',
-      breakWeekend: '',
-      breakRaw: '없음',
-      terrace: 'X',
-      signature: '사장님 등록 매장',
-      address: address || '서울 성동구 성수동',
-      phone: '',
-      instagram: '-',
-      naver: '',
-      point: '사장님이 오후 2시에 직접 등록한 매장입니다. 사업자등록증 확인을 마쳤어요.',
-      lat: 37.5449,
-      lng: 127.0554,
-      pilot: false,
-      ownerDemo: true,
-      passBenefit: { title: CHIPS[0].title, note: '14:00~17:00 적용 · 사장님 설정' },
-    };
-    S.stores.push(s);
-    try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(s)); } catch (e) {}
-    return s;
-  }
-
-  /* ───────────── 한 줄 명령 ───────────── */
-  function runCmd(text) {
-    const q = String(text || '').trim();
-    if (!q) return;
-    ensureChat();
-    st.chat.push({ who: 'me', text: q });
-    const beer = /비어스택스|beerstacks/i.test(q);
-    const join = /가입|join|sign\s?up|등록/i.test(q);
-    const benefit = /혜택|생맥주|타파스|안주|할인|바꿔|설정/i.test(q);
-
-    if (beer) {
-      st.tab = 'ai';
-      st.chat.push({
-        who: 'ai',
-        text: '비어스택스는 사업자등록증 하나로 주류를 도매가에 직발주하는 B2B 플랫폼이에요. 아래 버튼으로 바로 가입할 수 있어요.',
-        card: 'beer',
-      });
-    } else if (join) {
-      st.tab = 'ai';
-      if (st.profile) {
-        st.chat.push({ who: 'ai', text: '이미 가입이 완료돼 있어요! 혜택을 바꾸거나 쿠폰을 처리해 보세요.', card: 'hints' });
-      } else {
-        st.ai = 'idle';
-        st.chat.push({
-          who: 'ai',
-          text: '네! 사업자등록증 사진 1장만 올려주세요. 주류 판매 가능 업소인지 확인하고 30초 만에 가입 끝내드릴게요. 아래 업로드 칸을 눌러주세요.',
-          card: 'signupCta',
-        });
-      }
-    } else if (benefit) {
-      if (!st.profile) {
-        st.tab = 'ai';
-        st.ai = 'idle';
-        st.chat.push({
-          who: 'ai',
-          text: '혜택을 바꾸려면 먼저 30초 가입이 필요해요. 사업자등록증 사진 1장만 올려주세요!',
-          card: 'signupCta',
-        });
-      } else {
-        const key = /생맥주|맥주|beer/i.test(q) ? 'beer' : /타파스|안주|tapas/i.test(q) ? 'tapas' : /할인|10\s*%|discount/i.test(q) ? 'discount' : null;
-        if (!key) {
-          st.tab = 'benefit';
-          render();
-          return;
-        }
-        st.selected = key;
-        if (key === 'discount') st.time = '14:00~17:00';
-        st.tab = 'benefit';
-        const ok = applyBenefit({ silent: true });
-        render();
-        if (ok) toast('혜택을 \'' + currentTitle() + '\'(으)로 바꿨어요 · 카드에 바로 반영', 3000);
-        return;
-      }
-    } else {
-      st.tab = 'ai';
-      st.chat.push({ who: 'ai', text: '이렇게 한 줄로 말해보세요. 아래 버튼을 눌러도 돼요!', card: 'hints' });
-    }
-    render();
-    const chat = $('#obChat');
-    if (chat) chat.scrollTop = chat.scrollHeight;
-  }
-
-  /* ───────────── 데모 쿠폰 ───────────── */
-  function wseedDemoCoupon() {
-    const s = store();
-    if (!s) return;
-    let list = [];
+    const btn = $('#obClaimGo');
+    btn.disabled = true;
+    btn.textContent = '신청 중…';
     try {
-      list = JSON.parse(localStorage.getItem('owhoo2.demo.coupons') || '[]') || [];
+      const path = await uploadObject('business-licenses', file, 'license');
+      const res = await sbRpcAuth('owner_claim_store', {
+        p_store_id: store.id,
+        p_owner_name: name,
+        p_business_number: bizNo.replace(/^(\d{3})(\d{2})(\d{5})$/, '$1-$2-$3'),
+        p_phone: phone,
+        p_license_path: path,
+        p_note: null,
+      });
+      if (res && (res.ok || res.reason === 'pending')) {
+        closeModal();
+        st.tab = 'link';
+        toast('소유 확인을 신청했어요. 확인되면 알려드릴게요', 3200);
+        await refresh();
+      } else {
+        toast(CLAIM_REASON[res && res.reason] || '신청하지 못했어요', 3400);
+      }
     } catch (e) {
-      list = [];
+      toast(failText(e), 3600);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '소유 확인 신청';
     }
-    const code = 'OW2-DEMO12';
-    let c = list.find((x) => x.code === code);
-    if (!c) {
-      c = { id: 'owner-demo-coupon', code, userId: 'demo-owner' };
-      list.push(c);
-    }
-    Object.assign(c, {
-      storeId: s.id,
-      storeName: s.name,
-      storeArea: s.area,
-      benefitTitle: s.passBenefit ? s.passBenefit.title : currentTitle(),
-      benefitNote: '사장님 설정 혜택',
-      status: 'active',
-      issuedAt: c.issuedAt || new Date().toISOString(),
-      expiresAt: new Date(Date.now() + 7 * 86400000).toISOString(),
-      usedAt: null,
-      attempts: 0,
-    });
+  }
+
+  function openNewStoreForm() {
+    openModal(
+      '<h2 class="modalTitle">새 매장 등록 신청</h2>' +
+        '<p class="modalDesc">오후 2시에 아직 없는 매장이에요. 확인 후 지도에 등록해 드리고, 등록되면 내 매장으로 연결해요.</p>' +
+        '<div class="field"><label for="obNewName">상호명</label><input id="obNewName" placeholder="예: 성수 골목집" autocomplete="organization" /></div>' +
+        '<div class="field"><label for="obNewAddr">주소</label><input id="obNewAddr" placeholder="서울 성동구 ..." autocomplete="street-address" /></div>' +
+        '<div class="field"><label for="obNewBizNo">사업자등록번호</label><input id="obNewBizNo" inputmode="numeric" placeholder="123-45-67890" /></div>' +
+        '<div class="field"><label for="obNewOwner">대표자명</label><input id="obNewOwner" placeholder="홍길동" /></div>' +
+        '<div class="field"><label for="obNewPhone">연락처</label><input id="obNewPhone" inputmode="tel" placeholder="010-0000-0000" /></div>' +
+        licenseFieldHtml() +
+        '<div class="modalActions"><button class="btn btn--ghostLine" id="obNewCancel">취소</button>' +
+        '<button class="btn btn--amber" id="obNewGo">등록 신청</button></div>'
+    );
+    bindLicenseName();
+    $('#obNewCancel').onclick = closeModal;
+    $('#obNewGo').onclick = submitNewStore;
+  }
+
+  async function submitNewStore() {
+    const name = ($('#obNewName').value || '').trim();
+    const address = ($('#obNewAddr').value || '').trim();
+    const bizNo = ($('#obNewBizNo').value || '').replace(/\D/g, '');
+    const owner = ($('#obNewOwner').value || '').trim();
+    const phone = ($('#obNewPhone').value || '').trim();
+    const file = ($('#obLicenseFile').files || [])[0];
+    if (!name) { toast('상호명을 입력해 주세요'); $('#obNewName').focus(); return; }
+    if (!address) { toast('주소를 입력해 주세요'); $('#obNewAddr').focus(); return; }
+    if (!file) { toast('사업자등록증 사진 1장을 올려 주세요'); return; }
+    const btn = $('#obNewGo');
+    btn.disabled = true;
+    btn.textContent = '신청 중…';
     try {
-      localStorage.setItem('owhoo2.demo.coupons', JSON.stringify(list));
-    } catch (e) {}
+      const path = await uploadObject('business-licenses', file, 'license');
+      const res = await sbRpcAuth('owner_claim_new_store', {
+        payload: {
+          name: name,
+          address: address,
+          businessNumber: bizNo,
+          ownerName: owner,
+          phone: phone,
+          licensePath: path,
+          area: '신규',
+          category: '일반음식점·주점',
+        },
+      });
+      if (res && res.ok) {
+        closeModal();
+        st.tab = 'link';
+        toast('등록 신청을 접수했어요. 확인 후 연락드릴게요', 3400);
+        await refresh();
+      } else {
+        toast(CLAIM_REASON[res && res.reason] || '신청하지 못했어요', 3400);
+      }
+    } catch (e) {
+      toast(failText(e), 3600);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '등록 신청';
+    }
+  }
+
+  function openSwitchStore() {
+    openModal(
+      '<h2 class="modalTitle">내 매장 바꾸기</h2>' +
+        '<div class="obStoreList">' +
+        st.stores
+          .map(
+            (r) =>
+              '<button class="obStoreItem' + (r.store_id === st.storeId ? ' isOn' : '') + '" data-sw="' + r.store_id + '">' +
+              '<b>' + esc(r.name) + '</b><span>' + esc(r.area || '') + '</span></button>'
+          )
+          .join('') +
+        '</div>' +
+        '<button class="btn btn--ghostLine modalClose" id="obSwitchCancel">닫기</button>'
+    );
+    $$('#modalCard [data-sw]').forEach((b) => {
+      b.onclick = () => {
+        st.storeId = +b.getAttribute('data-sw');
+        st.formFor = null;
+        st.hoursFor = null;
+        st.photos = [];
+        closeModal();
+        render();
+      };
+    });
+    $('#obSwitchCancel').onclick = closeModal;
+  }
+
+  /* ───────────── 목록 카드용 혜택 조회 ───────────── */
+  function benefitFor(id) {
+    const b = st.benefits[id];
+    if (!b || !b.title) return null;
+    const s = localStore(id);
+    if (!s || !s.passBenefit || s.passBenefit.title !== b.title) return null;
+    return b;
   }
 
   /* ───────────── 딥링크 ───────────── */
@@ -1211,17 +1350,15 @@ export function createOwnerCenter(ctx) {
     const hash = (location.hash || '').toLowerCase();
     let intent = qs.get('owner');
     let tab = qs.get('tab');
-    let benefit = qs.get('benefit');
-    const cmd = qs.get('cmd');
     if (hash.indexOf('#owner') === 0) {
       intent = intent || '1';
-      if (hash.indexOf('signup') > -1 || hash.indexOf('ai') > -1) tab = 'ai';
+      if (hash.indexOf('signup') > -1 || hash.indexOf('ai') > -1) tab = 'link';
       if (hash.indexOf('benefit') > -1) tab = 'benefit';
-      const m = /benefit=([a-z]+)/.exec(hash);
-      if (m) benefit = m[1];
+      if (hash.indexOf('hours') > -1) tab = 'hours';
+      if (hash.indexOf('photo') > -1) tab = 'photos';
     }
-    if (!intent && !benefit && !cmd) return null;
-    return { tab, benefit, cmd };
+    if (!intent && !tab) return null;
+    return { tab: tab || 'benefit' };
   }
   function handleLink() {
     const link = readLink();
@@ -1234,5 +1371,5 @@ export function createOwnerCenter(ctx) {
   }
 
   /* ───────────── 공개 API ───────────── */
-  return { load, render, openCenter, openLogin, benefitFor, handleLink, hasLink };
+  return { load, render, openCenter, openLogin, benefitFor, handleLink, hasLink, resumeAfterLogin, refresh };
 }

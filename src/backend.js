@@ -12,7 +12,7 @@
  *   issueCoupon(store)     {coupon, reused}
  *   redeemCoupon(code,pin) {ok, reason, attemptsLeft, coupon, storeName}
  */
-import { CONFIG, isSupabaseConfigured } from './config.js?v=29';
+import { CONFIG, isSupabaseConfigured } from './config.js?v=30';
 
 const SESSION_KEY = 'owhoo2.session';
 const DEMO_USER_KEY = 'owhoo2.demo.user';
@@ -49,6 +49,9 @@ class DemoBackend {
   }
   onAuth(cb) {
     this.listeners.push(cb);
+  }
+  async getToken() {
+    return null;
   }
   _emit() {
     this.listeners.forEach((f) => f(this.user));
@@ -176,6 +179,10 @@ class SupabaseBackend {
   onAuth(cb) {
     this.listeners.push(cb);
   }
+  /** 로그인 세션의 access token (점주 센터 RPC 는 로그인 사용자만 부를 수 있다) */
+  async getToken() {
+    return this._token();
+  }
   _emit() {
     this.listeners.forEach((f) => f(this.user));
   }
@@ -302,8 +309,14 @@ class SupabaseBackend {
     if (!base) throw new Error('네이버 로그인이 아직 준비되지 않았습니다.');
     location.href = base + '?start=1&state=' + encodeURIComponent(state);
   }
-  /** OAuth 로그인 — provider: 'kakao' | 'google' | 'naver' (기본 kakao) */
-  async signIn(provider = 'kakao') {
+  /** OAuth 로그인 — provider: 'kakao' | 'google' | 'naver' (기본 kakao)
+   *  next: 로그인 후 돌아왔을 때 열어 줄 화면 표시(예 'owner'). 세션 저장소에 남겨 둔다.
+   */
+  async signIn(provider = 'kakao', next = null) {
+    try {
+      if (next) sessionStorage.setItem('owhoo2.auth.next', next);
+      sessionStorage.setItem('owhoo2.auth.from', location.pathname);
+    } catch (e) {}
     if (provider === 'naver') {
       this.signInWithNaver();
       return;

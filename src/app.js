@@ -2,15 +2,15 @@
  * Vanilla ES module. No build step.
  */
 import DATA from './data.js?v=31';
-import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines } from './hours.js?v=25';
-import { createBackend, REASON_TEXT } from './backend.js?v=29';
+import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines, applyHoursToStore, photoUrl } from './hours.js?v=27';
+import { createBackend, REASON_TEXT } from './backend.js?v=30';
 import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=33';
-import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from './config.js?v=29';
+import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from './config.js?v=30';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
 } from './i18n.js?v=44';
-import { createOwnerCenter } from './owner.js?v=6';
+import { createOwnerCenter } from './owner.js?v=7';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -377,9 +377,52 @@ const STORE_PHOTO_IDS = [1, 2, 4, 12, 14, 21, 44, 87, 94, 208, 209, 220, 228, 23
 const STORE_PHOTO = {};
 STORE_PHOTO_IDS.forEach((id) => { STORE_PHOTO[id] = 'assets/stores/store-' + id; });
 function storeImage(s, size) {
+  // 점주가 올린 사진(Supabase Storage 공개 버킷)이 있으면 그것을 먼저 쓴다
+  if (s.photos && s.photos.length) return s.photos[0];
   const base = STORE_PHOTO[s.id];
   if (!base) return '';
   return base + (size >= 1000 ? '-1200' : '-480') + '.jpg';
+}
+
+/* ───────────── 점주가 고친 매장 정보(영업시간·사진·혜택) 덮어쓰기 ─────────────
+ * 매장 원본은 src/data.js 이고, 점주 센터에서 저장한 값만 Supabase stores 에서 읽어
+ * 그 위에 얹는다(원본 파일은 건드리지 않는다). 값이 없으면 아무것도 바꾸지 않는다.
+ */
+function applyStoreOverride(s, row) {
+  let changed = false;
+  if (applyHoursToStore(s, row.hours_json)) changed = true;
+  if (Array.isArray(row.photos) && row.photos.length) {
+    s.photos = row.photos.map((p) => photoUrl(p, CONFIG.SUPABASE_URL)).filter(Boolean);
+    changed = true;
+  }
+  if (row.pass_enabled && row.pass_benefit_title && !/준비 중/.test(row.pass_benefit_title)) {
+    s.passBenefit = { title: row.pass_benefit_title, note: row.pass_benefit_note || '' };
+    changed = true;
+  }
+  if (row.verified_at && (!s.verifiedAt || String(row.verified_at) > String(s.verifiedAt))) {
+    s.verifiedAt = String(row.verified_at);
+  }
+  return changed;
+}
+async function loadStoreOverrides() {
+  if (!isSupabaseConfigured()) return 0;
+  try {
+    const base = String(CONFIG.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+    const r = await fetch(
+      base + '/rest/v1/stores?select=id,hours_json,photos,pass_benefit_title,pass_benefit_note,pass_enabled,verified_at&limit=1000',
+      { headers: { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + CONFIG.SUPABASE_ANON_KEY } }
+    );
+    if (!r.ok) return 0;
+    const rows = await r.json();
+    let n = 0;
+    (rows || []).forEach((row) => {
+      const s = S.stores.find((x) => x.id === row.id);
+      if (s && applyStoreOverride(s, row)) n++;
+    });
+    return n;
+  } catch (e) {
+    return 0;
+  }
 }
 /** 카드·상세에 보여줄 대표 혜택 한 줄 (사장님 설정 > 낮술패스 기본) */
 /* ───────────── 매장 상세 구조화 데이터(JSON-LD) ─────────────
@@ -394,10 +437,9 @@ function clockPair(v) {
   return m ? { opens: m[1], closes: m[2] === '24:00' ? '00:00' : m[2] } : null;
 }
 function dayRaw(s, day) {
-  const o = { mon: s.hoursMon, fri: s.hoursFri, sat: s.hoursSat, sun: s.hoursSun }[day];
-  if (o) return o;
-  const weekend = day === 'sat' || day === 'sun';
-  return (weekend ? s.hoursWeekend || s.hoursWeekday : s.hoursWeekday || s.hoursWeekend) || '';
+  const idx = { mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6, sun: 0 }[day];
+  if (idx != null) return dayHours(s, idx) || '';
+  return s.hoursWeekday || s.hoursWeekend || '';
 }
 function syncStoreSeo(s) {
   let el = document.getElementById('storeJsonLd');
@@ -910,6 +952,11 @@ function renderDetail(s) {
       ? '<div class="detailHero">' +
         '<img src="' + photo + '" alt="' + esc(s.name + ' ' + translateCategory(s.category)) + '" width="1200" height="800" />' +
         backBtn + shareBtn +
+        '</div>'
+      : '') +
+    (s.photos && s.photos.length > 1
+      ? '<div class="detailPhotos">' +
+        s.photos.slice(1).map((p) => '<img src="' + esc(p) + '" alt="' + esc(s.name) + '" loading="lazy" decoding="async" />').join('') +
         '</div>'
       : '') +
     '<div class="detailMain' + (photo ? '' : ' detailMain--noPhoto') + '">' +
@@ -2079,7 +2126,7 @@ function openPartnerModal() {
   const po = $('#partnerOwner');
   if (po) po.onclick = () => {
     closeModal();
-    OWNER.openCenter({ tab: 'ai' });
+    OWNER.openCenter({ tab: 'link' });
   };
 }
 
@@ -2704,6 +2751,7 @@ function handleHash() {
 /* ───────────── 부팅 ───────────── */
 async function boot() {
   OWNER.load(); // 점주 매장·혜택(localStorage)을 먼저 불러와 목록·지도에 반영
+  await loadStoreOverrides(); // 점주가 고친 영업시간·사진·혜택을 서버에서 얹는다
   syncLayout();
   applyStaticI18n();
   syncLangBtn();
@@ -2721,6 +2769,7 @@ async function boot() {
   setUser(S.backend.user || null);
   S.backend.onAuth((u) => setUser(u));
   if (S.backend.authError) toast(t('toast.loginFail', { msg: S.backend.authError }), 4000);
+  OWNER.resumeAfterLogin(); // 카카오·구글 로그인하고 돌아오면 사장님 센터를 다시 연다
 
   S.engine = await createMapEngine($('#map'));
   S.engine.onMoveEnd(() => renderPins());

@@ -1264,6 +1264,7 @@ img.footMark { display: block; background: none; padding: 0; object-fit: cover; 
   flex: 0 0 auto; display: flex; gap: 5px; margin: 0 14px 10px;
   background: #F3EADC; border-radius: 12px; padding: 4px;
 }
+.ownerTabs[hidden] { display: none; }
 .ownerTab {
   flex: 1; height: 36px; border-radius: 9px;
   font-size: 13.5px; font-weight: 900; letter-spacing: -.3px; color: var(--ink-3);
@@ -1684,3 +1685,96 @@ h1.brandName { margin: 0; font-size: 17.5px; font-weight: 900; }
 .seoStatic h2 { font-size: 16.5px; margin: 0 0 8px; color: var(--ink); }
 .seoStatic ul { padding-left: 18px; margin: 8px 0; }
 .seoStatic a { color: var(--amber-deep); }
+
+/* ─── 사장님 센터 v2 (로그인·소유확인·영업시간·사진) 2026-12-09 ─── */
+.obProvList { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.obProv {
+  display: flex; align-items: center; gap: 10px; width: 100%; height: 50px; padding: 0 14px;
+  border-radius: 14px; border: 1px solid var(--line-2); background: #fff; color: var(--ink);
+  font-size: 14px; font-weight: 900; letter-spacing: -.35px; box-shadow: var(--shadow-s);
+}
+.obProv:active { transform: scale(.99); }
+.obProvMark {
+  width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 900; color: #fff; background: #B9B1A6; flex: 0 0 auto;
+}
+.obProv--kakao .obProvMark { background: #FEE500; color: #3A1D1D; }
+.obProv--google .obProvMark { background: #fff; color: #4285F4; border: 1px solid var(--line-2); }
+.obProv--naver .obProvMark { background: #03C75A; }
+.obProv--kakao { background: #FEE500; border-color: #F2D900; }
+.obDemoBanner {
+  margin-bottom: 10px; padding: 10px 12px; border-radius: 12px; background: var(--gold-soft);
+  border: 1px solid #F0DCA4; font-size: 11.5px; font-weight: 700; color: var(--ink-2); line-height: 1.55;
+}
+.obClaimRow {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; background: #fff;
+}
+.obClaimText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.obClaimText b { font-size: 13.5px; font-weight: 900; letter-spacing: -.3px; }
+.obClaimText span { font-size: 11px; font-weight: 600; color: var(--ink-3); }
+.obClaimBadge { flex: 0 0 auto; padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 900; }
+.obClaimBadge--wait { background: var(--gold-soft); color: var(--gold); }
+.obClaimBadge--ok { background: #E7F6EF; color: var(--green); }
+.obClaimBadge--no { background: #FDEDEA; color: var(--red); }
+.obSteps { margin: 8px 0 0; padding-left: 18px; font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.85; }
+.obQuickRow { display: flex; gap: 6px; margin: 10px 0 8px; flex-wrap: wrap; }
+.obQuick {
+  height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-2);
+  background: #fff; font-size: 11.5px; font-weight: 800; color: var(--ink-2);
+}
+.obHourList { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+.obHourRow { border: 1px solid var(--line); border-radius: 13px; padding: 9px 11px; background: #fff; }
+.obHourRow.isClosed { background: #FAF7F2; }
+.obHourTop { display: flex; align-items: center; gap: 8px; }
+.obHourDay {
+  width: 22px; flex: 0 0 22px; text-align: center; font-size: 13px; font-weight: 900; color: var(--ink);
+}
+.obHourToggle {
+  flex: 0 0 auto; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-2);
+  background: #F6F1EA; color: var(--ink-3); font-size: 11px; font-weight: 900;
+}
+.obHourRow:not(.isClosed) .obHourToggle { background: #E7F6EF; color: var(--green); border-color: #BFE6D6; }
+.obHourTime { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.obHourTime span { color: var(--ink-3); font-size: 11px; }
+.obHourTime input, .obHourBreak input[type="time"] {
+  height: 30px; padding: 0 5px; border: 1px solid var(--line-2); border-radius: 8px;
+  background: #fff; font-size: 12.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.obHourBreak { display: flex; align-items: center; gap: 5px; margin-top: 6px; padding-left: 30px; }
+.obHourBreak input[type="time"]:disabled { opacity: .42; }
+.obCheck { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: var(--ink-2); }
+.obHourRow.isClosed .obHourTime, .obHourRow.isClosed .obHourBreak { opacity: .45; pointer-events: none; }
+.obPhotoGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
+.obPhotoSlot {
+  position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--line); background: #FAF7F2; display: flex; align-items: center; justify-content: center;
+}
+.obPhotoSlot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.obPhotoSlot.empty {
+  border: 1.5px dashed var(--line-2); color: var(--ink-3); flex-direction: column; gap: 2px;
+  font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.obPhotoSlot.empty span { font-size: 20px; line-height: 1; }
+.obPhotoSlot.empty em { font-style: normal; }
+.obPhotoMain {
+  position: absolute; left: 5px; bottom: 5px; padding: 2px 7px; border-radius: 999px;
+  background: rgba(25, 21, 18, .72); color: #fff; font-size: 9.5px; font-weight: 900;
+}
+.obPhotoDel {
+  position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(25, 21, 18, .68); color: #fff; font-size: 11px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+}
+.obFileDrop {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; margin-top: 8px; padding: 14px 10px;
+  border: 1.5px dashed var(--line-2); border-radius: 14px; background: #FFFDFA; cursor: pointer;
+}
+.obFileDrop span { font-size: 22px; line-height: 1; }
+.obFileDrop b { font-size: 12.5px; font-weight: 900; letter-spacing: -.3px; }
+.obFileDrop em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--ink-3); }
+.obStoreItem.isOn { border-color: var(--amber); background: var(--amber-soft); }
+.beerJoin .beerChev { flex: 0 0 auto; color: var(--ink-3); font-size: 14px; }
+/* 매장 상세: 점주가 올린 추가 사진 */
+.detailPhotos { display: flex; gap: 6px; padding: 8px 14px 0; overflow-x: auto; }
+.detailPhotos img { width: 96px; height: 72px; object-fit: cover; border-radius: 10px; flex: 0 0 auto; }

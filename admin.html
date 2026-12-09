@@ -378,6 +378,21 @@ table.ct tbody tr:last-child td{border-bottom:0}
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3)}
+
+/* ── 점주 연결 승인 ───────────────────────────────────── */
+.claimRow{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--line)}
+.claimRow:last-child{border-bottom:0}
+.claimMain{min-width:0;flex:1}
+.claimTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.claimTop b{font-size:14px;font-weight:800}
+.claimKind{font-size:11px;font-weight:800;color:var(--ink-3);background:#F4EEE5;border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.claimMeta{margin-top:4px;font-size:12px;color:var(--ink-3);line-height:1.6;word-break:break-all}
+.claimLic{margin-top:6px;font-size:12px;color:var(--ink-2)}
+.claimLic code{font-size:11px;background:#F7F2EA;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.claimLic a{color:var(--orange);font-weight:700;text-decoration:none}
+.claimAct{display:flex;gap:6px;align-items:center;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end;max-width:340px}
+.claimReason{height:34px;padding:0 10px;border:1px solid var(--line-2,#E3D5C2);border-radius:9px;font-size:12px;min-width:150px}
+@media (max-width:760px){.claimRow{flex-direction:column}.claimAct{max-width:none;width:100%;justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -467,6 +482,9 @@ table.ct tbody tr:last-child td{border-bottom:0}
       <button class="tab" id="tab-coupons" role="tab" aria-selected="false" aria-controls="panel-coupons" data-tab="coupons" type="button">
         낮술패스 쿠폰 <span class="cnt" id="tabCountCoupons">0</span>
       </button>
+      <button class="tab" id="tab-claims" role="tab" aria-selected="false" aria-controls="panel-claims" data-tab="claims" type="button">
+        점주 승인 <span class="cnt" id="tabCountClaims">0</span>
+      </button>
       <button class="tab" id="tab-settings" role="tab" aria-selected="false" aria-controls="panel-settings" data-tab="settings" type="button">
         실서버 연동<span class="tw">(Supabase)</span>
       </button>
@@ -550,6 +568,23 @@ table.ct tbody tr:last-child td{border-bottom:0}
     </section>
 
     <!-- 설정 -->
+    <!-- 점주 연결 승인 (카카오·구글 로그인 + 사업자등록증) -->
+    <section class="panel" id="panel-claims" role="tabpanel" aria-labelledby="tab-claims" hidden>
+      <div class="card">
+        <div class="card-h">
+          <div><h2>점주 연결 승인</h2><p>점주가 로그인하고 사업자등록증으로 신청한 매장 소유 확인을 승인합니다. 승인하면 그 계정만 매장의 혜택·영업시간·사진을 고칠 수 있습니다.</p></div>
+          <button id="claimsRefresh" class="btn btn--ghost btn--sm" type="button">새로고침</button>
+        </div>
+        <div class="card-b">
+          <div class="slist-head">
+            <span id="claimsCount">—</span>
+            <span>사업자등록증 원본은 Supabase 대시보드 Storage <b>business-licenses</b> 버킷에서 확인합니다</span>
+          </div>
+          <div id="claimsBody"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
       <div class="grid2">
         <div class="card">
@@ -1342,11 +1377,96 @@ import './src/data.js?v=1';
     }
   }
 
+  /* ── 점주 연결 승인 ───────────────────────────────────── */
+  var CLAIMS = [];
+  function bucketLink() {
+    var m = /\/\/([a-z0-9-]+)\.supabase\.co/.exec(sbCfg().url || '');
+    return m ? 'https://supabase.com/dashboard/project/' + m[1] + '/storage/buckets/business-licenses' : '';
+  }
+  function claimBadge(st) {
+    var map = { pending: ['badge--amber', '대기'], approved: ['badge--green', '승인'], rejected: ['badge--gray', '반려'] };
+    var it = map[st] || ['badge--gray', st || '—'];
+    return '<span class="badge ' + it[0] + '">' + esc(it[1]) + '</span>';
+  }
+  function claimRow(c) {
+    var pending = c.status === 'pending';
+    var meta = [c.store_area, c.store_id ? '#' + c.store_id : '', c.business_number, c.owner_name, c.phone, c.user_email]
+      .filter(Boolean).map(esc).join(' · ');
+    var lic = c.license_path
+      ? '<div class="claimLic">사업자등록증 <code>' + esc(c.license_path) + '</code>' +
+        (bucketLink() ? ' <a href="' + bucketLink() + '" target="_blank" rel="noopener">대시보드에서 보기 ↗</a>' : '') + '</div>'
+      : '<div class="claimLic">사업자등록증 파일 없음</div>';
+    var act = pending
+      ? '<div class="claimAct">' +
+        '<input class="claimReason" data-claim-reason placeholder="반려 사유(선택)" />' +
+        '<button class="btn btn--primary btn--sm" type="button" data-decide="approve" data-claim="' + esc(c.id) + '">승인</button>' +
+        '<button class="btn btn--ghost btn--sm" type="button" data-decide="reject" data-claim="' + esc(c.id) + '">반려</button>' +
+        '</div>'
+      : '';
+    return (
+      '<div class="claimRow">' +
+      '<div class="claimMain">' +
+      '<div class="claimTop"><b>' + esc(c.store_name || c.business_name || '—') + '</b>' + claimBadge(c.status) +
+      '<span class="claimKind">' + (c.kind === 'new_store' ? '새 매장 등록' : '매장 연결') + '</span></div>' +
+      (meta ? '<div class="claimMeta">' + meta + '</div>' : '') +
+      lic +
+      '<div class="claimMeta">신청 ' + esc(fmtDate(c.created_at)) +
+      (c.decided_at ? ' · 처리 ' + esc(fmtDate(c.decided_at)) : '') +
+      (c.reject_reason ? ' · 사유 ' + esc(c.reject_reason) : '') +
+      (c.pending_count > 1 ? ' · 같은 매장 대기 ' + c.pending_count + '건' : '') + '</div>' +
+      '</div>' + act + '</div>'
+    );
+  }
+  function renderClaims() {
+    var body = $('claimsBody');
+    var pend = CLAIMS.filter(function (c) { return c.status === 'pending'; }).length;
+    $('tabCountClaims').textContent = pend + '건';
+    $('claimsCount').textContent = '대기 ' + pend + '건 · 전체 ' + CLAIMS.length + '건';
+    body.innerHTML = CLAIMS.length
+      ? CLAIMS.map(claimRow).join('')
+      : '<div class="empty"><b>아직 점주 연결 신청이 없습니다</b>점주가 카카오·구글 로그인 후 사업자등록증을 올리면 여기에 나타납니다.</div>';
+  }
+  async function loadClaims(showToast) {
+    if (!isSupabaseConfigured()) {
+      CLAIMS = [];
+      renderClaims();
+      return;
+    }
+    try {
+      var res = await sbRpc('admin_list_owner_claims', { p_key: ADMIN_SYNC_KEY, p_status: null });
+      if (!res || !res.ok) throw new Error((res && res.reason) || 'unauthorized');
+      CLAIMS = res.claims || [];
+      renderClaims();
+      if (showToast) toast('점주 신청 ' + CLAIMS.length + '건을 다시 읽었습니다.');
+    } catch (e) {
+      $('claimsBody').innerHTML = '<div class="empty"><b>목록을 읽지 못했습니다</b>' + esc(e.message) + '</div>';
+    }
+  }
+  async function decideClaim(id, decision, reason, btn) {
+    btn.disabled = true;
+    try {
+      var res = await sbRpc('admin_decide_owner_claim', {
+        p_claim_id: id, p_decision: decision, p_key: ADMIN_SYNC_KEY, p_reason: reason || null
+      });
+      if (res && res.ok) {
+        toast(decision === 'approve' ? '승인했습니다 · 점주가 바로 수정할 수 있습니다' : '반려했습니다');
+        await loadClaims();
+        loadLive();
+      } else {
+        toast('처리하지 못했습니다 · ' + ((res && res.reason) || '알 수 없는 오류'));
+      }
+    } catch (e) {
+      toast('처리 실패 · ' + e.message);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
   /* ── 탭 전환 ──────────────────────────────────────────── */
   function switchTab(name) {
-    if (['stores', 'coupons', 'settings'].indexOf(name) === -1) name = 'stores';
+    if (['stores', 'coupons', 'claims', 'settings'].indexOf(name) === -1) name = 'stores';
     state.tab = name;
-    ['stores', 'coupons', 'settings'].forEach(function (k) {
+    ['stores', 'coupons', 'claims', 'settings'].forEach(function (k) {
       var tab = $('tab-' + k);
       var panel = $('panel-' + k);
       var on = k === name;
@@ -1354,6 +1474,7 @@ import './src/data.js?v=1';
       panel.hidden = !on;
     });
     if (name === 'coupons') renderCoupons();
+    if (name === 'claims') loadClaims();
     if (name === 'settings') { loadSettingsForm(); renderMode(); }
     if (location.hash !== '#' + name) {
       try { history.replaceState(null, '', '#' + name); } catch (e) {}
@@ -1386,7 +1507,7 @@ import './src/data.js?v=1';
       loadLive();   // Supabase 매장·쿠폰을 실시간으로 읽어온다
     }
     var h = (location.hash || '').replace('#', '');
-    switchTab(['stores', 'coupons', 'settings'].indexOf(h) !== -1 ? h : state.tab);
+    switchTab(['stores', 'coupons', 'claims', 'settings'].indexOf(h) !== -1 ? h : state.tab);
   }
 
   function logout() {
@@ -1451,6 +1572,17 @@ import './src/data.js?v=1';
   $('couponRefresh').addEventListener('click', function () {
     renderCoupons();
     toast('쿠폰 이력을 새로 읽었습니다.');
+  });
+
+  $('claimsRefresh').addEventListener('click', function () { loadClaims(true); });
+  $('claimsBody').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-decide]');
+    if (!b) return;
+    var id = b.getAttribute('data-claim');
+    var kind = b.getAttribute('data-decide');
+    var row = b.closest('.claimRow');
+    var reason = row && row.querySelector('[data-claim-reason]') ? row.querySelector('[data-claim-reason]').value : '';
+    decideClaim(id, kind, reason, b);
   });
 
   $('sbSave').addEventListener('click', saveSupabase);
