@@ -45,6 +45,7 @@ export function createOwnerCenter(ctx) {
     store_not_found: '매장을 찾을 수 없어요',
     store_taken: '이미 다른 점주가 확인된 매장이에요. 1:1 문의로 알려주세요.',
     already_owner: '이미 내 매장으로 연결돼 있어요',
+    bad_pin: '4자리 숫자로 넣어 주세요',
     too_many: '오늘 신청이 너무 많아요. 내일 다시 시도해 주세요',
     not_owner: '이 매장의 점주 계정이 아니에요',
     bad_path: '사진 경로가 올바르지 않아요',
@@ -65,7 +66,15 @@ export function createOwnerCenter(ctx) {
     selected: 'beer',
     time: '14:00~17:00',
     custom: '',
-    pin: '1234',
+    pin: null,           // 우리 매장 PIN (서버/체험 모드에서 불러온 값)
+    pinDefault: false,   // 아직 기본값(1234)인지
+    pinEdit: false,
+    pinDraft: '',
+    pinBusy: false,
+    stats: null,         // {todayIssued, todayUsed, totalUsed, totalIssued, today}
+    dashFor: null,       // 어느 매장의 PIN·집계를 불러왔는지
+    dashBusy: false,
+    dashError: '',
     formFor: null,
     hours: null,
     hoursDirty: false,
@@ -173,6 +182,134 @@ export function createOwnerCenter(ctx) {
     });
   }
 
+  /* ───────────── 우리 매장 PIN·오늘 집계 ───────────── */
+  const DEMO_PIN_KEY = 'owhoo2.owner.pins';
+  function demoPins() {
+    try {
+      const v = JSON.parse(localStorage.getItem(DEMO_PIN_KEY) || '{}');
+      return v && typeof v === 'object' ? v : {};
+    } catch (e) {
+      return {};
+    }
+  }
+  function demoPin(id) {
+    const p = demoPins();
+    const v = p[id] != null ? String(p[id]) : '';
+    return /^\d{4}$/.test(v) ? v : CONFIG.DEMO_PIN || '1234';
+  }
+  function saveDemoPin(id, pin) {
+    try {
+      const p = demoPins();
+      p[id] = pin;
+      localStorage.setItem(DEMO_PIN_KEY, JSON.stringify(p));
+    } catch (e) {}
+  }
+  /** 체험 모드 집계 — 이 기기에 남아 있는 데모 낮술패스 기준(비식별 숫자만) */
+  function demoStats(id) {
+    let list = [];
+    try {
+      list = JSON.parse(localStorage.getItem('owhoo2.demo.coupons') || '[]') || [];
+    } catch (e) {
+      list = [];
+    }
+    const mine = list.filter((c) => c && c.storeId === id);
+    const today = todayKst();
+    const dayOf = (iso) => (iso ? new Date(new Date(iso).getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10) : '');
+    return {
+      todayIssued: mine.filter((c) => dayOf(c.issuedAt) === today).length,
+      todayUsed: mine.filter((c) => c.status === 'used' && dayOf(c.usedAt) === today).length,
+      totalUsed: mine.filter((c) => c.status === 'used').length,
+      totalIssued: mine.length,
+      today,
+    };
+  }
+  function dashKey(demo, id) {
+    return (demo ? 'demo:' : 'live:') + id;
+  }
+  function ensureDash(demo) {
+    const id = demo ? st.storeId : activeRow() && activeRow().store_id;
+    if (!id) return;
+    if (demo) {
+      if (st.dashFor !== dashKey(true, id)) {
+        st.pin = demoPin(id);
+        st.pinDefault = st.pin === (CONFIG.DEMO_PIN || '1234');
+        st.stats = demoStats(id);
+        st.dashFor = dashKey(true, id);
+      }
+      return;
+    }
+    if (st.dashFor === dashKey(false, id) || st.dashBusy) return;
+    loadDashboard(id);
+  }
+  async function loadDashboard(id) {
+    if (!sbOn() || !id) return;
+    st.dashBusy = true;
+    st.dashError = '';
+    try {
+      const res = await sbRpcAuth('owner_store_dashboard', { p_store_id: id });
+      if (res && res.ok) {
+        st.pin = res.pin || CONFIG.DEMO_PIN || '1234';
+        st.pinDefault = !!res.pin_is_default;
+        st.stats = {
+          todayIssued: +res.today_issued || 0,
+          todayUsed: +res.today_used || 0,
+          totalUsed: +res.total_used || 0,
+          totalIssued: +res.total_issued || 0,
+          today: res.today,
+        };
+        st.dashFor = dashKey(false, id);
+      } else {
+        st.dashError = CLAIM_REASON[res && res.reason] || 'PIN·집계를 불러오지 못했어요';
+      }
+    } catch (e) {
+      st.dashError = failText(e);
+    }
+    // 실패해도 다시 부르지 않게 표시해 둔다(무한 재요청 방지). 새로고침하면 다시 시도한다.
+    st.dashFor = dashKey(false, id);
+    st.dashBusy = false;
+    render();
+  }
+  async function savePin() {
+    const id = st.demo ? st.storeId : activeRow() && activeRow().store_id;
+    const digits = String(st.pinDraft || '').replace(/\D/g, '').slice(0, 4);
+    if (!id) return;
+    if (!/^\d{4}$/.test(digits)) {
+      toast('4자리 숫자를 넣어 주세요 (예: 4821)');
+      const inp = $('#obPinInput');
+      if (inp) inp.focus();
+      return;
+    }
+    if (st.demo) {
+      saveDemoPin(id, digits);
+      st.pin = digits;
+      st.pinDefault = digits === (CONFIG.DEMO_PIN || '1234');
+      st.pinEdit = false;
+      st.pinDraft = '';
+      render();
+      toast('체험 모드에 PIN ' + digits + ' 을(를) 저장했어요');
+      return;
+    }
+    st.pinBusy = true;
+    render();
+    try {
+      const res = await sbRpcAuth('owner_set_pin', { p_store_id: id, p_pin: digits });
+      if (res && res.ok) {
+        st.pin = res.pin || digits;
+        st.pinDefault = false;
+        st.pinEdit = false;
+        st.pinDraft = '';
+        toast('매장 PIN을 ' + (res.pin || digits) + ' 로 바꿨어요');
+      } else {
+        toast(CLAIM_REASON[res && res.reason] || 'PIN을 바꾸지 못했어요', 3000);
+      }
+    } catch (e) {
+      toast(failText(e), 3200);
+    } finally {
+      st.pinBusy = false;
+      render();
+    }
+  }
+
   /* ───────────── 이 기기 기억(권한 아님) ───────────── */
   function load() {
     try {
@@ -232,10 +369,18 @@ export function createOwnerCenter(ctx) {
       const res = await sbRpcAuth('owner_center_state');
       if (res && res.ok) {
         const before = st.stores.length;
+        const prevStore = st.storeId;
         st.stores = res.stores || [];
         st.claims = res.claims || [];
         if (!st.storeId || !st.stores.some((x) => x.store_id === st.storeId)) {
           st.storeId = st.stores.length ? st.stores[0].store_id : null;
+        }
+        if (st.storeId !== prevStore) {
+          st.dashFor = null;
+          st.pin = null;
+          st.stats = null;
+          st.pinEdit = false;
+          st.pinDraft = '';
         }
         if (before === 0 && st.stores.length > 0) st.justApproved = true;
         if (st.tab === 'link' && st.stores.length) st.tab = 'benefit';
@@ -488,11 +633,14 @@ export function createOwnerCenter(ctx) {
 
   function benefitHtml(s, demo) {
     initBenefitForm();
+    ensureDash(demo);
     const row = activeRow();
     const title = currentTitle();
     return (
       (demo ? demoBanner() : '') +
       storeRowHtml(s, demo) +
+      pinCardHtml(demo) +
+      statsCardHtml(demo) +
       statusCardHtml(s, demo) +
       '<div class="obCard obCard--main">' +
       '<div class="obCardTitle">오늘 손님께 줄 혜택 <span class="obCardTitleHint">터치 한 번</span></div>' +
@@ -536,6 +684,83 @@ export function createOwnerCenter(ctx) {
     if (demo) return '체험 모드 · 실제로 저장되지 않아요.';
     const uid = (S.backend && S.backend.user && S.backend.user.id) || '';
     return '점주 전용 화면 · 수정한 내용은 매장 정보(stores)에 저장되고 손님 화면에 바로 반영돼요.<br>로그인 계정 ' + esc(uid ? uid.slice(0, 8) + '…' : '');
+  }
+
+  /* ───────────── 우리 매장 PIN 카드 ───────────── */
+  function pinCardHtml(demo) {
+    const pin = st.pin == null ? '' : String(st.pin);
+    const head =
+      '<div class="obCardTitle">🔑 우리 매장 PIN <span class="obCardTitleHint">' +
+      (demo ? '체험' : '손님 패스 확인') +
+      '</span></div>';
+    if (st.pinEdit) {
+      return (
+        '<div class="obCard obCard--pin">' +
+        head +
+        '<p class="obCardDesc">새 4자리 숫자를 넣고 저장을 눌러 주세요. 카운터에 적어 둔 번호도 함께 바꿔 주세요.</p>' +
+        '<div class="obPinInputRow">' +
+        '<input id="obPinInput" class="obPinInput" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" value="' +
+        esc(st.pinDraft) +
+        '" aria-label="새 매장 PIN 4자리" />' +
+        '<button class="obPinCta" id="obPinSave"' + (st.pinBusy ? ' disabled' : '') + '>' +
+        (st.pinBusy ? '저장 중…' : '저장') +
+        '</button>' +
+        '<button class="obPinCta obPinCta--ghost" id="obPinCancel"' + (st.pinBusy ? ' disabled' : '') + '>취소</button>' +
+        '</div></div>'
+      );
+    }
+    const digits = pin
+      ? pin
+          .split('')
+          .map((d) => '<b>' + esc(d) + '</b>')
+          .join('')
+      : '<b>·</b><b>·</b><b>·</b><b>·</b>';
+    return (
+      '<div class="obCard obCard--pin">' +
+      head +
+      '<div class="obPinBig" aria-label="현재 매장 PIN ' + esc(pin || '불러오는 중') + '">' + digits + '</div>' +
+      '<div class="obPinFoot">' +
+      '<button class="obMiniBtn" id="obPinEdit"' + (pin ? '' : ' hidden') + '>PIN 변경</button>' +
+      '<span class="obPinFootText">카운터에 이 번호를 적어 두면 손님이 낮술패스를 쓸 때 3초면 확인돼요</span>' +
+      '</div>' +
+      (st.pinDefault && pin ? '<div class="obPinWarn">아직 기본 PIN(1234)이에요. 우리 매장만의 번호로 바꿔 주세요.</div>' : '') +
+      (st.dashError ? '<div class="obCouponMsg isErr">' + esc(st.dashError) + '</div>' : '') +
+      '</div>'
+    );
+  }
+
+  /* ───────────── 오늘 발급·방문 집계 카드(비식별) ───────────── */
+  function statsCardHtml(demo) {
+    const s = st.stats;
+    const n = (v) => (v == null ? '—' : String(v));
+    const foot = s
+      ? '누적 발급 ' +
+        n(s.totalIssued) +
+        '건 · ' +
+        (demo ? '체험 모드(이 기기의 데모 패스 기준)' : '오늘 ' + esc(s.today || todayKst()) + ' 기준')
+      : st.dashBusy
+      ? '집계를 불러오는 중이에요…'
+      : st.dashError
+      ? ''
+      : '집계를 불러오는 중이에요…';
+    return (
+      '<div class="obCard">' +
+      '<div class="obCardTitle">📊 오늘 낮술패스 <span class="obCardTitleHint">비식별 집계</span></div>' +
+      '<div class="obStatGrid">' +
+      '<div class="obStat"><b>' +
+      n(s && s.todayIssued) +
+      '</b><span>오늘 발급</span></div>' +
+      '<div class="obStat obStat--key"><b>' +
+      n(s && s.todayUsed) +
+      '</b><span>오늘 사용(방문)</span></div>' +
+      '<div class="obStat"><b>' +
+      n(s && s.totalUsed) +
+      '</b><span>누적 사용</span></div>' +
+      '</div>' +
+      (foot ? '<div class="obStatFoot">' + foot + '</div>' : '') +
+      '<p class="obCardDesc">손님 이름·연락처는 보이지 않아요. 몇 명이 받고 몇 번 왔는지만 숫자로 보여요.</p>' +
+      '</div>'
+    );
   }
 
   function couponCardHtml(s, demo) {
@@ -1020,6 +1245,39 @@ export function createOwnerCenter(ctx) {
     if (sw) sw.onclick = openSwitchStore;
     const redeem = $('#obRedeem');
     if (redeem) redeem.onclick = redeemCoupon;
+
+    // 우리 매장 PIN
+    const pinEdit = $('#obPinEdit');
+    if (pinEdit)
+      pinEdit.onclick = () => {
+        st.pinEdit = true;
+        st.pinDraft = '';
+        render();
+        const i = $('#obPinInput');
+        if (i) i.focus();
+      };
+    const pinInput = $('#obPinInput');
+    if (pinInput) {
+      pinInput.oninput = () => {
+        pinInput.value = pinInput.value.replace(/\D/g, '').slice(0, 4);
+        st.pinDraft = pinInput.value;
+      };
+      pinInput.onkeydown = (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          savePin();
+        }
+      };
+    }
+    const pinSave = $('#obPinSave');
+    if (pinSave) pinSave.onclick = () => savePin();
+    const pinCancel = $('#obPinCancel');
+    if (pinCancel)
+      pinCancel.onclick = () => {
+        st.pinEdit = false;
+        st.pinDraft = '';
+        render();
+      };
     const code = $('#obCode');
     if (code) code.oninput = () => { code.value = code.value.toUpperCase(); };
 
@@ -1336,6 +1594,11 @@ export function createOwnerCenter(ctx) {
         st.formFor = null;
         st.hoursFor = null;
         st.photos = [];
+        st.dashFor = null;
+        st.pin = null;
+        st.stats = null;
+        st.pinEdit = false;
+        st.pinDraft = '';
         closeModal();
         render();
       };

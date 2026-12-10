@@ -1372,6 +1372,49 @@ img.footMark { display: block; background: none; padding: 0; object-fit: cover; 
   flex: 0 0 auto; height: 30px; padding: 0 7px; border-radius: 7px;
   font-size: 11px; font-weight: 900; color: var(--ink-3); background: #F2E8DA;
 }
+
+/* 우리 매장 PIN 카드 */
+.obCard--pin { border-color: #F6D3B6; }
+.obPinBig { display: flex; gap: 8px; margin: 12px 0 10px; }
+.obPinBig b {
+  flex: 1; height: 62px; display: flex; align-items: center; justify-content: center;
+  border-radius: 14px; background: #FCF6EC; border: 1.5px dashed #E4CFAE;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 32px; font-weight: 900; color: var(--ink); letter-spacing: 0;
+}
+.obPinFoot { display: flex; align-items: center; gap: 9px; }
+.obPinFootText { flex: 1; min-width: 0; font-size: 11.5px; font-weight: 700; color: var(--ink-3); line-height: 1.45; letter-spacing: -.2px; }
+.obPinWarn {
+  margin-top: 9px; padding: 8px 10px; border-radius: 10px;
+  background: #FFF3D1; border: 1px solid #F0DCA4;
+  font-size: 11.5px; font-weight: 800; color: #8A6A1F; letter-spacing: -.2px;
+}
+.obPinInputRow { display: flex; gap: 6px; margin-top: 10px; }
+.obPinInput {
+  flex: 1; min-width: 0; height: 48px; text-align: center;
+  border: 1px solid var(--line-2); border-radius: 11px; background: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 24px; font-weight: 900; letter-spacing: 10px; color: var(--ink);
+}
+.obPinInput:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 3px rgba(242, 107, 33, .12); }
+.obPinCta {
+  flex: 0 0 auto; height: 48px; padding: 0 15px; border-radius: 11px;
+  background: var(--amber); color: #fff; font-size: 13.5px; font-weight: 900;
+}
+.obPinCta--ghost { background: #fff; color: var(--ink-2); border: 1px solid var(--line-2); }
+.obPinCta:disabled { opacity: .55; }
+
+/* 오늘 낮술패스 집계 */
+.obStatGrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-top: 11px; }
+.obStat {
+  background: #FCF8F1; border: 1px solid var(--line); border-radius: 12px;
+  padding: 11px 5px 9px; text-align: center;
+}
+.obStat b { display: block; font-size: 22px; font-weight: 900; letter-spacing: -.7px; color: var(--ink); }
+.obStat span { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 800; color: var(--ink-3); letter-spacing: -.3px; }
+.obStat--key { border-color: #F6D3B6; background: var(--amber-soft); }
+.obStat--key b { color: var(--amber-deep); }
+.obStatFoot { margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--ink-3); letter-spacing: -.2px; }
 .obApplyBtn { width: 100%; height: 50px; margin-top: 11px; font-size: 15.5px; border-radius: 13px; }
 .obApplied {
   margin-top: 9px; padding: 9px 10px; border-radius: 11px;

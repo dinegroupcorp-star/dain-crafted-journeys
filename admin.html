@@ -286,7 +286,7 @@ img.mark{display:block;background:none;line-height:0;padding:0;object-fit:cover}
 .hr i{font-style:normal;color:var(--ink-3);font-size:11px;font-weight:700;flex:0 0 24px}
 .c-break .hr{color:#8A5E1C}
 .c-break.none .muted{font-size:12px}
-.pin{display:inline-block;background:#F5EFE5;border:1px solid var(--line-2);border-radius:6px;padding:2px 7px;font-weight:700;font-size:12px;color:var(--ink-2);letter-spacing:.5px}
+.pin{display:inline-block;background:#F5EFE5;border:1px solid var(--line-2);border-radius:6px;padding:2px 7px;font-weight:700;font-size:12px;color:var(--ink-2);letter-spacing:.5px;cursor:pointer}.pin:hover{background:#EFE5D6}.pin:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
 .c-pass{display:flex;align-items:center;gap:7px}
 .switch{position:relative;width:40px;height:24px;border-radius:99px;background:#E5D9C7;transition:background .16s;border:1px solid rgba(0,0,0,.04);flex:0 0 auto}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(60,38,12,.35);transition:transform .16s}
@@ -846,14 +846,46 @@ import './src/data.js?v=1';
       passBenefit: { title: r.pass_benefit_title || '', note: r.pass_benefit_note || '' }
     };
   }
+  /* 매장별 PIN — stores.pin 은 공개 읽기가 막혀 있어 어드민 키를 쓰는 RPC 로만 받는다 */
+  async function loadStorePins() {
+    var map = {};
+    try {
+      var res = await sbRpc('admin_store_pins', { p_key: ADMIN_SYNC_KEY });
+      if (res && res.ok && Array.isArray(res.pins)) {
+        res.pins.forEach(function (p) { map[p.store_id] = p.pin; });
+      }
+    } catch (e) {}
+    return map;
+  }
+  function pinCopyHtml(pin) {
+    var v = String(pin || '');
+    if (!v) return '<span class="muted">—</span>';
+    return '<code class="pin" data-copy-pin="' + esc(v) + '" role="button" tabindex="0" title="눌러서 복사">' + esc(v) + '</code>';
+  }
+  function copyText(text) {
+    var v = String(text || '');
+    if (!v) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(function () { toast('PIN ' + v + ' 를 복사했습니다'); }, function () { toast('복사하지 못했습니다 · ' + v); });
+        return;
+      }
+    } catch (e) {}
+    toast('PIN ' + v);
+  }
+
   async function loadLive() {
     if (!isSupabaseConfigured()) { LIVE = false; renderMode(); return false; }
     var c = sbCfg();
     try {
-      var r = await fetch(c.url + '/rest/v1/stores?select=*&order=id.asc', { headers: sbHeaders() });
+      // stores.pin 은 공개 SELECT 권한이 없다(손님도 읽을 수 있던 구멍을 막았다).
+      // 매장 정보는 pin 을 뺀 컬럼을 명시해 읽고, PIN 은 admin_store_pins(어드민 키)로만 받는다.
+      var r = await fetch(c.url + '/rest/v1/stores?select=id,area,name,short,category,drinks,hours_weekday,hours_weekend,break_weekday,break_weekend,break_raw,terrace,signature,address,phone,instagram,naver,point,lat,lng,pilot,pass_enabled,pass_benefit_title,pass_benefit_note,status,verified_at&order=id.asc', { headers: sbHeaders() });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       var rows = await r.json();
       if (!Array.isArray(rows) || !rows.length) throw new Error('empty');
+      var pinMap = await loadStorePins();
+      rows.forEach(function (row) { row.pin = pinMap[row.id] || ''; });
       STORES = rows.map(mapStore);
       var counts = {};
       STORES.forEach(function (s) { counts[s.area] = (counts[s.area] || 0) + 1; });
@@ -1028,7 +1060,7 @@ import './src/data.js?v=1';
         '<span class="hr"><i>주말</i>' + esc(s.hoursWeekend || '—') + '</span>' +
       '</div>' +
       '<div class="cell c-break ' + (brk ? 'has' : 'none') + '" data-k="브레이크">' + brkHTML + '</div>' +
-      '<div class="cell c-pin" data-k="PIN">' + (pass ? '<code class="pin">' + esc(s.pin || DEMO_PIN) + '</code>' : '<span class="muted">—</span>') + '</div>' +
+      '<div class="cell c-pin" data-k="PIN">' + (pass ? pinCopyHtml(s.pin) : '<span class="muted">—</span>') + '</div>' +
       '<div class="cell c-pass" data-k="낮술패스">' +
         '<button class="switch js-pass" type="button" role="switch" aria-checked="' + pass + '" data-action="toggle-pass" aria-label="' + esc(s.name) + ' 낮술패스 제휴"><span class="sr">낮술패스 제휴</span></button>' +
         '<span class="pass-txt js-pass-txt">' + (pass ? '제휴' : '미제휴') + '</span>' +
@@ -1090,7 +1122,7 @@ import './src/data.js?v=1';
     var txt = row.querySelector('.js-pass-txt');
     if (txt) txt.textContent = pass ? '제휴' : '미제휴';
     var pin = row.querySelector('.c-pin');
-    if (pin) pin.innerHTML = pass ? '<code class="pin">' + esc(store.pin || DEMO_PIN) + '</code>' : '<span class="muted">—</span>';
+    if (pin) pin.innerHTML = pass ? pinCopyHtml(store.pin) : '<span class="muted">—</span>';
   }
 
   async function togglePartner(row) {
@@ -1449,7 +1481,12 @@ import './src/data.js?v=1';
         p_claim_id: id, p_decision: decision, p_key: ADMIN_SYNC_KEY, p_reason: reason || null
       });
       if (res && res.ok) {
-        toast(decision === 'approve' ? '승인했습니다 · 점주가 바로 수정할 수 있습니다' : '반려했습니다');
+        if (decision === 'approve') {
+          var pin = res.store_pin || '';
+          toast('승인 완료 · ' + (res.store_name || '매장') + ' PIN ' + (pin || '(없음)') + (pin ? ' · PIN을 눌러 복사' : ''));
+        } else {
+          toast('반려했습니다');
+        }
         await loadClaims();
         loadLive();
       } else {
@@ -1556,6 +1593,8 @@ import './src/data.js?v=1';
   $('exportBtnTop').addEventListener('click', exportJSON);
 
   $('storeRows').addEventListener('click', function (e) {
+    var cp = e.target.closest('[data-copy-pin]');
+    if (cp) { copyText(cp.getAttribute('data-copy-pin')); return; }
     var t = e.target.closest('[data-action]');
     if (!t) return;
     var row = t.closest('.srow');
