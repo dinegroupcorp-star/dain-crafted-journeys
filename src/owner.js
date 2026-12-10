@@ -286,7 +286,7 @@ export function createOwnerCenter(ctx) {
       st.pinEdit = false;
       st.pinDraft = '';
       render();
-      toast('체험 모드에 PIN ' + digits + ' 을(를) 저장했어요');
+      toast('체험 모드에 PIN ' + digits + ' 저장했어요');
       return;
     }
     st.pinBusy = true;
@@ -298,7 +298,7 @@ export function createOwnerCenter(ctx) {
         st.pinDefault = st.pin === '1234';
         st.pinEdit = false;
         st.pinDraft = '';
-        toast('매장 PIN을 ' + (res.pin || digits) + ' 로 바꿨어요');
+        toast('매장 PIN을 ' + (res.pin || digits) + '로 바꿨어요');
       } else {
         toast(CLAIM_REASON[res && res.reason] || 'PIN을 바꾸지 못했어요', 3000);
       }
