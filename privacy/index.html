@@ -54,10 +54,14 @@
   </div>
 
   <h1>개인정보처리방침</h1>
-  <p class="meta">시행일 2026년 12월 3일 · 다인그룹 주식회사 (오후 2시 · Owhoo 2)</p>
+  <p class="meta">시행일 2026년 12월 10일 (이전 시행일 2026년 12월 3일) · 다인그룹 주식회사 (오후 2시 · Owhoo 2)</p>
 
   <p>다인그룹 주식회사(이하 “회사”)는 낮술 지도 서비스 <strong>오후 2시(Owhoo 2)</strong>(이하 “서비스”)를 운영하며,
   「개인정보 보호법」 등 관련 법령을 준수하기 위해 다음과 같이 개인정보처리방침을 공개합니다.</p>
+
+  <div class="note"><strong>서비스 형태 안내</strong> — 오후 2시는 앱스토어·구글 플레이에서 내려받는 앱이 아니라,
+  <strong>웹 브라우저에서 바로 이용하는 웹 서비스</strong>입니다. 휴대폰 홈 화면에 바로가기를 추가해 앱처럼 열 수 있지만(홈 화면 추가),
+  별도로 설치하는 앱이 없으며 처리하는 개인정보는 같습니다.</div>
 
   <h2>1. 수집하는 개인정보 항목</h2>
   <table>
@@ -73,16 +77,23 @@
       <td>이용자가 구글 로그인에 동의할 때</td>
     </tr>
     <tr>
+      <td>네이버 로그인</td>
+      <td>네이버 회원 식별값, 닉네임·이름, 프로필 사진(선택 동의한 경우)</td>
+      <td>이용자가 네이버 로그인에 동의할 때</td>
+    </tr>
+    <tr>
       <td>서비스 이용 기록</td>
       <td>낮술패스 쿠폰 발급·사용 기록(매장명, 발급·사용 시각), 매장 등록 시 입력한 사업자 정보(사업자등록증 이미지, 상호, 연락처)</td>
       <td>쿠폰 발급·사용, 매장 등록 시</td>
     </tr>
   </table>
   <p>회사는 서비스 제공에 필요한 최소한의 정보만 수집하며, 주민등록번호·여권번호 같은 고유식별정보와
-  신용카드 정보는 수집하지 않습니다. 카카오 로그인 시 이메일 주소는 수집하지 않습니다.</p>
+  신용카드 정보는 수집하지 않습니다. 카카오·네이버 로그인 시 이메일 주소는 수집하지 않습니다
+  (구글 로그인은 계정 이메일이 함께 제공됩니다).</p>
 
   <h3>자동으로 생성·저장되는 정보</h3>
-  <p>기기의 브라우저 저장소(localStorage)에 로그인 세션과 화면 설정(언어·최근 본 지역 등)이 저장될 수 있으며,
+  <p>웹 서비스이므로 로그인 세션과 화면 설정(언어·최근 본 지역 등)은 서버가 아니라 이용하는 기기의
+  브라우저 저장소(localStorage)에 저장되며, 홈 화면에 추가해 열어도 같은 저장소를 사용합니다.
   서비스 품질 확인을 위한 접속 기록이 서버에 남을 수 있습니다. 회사는 광고·추적 목적의 쿠키를 사용하지 않습니다.</p>
 
   <h2>2. 개인정보의 이용 목적</h2>
@@ -130,7 +141,9 @@
   <h2>6. 이용자의 권리</h2>
   <ul>
     <li>이용자는 언제든지 자신의 개인정보를 조회·정정하거나 처리 정지를 요청할 수 있습니다.</li>
-    <li>앱의 로그아웃 기능으로 로그인 세션을 즉시 종료할 수 있습니다.</li>
+    <li>로그아웃은 서비스 화면 오른쪽 위의 사람 모양(내 정보) 버튼을 눌러 열리는 창에서 <strong>‘로그아웃’</strong>을 선택하면 됩니다.
+      로그인 세션이 즉시 종료되며, 브라우저의 사이트 데이터를 삭제해도 같은 효과가 있습니다.
+      (별도로 설치하는 앱이 없는 웹 서비스이므로, 앱 삭제로는 로그아웃되지 않습니다.)</li>
     <li>회원 탈퇴 및 개인정보 삭제 요청은 아래 문의처로 보내 주시면 지체 없이 처리합니다.</li>
   </ul>
 
@@ -154,13 +167,16 @@
 
   <div class="en" lang="en">
     <h2>Privacy Policy (Summary)</h2>
-    <p>Owhoo 2 is a daytime-drinking map service operated by Dine Group Inc. We collect only what is needed to run it:
-    your Kakao or Google account identifier, nickname, profile photo and (for Google) email address when you sign in,
+    <p>Owhoo 2 is a daytime-drinking map service operated by Dine Group Inc. It is a <strong>website</strong> you use in a browser
+    (you can add it to your phone's home screen); there is no app-store app to download or delete.
+    We collect only what is needed to run it:
+    your Kakao, Naver or Google account identifier, nickname, profile photo and (for Google) email address when you sign in,
     plus your coupon issue/use history. We use this to identify you, issue coupons, and answer your inquiries.
     We do not sell or share your personal data with third parties, and venues only see a coupon code and its use time.
     Data is stored in Supabase (Seoul region, ap-northeast-2) and the website is hosted on GitHub Pages.
-    You can request access, correction or deletion at <a href="mailto:help@dinegroup.net">help@dinegroup.net</a>.
-    Effective date: December 3, 2026.</p>
+    You can sign out from your profile button in the top-right of the map screen, and request access, correction or deletion at
+    <a href="mailto:help@dinegroup.net">help@dinegroup.net</a>.
+    Effective date: December 10, 2026.</p>
   </div>
 
   <hr />

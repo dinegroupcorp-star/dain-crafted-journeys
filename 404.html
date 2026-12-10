@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>페이지를 찾을 수 없습니다 | 오후 2시 (Owhoo 2)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#FFF8EF" />
+<meta name="robots" content="noindex, follow" />
+<link rel="icon" href="/icons/favicon-32.png" />
+<link rel="canonical" href="https://owhoo2.com/" />
+<script>
+/* 404 — 주소가 바뀌었거나 오타가 난 경우, 갈 곳을 바로 찾아 보냅니다.
+   (1) /areas/…       → /area/…            상권 허브 주소 별칭
+   (2) /area/성수/…    → /area/seongsu/…    한글 상권 이름으로 들어온 경우
+   (3) /Owner/… 등    → 소문자 주소로 재시도 (호스팅은 대소문자를 구분합니다)
+   (4) /owner/… /사장님 센터 → 지도 화면의 사장님 센터
+   (5) 그 밖의 주소   → 아래 안내 화면(주요 링크)  */
+(function () {
+  var SITE = 'https://owhoo2.com';
+  var path = location.pathname || '/';
+  var AREAS = {
+    'seongsu': ['성수'], 'euljiro': ['을지로'], 'jonggak-myeongdong': ['종각', '명동'],
+    'mapo': ['마포', '홍대', '연남', '합정', '망원'], 'anyang': ['안양'], 'suwon': ['수원'],
+    'gangnam-jamsil': ['강남', '잠실'], 'yeouido': ['여의도'], 'yeongdeungpo': ['영등포'],
+    'sadang': ['사당'], 'seolleung': ['선릉'], 'yongsan-jongno': ['용산', '종로'],
+    'bundang-pangyo': ['분당', '판교'], 'guro-gasan': ['구로', '가산'], 'magok-balsan': ['마곡', '발산'],
+    'bucheon': ['부천'], 'gwangmyeong': ['광명'], 'gunpo': ['군포'], 'ilsan-paju': ['일산', '파주'],
+    'incheon-songdo': ['인천', '송도'], 'dongtan': ['동탄'], 'busan': ['부산'], 'daegu': ['대구'],
+    'daejeon-sejong': ['대전', '세종'], 'gwangju-jeonju': ['광주', '전주'], 'gangwon': ['강원'],
+    'jeju': ['제주']
+  };
+  function go(to) {
+    try {
+      var u = new URL(to);
+      // 같은 주소로 되돌리면 무한 반복이 되므로, 목적지가 지금 주소와 같으면 넘기지 않는다.
+      if (u.pathname === location.pathname && u.search === location.search) return false;
+      location.replace(to);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // (1) /areas/… → /area/…
+  if (/^\/areas(\/|$)/i.test(path)) {
+    if (go(SITE + '/area' + path.replace(/^\/areas/i, '') + location.search)) return;
+  }
+  // (2) /area/<한글 상권 이름>/…
+  var m = /^\/area\/([^\/]+)(\/.*)?$/i.exec(path);
+  if (m) {
+    var seg = '';
+    try { seg = decodeURIComponent(m[1]); } catch (e) { seg = m[1]; }
+    var rest = m[2] || '/';
+    for (var slug in AREAS) {
+      var names = AREAS[slug];
+      for (var i = 0; i < names.length; i++) {
+        if (seg === slug || seg.indexOf(names[i]) > -1) {
+          if (go(SITE + '/area/' + slug + rest)) return;
+        }
+      }
+    }
+  }
+  // (3) 대소문자만 다른 주소
+  if (path !== path.toLowerCase() && go(SITE + path.toLowerCase() + location.search)) return;
+  // (4) 사장님 센터로 들어오는 여러 표기
+  if (/^\/(owner|owners|store-?owner|owner-center)\/?/i.test(path)) {
+    if (go(SITE + '/#owner-signup')) return;
+  }
+  if (/^\/(guide|privacy)(\.html)?\/?$/i.test(path)) {
+    if (go(SITE + '/' + path.toLowerCase().replace(/\.html$/, '').replace(/\/*$/, '/') + location.search)) return;
+  }
+  if (/^\/admin\/?$/i.test(path) && go(SITE + '/admin.html')) return;
+
+  // (5) 안내 화면
+  document.addEventListener('DOMContentLoaded', function () {
+    var here = document.getElementById('here');
+    if (here) here.textContent = location.pathname + location.search;
+  });
+})();
+</script>
+<style>
+  :root{--amber:#F26B21;--amber-deep:#C7430B;--cream:#FFF8EF;--ink:#191512;--ink-2:#4E463D;--ink-3:#857C72;--line:#EDE1D1;
+    --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);font-family:var(--font);line-height:1.7;-webkit-text-size-adjust:100%;}
+  .wrap{max-width:600px;margin:0 auto;padding:48px 22px 64px;text-align:center;}
+  .mark{width:56px;height:56px;border-radius:16px;display:block;margin:0 auto 14px;}
+  h1{font-size:23px;margin:0 0 8px;letter-spacing:-.02em;}
+  p{font-size:15px;color:var(--ink-2);margin:0 0 8px;}
+  .here{font-size:12.5px;color:var(--ink-3);word-break:break-all;margin:4px 0 18px;}
+  .btns{display:grid;gap:9px;margin:20px 0 6px;}
+  .btns a{display:block;text-decoration:none;border-radius:13px;padding:14px 16px;font-weight:900;font-size:14.5px;
+    background:#fff;border:1px solid var(--line);color:var(--ink);}
+  .btns a.main{background:var(--amber);border-color:var(--amber);color:#fff;}
+  .areas{font-size:13.5px;color:var(--ink-3);margin-top:16px;line-height:2;}
+  .areas a{color:var(--amber-deep);text-decoration:none;}
+  .foot{font-size:12px;color:var(--ink-3);margin-top:24px;line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="mark" src="/icons/logo-192.png" alt="오후 2시" width="56" height="56" />
+  <h1>이 주소의 페이지를 찾을 수 없어요</h1>
+  <p>주소가 바뀌었거나 오타일 수 있어요. 아래에서 바로 이동해 주세요.</p>
+  <p class="here">요청한 주소 <span id="here">—</span></p>
+
+  <div class="btns">
+    <a class="main" href="https://owhoo2.com/">낮술 지도 열기</a>
+    <a href="https://owhoo2.com/area/">상권별 낮술집 27개 상권 전체 보기</a>
+    <a href="https://owhoo2.com/guide/">낮술 가이드 (고르는 기준·코스)</a>
+    <a href="https://owhoo2.com/#owner-signup">사장님 센터 · 매장 등록</a>
+    <a href="https://owhoo2.com/privacy/">개인정보처리방침</a>
+  </div>
+
+  <p class="areas">바로 가기 — <a href="https://owhoo2.com/area/seongsu/">성수</a> ·
+    <a href="https://owhoo2.com/area/euljiro/">을지로</a> · <a href="https://owhoo2.com/area/mapo/">마포</a> ·
+    <a href="https://owhoo2.com/area/gangnam-jamsil/">강남·잠실</a> · <a href="https://owhoo2.com/area/yongsan-jongno/">용산·종로</a> ·
+    <a href="https://owhoo2.com/area/anyang/">안양</a> · <a href="https://owhoo2.com/area/suwon/">수원</a> ·
+    <a href="https://owhoo2.com/area/busan/">부산</a> · <a href="https://owhoo2.com/area/jeju/">제주</a></p>
+
+  <p class="foot">오후 2시(Owhoo 2)는 앱 설치 없이 브라우저에서 쓰는 웹 서비스입니다.<br>
+    문의 help@dinegroup.net · 다인그룹 주식회사</p>
+</div>
+</body>
+</html>

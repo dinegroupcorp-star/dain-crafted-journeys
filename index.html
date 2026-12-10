@@ -12,6 +12,16 @@
   location.replace('https://' + location.host + location.pathname + location.search + location.hash);
 })();
 </script>
+<script>
+/* 예전 GitHub Pages 주소(dinegroupcorp-star.github.io/dain-crafted-journeys/…)는
+   안쪽 링크가 모두 루트(/area/ 등) 기준이라, 하위 주소로 열리면 404가 납니다.
+   그 호스트로 들어오면 대표 도메인(owhoo2.com)으로 같은 경로를 넘겨 줍니다. */
+(function () {
+  if (!/(^|\.)github\.io$/.test(location.hostname)) return;
+  var p = location.pathname.replace(/^\/dain-crafted-journeys/, '') || '/';
+  location.replace('https://owhoo2.com' + p + location.search + location.hash);
+})();
+</script>
 <title>오후 2시 | 지금 열려 있는 낮술 매장 지도</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
 <meta name="theme-color" content="#FFFFFF" />
