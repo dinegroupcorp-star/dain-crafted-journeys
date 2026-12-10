@@ -295,7 +295,7 @@ export function createOwnerCenter(ctx) {
       const res = await sbRpcAuth('owner_set_pin', { p_store_id: id, p_pin: digits });
       if (res && res.ok) {
         st.pin = res.pin || digits;
-        st.pinDefault = false;
+        st.pinDefault = st.pin === '1234';
         st.pinEdit = false;
         st.pinDraft = '';
         toast('매장 PIN을 ' + (res.pin || digits) + ' 로 바꿨어요');
