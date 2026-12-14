@@ -733,14 +733,15 @@ body { display: block; }
   .footLegal span + span::before { content: ' · '; color: #D4D4D8; }
   .footMain { min-width: 0; overflow: hidden; }
   .footLinks { flex: 0 0 auto; }
-  .footLinks .footLink:nth-child(2), .footLinks .footLink:nth-child(4) { display: none; }
+  /* PC 38px 바로는 자리가 좁아 가이드·상권별은 숨기고, 법적 고지(이용약관·개인정보처리방침)는 남긴다 */
+  .footLinks .footLink:nth-child(2), .footLinks .footLink:nth-child(3) { display: none; }
   .footBrand { gap: 6px; }
   .footMark { background: var(--ink); border-radius: 6px; width: 18px; height: 18px; line-height: 18px; font-size: 12px; }
   .footName { font-size: 12.5px; }
   .footBy { font-size: 12px; }
   .footShort, .footCopyInline { display: none; }
-  .footLinks { gap: 6px; }
-  .footLink { font-size: 11px; padding: 3px 8px; border-color: var(--line); }
+  .footLinks { gap: 5px; }
+  .footLink { font-size: 11px; padding: 3px 7px; border-color: var(--line); }
   .footLink--amber { color: var(--amber-deep); border-color: #FBD5BD; background: #FFF8F3; }
   .footLink:hover { border-color: var(--ink); }
   #listPanel .listLegal { display: none; }
