@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=46';
+} from './i18n.js?v=47';
 import { createOwnerCenter } from './owner.js?v=11';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -787,6 +787,7 @@ function listLegalHtml() {
     '<button type="button" data-footmore>' + esc(t('foot.more')) + '</button>' +
     '<a href="/area/">상권별 낮술집</a>' +
     '<a href="/guide/">' + esc(t('foot.guide')) + '</a>' +
+    '<a href="/terms/">' + esc(t('foot.terms')) + '</a>' +
     '<a href="/privacy/">개인정보처리방침</a>' +
     '<a href="/llms.txt" target="_blank" rel="noopener">AI 안내</a>' +
     '<a href="https://www.beerstacks.com/signup" target="_blank" rel="noopener">' + esc(t('foot.beer')) + '</a>' +
@@ -1887,6 +1888,7 @@ function openSiteInfo() {
       '<p>다인그룹 주식회사가 운영하는 오후 2시는 매장 정보를 소개하는 플랫폼으로, 주류의 판매·배달 등 거래의 당사자가 아닙니다. 매장의 영업시간·주종·혜택 등 정보는 매장 사정에 따라 달라질 수 있으니 방문 전 매장에 확인해 주세요.</p>' +
       '<h3 style="margin-top:10px">법적 고지 · 저작권</h3>' +
       '<p>다인그룹 주식회사 사이트의 모든 정보, 콘텐츠 및 UI 등에 대한 무단 복제, 배포, 스크래핑 등의 행위는 저작권법, 콘텐츠산업 진흥법 등에 의하여 엄격히 금지되며 법적 조치를 받을 수 있습니다.</p>' +
+      '<p class="footModalLinks"><a href="/terms/">' + esc(t('foot.terms')) + '</a> · <a href="/privacy/">개인정보처리방침</a></p>' +
       '</section>' +
       '<a class="btn btn--amber" style="display:block;margin-top:13px;text-align:center;text-decoration:none;line-height:42px;height:42px;border-radius:12px;font-size:12px;font-weight:900" href="https://www.beerstacks.com/signup" target="_blank" rel="noopener">' + esc(t('owner.beerCta')) + '</a>' +
       '<p class="footCopy">© 2026 Dine Group Inc. All Rights Reserved.</p>' +

@@ -1,5 +1,5 @@
 /* 오후 2시 v2 — 앱 셸 캐시 (지도 타일은 캐시하지 않음) */
-const CACHE = 'owhoo2-v3.8.3';
+const CACHE = 'owhoo2-v3.8.4';
 const SHELL = [
   './',
   'index.html',
@@ -14,6 +14,7 @@ const SHELL = [
   'src/i18n.js',
   'src/owner.js',
   'manifest.json',
+  'terms/index.html',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/logo-192.png',
