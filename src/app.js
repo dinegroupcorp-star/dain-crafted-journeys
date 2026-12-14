@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=45';
+} from './i18n.js?v=46';
 import { createOwnerCenter } from './owner.js?v=11';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -782,7 +782,7 @@ function listLegalHtml() {
   return (
     '<div class="listLegal">' +
     '<b>다인그룹 주식회사</b> · 대표 최호열 · 사업자등록번호 836-87-02937 · 통신판매업신고번호 2023-경기시흥-1577<br>' +
-    '경기도 시흥시 산현마을길 15, 101호 · help@dinegroup.net<br>© 2026 Dine Group Inc. All Rights Reserved.' +
+    '경기도 부천시 원미구 부일로342번길 37, 1층 별관 · help@dinegroup.net<br>© 2026 Dine Group Inc. All Rights Reserved.' +
     '<div class="listLegalLinks">' +
     '<button type="button" data-footmore>' + esc(t('foot.more')) + '</button>' +
     '<a href="/area/">상권별 낮술집</a>' +
@@ -1876,7 +1876,7 @@ function openSiteInfo() {
       '<div><dt>대표</dt><dd>최호열</dd></div>' +
       '<div><dt>사업자등록번호</dt><dd>836-87-02937</dd></div>' +
       '<div><dt>통신판매업신고번호</dt><dd>2023-경기시흥-1577</dd></div>' +
-      '<div><dt>주소</dt><dd>경기도 시흥시 산현마을길 15, 101호</dd></div>' +
+      '<div><dt>주소</dt><dd>경기도 부천시 원미구 부일로342번길 37, 1층 별관</dd></div>' +
       '<div><dt>개인정보 관리 책임자</dt><dd>최호열</dd></div>' +
       '</dl>' +
       '<div class="footModalBtns">' +
