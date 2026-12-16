@@ -3,8 +3,8 @@
  "description": "서울·전국의 낮술(낮 시간 음주) 가능 매장 목록. 영업시간·권역·카테고리·좌표·낮술패스 혜택 포함.",
  "site": "https://owhoo2.com",
  "version": "1.0",
- "generated_at": "2026-12-09T12:04:42+09:00",
- "count": 318,
+ "generated_at": "2026-12-16T23:49:25+09:00",
+ "count": 378,
  "license": "공개 데이터. 출처(오후 2시 · https://owhoo2.com)를 표시하면 자유롭게 사용할 수 있습니다.",
  "updated_daily": true,
  "stores": [
@@ -114,7 +114,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-461-0201",
    "instagram": "@spring__garden_"
   },
@@ -245,7 +245,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-498-5180",
    "instagram": "@mokroe_official"
   },
@@ -355,7 +355,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": null,
    "instagram": "@sapporo_beerstand"
   },
@@ -573,7 +573,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-2124-0924, 02-3445-0924",
    "instagram": "@yournakedcheese"
   },
@@ -680,7 +680,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0503-7152-9101",
    "instagram": "@ardor_seongsu"
   },
@@ -809,7 +809,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0503-7153-9850",
    "instagram": "@izakaya_akiyama"
   },
@@ -920,7 +920,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-467-5009",
    "instagram": null
   },
@@ -1032,7 +1032,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0503-7151-3472",
    "instagram": "@seongsuilgu"
   },
@@ -1143,7 +1143,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-3409-7910",
    "instagram": "@seoulbrewery"
   },
@@ -1254,7 +1254,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0503-7153-2946",
    "instagram": null
   },
@@ -1476,7 +1476,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": null,
    "instagram": "@can.n.cork"
   },
@@ -1589,7 +1589,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-464-9498, 010-5521-9498",
    "instagram": null
   },
@@ -1699,7 +1699,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-499-7772",
    "instagram": null
   },
@@ -1807,7 +1807,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": null,
    "instagram": "-"
   },
@@ -1937,7 +1937,7 @@
     "칵테일"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0507-1372-4348",
    "instagram": null
   },
@@ -2076,7 +2076,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "010-3449-8662",
    "instagram": "@musaek_official"
   },
@@ -2213,7 +2213,7 @@
     "전통주"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-462-2200",
    "instagram": "@daelimchanggobar"
   },
@@ -2330,7 +2330,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-6953-0804",
    "instagram": null
   },
@@ -2468,7 +2468,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-465-7306",
    "instagram": "@mamalee_vingle"
   },
@@ -2599,7 +2599,7 @@
     "칵테일"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0502-5554-0864",
    "instagram": "@gingergrandpa_"
   },
@@ -2714,7 +2714,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0503-7151-0281",
    "instagram": "@leeho_seoul"
   },
@@ -2845,7 +2845,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-461-9548",
    "instagram": "@teppan_osakaya_sungsu"
   },
@@ -2983,7 +2983,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0503-7150-0449",
    "instagram": "@bistro_ryu"
   },
@@ -3112,7 +3112,7 @@
     "하이볼"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0507-1308-2905",
    "instagram": "@daylit.seoul"
   },
@@ -3222,7 +3222,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "010-6668-7786",
    "instagram": "@seongsu_onsil"
   },
@@ -3332,7 +3332,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-464-4484",
    "instagram": "@jinjak_dining"
   },
@@ -3442,7 +3442,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-464-6674",
    "instagram": "@basburger_"
   },
@@ -3571,7 +3571,7 @@
     "하이볼"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-420-1193",
    "instagram": "@junjabang.sungsu"
   },
@@ -3700,7 +3700,7 @@
     "맥주"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-466-6662",
    "instagram": "@gozip132_seongsu"
   },
@@ -3812,7 +3812,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-499-9293",
    "instagram": null
   },
@@ -3922,7 +3922,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0503-7152-9908",
    "instagram": "@seong.su.jeon"
   },
@@ -4051,7 +4051,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-2263-7575",
    "instagram": "@le_temple_euljiro"
   },
@@ -4161,7 +4161,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "010-9592-1860",
    "instagram": null
   },
@@ -4271,7 +4271,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "070-7766-3133",
    "instagram": "@alepub_seoul"
   },
@@ -4382,7 +4382,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-2274-1040",
    "instagram": null
   },
@@ -4493,7 +4493,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0507-1389-0233",
    "instagram": null
   },
@@ -4604,7 +4604,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-743-8687",
    "instagram": "@yeonliji"
   },
@@ -4715,7 +4715,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-744-4440",
    "instagram": null
   },
@@ -4852,7 +4852,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0507-1496-7226",
    "instagram": null
   },
@@ -5073,7 +5073,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-733-1825",
    "instagram": "@kiwataproom"
   },
@@ -5184,7 +5184,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-2273-2288",
    "instagram": null
   },
@@ -5294,7 +5294,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "010-7662-2550",
    "instagram": "@yasumi_kitchen"
   },
@@ -5404,7 +5404,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": null,
    "instagram": "-"
   },
@@ -5514,7 +5514,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-2272-2060",
    "instagram": "@theranchbrewing_euljiro"
   },
@@ -5624,7 +5624,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-2277-0240",
    "instagram": null
   },
@@ -5754,7 +5754,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-762-6964",
    "instagram": "@cosmos.nakwon"
   },
@@ -5884,7 +5884,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-2274-1456",
    "instagram": "@bar420_official"
   },
@@ -6021,7 +6021,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0507-1351-5683",
    "instagram": "@onirique_wine"
   },
@@ -6125,7 +6125,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0507-1411-8409",
    "instagram": "@mardigras_official"
   },
@@ -6235,7 +6235,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-738-0122",
    "instagram": null
   },
@@ -6346,7 +6346,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-2273-2445",
    "instagram": null
   },
@@ -6457,7 +6457,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": null,
    "instagram": "-"
   },
@@ -6568,7 +6568,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-744-8785",
    "instagram": null
   },
@@ -6678,7 +6678,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-2265-5039",
    "instagram": null
   },
@@ -6786,7 +6786,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "010-5465-9154",
    "instagram": null
   },
@@ -6896,7 +6896,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-735-7778",
    "instagram": "@joseonsalon"
   },
@@ -7006,7 +7006,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": null,
    "instagram": "-"
   },
@@ -7116,7 +7116,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-734-2849",
    "instagram": null
   },
@@ -7226,7 +7226,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-2268-0001",
    "instagram": "@gookilgwa._.pub"
   },
@@ -7336,7 +7336,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-764-2344",
    "instagram": null
   },
@@ -7447,7 +7447,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0507-1431-1513",
    "instagram": "@alexroom_euljiro"
   },
@@ -7576,7 +7576,7 @@
     "맥주"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "070-8833-1593",
    "instagram": "@re.fine_myeongdong"
   },
@@ -7687,7 +7687,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": null,
    "instagram": "-"
   },
@@ -7791,7 +7791,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-732-2622",
    "instagram": null
   },
@@ -7901,7 +7901,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "010-7319-7119, 0507-1398-4113",
    "instagram": "@changsin.zip"
   },
@@ -8023,7 +8023,7 @@
     "전통주"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0502-5552-2340",
    "instagram": "@yanghwa.jootaek"
   },
@@ -8133,7 +8133,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-336-5564",
    "instagram": null
   },
@@ -8272,7 +8272,7 @@
     "하이볼"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-6354-0809, 0507-1471-0827",
    "instagram": "@hoyo_hongdae"
   },
@@ -8382,7 +8382,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0502-5550-0549",
    "instagram": "@doran_hapjung"
   },
@@ -8492,7 +8492,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0507-1435-7739",
    "instagram": null
   },
@@ -8602,7 +8602,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0507-1471-7948",
    "instagram": null
   },
@@ -8712,7 +8712,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0507-1386-1365",
    "instagram": "@passion_tako"
   },
@@ -8819,7 +8819,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-6080-4681",
    "instagram": "@sunkitchen_seoul"
   },
@@ -8929,7 +8929,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-336-8943",
    "instagram": "@marne_wine_shop"
   },
@@ -9039,7 +9039,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-337-7092",
    "instagram": null
   },
@@ -9150,7 +9150,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-332-8663",
    "instagram": "@alecrew_pizzapub"
   },
@@ -9260,7 +9260,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "010-4283-9115",
    "instagram": "@after9nwine"
   },
@@ -9389,7 +9389,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "010-8255-0800, 02-792-1688",
    "instagram": null
   },
@@ -9499,7 +9499,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "070-4045-8387",
    "instagram": "@38docisikdang"
   },
@@ -9609,7 +9609,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "010-7232-7486",
    "instagram": "@omakase_bongsunhwabit"
   },
@@ -9738,7 +9738,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": null,
    "instagram": "@kyoho.seoul"
   },
@@ -9959,7 +9959,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0507-1367-3576",
    "instagram": null
   },
@@ -10071,7 +10071,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0502-5552-9437",
    "instagram": "@yawning_3f"
   },
@@ -10178,7 +10178,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "010-8112-9879",
    "instagram": null
   },
@@ -10288,7 +10288,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "070-7757-9018",
    "instagram": "@salon_de_solnae"
   },
@@ -10398,7 +10398,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-6348-1777",
    "instagram": "@bobsbarbie_yn"
   },
@@ -10509,7 +10509,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-330-7900",
    "instagram": null
   },
@@ -10728,7 +10728,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "070-4643-2457, 010-8549-2457",
    "instagram": null
   },
@@ -10865,7 +10865,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0507-1448-0494",
    "instagram": "@mull__yeonnam"
   },
@@ -10994,7 +10994,7 @@
     "요리주점"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "0507-1336-0394",
    "instagram": "@hamban393"
   },
@@ -11104,7 +11104,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-2088-3309",
    "instagram": "@langt.official"
   },
@@ -11214,7 +11214,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-322-6110",
    "instagram": "@raymond.official2023"
   },
@@ -11321,7 +11321,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-09",
+   "basis_at": "2026-12-16",
    "telephone": "02-322-4303",
    "instagram": "@peridot_mangwon"
   },
@@ -36055,6 +36055,6457 @@
    "basis_at": "2026-12-09",
    "telephone": "010-6393-3023",
    "instagram": "@judorak_dongnae"
+  },
+  {
+   "id": 322,
+   "name": "위스키바 온더록스",
+   "area": "관악",
+   "zone": "신대방역",
+   "category": "위스키바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "서울 관악구 난곡로 343 2층",
+   "lat": 37.4846621,
+   "lng": 126.9137715,
+   "hours": {
+    "weekday": "19:30 ~ 02:00",
+    "weekend": "19:30 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "19:30 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:30 ~ 02:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:30 ~ 02:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:30 ~ 02:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:30 ~ 02:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:30 ~ 02:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:30 ~ 02:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "위스키, 하이볼",
+   "description": "신대방역 인근 서울 관악구 난곡로 343 2층의 위스키바. 월~토 19:30~02:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/322/",
+   "app_url": "https://owhoo2.com/#store=322",
+   "map_url": "https://map.naver.com/p/entry/place/1792286401",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1445-0473",
+   "instagram": null
+  },
+  {
+   "id": 323,
+   "name": "무근본",
+   "area": "성수",
+   "zone": "성수역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "서울 성동구 성수일로8길 40-1 1층 105호",
+   "lat": 37.5454772,
+   "lng": 127.0546931,
+   "hours": {
+    "weekday": "18:00 ~ 01:00",
+    "weekend": "18:00 ~ 01:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "18:00 ~ 01:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "성수역 인근 서울 성동구 성수일로8길 40-1 1층 105호의 칵테일바. 월~일 18:00~01:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/323/",
+   "app_url": "https://owhoo2.com/#store=323",
+   "map_url": "https://map.naver.com/p/entry/place/1188649422",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": null,
+   "instagram": null
+  },
+  {
+   "id": 324,
+   "name": "페이블",
+   "area": "경남",
+   "zone": "거제",
+   "category": "위스키·칵테일바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "경남 거제시 장승포로 21 1층",
+   "lat": 34.8681608,
+   "lng": 128.7264307,
+   "hours": {
+    "weekday": "17:00 ~ 02:00",
+    "weekend": "17:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "17:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키, 칵테일, 하이볼",
+   "description": "경남 거제시 장승포로 21 1층의 위스키·칵테일바. 월~일 17:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/324/",
+   "app_url": "https://owhoo2.com/#store=324",
+   "map_url": "https://map.naver.com/p/entry/place/2095345045",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1353-4570",
+   "instagram": null
+  },
+  {
+   "id": 325,
+   "name": "캐스크앤뀌베 창원",
+   "area": "경남",
+   "zone": "창원",
+   "category": "위스키·몰트바",
+   "drinks": [
+    "칵테일",
+    "와인"
+   ],
+   "address": "경남 창원시 성산구 마디미로37번길 5 삼정프라자 지하1층 B101호",
+   "lat": 35.2210594,
+   "lng": 128.6842061,
+   "hours": {
+    "weekday": "19:30 ~ 03:30",
+    "weekend": "19:30 ~ 03:30",
+    "mon": "19:00 ~ 03:00",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "19:00 ~ 03:00",
+    "lines": [
+     {
+      "days": "월·일",
+      "time": "19:00 ~ 03:00"
+     },
+     {
+      "days": "화~토",
+      "time": "19:30 ~ 03:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:30 ~ 03:30",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:30",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:30 ~ 03:30",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:30",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:30 ~ 03:30",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:30",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:30 ~ 03:30",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:30",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:30 ~ 03:30",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:30",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 칵테일",
+   "description": "경남 창원시 성산구 마디미로37번길 5 삼정프라자 지하1층 B101호의 위스키·몰트바. 월·일 19:00~03:00, 화~토 19:30~03:30.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/325/",
+   "app_url": "https://owhoo2.com/#store=325",
+   "map_url": "https://map.naver.com/p/entry/place/1926798783",
+   "drinks_tags": [
+    "칵테일",
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1330-3403",
+   "instagram": null
+  },
+  {
+   "id": 326,
+   "name": "클래식 바 모라 창원상남점",
+   "area": "경남",
+   "zone": "창원",
+   "category": "칵테일·위스키바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "경남 창원시 성산구 마디미로31번길 9 202호",
+   "lat": 35.2212246,
+   "lng": 128.6849523,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "19:00 ~ 03:00",
+    "sat": null,
+    "sun": "19:00 ~ 02:00",
+    "lines": [
+     {
+      "days": "월~목·일",
+      "time": "19:00 ~ 02:00"
+     },
+     {
+      "days": "금·토",
+      "time": "19:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "클래식 칵테일, 위스키",
+   "description": "경남 창원시 성산구 마디미로31번길 9 202호의 칵테일·위스키바. 월~목·일 19:00~02:00, 금·토 19:00~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/326/",
+   "app_url": "https://owhoo2.com/#store=326",
+   "map_url": "https://map.naver.com/p/entry/place/1661511370",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1448-4730",
+   "instagram": null
+  },
+  {
+   "id": 327,
+   "name": "위스끼",
+   "area": "경남",
+   "zone": "창원",
+   "category": "위스키바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "경남 창원시 성산구 용지로117번길 2 지하층",
+   "lat": 35.2261509,
+   "lng": 128.6787928,
+   "hours": {
+    "weekday": "19:00 ~ 01:00",
+    "weekend": "20:00 ~ 02:00",
+    "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "20:00 ~ 02:00",
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월·일",
+      "time": "휴무"
+     },
+     {
+      "days": "화~목",
+      "time": "19:00 ~ 01:00"
+     },
+     {
+      "days": "금·토",
+      "time": "20:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "위스키, 하이볼",
+   "description": "경남 창원시 성산구 용지로117번길 2 지하층의 위스키바. 월·일 휴무, 화~목 19:00~01:00, 금·토 20:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/327/",
+   "app_url": "https://owhoo2.com/#store=327",
+   "map_url": "https://map.naver.com/p/entry/place/1929161575",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1495-1176",
+   "instagram": null
+  },
+  {
+   "id": 328,
+   "name": "막내쌈밥",
+   "area": "분당·판교",
+   "zone": "수내역",
+   "category": "한식 쌈밥",
+   "drinks": [
+    "맥주",
+    "전통주"
+   ],
+   "address": "경기 성남시 분당구 황새울로258번길 28 1층",
+   "lat": 37.3796529,
+   "lng": 127.1165321,
+   "hours": {
+    "weekday": "11:00 ~ 21:00",
+    "weekend": "10:00 ~ 20:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~금",
+      "time": "11:00 ~ 21:00 (브레이크 15:00 ~ 16:00)"
+     },
+     {
+      "days": "토",
+      "time": "10:00 ~ 20:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 16:00",
+     "weekend": null,
+     "raw": "월~금 15:00 ~ 16:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:00"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:00"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:00"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:00"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:00"
+      }
+     },
+     "sat": {
+      "raw": "10:00 ~ 20:00",
+      "closed": false,
+      "open": "10:00",
+      "close": "20:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "16:00"
+      }
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "쌈밥",
+   "description": "수내역 인근 경기 성남시 분당구 황새울로258번길 28 1층의 한식 쌈밥. 월~금 11:00~21:00, 토 10:00~20:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/328/",
+   "app_url": "https://owhoo2.com/#store=328",
+   "map_url": "https://map.naver.com/p/entry/place/1660025474",
+   "drinks_tags": [
+    "맥주",
+    "전통주"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "031-715-9289",
+   "instagram": null
+  },
+  {
+   "id": 329,
+   "name": "시키카츠 회기 본점",
+   "area": "동대문·중랑",
+   "zone": "회기역",
+   "category": "돈가스",
+   "drinks": [
+    "맥주",
+    "사케"
+   ],
+   "address": "서울 동대문구 회기로 110 1층",
+   "lat": 37.5914312,
+   "lng": 127.0486763,
+   "hours": {
+    "weekday": "11:00 ~ 21:00",
+    "weekend": "11:00 ~ 21:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "11:00 ~ 21:00 (브레이크 15:00 ~ 17:00)"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": "15:00 ~ 17:00",
+     "raw": "매일 15:00 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sun": {
+      "raw": "11:00 ~ 21:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     }
+    }
+   },
+   "signature": "돈카츠",
+   "description": "회기역 인근 서울 동대문구 회기로 110 1층의 돈가스. 월~일 11:00~21:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/329/",
+   "app_url": "https://owhoo2.com/#store=329",
+   "map_url": "https://map.naver.com/p/entry/place/1531767806",
+   "drinks_tags": [
+    "맥주",
+    "사케"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1324-8753",
+   "instagram": null
+  },
+  {
+   "id": 330,
+   "name": "야마타니우동",
+   "area": "성수",
+   "zone": "왕십리역",
+   "category": "우동·소바",
+   "drinks": [
+    "사케",
+    "맥주"
+   ],
+   "address": "서울 성동구 왕십리로21길 11 1층",
+   "lat": 37.5613084,
+   "lng": 127.033146,
+   "hours": {
+    "weekday": "11:40 ~ 19:45",
+    "weekend": "11:40 ~ 19:45",
+    "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "11:40 ~ 15:00",
+    "lines": [
+     {
+      "days": "월",
+      "time": "휴무"
+     },
+     {
+      "days": "화~토",
+      "time": "11:40 ~ 19:45 (브레이크 15:00 ~ 17:00)"
+     },
+     {
+      "days": "일",
+      "time": "11:40 ~ 15:00"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": "15:00 ~ 17:00",
+     "raw": "화~토 15:00 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "11:40 ~ 19:45",
+      "closed": false,
+      "open": "11:40",
+      "close": "19:45",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:40 ~ 19:45",
+      "closed": false,
+      "open": "11:40",
+      "close": "19:45",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:40 ~ 19:45",
+      "closed": false,
+      "open": "11:40",
+      "close": "19:45",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:40 ~ 19:45",
+      "closed": false,
+      "open": "11:40",
+      "close": "19:45",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "11:40 ~ 19:45",
+      "closed": false,
+      "open": "11:40",
+      "close": "19:45",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sun": {
+      "raw": "11:40 ~ 15:00",
+      "closed": false,
+      "open": "11:40",
+      "close": "15:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     }
+    }
+   },
+   "signature": "우동, 소바",
+   "description": "왕십리역 인근 서울 성동구 왕십리로21길 11 1층의 우동·소바. 월 휴무, 화~토 11:40~19:45, 일 11:40~15:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/330/",
+   "app_url": "https://owhoo2.com/#store=330",
+   "map_url": "https://map.naver.com/p/entry/place/1832820756",
+   "drinks_tags": [
+    "사케",
+    "맥주"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1425-4677",
+   "instagram": null
+  },
+  {
+   "id": 331,
+   "name": "다채 병점점",
+   "area": "동탄",
+   "zone": "병점역",
+   "category": "칵테일·위스키바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "경기 화성시 병점구 병점동로 92-10 1층",
+   "lat": 37.2125677,
+   "lng": 127.0413675,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "18:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "병점역 인근 경기 화성시 병점구 병점동로 92-10 1층의 칵테일·위스키바. 월~일 18:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/331/",
+   "app_url": "https://owhoo2.com/#store=331",
+   "map_url": "https://map.naver.com/p/entry/place/1357077287",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1392-5611",
+   "instagram": null
+  },
+  {
+   "id": 332,
+   "name": "다채 칵테일&위스키 인계점",
+   "area": "수원",
+   "zone": "인계동",
+   "category": "칵테일·위스키바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "경기 수원시 팔달구 효원로 299 1층 103호",
+   "lat": 37.2613341,
+   "lng": 127.0346623,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "18:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "경기 수원시 팔달구 효원로 299 1층 103호의 칵테일·위스키바. 월~일 18:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/332/",
+   "app_url": "https://owhoo2.com/#store=332",
+   "map_url": "https://map.naver.com/p/entry/place/2036942053",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1384-5953",
+   "instagram": null
+  },
+  {
+   "id": 333,
+   "name": "켄터키양조장",
+   "area": "수원",
+   "zone": "장안구",
+   "category": "위스키·수제맥주",
+   "drinks": [
+    "맥주",
+    "칵테일"
+   ],
+   "address": "경기 수원시 장안구 경수대로927번길 3 A동 2층",
+   "lat": 37.3015549,
+   "lng": 127.0086898,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "위스키, 수제맥주",
+   "description": "경기 수원시 장안구 경수대로927번길 3 A동 2층의 위스키·수제맥주. 월~토 18:00~02:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/333/",
+   "app_url": "https://owhoo2.com/#store=333",
+   "map_url": "https://map.naver.com/p/entry/place/1879187894",
+   "drinks_tags": [
+    "맥주",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1425-4470",
+   "instagram": null
+  },
+  {
+   "id": 334,
+   "name": "비앤비",
+   "area": "마포",
+   "zone": "합정역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "서울 마포구 독막로3길 6 지하",
+   "lat": 37.5486426,
+   "lng": 126.9165528,
+   "hours": {
+    "weekday": "18:00 ~ 04:00",
+    "weekend": "18:00 ~ 04:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "18:00 ~ 04:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 04:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 04:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 04:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 04:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 04:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 04:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 04:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "04:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "합정역 인근 서울 마포구 독막로3길 6 지하의 칵테일바. 월~일 18:00~04:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/334/",
+   "app_url": "https://owhoo2.com/#store=334",
+   "map_url": "https://map.naver.com/p/entry/place/17920692",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "02-722-1254",
+   "instagram": null
+  },
+  {
+   "id": 335,
+   "name": "캐스크앤뀌베 & Bar 인천송도점",
+   "area": "인천·송도",
+   "zone": "송도",
+   "category": "위스키·칵테일바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "인천 연수구 하모니로 124 105호",
+   "lat": 37.3857324,
+   "lng": 126.6452219,
+   "hours": {
+    "weekday": "17:00 ~ 01:00",
+    "weekend": "17:00 ~ 01:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "17:00 ~ 01:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "17:00 ~ 01:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "17:00 ~ 01:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "17:00 ~ 01:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "17:00 ~ 01:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "17:00 ~ 01:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "17:00 ~ 01:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 칵테일",
+   "description": "인천 연수구 하모니로 124 105호의 위스키·칵테일바. 월~토 17:00~01:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/335/",
+   "app_url": "https://owhoo2.com/#store=335",
+   "map_url": "https://map.naver.com/p/entry/place/1156867230",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1402-1348",
+   "instagram": null
+  },
+  {
+   "id": 336,
+   "name": "슈퍼스타by폴스타 신세계백화점강남점",
+   "area": "서초",
+   "zone": "고속터미널역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "서울 서초구 신반포로 176 신세계백화점 강남점 하우스오브신세계 지하1층",
+   "lat": 37.5039611,
+   "lng": 127.0049985,
+   "hours": {
+    "weekday": "10:30 ~ 22:00",
+    "weekend": "10:30 ~ 22:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "10:30 ~ 22:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "10:30 ~ 22:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "10:30 ~ 22:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "10:30 ~ 22:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "10:30 ~ 22:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "10:30 ~ 22:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "10:30 ~ 22:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "22:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "10:30 ~ 22:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "22:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "고속터미널역 인근 서울 서초구 신반포로 176 신세계백화점 강남점 하우스오브신세계 지하1층의 칵테일바. 월~일 10:30~22:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/336/",
+   "app_url": "https://owhoo2.com/#store=336",
+   "map_url": "https://map.naver.com/p/entry/place/2143569782",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": null,
+   "instagram": null
+  },
+  {
+   "id": 337,
+   "name": "베스퍼",
+   "area": "서초",
+   "zone": "신반포역",
+   "category": "양식·칵테일바",
+   "drinks": [
+    "와인",
+    "칵테일"
+   ],
+   "address": "서울 서초구 사평대로22길 17 1층",
+   "lat": 37.4987699,
+   "lng": 126.9978514,
+   "hours": {
+    "weekday": "11:00 ~ 03:00",
+    "weekend": "11:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "11:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 03:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "11:00 ~ 03:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "11:00 ~ 03:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "11:00 ~ 03:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "11:00 ~ 03:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "11:00 ~ 03:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "11:00 ~ 03:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "03:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "양식, 와인, 칵테일",
+   "description": "신반포역 인근 서울 서초구 사평대로22길 17 1층의 양식·칵테일바. 월~일 11:00~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/337/",
+   "app_url": "https://owhoo2.com/#store=337",
+   "map_url": "https://map.naver.com/p/entry/place/1001563664",
+   "drinks_tags": [
+    "와인",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1311-7124",
+   "instagram": null
+  },
+  {
+   "id": 338,
+   "name": "만타",
+   "area": "강남·잠실",
+   "zone": "역삼",
+   "category": "위스키·양식",
+   "drinks": [
+    "칵테일",
+    "와인"
+   ],
+   "address": "서울 강남구 테헤란로37길 13-6 1층",
+   "lat": 37.5031101,
+   "lng": 127.0401836,
+   "hours": {
+    "weekday": "17:00 ~ 03:00",
+    "weekend": "18:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~금",
+      "time": "17:00 ~ 03:00"
+     },
+     {
+      "days": "토",
+      "time": "18:00 ~ 03:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "17:00 ~ 03:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "17:00 ~ 03:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "17:00 ~ 03:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "17:00 ~ 03:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "17:00 ~ 03:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "위스키, 양식",
+   "description": "서울 강남구 테헤란로37길 13-6 1층의 위스키·양식. 월~금 17:00~03:00, 토 18:00~03:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/338/",
+   "app_url": "https://owhoo2.com/#store=338",
+   "map_url": "https://map.naver.com/p/entry/place/1027184230",
+   "drinks_tags": [
+    "칵테일",
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1441-5321",
+   "instagram": null
+  },
+  {
+   "id": 339,
+   "name": "원포더로드",
+   "area": "관악",
+   "zone": "서울대입구역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "서울 관악구 봉천로 491-1 3층",
+   "lat": 37.4817598,
+   "lng": 126.9546564,
+   "hours": {
+    "weekday": "19:00 ~ 05:00",
+    "weekend": "19:00 ~ 05:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "19:00 ~ 02:00",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "19:00 ~ 05:00"
+     },
+     {
+      "days": "일",
+      "time": "19:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 05:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 05:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 05:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 05:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 05:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 05:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "서울대입구역 인근 서울 관악구 봉천로 491-1 3층의 칵테일바. 월~토 19:00~05:00, 일 19:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/339/",
+   "app_url": "https://owhoo2.com/#store=339",
+   "map_url": "https://map.naver.com/p/entry/place/1361155638",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1345-5623",
+   "instagram": null
+  },
+  {
+   "id": 340,
+   "name": "DeTAIL BAR",
+   "area": "수원",
+   "zone": "행궁동",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일",
+    "와인"
+   ],
+   "address": "경기 수원시 팔달구 화서문로 26-2 3층",
+   "lat": 37.2847063,
+   "lng": 127.0107255,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "17:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "17:00 ~ 02:00",
+    "sat": null,
+    "sun": "17:00 ~ 01:00",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "금·토",
+      "time": "17:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "17:00 ~ 01:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "17:00 ~ 01:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "경기 수원시 팔달구 화서문로 26-2 3층의 칵테일바. 월~목 18:00~02:00, 금·토 17:00~02:00, 일 17:00~01:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/340/",
+   "app_url": "https://owhoo2.com/#store=340",
+   "map_url": "https://map.naver.com/p/entry/place/1149507397",
+   "drinks_tags": [
+    "칵테일",
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1359-0737",
+   "instagram": null
+  },
+  {
+   "id": 341,
+   "name": "부즈",
+   "area": "수원",
+   "zone": "인계동",
+   "category": "위스키바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "경기 수원시 팔달구 효원로235번길 46-2 101호",
+   "lat": 37.2648089,
+   "lng": 127.0284234,
+   "hours": {
+    "weekday": "18:00 ~ 01:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "18:00 ~ 02:00",
+    "sat": null,
+    "sun": "18:00 ~ 01:00",
+    "lines": [
+     {
+      "days": "월~목·일",
+      "time": "18:00 ~ 01:00"
+     },
+     {
+      "days": "금·토",
+      "time": "18:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키, 칵테일",
+   "description": "경기 수원시 팔달구 효원로235번길 46-2 101호의 위스키바. 월~목·일 18:00~01:00, 금·토 18:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/341/",
+   "app_url": "https://owhoo2.com/#store=341",
+   "map_url": "https://map.naver.com/p/entry/place/1545156967",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "070-4106-7666",
+   "instagram": null
+  },
+  {
+   "id": 342,
+   "name": "참제철",
+   "area": "용산·종로",
+   "zone": "경복궁역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "서울 종로구 사직로 133-10 4층",
+   "lat": 37.5763715,
+   "lng": 126.9734113,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "19:00 ~ 01:00",
+    "lines": [
+     {
+      "days": "월",
+      "time": "휴무"
+     },
+     {
+      "days": "화~토",
+      "time": "19:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "19:00 ~ 01:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 제철 안주",
+   "description": "경복궁역 인근 서울 종로구 사직로 133-10 4층의 칵테일바. 월 휴무, 화~토 19:00~02:00, 일 19:00~01:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/342/",
+   "app_url": "https://owhoo2.com/#store=342",
+   "map_url": "https://map.naver.com/p/entry/place/1579102586",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1383-4750",
+   "instagram": null
+  },
+  {
+   "id": 343,
+   "name": "화이트래빗",
+   "area": "경남",
+   "zone": "창원",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "경남 창원시 마산합포구 오동북5길 23 1층",
+   "lat": 35.2079674,
+   "lng": 128.5798143,
+   "hours": {
+    "weekday": "19:00 ~ 01:00",
+    "weekend": "19:00 ~ 01:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "19:00 ~ 01:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "경남 창원시 마산합포구 오동북5길 23 1층의 칵테일바. 월~토 19:00~01:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/343/",
+   "app_url": "https://owhoo2.com/#store=343",
+   "map_url": "https://map.naver.com/p/entry/place/1693315455",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "010-4945-5725",
+   "instagram": null
+  },
+  {
+   "id": 344,
+   "name": "채셔캣",
+   "area": "경남",
+   "zone": "창원",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일",
+    "맥주"
+   ],
+   "address": "경남 창원시 의창구 의안로17번길 3 1층",
+   "lat": 35.2632671,
+   "lng": 128.6233053,
+   "hours": {
+    "weekday": "19:00 ~ 01:00",
+    "weekend": "11:00 ~ 01:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "11:00 ~ 01:00",
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "19:00 ~ 01:00"
+     },
+     {
+      "days": "금~일",
+      "time": "11:00 ~ 01:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 맥주",
+   "description": "경남 창원시 의창구 의안로17번길 3 1층의 칵테일바. 월~목 19:00~01:00, 금~일 11:00~01:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/344/",
+   "app_url": "https://owhoo2.com/#store=344",
+   "map_url": "https://map.naver.com/p/entry/place/2011719394",
+   "drinks_tags": [
+    "칵테일",
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": null,
+   "instagram": null
+  },
+  {
+   "id": 345,
+   "name": "바케모노",
+   "area": "성수",
+   "zone": "행당역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "서울 성동구 왕십리로21길 36 101호",
+   "lat": 37.5600341,
+   "lng": 127.0311503,
+   "hours": {
+    "weekday": "18:00 ~ 24:00",
+    "weekend": "18:00 ~ 01:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "18:00 ~ 01:00",
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "18:00 ~ 24:00"
+     },
+     {
+      "days": "금~일",
+      "time": "18:00 ~ 01:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 24:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "18:00 ~ 24:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "18:00 ~ 24:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "18:00 ~ 24:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "행당역 인근 서울 성동구 왕십리로21길 36 101호의 칵테일바. 월~목 18:00~24:00, 금~일 18:00~01:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/345/",
+   "app_url": "https://owhoo2.com/#store=345",
+   "map_url": "https://map.naver.com/p/entry/place/1844279350",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1480-2152",
+   "instagram": null
+  },
+  {
+   "id": 346,
+   "name": "레이븐",
+   "area": "청주",
+   "zone": "청주",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "충북 청주시 상당구 상당로69번길 61-2 1층",
+   "lat": 36.6342185,
+   "lng": 127.486569,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "19:00 ~ 03:00",
+    "sat": null,
+    "sun": "19:00 ~ 02:00",
+    "lines": [
+     {
+      "days": "월~목·일",
+      "time": "19:00 ~ 02:00"
+     },
+     {
+      "days": "금·토",
+      "time": "19:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "충북 청주시 상당구 상당로69번길 61-2 1층의 칵테일바. 월~목·일 19:00~02:00, 금·토 19:00~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/346/",
+   "app_url": "https://owhoo2.com/#store=346",
+   "map_url": "https://map.naver.com/p/entry/place/1164228240",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "043-222-0612",
+   "instagram": null
+  },
+  {
+   "id": 347,
+   "name": "아피시온",
+   "area": "마포",
+   "zone": "합정역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "서울 마포구 잔다리로 30-32 2층",
+   "lat": 37.5519504,
+   "lng": 126.9201011,
+   "hours": {
+    "weekday": "17:00 ~ 24:00",
+    "weekend": "17:00 ~ 24:00",
+    "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월",
+      "time": "휴무"
+     },
+     {
+      "days": "화~일",
+      "time": "17:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "17:00 ~ 24:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "17:00 ~ 24:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "17:00 ~ 24:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "17:00 ~ 24:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "17:00 ~ 24:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "17:00 ~ 24:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "칵테일",
+   "description": "합정역 인근 서울 마포구 잔다리로 30-32 2층의 칵테일바. 월 휴무, 화~일 17:00~24:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/347/",
+   "app_url": "https://owhoo2.com/#store=347",
+   "map_url": "https://map.naver.com/p/entry/place/1238274157",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1419-0831",
+   "instagram": null
+  },
+  {
+   "id": 348,
+   "name": "몰트바 트위드",
+   "area": "인천·송도",
+   "zone": "인천 남동",
+   "category": "위스키바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "인천 남동구 남동대로733번길 25 1층",
+   "lat": 37.448008,
+   "lng": 126.7057634,
+   "hours": {
+    "weekday": "20:00 ~ 03:00",
+    "weekend": "20:00 ~ 03:00",
+    "mon": null,
+    "tue": "휴무 (화)",
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월·수~일",
+      "time": "20:00 ~ 03:00"
+     },
+     {
+      "days": "화",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "20:00 ~ 03:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "휴무 (화)",
+      "closed": true
+     },
+     "wed": {
+      "raw": "20:00 ~ 03:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "20:00 ~ 03:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "20:00 ~ 03:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "20:00 ~ 03:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "20:00 ~ 03:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "03:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키, 칵테일",
+   "description": "인천 남동구 남동대로733번길 25 1층의 위스키바. 월·수~일 20:00~03:00, 화 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/348/",
+   "app_url": "https://owhoo2.com/#store=348",
+   "map_url": "https://map.naver.com/p/entry/place/1176259682",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1355-4137",
+   "instagram": null
+  },
+  {
+   "id": 349,
+   "name": "티엔프루프",
+   "area": "강남·잠실",
+   "zone": "매봉역",
+   "category": "위스키·칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "서울 강남구 양재천로 181",
+   "lat": 37.4823492,
+   "lng": 127.0457771,
+   "hours": {
+    "weekday": "17:00 ~ 02:00",
+    "weekend": "15:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "17:00 ~ 03:00",
+    "sat": null,
+    "sun": "15:00 ~ 24:00",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "17:00 ~ 02:00"
+     },
+     {
+      "days": "금",
+      "time": "17:00 ~ 03:00"
+     },
+     {
+      "days": "토",
+      "time": "15:00 ~ 03:00"
+     },
+     {
+      "days": "일",
+      "time": "15:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "17:00 ~ 03:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "15:00 ~ 03:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "15:00 ~ 24:00",
+      "closed": false,
+      "open": "15:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "티 칵테일, 위스키",
+   "description": "매봉역 인근 서울 강남구 양재천로 181의 위스키·칵테일바. 월~목 17:00~02:00, 금 17:00~03:00, 토 15:00~03:00, 일 15:00~24:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/349/",
+   "app_url": "https://owhoo2.com/#store=349",
+   "map_url": "https://map.naver.com/p/entry/place/1692149118",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "02-577-0515",
+   "instagram": null
+  },
+  {
+   "id": 350,
+   "name": "바인하우스청담",
+   "area": "강남·잠실",
+   "zone": "청담역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일",
+    "와인"
+   ],
+   "address": "서울 강남구 도산대로89길 13 B1",
+   "lat": 37.5255558,
+   "lng": 127.0508239,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "19:00 ~ 03:00",
+    "sat": null,
+    "sun": "19:00 ~ 01:00",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "19:00 ~ 02:00"
+     },
+     {
+      "days": "금·토",
+      "time": "19:00 ~ 03:00"
+     },
+     {
+      "days": "일",
+      "time": "19:00 ~ 01:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "와인, 칵테일",
+   "description": "청담역 인근 서울 강남구 도산대로89길 13 B1의 칵테일바. 월~목 19:00~02:00, 금·토 19:00~03:00, 일 19:00~01:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/350/",
+   "app_url": "https://owhoo2.com/#store=350",
+   "map_url": "https://map.naver.com/p/entry/place/1458181972",
+   "drinks_tags": [
+    "칵테일",
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "070-4231-6616",
+   "instagram": null
+  },
+  {
+   "id": 351,
+   "name": "Bar Courtroom",
+   "area": "서초",
+   "zone": "교대역",
+   "category": "위스키·칵테일바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "서울 서초구 반포대로28길 56-3 B1",
+   "lat": 37.4913028,
+   "lng": 127.0115914,
+   "hours": {
+    "weekday": "19:00 ~ 03:00",
+    "weekend": "19:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "교대역 인근 서울 서초구 반포대로28길 56-3 B1의 위스키·칵테일바. 월~일 19:00~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/351/",
+   "app_url": "https://owhoo2.com/#store=351",
+   "map_url": "https://map.naver.com/p/entry/place/1262394118",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1384-9888",
+   "instagram": null
+  },
+  {
+   "id": 352,
+   "name": "바 길티",
+   "area": "서초",
+   "zone": "서초역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "서울 서초구 서초대로46길 42 1층",
+   "lat": 37.4906133,
+   "lng": 127.0105512,
+   "hours": {
+    "weekday": "19:00 ~ 03:00",
+    "weekend": "19:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일",
+   "description": "서초역 인근 서울 서초구 서초대로46길 42 1층의 칵테일바. 월~일 19:00~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/352/",
+   "app_url": "https://owhoo2.com/#store=352",
+   "map_url": "https://map.naver.com/p/entry/place/1256208675",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "02-588-3408",
+   "instagram": null
+  },
+  {
+   "id": 353,
+   "name": "명동 숙희",
+   "area": "종각·명동",
+   "zone": "명동역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일",
+    "와인"
+   ],
+   "address": "서울 중구 명동10길 7-9 4층",
+   "lat": 37.5637984,
+   "lng": 126.9857306,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "명동역 인근 서울 중구 명동10길 7-9 4층의 칵테일바. 월~일 19:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/353/",
+   "app_url": "https://owhoo2.com/#store=353",
+   "map_url": "https://map.naver.com/p/entry/place/1118332002",
+   "drinks_tags": [
+    "칵테일",
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1367-7950",
+   "instagram": null
+  },
+  {
+   "id": 354,
+   "name": "숙희",
+   "area": "종각·명동",
+   "zone": "충무로역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "서울 중구 퇴계로44길 3 1층",
+   "lat": 37.5616393,
+   "lng": 126.9975084,
+   "hours": {
+    "weekday": "18:30 ~ 02:00",
+    "weekend": "18:30 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "18:30 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일",
+   "description": "충무로역 인근 서울 중구 퇴계로44길 3 1층의 칵테일바. 월~일 18:30~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/354/",
+   "app_url": "https://owhoo2.com/#store=354",
+   "map_url": "https://map.naver.com/p/entry/place/1903221041",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1320-7950",
+   "instagram": null
+  },
+  {
+   "id": 355,
+   "name": "델라마노 시가바",
+   "area": "선릉",
+   "zone": "선릉역",
+   "category": "위스키·와인바",
+   "drinks": [
+    "와인",
+    "칵테일"
+   ],
+   "address": "서울 강남구 봉은사로44길 59",
+   "lat": 37.5058862,
+   "lng": 127.0423395,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키, 시가, 와인",
+   "description": "선릉역 인근 서울 강남구 봉은사로44길 59의 위스키·와인바. 월~일 19:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/355/",
+   "app_url": "https://owhoo2.com/#store=355",
+   "map_url": "https://map.naver.com/p/entry/place/35524029",
+   "drinks_tags": [
+    "와인",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1303-6476",
+   "instagram": null
+  },
+  {
+   "id": 356,
+   "name": "정온",
+   "area": "강남·잠실",
+   "zone": "문정역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "서울 송파구 송파대로 201 에이동 1층 에이113호",
+   "lat": 37.4877599,
+   "lng": 127.1197624,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "19:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "칵테일, 하이볼",
+   "description": "문정역 인근 서울 송파구 송파대로 201 에이동 1층 에이113호의 칵테일바. 월~토 19:00~02:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/356/",
+   "app_url": "https://owhoo2.com/#store=356",
+   "map_url": "https://map.naver.com/p/entry/place/1335270458",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "070-8899-9699",
+   "instagram": null
+  },
+  {
+   "id": 357,
+   "name": "바 인",
+   "area": "강남·잠실",
+   "zone": "석촌역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "서울 송파구 송파대로49길 31 4층",
+   "lat": 37.5066397,
+   "lng": 127.1014481,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "석촌역 인근 서울 송파구 송파대로49길 31 4층의 칵테일바. 월~일 19:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/357/",
+   "app_url": "https://owhoo2.com/#store=357",
+   "map_url": "https://map.naver.com/p/entry/place/1025218414",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1470-3011",
+   "instagram": null
+  },
+  {
+   "id": 358,
+   "name": "마쥬 majeux",
+   "area": "강남·잠실",
+   "zone": "문정역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "서울 송파구 법원로 128 문정역SKV1 B동 1층 118호",
+   "lat": 37.4868031,
+   "lng": 127.1207089,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "19:00 ~ 01:00",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "19:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "19:00 ~ 01:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 하이볼",
+   "description": "문정역 인근 서울 송파구 법원로 128 문정역SKV1 B동 1층 118호의 칵테일바. 월~토 19:00~02:00, 일 19:00~01:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/358/",
+   "app_url": "https://owhoo2.com/#store=358",
+   "map_url": "https://map.naver.com/p/entry/place/1472666863",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1442-0160",
+   "instagram": null
+  },
+  {
+   "id": 359,
+   "name": "글렌곰",
+   "area": "대전·세종",
+   "zone": "유성",
+   "category": "위스키·칵테일바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "대전 유성구 온천동로65번길 30 2층",
+   "lat": 36.3573425,
+   "lng": 127.3513295,
+   "hours": {
+    "weekday": "19:00 ~ 03:00",
+    "weekend": "19:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키, 칵테일",
+   "description": "대전 유성구 온천동로65번길 30 2층의 위스키·칵테일바. 월~일 19:00~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/359/",
+   "app_url": "https://owhoo2.com/#store=359",
+   "map_url": "https://map.naver.com/p/entry/place/1325232998",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1334-0394",
+   "instagram": null
+  },
+  {
+   "id": 360,
+   "name": "하울 인 더 바",
+   "area": "마포",
+   "zone": "홍대입구역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "서울 마포구 동교로38길 33-15 2층",
+   "lat": 37.5618616,
+   "lng": 126.9261396,
+   "hours": {
+    "weekday": "19:00 ~ 03:00",
+    "weekend": "19:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": "휴무 (수)",
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월·화·목~일",
+      "time": "19:00 ~ 03:00"
+     },
+     {
+      "days": "수",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "휴무 (수)",
+      "closed": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일",
+   "description": "홍대입구역 인근 서울 마포구 동교로38길 33-15 2층의 칵테일바. 월·화·목~일 19:00~03:00, 수 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/360/",
+   "app_url": "https://owhoo2.com/#store=360",
+   "map_url": "https://map.naver.com/p/entry/place/1128114994",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1337-1913",
+   "instagram": null
+  },
+  {
+   "id": 361,
+   "name": "몰트바 위스피",
+   "area": "인천·송도",
+   "zone": "동인천역",
+   "category": "위스키바",
+   "drinks": [
+    "칵테일",
+    "와인"
+   ],
+   "address": "인천 제물포구 우현로83번길 11 1층",
+   "lat": 37.474474,
+   "lng": 126.629698,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "18:00 ~ 03:00",
+    "sat": null,
+    "sun": "18:00 ~ 02:00",
+    "lines": [
+     {
+      "days": "월~목·일",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "금·토",
+      "time": "18:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키, 와인",
+   "description": "동인천역 인근 인천 제물포구 우현로83번길 11 1층의 위스키바. 월~목·일 18:00~02:00, 금·토 18:00~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/361/",
+   "app_url": "https://owhoo2.com/#store=361",
+   "map_url": "https://map.naver.com/p/entry/place/1149033340",
+   "drinks_tags": [
+    "칵테일",
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1303-9072",
+   "instagram": null
+  },
+  {
+   "id": 362,
+   "name": "바코드",
+   "area": "마포",
+   "zone": "신촌역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "서울 서대문구 연세로9길 26 지하1층",
+   "lat": 37.5586123,
+   "lng": 126.9353832,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "18:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일",
+   "description": "신촌역 인근 서울 서대문구 연세로9길 26 지하1층의 칵테일바. 월~일 18:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/362/",
+   "app_url": "https://owhoo2.com/#store=362",
+   "map_url": "https://map.naver.com/p/entry/place/1687470326",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1379-6369",
+   "instagram": null
+  },
+  {
+   "id": 363,
+   "name": "무정형",
+   "area": "영등포",
+   "zone": "문래역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "서울 영등포구 도림로139길 6 1층",
+   "lat": 37.5143322,
+   "lng": 126.8932288,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "칵테일, 하이볼",
+   "description": "문래역 인근 서울 영등포구 도림로139길 6 1층의 칵테일바. 월~토 18:00~02:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/363/",
+   "app_url": "https://owhoo2.com/#store=363",
+   "map_url": "https://map.naver.com/p/entry/place/1337364507",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "070-4203-4430",
+   "instagram": null
+  },
+  {
+   "id": 364,
+   "name": "도우 신도림",
+   "area": "구로·가산",
+   "zone": "신도림역",
+   "category": "피자·위스키바",
+   "drinks": [
+    "맥주",
+    "칵테일"
+   ],
+   "address": "서울 구로구 공원로6나길 35-7 지층",
+   "lat": 37.5045451,
+   "lng": 126.8914361,
+   "hours": {
+    "weekday": "18:00 ~ 01:50",
+    "weekend": "18:00 ~ 01:50",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "19:00 ~ 00:30",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "18:00 ~ 01:50"
+     },
+     {
+      "days": "일",
+      "time": "19:00 ~ 00:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 01:50",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:50",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 01:50",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:50",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 01:50",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:50",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 01:50",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:50",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 01:50",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:50",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 01:50",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:50",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 00:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "00:30",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "피자, 위스키",
+   "description": "신도림역 인근 서울 구로구 공원로6나길 35-7 지층의 피자·위스키바. 월~토 18:00~01:50, 일 19:00~00:30.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/364/",
+   "app_url": "https://owhoo2.com/#store=364",
+   "map_url": "https://map.naver.com/p/entry/place/1850113339",
+   "drinks_tags": [
+    "맥주",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1420-6322",
+   "instagram": null
+  },
+  {
+   "id": 365,
+   "name": "Pub공사중",
+   "area": "구로·가산",
+   "zone": "구로디지털단지역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일",
+    "맥주"
+   ],
+   "address": "서울 구로구 디지털로32나길 15",
+   "lat": 37.4838575,
+   "lng": 126.9002335,
+   "hours": {
+    "weekday": "18:00 ~ 03:00",
+    "weekend": "18:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "18:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 맥주",
+   "description": "구로디지털단지역 인근 서울 구로구 디지털로32나길 15의 칵테일바. 월~일 18:00~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/365/",
+   "app_url": "https://owhoo2.com/#store=365",
+   "map_url": "https://map.naver.com/p/entry/place/37869650",
+   "drinks_tags": [
+    "칵테일",
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1329-3662",
+   "instagram": null
+  },
+  {
+   "id": 366,
+   "name": "슬로스 레코드바",
+   "area": "인천·송도",
+   "zone": "부평",
+   "category": "레코드바·칵테일",
+   "drinks": [
+    "와인",
+    "칵테일",
+    "맥주"
+   ],
+   "address": "인천 부평구 부평문화로79번길 19 2층",
+   "lat": 37.4951452,
+   "lng": 126.7246232,
+   "hours": {
+    "weekday": "19:00 ~ 03:00",
+    "weekend": "19:00 ~ 03:00",
+    "mon": "휴무 (월)",
+    "tue": "휴무 (화)",
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월·화",
+      "time": "휴무"
+     },
+     {
+      "days": "수~일",
+      "time": "19:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "휴무 (화)",
+      "closed": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "피자, 칵테일, 와인",
+   "description": "인천 부평구 부평문화로79번길 19 2층의 레코드바·칵테일. 월·화 휴무, 수~일 19:00~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/366/",
+   "app_url": "https://owhoo2.com/#store=366",
+   "map_url": "https://map.naver.com/p/entry/place/1769673055",
+   "drinks_tags": [
+    "와인",
+    "칵테일",
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1331-3582",
+   "instagram": null
+  },
+  {
+   "id": 367,
+   "name": "철문",
+   "area": "인천·송도",
+   "zone": "부평",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일",
+    "와인"
+   ],
+   "address": "인천 부평구 부평문화로79번길 16 2층",
+   "lat": 37.4949488,
+   "lng": 126.7249611,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": "휴무 (화)",
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월·수~일",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "화",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "휴무 (화)",
+      "closed": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "인천 부평구 부평문화로79번길 16 2층의 칵테일바. 월·수~일 18:00~02:00, 화 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/367/",
+   "app_url": "https://owhoo2.com/#store=367",
+   "map_url": "https://map.naver.com/p/entry/place/1122381203",
+   "drinks_tags": [
+    "칵테일",
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1366-3699",
+   "instagram": null
+  },
+  {
+   "id": 368,
+   "name": "청파랑 서울역",
+   "area": "용산·종로",
+   "zone": "서울역",
+   "category": "한옥 칵테일바",
+   "drinks": [
+    "칵테일",
+    "와인"
+   ],
+   "address": "서울 용산구 청파로93길 46",
+   "lat": 37.5538737,
+   "lng": 126.9663948,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월·일",
+      "time": "휴무"
+     },
+     {
+      "days": "화~토",
+      "time": "19:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "칵테일, 위스키",
+   "description": "서울역 인근 서울 용산구 청파로93길 46의 한옥 칵테일바. 월·일 휴무, 화~토 19:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/368/",
+   "app_url": "https://owhoo2.com/#store=368",
+   "map_url": "https://map.naver.com/p/search/청파랑%20서울역",
+   "drinks_tags": [
+    "칵테일",
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1315-4078",
+   "instagram": null
+  },
+  {
+   "id": 369,
+   "name": "디타",
+   "area": "마포",
+   "zone": "홍대입구역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일"
+   ],
+   "address": "서울 마포구 동교로 140 1층",
+   "lat": 37.5551334,
+   "lng": 126.9175941,
+   "hours": {
+    "weekday": "18:00 ~ 04:00",
+    "weekend": "18:00 ~ 04:00",
+    "mon": null,
+    "tue": "휴무 (화)",
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월·수~일",
+      "time": "18:00 ~ 04:00"
+     },
+     {
+      "days": "화",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 04:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "휴무 (화)",
+      "closed": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 04:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 04:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 04:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 04:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 04:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "04:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일",
+   "description": "홍대입구역 인근 서울 마포구 동교로 140 1층의 칵테일바. 월·수~일 18:00~04:00, 화 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/369/",
+   "app_url": "https://owhoo2.com/#store=369",
+   "map_url": "https://map.naver.com/p/entry/place/2058768356",
+   "drinks_tags": [
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "070-7575-2771",
+   "instagram": null
+  },
+  {
+   "id": 370,
+   "name": "하이드아웃",
+   "area": "영등포",
+   "zone": "영등포구청역",
+   "category": "위스키바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "서울 영등포구 국회대로36길 6-1 지하1층",
+   "lat": 37.5268038,
+   "lng": 126.8979848,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "18:00 ~ 03:00",
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "금·토",
+      "time": "18:00 ~ 03:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "위스키, 칵테일",
+   "description": "영등포구청역 인근 서울 영등포구 국회대로36길 6-1 지하1층의 위스키바. 월~목 18:00~02:00, 금·토 18:00~03:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/370/",
+   "app_url": "https://owhoo2.com/#store=370",
+   "map_url": "https://map.naver.com/p/entry/place/1191016722",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1309-5357",
+   "instagram": null
+  },
+  {
+   "id": 371,
+   "name": "발아",
+   "area": "마포",
+   "zone": "합정역",
+   "category": "위스키바",
+   "drinks": [
+    "칵테일",
+    "와인"
+   ],
+   "address": "서울 마포구 양화로1길 18 3층",
+   "lat": 37.5495474,
+   "lng": 126.9106805,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "18:00 ~ 01:00",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "18:00 ~ 01:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키, 칵테일",
+   "description": "합정역 인근 서울 마포구 양화로1길 18 3층의 위스키바. 월~토 18:00~02:00, 일 18:00~01:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/371/",
+   "app_url": "https://owhoo2.com/#store=371",
+   "map_url": "https://map.naver.com/p/entry/place/1104169755",
+   "drinks_tags": [
+    "칵테일",
+    "와인",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1417-8944",
+   "instagram": null
+  },
+  {
+   "id": 372,
+   "name": "웨이백홈",
+   "area": "동대문·중랑",
+   "zone": "망우역",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "서울 중랑구 봉화산로56길 60 1층",
+   "lat": 37.6061621,
+   "lng": 127.0981233,
+   "hours": {
+    "weekday": "19:00 ~ 03:00",
+    "weekend": "19:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 하이볼",
+   "description": "망우역 인근 서울 중랑구 봉화산로56길 60 1층의 칵테일바. 월~일 19:00~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/372/",
+   "app_url": "https://owhoo2.com/#store=372",
+   "map_url": "https://map.naver.com/p/entry/place/1603301245",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1394-4938",
+   "instagram": null
+  },
+  {
+   "id": 373,
+   "name": "진주바틀샵",
+   "area": "경남",
+   "zone": "진주",
+   "category": "맥주·바틀샵",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "경남 진주시 진주대로 910",
+   "lat": 35.1815447,
+   "lng": 128.0900047,
+   "hours": {
+    "weekday": "18:00 ~ 24:00",
+    "weekend": "18:00 ~ 01:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "18:00 ~ 01:00",
+    "sat": null,
+    "sun": "18:00 ~ 24:00",
+    "lines": [
+     {
+      "days": "월~목·일",
+      "time": "18:00 ~ 24:00"
+     },
+     {
+      "days": "금·토",
+      "time": "18:00 ~ 01:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 24:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "18:00 ~ 24:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "18:00 ~ 24:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "18:00 ~ 24:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 24:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "맥주",
+   "description": "경남 진주시 진주대로 910의 맥주·바틀샵. 월~목·일 18:00~24:00, 금·토 18:00~01:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/373/",
+   "app_url": "https://owhoo2.com/#store=373",
+   "map_url": "https://map.naver.com/p/entry/place/1504863575",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1353-7501",
+   "instagram": null
+  },
+  {
+   "id": 374,
+   "name": "피나",
+   "area": "경남",
+   "zone": "진주",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "경남 진주시 초전북로39번길 5-2 1층",
+   "lat": 35.2086301,
+   "lng": 128.1108659,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "19:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "칵테일, 하이볼",
+   "description": "경남 진주시 초전북로39번길 5-2 1층의 칵테일바. 월~토 19:00~02:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/374/",
+   "app_url": "https://owhoo2.com/#store=374",
+   "map_url": "https://map.naver.com/p/entry/place/2002613477",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1362-6604",
+   "instagram": null
+  },
+  {
+   "id": 375,
+   "name": "우심방",
+   "area": "경남",
+   "zone": "진주",
+   "category": "칵테일바",
+   "drinks": [
+    "칵테일",
+    "맥주"
+   ],
+   "address": "경남 진주시 강남로151번길 3 1층",
+   "lat": 35.1816565,
+   "lng": 128.0961038,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "칵테일, 맥주",
+   "description": "경남 진주시 강남로151번길 3 1층의 칵테일바. 월~일 19:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/375/",
+   "app_url": "https://owhoo2.com/#store=375",
+   "map_url": "https://map.naver.com/p/entry/place/1906421648",
+   "drinks_tags": [
+    "칵테일",
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1376-5041",
+   "instagram": null
+  },
+  {
+   "id": 376,
+   "name": "크라이치즈버거 삼성역점",
+   "area": "강남·잠실",
+   "zone": "삼성역",
+   "category": "수제버거",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 강남구 테헤란로 616 미래에셋벤처타워 B1층",
+   "lat": 37.5090856,
+   "lng": 127.0651856,
+   "hours": {
+    "weekday": "10:30 ~ 21:00",
+    "weekend": "11:00 ~ 20:30",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~금",
+      "time": "10:30 ~ 21:00"
+     },
+     {
+      "days": "토·일",
+      "time": "11:00 ~ 20:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "10:30 ~ 21:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "10:30 ~ 21:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "10:30 ~ 21:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "10:30 ~ 21:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "10:30 ~ 21:00",
+      "closed": false,
+      "open": "10:30",
+      "close": "21:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "11:00 ~ 20:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "20:30",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "11:00 ~ 20:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "20:30",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "수제버거",
+   "description": "삼성역 인근 서울 강남구 테헤란로 616 미래에셋벤처타워 B1층의 수제버거. 월~금 10:30~21:00, 토·일 11:00~20:30.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/376/",
+   "app_url": "https://owhoo2.com/#store=376",
+   "map_url": "https://map.naver.com/p/entry/place/587929920",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1350-6244",
+   "instagram": null
+  },
+  {
+   "id": 377,
+   "name": "King수제만두",
+   "area": "동대문·중랑",
+   "zone": "신설동역",
+   "category": "중식·만두",
+   "drinks": [
+    "맥주"
+   ],
+   "address": "서울 동대문구 한빛로 3 1층",
+   "lat": 37.5764787,
+   "lng": 127.0241589,
+   "hours": {
+    "weekday": "10:00 ~ 21:30",
+    "weekend": "10:00 ~ 21:30",
+    "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월",
+      "time": "휴무"
+     },
+     {
+      "days": "화~일",
+      "time": "10:00 ~ 21:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "10:00 ~ 21:30",
+      "closed": false,
+      "open": "10:00",
+      "close": "21:30",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "10:00 ~ 21:30",
+      "closed": false,
+      "open": "10:00",
+      "close": "21:30",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "10:00 ~ 21:30",
+      "closed": false,
+      "open": "10:00",
+      "close": "21:30",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "10:00 ~ 21:30",
+      "closed": false,
+      "open": "10:00",
+      "close": "21:30",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "10:00 ~ 21:30",
+      "closed": false,
+      "open": "10:00",
+      "close": "21:30",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "10:00 ~ 21:30",
+      "closed": false,
+      "open": "10:00",
+      "close": "21:30",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "수제만두",
+   "description": "신설동역 인근 서울 동대문구 한빛로 3 1층의 중식·만두. 월 휴무, 화~일 10:00~21:30.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/377/",
+   "app_url": "https://owhoo2.com/#store=377",
+   "map_url": "https://map.naver.com/p/entry/place/1136116147",
+   "drinks_tags": [
+    "맥주",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "02-926-0288",
+   "instagram": null
+  },
+  {
+   "id": 378,
+   "name": "몰트바 글렌루나",
+   "area": "김포",
+   "zone": "구래역",
+   "category": "위스키바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "경기 김포시 김포한강9로75번길 190 이너매스한강 5F 514호",
+   "lat": 37.6448548,
+   "lng": 126.6252076,
+   "hours": {
+    "weekday": "19:00 ~ 24:00",
+    "weekend": "19:00 ~ 24:00",
+    "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월·일",
+      "time": "휴무"
+     },
+     {
+      "days": "화~토",
+      "time": "19:00 ~ 24:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 24:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "19:00 ~ 24:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "19:00 ~ 24:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "19:00 ~ 24:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "19:00 ~ 24:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "위스키, 칵테일",
+   "description": "구래역 인근 경기 김포시 김포한강9로75번길 190 이너매스한강 5F 514호의 위스키바. 월·일 휴무, 화~토 19:00~24:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/378/",
+   "app_url": "https://owhoo2.com/#store=378",
+   "map_url": "https://map.naver.com/p/entry/place/1613390630",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1446-2666",
+   "instagram": null
+  },
+  {
+   "id": 379,
+   "name": "하쿠텐라멘",
+   "area": "마포",
+   "zone": "홍대입구역",
+   "category": "라멘",
+   "drinks": [
+    "맥주",
+    "사케"
+   ],
+   "address": "서울 마포구 동교로 266-12 반지하",
+   "lat": 37.562848,
+   "lng": 126.9258353,
+   "hours": {
+    "weekday": "11:30 ~ 21:00",
+    "weekend": "11:30 ~ 21:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "11:30 ~ 21:00 (브레이크 15:00 ~ 17:00)"
+     }
+    ],
+    "break": {
+     "weekday": "15:00 ~ 17:00",
+     "weekend": "15:00 ~ 17:00",
+     "raw": "매일 15:00 ~ 17:00"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:30 ~ 21:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "tue": {
+      "raw": "11:30 ~ 21:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "wed": {
+      "raw": "11:30 ~ 21:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "thu": {
+      "raw": "11:30 ~ 21:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "fri": {
+      "raw": "11:30 ~ 21:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sat": {
+      "raw": "11:30 ~ 21:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     },
+     "sun": {
+      "raw": "11:30 ~ 21:00",
+      "closed": false,
+      "open": "11:30",
+      "close": "21:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:00",
+       "close": "17:00"
+      }
+     }
+    }
+   },
+   "signature": "라멘",
+   "description": "홍대입구역 인근 서울 마포구 동교로 266-12 반지하의 라멘. 월~일 11:30~21:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/379/",
+   "app_url": "https://owhoo2.com/#store=379",
+   "map_url": "https://map.naver.com/p/entry/place/1031219213",
+   "drinks_tags": [
+    "맥주",
+    "사케"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1325-3758",
+   "instagram": null
+  },
+  {
+   "id": 380,
+   "name": "니시무라멘 연남본점",
+   "area": "마포",
+   "zone": "홍대입구역",
+   "category": "라멘",
+   "drinks": [
+    "맥주",
+    "하이볼"
+   ],
+   "address": "서울 마포구 동교로 265 4층",
+   "lat": 37.5633606,
+   "lng": 126.925275,
+   "hours": {
+    "weekday": "11:00 ~ 15:30",
+    "weekend": "11:00 ~ 20:00",
+    "mon": null,
+    "tue": null,
+    "wed": "휴무 (수)",
+    "thu": null,
+    "fri": "11:00 ~ 20:00",
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월·화·목",
+      "time": "11:00 ~ 15:30"
+     },
+     {
+      "days": "수",
+      "time": "휴무"
+     },
+     {
+      "days": "금~일",
+      "time": "11:00 ~ 20:00 (브레이크 15:30 ~ 17:30)"
+     }
+    ],
+    "break": {
+     "weekday": "15:30 ~ 17:30",
+     "weekend": "15:30 ~ 17:30",
+     "raw": "금~일 15:30 ~ 17:30"
+    },
+    "no_break": false,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 15:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "15:30",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:30"
+      }
+     },
+     "tue": {
+      "raw": "11:00 ~ 15:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "15:30",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:30"
+      }
+     },
+     "wed": {
+      "raw": "휴무 (수)",
+      "closed": true
+     },
+     "thu": {
+      "raw": "11:00 ~ 15:30",
+      "closed": false,
+      "open": "11:00",
+      "close": "15:30",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:30"
+      }
+     },
+     "fri": {
+      "raw": "11:00 ~ 20:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "20:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:30"
+      }
+     },
+     "sat": {
+      "raw": "11:00 ~ 20:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "20:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:30"
+      }
+     },
+     "sun": {
+      "raw": "11:00 ~ 20:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "20:00",
+      "close_next_day": false,
+      "break": {
+       "open": "15:30",
+       "close": "17:30"
+      }
+     }
+    }
+   },
+   "signature": "라멘",
+   "description": "홍대입구역 인근 서울 마포구 동교로 265 4층의 라멘. 월·화·목 11:00~15:30, 수 휴무, 금~일 11:00~20:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/380/",
+   "app_url": "https://owhoo2.com/#store=380",
+   "map_url": "https://map.naver.com/p/entry/place/1851499166",
+   "drinks_tags": [
+    "맥주",
+    "하이볼"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1494-1389",
+   "instagram": null
+  },
+  {
+   "id": 381,
+   "name": "한스배럴",
+   "area": "성수",
+   "zone": "답십리역",
+   "category": "위스키바",
+   "drinks": [
+    "칵테일",
+    "하이볼"
+   ],
+   "address": "서울 성동구 용답29길 32 1층",
+   "lat": 37.565181,
+   "lng": 127.0532385,
+   "hours": {
+    "weekday": "20:00 ~ 24:00",
+    "weekend": "20:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "20:00 ~ 02:00",
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "20:00 ~ 24:00"
+     },
+     {
+      "days": "금·토",
+      "time": "20:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "20:00 ~ 24:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "20:00 ~ 24:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "20:00 ~ 24:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "20:00 ~ 24:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "위스키, 칵테일",
+   "description": "답십리역 인근 서울 성동구 용답29길 32 1층의 위스키바. 월~목 20:00~24:00, 금·토 20:00~02:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/381/",
+   "app_url": "https://owhoo2.com/#store=381",
+   "map_url": "https://map.naver.com/p/entry/place/1827136953",
+   "drinks_tags": [
+    "칵테일",
+    "하이볼",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-16",
+   "basis_at": "2026-12-16",
+   "telephone": "0507-1410-4952",
+   "instagram": null
   }
  ]
 }

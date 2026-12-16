@@ -1,7 +1,7 @@
 /* 오후 2시 v2.0 — 낮술 지도 + 낮술패스
  * Vanilla ES module. No build step.
  */
-import DATA from './data.js?v=32';
+import DATA from './data.js?v=33';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines, applyHoursToStore, photoUrl } from './hours.js?v=27';
 import { createBackend, REASON_TEXT } from './backend.js?v=30';
 import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=33';
@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=47';
+} from './i18n.js?v=48';
 import { createOwnerCenter } from './owner.js?v=12';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -939,9 +939,12 @@ function renderDetail(s) {
       '</div>'
     : '';
 
+  // 혜택(낮술패스·사장님 혜택)이 없는 매장은 쿠폰 버튼을 노출하지 않는다 — 순수 영업 정보만 안내
   const cta = cp
     ? '<button class="ctaBtn ctaBtn--issued" type="button" data-use="' + esc(cp.code) + '">' + esc(t('detail.ctaIssued')) + '</button>'
-    : '<button class="ctaBtn" type="button" data-get-pass="' + s.id + '">' + esc(t('detail.cta')) + '</button>';
+    : bt
+    ? '<button class="ctaBtn" type="button" data-get-pass="' + s.id + '">' + esc(t('detail.cta')) + '</button>'
+    : '';
 
   const photo = storeImage(s, 1200);
   const backBtn =
@@ -1039,7 +1042,7 @@ function renderDetail(s) {
     '</div>' +
     '<div class="detailFoot">' + esc(t('detail.foot')) + '<br>' + esc(t('detail.passFoot', { days: CONFIG.COUPON_DAYS })) + '</div>' +
     '</div>' +
-    '<div class="ctaBar">' + cta + '</div>';
+    (cta ? '<div class="ctaBar">' + cta + '</div>' : '');
 
   $$('#detailBody [data-close]').forEach((b) => {
     b.onclick = () => closePanel(b.getAttribute('data-close'));
