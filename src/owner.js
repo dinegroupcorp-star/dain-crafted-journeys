@@ -10,7 +10,7 @@
  * 확인하므로, 남의 매장 id 를 넣어도 거절된다. 이 기기(localStorage)에는 아무 권한도 없다.
  * 「둘러보기 체험」은 로그인 없이 화면만 보는 모드로, 어떤 저장도 하지 않는다.
  */
-import { CONFIG, isSupabaseConfigured, isNaverConfigured } from './config.js?v=30';
+import { CONFIG, isSupabaseConfigured, isNaverConfigured } from './config.js?v=31';
 import { dayHours, breakFor, hm, applyHoursToStore, photoUrl, HOURS_DAY } from './hours.js?v=27';
 
 export function createOwnerCenter(ctx) {
@@ -1189,6 +1189,24 @@ export function createOwnerCenter(ctx) {
     return '처리하지 못했어요 · ' + m;
   }
 
+  /** 점주 신청 접수 직후 운영팀(hoyoul@dinegroup.net) 승인 요청 메일 발송을 Edge Function 에 맡긴다.
+      실패해도 신청 자체는 이미 접수된 상태라 화면 흐름은 막지 않는다. */
+  async function notifyOwnerApproval(claimId) {
+    if (!claimId) return;
+    try {
+      const base = String(CONFIG.OWNER_APPROVAL_URL || '').trim().replace(/\/+$/, '');
+      if (!base) return;
+      const t = await accessToken();
+      const headers = { 'Content-Type': 'application/json', apikey: CONFIG.SUPABASE_ANON_KEY };
+      if (t) headers.Authorization = 'Bearer ' + t;
+      await fetch(base + '/notify', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ application_id: claimId }),
+      });
+    } catch (e) {}
+  }
+
   function bindView() {
     // 로그인 / 체험
     $$('#ownerBody [data-prov]').forEach((b) => {
@@ -1498,6 +1516,7 @@ export function createOwnerCenter(ctx) {
         p_note: null,
       });
       if (res && (res.ok || res.reason === 'pending')) {
+        if (res.ok && res.reason !== 'pending') notifyOwnerApproval(res.claim_id);
         closeModal();
         st.tab = 'link';
         toast('소유 확인을 신청했어요. 확인되면 알려드릴게요', 3200);
@@ -1559,6 +1578,7 @@ export function createOwnerCenter(ctx) {
         },
       });
       if (res && res.ok) {
+        notifyOwnerApproval(res.claim_id);
         closeModal();
         st.tab = 'link';
         toast('등록 신청을 접수했어요. 확인 후 연락드릴게요', 3400);

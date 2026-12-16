@@ -5,12 +5,12 @@ import DATA from './data.js?v=32';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines, applyHoursToStore, photoUrl } from './hours.js?v=27';
 import { createBackend, REASON_TEXT } from './backend.js?v=30';
 import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=33';
-import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from './config.js?v=30';
+import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from './config.js?v=31';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
 } from './i18n.js?v=47';
-import { createOwnerCenter } from './owner.js?v=11';
+import { createOwnerCenter } from './owner.js?v=12';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#FFF8EF" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="오후 2시 점주 가입 승인 메일의 링크를 처리한 결과 화면입니다." />
+<title>점주 승인 처리 | 오후 2시 (Owhoo 2)</title>
+<link rel="icon" href="/icons/favicon-32.png" />
+<style>
+  :root{
+    --amber:#F26B21; --amber-deep:#C7430B; --amber-soft:#FFF1E4; --cream:#FFF8EF; --card:#FFFFFF;
+    --ink:#191512; --ink-2:#4E463D; --ink-3:#857C72; --line:#EDE1D1;
+    --ok:#16A34A; --ok-soft:#E9F8EE; --no:#DC2626; --no-soft:#FDECEC; --info:#EA580C; --info-soft:#FFF1E4;
+    --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);font-family:var(--font);line-height:1.65;-webkit-text-size-adjust:100%;}
+  .wrap{max-width:520px;margin:0 auto;padding:28px 16px 48px;}
+  .brand{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 18px;font-weight:900;letter-spacing:-.02em;font-size:18px;}
+  .brand img{width:32px;height:32px;border-radius:9px;display:block;}
+  .brand b{color:var(--amber);}
+  .brand em{font-style:normal;font-size:12px;font-weight:700;color:var(--ink-3);margin-left:4px;letter-spacing:0;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(25,21,18,.06);}
+  .cardHead{background:var(--ink);color:#fff;padding:14px 20px;font-size:13px;font-weight:700;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:center;}
+  .cardHead span{color:#B8AEA2;font-weight:500;font-size:12px;}
+  .body{padding:28px 22px 26px;text-align:center;}
+  .icon{width:66px;height:66px;border-radius:50%;margin:0 auto 14px;line-height:66px;font-size:31px;background:var(--info-soft);}
+  .icon.ok{background:var(--ok-soft);}
+  .icon.reject,.icon.error{background:var(--no-soft);}
+  .icon.info{background:var(--info-soft);}
+  h1{margin:0 0 8px;font-size:21px;line-height:1.35;letter-spacing:-.03em;color:var(--ink);word-break:keep-all;}
+  .msg{margin:0 0 16px;font-size:14.5px;color:var(--ink-2);white-space:pre-line;word-break:keep-all;}
+  .details{width:100%;text-align:left;border-top:1px solid var(--line);margin:0 0 18px;border-collapse:collapse;}
+  .details:empty{display:none;}
+  .details tr:last-child td{border-bottom:0;}
+  .details th{width:112px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink-3);font-size:12.5px;font-weight:600;white-space:nowrap;vertical-align:top;text-align:left;}
+  .details td{padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700;word-break:break-word;}
+  .actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+  .btn{display:inline-block;padding:12px 17px;border-radius:12px;font-size:14px;font-weight:800;text-decoration:none;line-height:1.2;}
+  .btn--dark{background:var(--ink);color:#fff;}
+  .btn--line{background:#fff;color:var(--ink);border:1px solid #E4DACB;}
+  .spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--amber);margin:26px auto 14px;animation:sp 1s linear infinite;}
+  @keyframes sp{to{transform:rotate(360deg);}}
+  .loading{font-size:14px;color:var(--ink-2);padding-bottom:10px;}
+  .foot{margin:18px 0 0;text-align:center;font-size:12px;color:var(--ink-3);}
+  .foot a{color:var(--amber-deep);}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><img src="/icons/logo-192.png" alt="" width="32" height="32" /><span>오후 <b>2</b>시</span><em>점주 승인</em></div>
+  <section class="card">
+    <div class="cardHead">점주 가입 승인 처리 <span>owhoo2.com</span></div>
+    <div class="body" id="body" aria-live="polite">
+      <div class="spin" aria-hidden="true"></div>
+      <div class="loading">승인 링크를 확인하고 처리하고 있어요…</div>
+    </div>
+  </section>
+  <p class="foot">오후 2시 운영팀 · <a href="mailto:hoyoul@dinegroup.net">hoyoul@dinegroup.net</a></p>
+</main>
+<script>
+/* 오후 2시 — 점주 가입 승인 메일의 [승인하기] / [반려하기] 링크가 도착하는 결과 페이지.
+   주소의 id·decision·exp·sig(서명)를 그대로 Edge Function owner-approval /decide 로 보내 처리하고
+   돌아온 결과(JSON)를 이 화면에 그린다. 서명 검증·권한 처리·DB 변경은 전부 Edge Function 에서 한다. */
+(function () {
+  var FN = 'https://haoneatvwiliwueuunds.supabase.co/functions/v1/owner-approval/decide';
+  var SITE = 'https://owhoo2.com';
+  var body = document.getElementById('body');
+  var params = new URLSearchParams(location.search);
+  var need = ['id', 'decision', 'exp', 'sig'];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = String(text);
+    return e;
+  }
+
+  function render(data) {
+    var tone = data.tone || (data.ok ? 'ok' : 'error');
+    if (['ok', 'reject', 'info', 'error'].indexOf(tone) === -1) tone = data.ok ? 'ok' : 'error';
+    var icons = { ok: '✅', reject: '❌', info: 'ℹ️', error: '⚠️' };
+    body.textContent = '';
+    var icon = el('div', 'icon ' + tone, icons[tone]);
+    icon.setAttribute('aria-hidden', 'true');
+    body.appendChild(icon);
+    body.appendChild(el('h1', '', data.title || '처리 결과'));
+    if (data.message) body.appendChild(el('p', 'msg', data.message));
+
+    var rows = (data.details || []).filter(function (d) { return d && d.value != null && String(d.value) !== ''; });
+    if (rows.length) {
+      var table = el('table', 'details');
+      rows.forEach(function (d) {
+        var tr = document.createElement('tr');
+        tr.appendChild(el('th', '', d.label || ''));
+        tr.appendChild(el('td', '', d.value));
+        table.appendChild(tr);
+      });
+      body.appendChild(table);
+    }
+
+    var actions = el('div', 'actions');
+    var a1 = el('a', 'btn btn--dark', '어드민 페이지에서 보기');
+    a1.href = SITE + '/admin.html#claims';
+    var a2 = el('a', 'btn btn--line', '오후 2시 홈');
+    a2.href = SITE + '/';
+    actions.appendChild(a1);
+    actions.appendChild(a2);
+    body.appendChild(actions);
+  }
+
+  function fail(title, message) {
+    render({ ok: false, tone: 'error', title: title, message: message });
+  }
+
+  if (!need.every(function (k) { return params.get(k); })) {
+    fail('잘못된 링크입니다', '메일의 [승인하기] 또는 [반려하기] 버튼을 다시 눌러 주세요.');
+    return;
+  }
+
+  var qs = need.map(function (k) { return k + '=' + encodeURIComponent(params.get(k)); }).join('&');
+  fetch(FN + '?' + qs + '&format=json', { headers: { Accept: 'application/json' }, cache: 'no-store' })
+    .then(function (r) {
+      return r.json().catch(function () {
+        return { ok: false, tone: 'error', title: '응답을 읽지 못했습니다', message: '잠시 후 이 페이지를 새로고침하거나 어드민 페이지에서 처리해 주세요.' };
+      });
+    })
+    .then(function (data) { render(data || {}); })
+    .catch(function () {
+      fail('연결하지 못했습니다', '인터넷 연결을 확인한 뒤 이 페이지를 새로고침해 주세요. 이미 처리된 신청은 다시 처리되지 않습니다.');
+    });
+})();
+</script>
+</body>
+</html>

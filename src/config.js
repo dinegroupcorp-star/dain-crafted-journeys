@@ -37,6 +37,9 @@ const DEFAULTS = {
   NAVER_AUTH_URL: 'https://haoneatvwiliwueuunds.supabase.co/functions/v1/naver-auth',
   // 네이버 개발자센터에 등록한 Callback URL (이 주소로 돌아온다)
   NAVER_CALLBACK_URL: 'https://owhoo2.com/auth/naver/callback.html',
+  // 점주 가입(소유 확인·신규 매장) 승인 요청 메일 Edge Function (owner-approval)
+  // 신청 접수 성공 직후 POST {application_id} → hoyoul@dinegroup.net 으로 원클릭 승인/반려 메일 발송
+  OWNER_APPROVAL_URL: 'https://haoneatvwiliwueuunds.supabase.co/functions/v1/owner-approval',
 };
 
 function readStored() {
