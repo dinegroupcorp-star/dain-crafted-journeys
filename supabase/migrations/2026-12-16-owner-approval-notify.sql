@@ -15,4 +15,10 @@ alter table public.owner_applications add column if not exists notify_sent_at ti
 comment on column public.owner_applications.notify_sent_at is
   '어드민 승인 요청 메일 마지막 발송 시각 (owner-approval Edge Function /notify)';
 
+-- owner-approval Edge Function 은 service_role 로 신청·설정·매장을 읽고 발송 시각을 기록한다.
+-- (이 프로젝트의 public 테이블들은 service_role 에 SELECT/DML 이 빠져 있어 명시적으로 부여)
+grant select, update on public.owner_applications to service_role;
+grant select on public.app_settings to service_role;
+grant select on public.stores to service_role;
+
 -- 끝.
