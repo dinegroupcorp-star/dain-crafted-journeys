@@ -1,15 +1,15 @@
 /* 오후 2시 v2.0 — 낮술 지도 + 낮술패스
  * Vanilla ES module. No build step.
  */
-import DATA from './data.js?v=34';
+import DATA from './data.js?v=35';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines, applyHoursToStore, photoUrl } from './hours.js?v=27';
 import { createBackend, REASON_TEXT } from './backend.js?v=30';
-import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=33';
+import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=34';
 import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from './config.js?v=31';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=49';
+} from './i18n.js?v=50';
 import { createOwnerCenter } from './owner.js?v=12';
 
 const $ = (sel, root = document) => root.querySelector(sel);

@@ -1,9 +1,9 @@
 {
  "name": "오후 2시 권역 목록",
  "site": "https://owhoo2.com",
- "generated_at": "2026-12-18T02:22:24+09:00",
- "total_stores": 439,
- "total_areas": 33,
+ "generated_at": "2026-12-18T02:43:41+09:00",
+ "total_stores": 576,
+ "total_areas": 37,
  "areas": [
   {
    "key": "마포",
@@ -68,6 +68,30 @@
    ]
   },
   {
+   "key": "부산",
+   "store_count": 36,
+   "declared_count": 36,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=부산",
+   "zones": [
+    "광안동",
+    "광안리",
+    "덕천동",
+    "동래역",
+    "민락동",
+    "부전동",
+    "수정동",
+    "장전동",
+    "재송동",
+    "전포",
+    "전포동",
+    "정관읍",
+    "중앙동",
+    "해운대",
+    "해운대구"
+   ]
+  },
+  {
    "key": "용산·종로",
    "store_count": 32,
    "declared_count": 32,
@@ -83,6 +107,52 @@
     "한남",
     "해방촌",
     "혜화역"
+   ]
+  },
+  {
+   "key": "대전·세종",
+   "store_count": 22,
+   "declared_count": 22,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=대전·세종",
+   "zones": [
+    "갈마동",
+    "관평동",
+    "나성동",
+    "다정동",
+    "대흥동",
+    "도담동",
+    "둔산동",
+    "봉명동",
+    "세종",
+    "월평동",
+    "유성",
+    "조치원읍",
+    "탄방동"
+   ]
+  },
+  {
+   "key": "광주·전주",
+   "store_count": 22,
+   "declared_count": 22,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=광주·전주",
+   "zones": [
+    "광주 동명동",
+    "금암동",
+    "다가동",
+    "덕진동",
+    "동명동",
+    "서노송동",
+    "수완동",
+    "쌍촌동",
+    "영등동",
+    "영화동",
+    "월명동",
+    "전주 객리단길",
+    "전주 한옥마을",
+    "중앙동",
+    "효자동"
    ]
   },
   {
@@ -103,6 +173,25 @@
    ]
   },
   {
+   "key": "인천·송도",
+   "store_count": 20,
+   "declared_count": 20,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=인천·송도",
+   "zones": [
+    "갈산동",
+    "계산동",
+    "구월동",
+    "동인천역",
+    "부평",
+    "부평동",
+    "송도",
+    "송도동",
+    "인천 남동",
+    "중앙동"
+   ]
+  },
+  {
    "key": "수원",
    "store_count": 19,
    "declared_count": 19,
@@ -117,16 +206,79 @@
    ]
   },
   {
-   "key": "인천·송도",
-   "store_count": 13,
-   "declared_count": 13,
+   "key": "대구",
+   "store_count": 18,
+   "declared_count": 18,
    "stores_url": "https://owhoo2.com/api/v1/stores.json",
-   "app_url": "https://owhoo2.com/#area=인천·송도",
+   "app_url": "https://owhoo2.com/#area=대구",
    "zones": [
-    "동인천역",
-    "부평",
-    "송도",
-    "인천 남동"
+    "계산동",
+    "공평동",
+    "대구",
+    "대봉동",
+    "동성로",
+    "들안길",
+    "범어동",
+    "삼덕동",
+    "수성못",
+    "신천동",
+    "율하동"
+   ]
+  },
+  {
+   "key": "경남",
+   "store_count": 17,
+   "declared_count": 17,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=경남",
+   "zones": [
+    "가좌동",
+    "거제",
+    "고현동",
+    "도계동",
+    "물금읍",
+    "삼계동",
+    "장유동",
+    "진주",
+    "창원",
+    "창원시",
+    "평거동"
+   ]
+  },
+  {
+   "key": "강원",
+   "store_count": 14,
+   "declared_count": 14,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=강원",
+   "zones": [
+    "강릉",
+    "강릉시",
+    "남양동",
+    "단계동",
+    "속초",
+    "조양동",
+    "퇴계동",
+    "효자동",
+    "후평동"
+   ]
+  },
+  {
+   "key": "제주",
+   "store_count": 14,
+   "declared_count": 14,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=제주",
+   "zones": [
+    "건입동",
+    "구좌읍",
+    "노형동",
+    "서귀포",
+    "애월",
+    "제주시",
+    "중문동",
+    "한림읍",
+    "함덕"
    ]
   },
   {
@@ -170,28 +322,18 @@
    ]
   },
   {
-   "key": "부산",
-   "store_count": 10,
-   "declared_count": 10,
-   "stores_url": "https://owhoo2.com/api/v1/stores.json",
-   "app_url": "https://owhoo2.com/#area=부산",
-   "zones": [
-    "광안리",
-    "동래역",
-    "전포",
-    "해운대"
-   ]
-  },
-  {
-   "key": "경남",
+   "key": "전남",
    "store_count": 9,
    "declared_count": 9,
    "stores_url": "https://owhoo2.com/api/v1/stores.json",
-   "app_url": "https://owhoo2.com/#area=경남",
+   "app_url": "https://owhoo2.com/#area=전남",
    "zones": [
-    "거제",
-    "진주",
-    "창원"
+    "목포시",
+    "무안동",
+    "삼향읍",
+    "여수시",
+    "연향동",
+    "오천동"
    ]
   },
   {
@@ -204,6 +346,20 @@
     "부천역",
     "소사",
     "중동"
+   ]
+  },
+  {
+   "key": "충남",
+   "store_count": 8,
+   "declared_count": 8,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=충남",
+   "zones": [
+    "두정동",
+    "불당동",
+    "성정동",
+    "신관동",
+    "신부동"
    ]
   },
   {
@@ -243,39 +399,16 @@
    ]
   },
   {
-   "key": "대구",
-   "store_count": 6,
-   "declared_count": 6,
+   "key": "울산",
+   "store_count": 7,
+   "declared_count": 7,
    "stores_url": "https://owhoo2.com/api/v1/stores.json",
-   "app_url": "https://owhoo2.com/#area=대구",
+   "app_url": "https://owhoo2.com/#area=울산",
    "zones": [
-    "동성로",
-    "들안길",
-    "수성못"
-   ]
-  },
-  {
-   "key": "광주·전주",
-   "store_count": 6,
-   "declared_count": 6,
-   "stores_url": "https://owhoo2.com/api/v1/stores.json",
-   "app_url": "https://owhoo2.com/#area=광주·전주",
-   "zones": [
-    "광주 동명동",
-    "전주 객리단길",
-    "전주 한옥마을"
-   ]
-  },
-  {
-   "key": "제주",
-   "store_count": 6,
-   "declared_count": 6,
-   "stores_url": "https://owhoo2.com/api/v1/stores.json",
-   "app_url": "https://owhoo2.com/#area=제주",
-   "zones": [
-    "서귀포",
-    "애월",
-    "함덕"
+    "남구",
+    "매곡동",
+    "성남동",
+    "우정동"
    ]
   },
   {
@@ -300,6 +433,19 @@
    ]
   },
   {
+   "key": "청주",
+   "store_count": 6,
+   "declared_count": 6,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=청주",
+   "zones": [
+    "오송읍",
+    "율량동",
+    "청주",
+    "청주시"
+   ]
+  },
+  {
    "key": "일산·파주",
    "store_count": 5,
    "declared_count": 5,
@@ -311,30 +457,6 @@
     "일산 장항",
     "일산 주엽",
     "파주 운정"
-   ]
-  },
-  {
-   "key": "대전·세종",
-   "store_count": 5,
-   "declared_count": 5,
-   "stores_url": "https://owhoo2.com/api/v1/stores.json",
-   "app_url": "https://owhoo2.com/#area=대전·세종",
-   "zones": [
-    "둔산동",
-    "세종",
-    "유성",
-    "탄방동"
-   ]
-  },
-  {
-   "key": "강원",
-   "store_count": 5,
-   "declared_count": 5,
-   "stores_url": "https://owhoo2.com/api/v1/stores.json",
-   "app_url": "https://owhoo2.com/#area=강원",
-   "zones": [
-    "강릉",
-    "속초"
    ]
   },
   {
@@ -366,6 +488,19 @@
    "app_url": "https://owhoo2.com/#area=마곡·발산",
    "zones": [
     "발산역"
+   ]
+  },
+  {
+   "key": "경북",
+   "store_count": 5,
+   "declared_count": 5,
+   "stores_url": "https://owhoo2.com/api/v1/stores.json",
+   "app_url": "https://owhoo2.com/#area=경북",
+   "zones": [
+    "노동동",
+    "두호동",
+    "송정동",
+    "죽도동"
    ]
   },
   {
@@ -405,16 +540,6 @@
    ]
   },
   {
-   "key": "청주",
-   "store_count": 1,
-   "declared_count": 1,
-   "stores_url": "https://owhoo2.com/api/v1/stores.json",
-   "app_url": "https://owhoo2.com/#area=청주",
-   "zones": [
-    "청주"
-   ]
-  },
-  {
    "key": "김포",
    "store_count": 1,
    "declared_count": 1,
@@ -425,7 +550,7 @@
    ]
   }
  ],
- "no_break_stores": 377,
+ "no_break_stores": 513,
  "benefit_stores": 314,
  "photo_stores": 78
 }
