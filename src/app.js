@@ -1,7 +1,7 @@
 /* 오후 2시 v2.0 — 낮술 지도 + 낮술패스
  * Vanilla ES module. No build step.
  */
-import DATA from './data.js?v=33';
+import DATA from './data.js?v=34';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines, applyHoursToStore, photoUrl } from './hours.js?v=27';
 import { createBackend, REASON_TEXT } from './backend.js?v=30';
 import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=33';
@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=48';
+} from './i18n.js?v=49';
 import { createOwnerCenter } from './owner.js?v=12';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -66,7 +66,7 @@ const S = {
   view: [],
   area: 'all',
   mode: 'sim',
-  filters: { open: false, nobreak: false, terrace: false },
+  filters: { open: false, nobreak: false, terrace: false, evening: false },
   drinks: new Set(),
   q: '',
   user: null,
@@ -294,7 +294,23 @@ function refreshStatuses() {
     s.stNow = statusAt(s, now);
     s.rank = RANK[s.st.code];
     s.breakNow = !!s.stNow.brk;
+    s.evening = isEveningOpen(s);
   });
+}
+
+/* 저녁 오픈 — 평일(월~금)에 문을 여는 가장 이른 시각이 16시 이후인 곳.
+ * 등록 데이터에 openSlot('2시'|'5시')이 있으면 그 값을 그대로 쓴다(2026-12-18 몰트바부터).
+ * 평일에 문을 여는 날이 없으면 모든 요일을 본다.
+ */
+function isEveningOpen(s) {
+  if (s.openSlot) return s.openSlot === '5시';
+  const openOf = (d) => {
+    const h = parseHours(dayHours(s, d));
+    return h.open;
+  };
+  const wd = [1, 2, 3, 4, 5].map(openOf).filter((x) => x != null);
+  const all = wd.length ? wd : [0, 1, 2, 3, 4, 5, 6].map(openOf).filter((x) => x != null);
+  return all.length ? Math.min.apply(null, all) > 16 * 60 : false;
 }
 
 function drinkMatch(s) {
@@ -317,6 +333,7 @@ function applyFilters() {
     if (S.filters.nobreak && hasBreakToday(s, d)) return false;
     if (S.filters.terrace && s.terrace !== 'O') return false;
     if (S.filters.benefit && !cardBenefit(s)) return false;
+    if (S.filters.evening && !s.evening) return false;
     if (!drinkMatch(s)) return false;
     if (!textMatch(s)) return false;
     return true;
@@ -364,6 +381,7 @@ function activeFilterCount() {
   if (S.filters.nobreak) n++;
   if (S.filters.terrace) n++;
   if (S.filters.benefit) n++;
+  if (S.filters.evening) n++;
   n += S.drinks.size;
   if (S.area !== 'all') n++;
   return n;
@@ -582,6 +600,9 @@ function renderQuickChips() {
     '<button class="chip' + (S.filters.benefit ? ' isActive' : '') + '" data-quick="benefit" aria-pressed="' + (S.filters.benefit ? 'true' : 'false') + '">' +
     esc(t('chip.benefit')) + '</button>';
   html +=
+    '<button class="chip' + (S.filters.evening ? ' isActive' : '') + '" data-quick="evening" aria-pressed="' + (S.filters.evening ? 'true' : 'false') + '">' +
+    esc(t('chip.evening')) + '</button>';
+  html +=
     '<button id="areaChip" class="chip chip--area' + (S.area !== 'all' ? ' isActive' : '') + '" data-area-pick="1" aria-haspopup="dialog" aria-label="' + esc(t('chip.areaAria')) + '">' +
     esc(S.area === 'all' ? t('chip.area') : shortArea(S.area)) +
     '<span class="chev" aria-hidden="true">▾</span></button>';
@@ -594,7 +615,7 @@ function renderQuickChips() {
     b.onclick = () => {
       const k = b.getAttribute('data-quick');
       if (k === 'clear') {
-        S.filters = { open: false, nobreak: false, terrace: false, benefit: false };
+        S.filters = { open: false, nobreak: false, terrace: false, benefit: false, evening: false };
         S.drinks.clear();
         S.area = 'all';
       } else {
@@ -648,6 +669,8 @@ function renderFilterPanel() {
   $('#fTerraceCount').textContent = t('unit.places', { n: base.filter((s) => s.terrace === 'O').length });
   const fBenefit = $('#fBenefitCount');
   if (fBenefit) fBenefit.textContent = t('unit.places', { n: base.filter((s) => !!cardBenefit(s)).length });
+  const fEvening = $('#fEveningCount');
+  if (fEvening) fEvening.textContent = t('unit.places', { n: base.filter((s) => s.evening).length });
   const counts = {};
   base.forEach((s) => s.drinks.forEach((x) => (counts[x] = (counts[x] || 0) + 1)));
   $('#drinkGrid').innerHTML = DATA.drinks
@@ -730,11 +753,11 @@ function renderList() {
     .map((s) => {
       const bt = cardBenefit(s);
       const meta = [translateArea(s.area), s.dist != null ? fmtDist(s.dist) : translateCategory(s.category)];
+      if (s.evening) meta.unshift('<span class="metaEvening">' + esc(t('tag.evening')) + '</span>');
       if (s.verifiedAt) meta.push(isKo() ? s.verifiedAt.slice(5).replace('-', '.') + ' 확인' : 'checked ' + s.verifiedAt);
       const photo = storeImage(s, 480);
-      const benefit = bt
-        ? '<span class="cardBenefit">' + esc(bt) + '</span>'
-        : '<span class="cardBenefit cardBenefit--none">' + esc(t('detail.benefitNone')) + '</span>';
+      // 혜택이 없는 매장(예: 몰트바)은 카드에 낮술패스 문구를 아예 넣지 않는다
+      const benefit = bt ? '<span class="cardBenefit">' + esc(bt) + '</span>' : '';
       return (
         '<article class="card' + (photo ? '' : ' card--text') + (s.id === S.selectedId ? ' isSelected' : '') + '" data-store="' + s.id + '" tabindex="0" role="button" aria-label="' + esc(s.name + ' · ' + shortStatus(s.st)) + '">' +
         (photo
@@ -752,7 +775,7 @@ function renderList() {
             (s.pilot ? '<span class="cardPickFlat">' + esc(t('card.pick')) + '</span>' : '') +
             '</div>') +
         '<h3 class="cardName">' + esc(s.name) + '</h3>' +
-        '<div class="cardMeta">' + meta.map((x) => '<i>' + esc(x) + '</i>').join(' · ') + '</div>' +
+        '<div class="cardMeta">' + meta.map((x) => (String(x).indexOf('<span') === 0 ? x : '<i>' + esc(x) + '</i>')).join(' · ') + '</div>' +
         benefit +
         '</div></article>'
       );
@@ -921,6 +944,7 @@ function renderDetail(s) {
     : t('detail.noBreak');
   const tags =
     s.drinks.map((d) => '<span class="tag">' + esc(translateDrink(d)) + '</span>').join('') +
+    (s.evening ? '<span class="tag tag--evening">' + esc(t('tag.evening')) + '</span>' : '') +
     (s.terrace === 'O' ? '<span class="tag tag--green">' + esc(t('detail.terraceYes')) + '</span>' : '') +
     '<span class="tag">' + esc(brkTag) + '</span>';
 
@@ -980,11 +1004,13 @@ function renderDetail(s) {
     '<span class="statusDetail">' + esc(now.detail) + '</span></div>' +
     '<div class="statusAlt"><b>' + esc(altLabel) + '</b> · ' + esc(simTxt) + '</div>' +
     '</div>' +
-    '<div class="benefitBox' + (bt ? '' : ' benefitBox--off') + '">' +
-    '<div class="benefitLabel">' + esc(t('detail.benefit')) + '</div>' +
-    '<div class="benefitText"><b>' + esc(bt || t('detail.benefitNone')) + '</b>' +
-    (bnote ? '<div class="benefitNote">' + esc(bnote) + '</div>' : '') + '</div>' +
-    '</div>' +
+    (bt || cp
+      ? '<div class="benefitBox">' +
+        '<div class="benefitLabel">' + esc(t('detail.benefit')) + '</div>' +
+        '<div class="benefitText"><b>' + esc(bt) + '</b>' +
+        (bnote ? '<div class="benefitNote">' + esc(bnote) + '</div>' : '') + '</div>' +
+        '</div>'
+      : '') +
     '<button class="shareCta" type="button" data-share="' + s.id + '">' +
     SHARE_ICONS.native + esc(t('share.cta')) + '</button>' +
     '<div class="detailInfo">' +
@@ -2190,7 +2216,7 @@ function bindUI() {
     };
   });
   $('#filterReset').onclick = () => {
-    S.filters = { open: false, nobreak: false, terrace: false, benefit: false };
+    S.filters = { open: false, nobreak: false, terrace: false, benefit: false, evening: false };
     S.drinks.clear();
     S.area = 'all';
     syncFilterInputs();

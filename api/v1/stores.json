@@ -3,8 +3,8 @@
  "description": "서울·전국의 낮술(낮 시간 음주) 가능 매장 목록. 영업시간·권역·카테고리·좌표·낮술패스 혜택 포함.",
  "site": "https://owhoo2.com",
  "version": "1.0",
- "generated_at": "2026-12-16T23:49:25+09:00",
- "count": 378,
+ "generated_at": "2026-12-18T02:22:24+09:00",
+ "count": 439,
  "license": "공개 데이터. 출처(오후 2시 · https://owhoo2.com)를 표시하면 자유롭게 사용할 수 있습니다.",
  "updated_daily": true,
  "stores": [
@@ -114,7 +114,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-461-0201",
    "instagram": "@spring__garden_"
   },
@@ -245,7 +245,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-498-5180",
    "instagram": "@mokroe_official"
   },
@@ -355,7 +355,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": null,
    "instagram": "@sapporo_beerstand"
   },
@@ -573,7 +573,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-2124-0924, 02-3445-0924",
    "instagram": "@yournakedcheese"
   },
@@ -680,7 +680,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0503-7152-9101",
    "instagram": "@ardor_seongsu"
   },
@@ -809,7 +809,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0503-7153-9850",
    "instagram": "@izakaya_akiyama"
   },
@@ -920,7 +920,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-467-5009",
    "instagram": null
   },
@@ -1032,7 +1032,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0503-7151-3472",
    "instagram": "@seongsuilgu"
   },
@@ -1143,7 +1143,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-3409-7910",
    "instagram": "@seoulbrewery"
   },
@@ -1254,7 +1254,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0503-7153-2946",
    "instagram": null
   },
@@ -1476,7 +1476,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": null,
    "instagram": "@can.n.cork"
   },
@@ -1589,7 +1589,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-464-9498, 010-5521-9498",
    "instagram": null
   },
@@ -1699,7 +1699,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-499-7772",
    "instagram": null
   },
@@ -1807,7 +1807,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": null,
    "instagram": "-"
   },
@@ -1937,7 +1937,7 @@
     "칵테일"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0507-1372-4348",
    "instagram": null
   },
@@ -2076,7 +2076,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "010-3449-8662",
    "instagram": "@musaek_official"
   },
@@ -2213,7 +2213,7 @@
     "전통주"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-462-2200",
    "instagram": "@daelimchanggobar"
   },
@@ -2330,7 +2330,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-6953-0804",
    "instagram": null
   },
@@ -2468,7 +2468,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-465-7306",
    "instagram": "@mamalee_vingle"
   },
@@ -2599,7 +2599,7 @@
     "칵테일"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0502-5554-0864",
    "instagram": "@gingergrandpa_"
   },
@@ -2714,7 +2714,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0503-7151-0281",
    "instagram": "@leeho_seoul"
   },
@@ -2845,7 +2845,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-461-9548",
    "instagram": "@teppan_osakaya_sungsu"
   },
@@ -2983,7 +2983,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0503-7150-0449",
    "instagram": "@bistro_ryu"
   },
@@ -3112,7 +3112,7 @@
     "하이볼"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0507-1308-2905",
    "instagram": "@daylit.seoul"
   },
@@ -3222,7 +3222,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "010-6668-7786",
    "instagram": "@seongsu_onsil"
   },
@@ -3332,7 +3332,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-464-4484",
    "instagram": "@jinjak_dining"
   },
@@ -3442,7 +3442,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-464-6674",
    "instagram": "@basburger_"
   },
@@ -3571,7 +3571,7 @@
     "하이볼"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-420-1193",
    "instagram": "@junjabang.sungsu"
   },
@@ -3700,7 +3700,7 @@
     "맥주"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-466-6662",
    "instagram": "@gozip132_seongsu"
   },
@@ -3812,7 +3812,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-499-9293",
    "instagram": null
   },
@@ -3922,7 +3922,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0503-7152-9908",
    "instagram": "@seong.su.jeon"
   },
@@ -4051,7 +4051,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-2263-7575",
    "instagram": "@le_temple_euljiro"
   },
@@ -4161,7 +4161,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "010-9592-1860",
    "instagram": null
   },
@@ -4271,7 +4271,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "070-7766-3133",
    "instagram": "@alepub_seoul"
   },
@@ -4382,7 +4382,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-2274-1040",
    "instagram": null
   },
@@ -4493,7 +4493,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0507-1389-0233",
    "instagram": null
   },
@@ -4604,7 +4604,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-743-8687",
    "instagram": "@yeonliji"
   },
@@ -4715,7 +4715,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-744-4440",
    "instagram": null
   },
@@ -4852,7 +4852,7 @@
     "사케"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0507-1496-7226",
    "instagram": null
   },
@@ -5073,7 +5073,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-733-1825",
    "instagram": "@kiwataproom"
   },
@@ -5184,7 +5184,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-2273-2288",
    "instagram": null
   },
@@ -5294,7 +5294,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "010-7662-2550",
    "instagram": "@yasumi_kitchen"
   },
@@ -5404,7 +5404,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": null,
    "instagram": "-"
   },
@@ -5514,7 +5514,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-2272-2060",
    "instagram": "@theranchbrewing_euljiro"
   },
@@ -5624,7 +5624,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-2277-0240",
    "instagram": null
   },
@@ -5754,7 +5754,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-762-6964",
    "instagram": "@cosmos.nakwon"
   },
@@ -5884,7 +5884,7 @@
     "테라스"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-2274-1456",
    "instagram": "@bar420_official"
   },
@@ -6021,7 +6021,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0507-1351-5683",
    "instagram": "@onirique_wine"
   },
@@ -6125,7 +6125,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0507-1411-8409",
    "instagram": "@mardigras_official"
   },
@@ -6235,7 +6235,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-738-0122",
    "instagram": null
   },
@@ -6346,7 +6346,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-2273-2445",
    "instagram": null
   },
@@ -6457,7 +6457,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": null,
    "instagram": "-"
   },
@@ -6568,7 +6568,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-744-8785",
    "instagram": null
   },
@@ -6678,7 +6678,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-2265-5039",
    "instagram": null
   },
@@ -6786,7 +6786,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "010-5465-9154",
    "instagram": null
   },
@@ -6896,7 +6896,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-735-7778",
    "instagram": "@joseonsalon"
   },
@@ -7006,7 +7006,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": null,
    "instagram": "-"
   },
@@ -7116,7 +7116,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-734-2849",
    "instagram": null
   },
@@ -7226,7 +7226,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-2268-0001",
    "instagram": "@gookilgwa._.pub"
   },
@@ -7336,7 +7336,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-764-2344",
    "instagram": null
   },
@@ -7447,7 +7447,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0507-1431-1513",
    "instagram": "@alexroom_euljiro"
   },
@@ -7576,7 +7576,7 @@
     "맥주"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "070-8833-1593",
    "instagram": "@re.fine_myeongdong"
   },
@@ -7687,7 +7687,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": null,
    "instagram": "-"
   },
@@ -7791,7 +7791,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-732-2622",
    "instagram": null
   },
@@ -7901,7 +7901,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "010-7319-7119, 0507-1398-4113",
    "instagram": "@changsin.zip"
   },
@@ -8023,7 +8023,7 @@
     "전통주"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0502-5552-2340",
    "instagram": "@yanghwa.jootaek"
   },
@@ -8133,7 +8133,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-336-5564",
    "instagram": null
   },
@@ -8272,7 +8272,7 @@
     "하이볼"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-6354-0809, 0507-1471-0827",
    "instagram": "@hoyo_hongdae"
   },
@@ -8382,7 +8382,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0502-5550-0549",
    "instagram": "@doran_hapjung"
   },
@@ -8492,7 +8492,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0507-1435-7739",
    "instagram": null
   },
@@ -8602,7 +8602,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0507-1471-7948",
    "instagram": null
   },
@@ -8712,7 +8712,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0507-1386-1365",
    "instagram": "@passion_tako"
   },
@@ -8819,7 +8819,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-6080-4681",
    "instagram": "@sunkitchen_seoul"
   },
@@ -8929,7 +8929,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-336-8943",
    "instagram": "@marne_wine_shop"
   },
@@ -9039,7 +9039,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-337-7092",
    "instagram": null
   },
@@ -9150,7 +9150,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-332-8663",
    "instagram": "@alecrew_pizzapub"
   },
@@ -9260,7 +9260,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "010-4283-9115",
    "instagram": "@after9nwine"
   },
@@ -9389,7 +9389,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "010-8255-0800, 02-792-1688",
    "instagram": null
   },
@@ -9499,7 +9499,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "070-4045-8387",
    "instagram": "@38docisikdang"
   },
@@ -9609,7 +9609,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "010-7232-7486",
    "instagram": "@omakase_bongsunhwabit"
   },
@@ -9738,7 +9738,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": null,
    "instagram": "@kyoho.seoul"
   },
@@ -9959,7 +9959,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0507-1367-3576",
    "instagram": null
   },
@@ -10071,7 +10071,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0502-5552-9437",
    "instagram": "@yawning_3f"
   },
@@ -10178,7 +10178,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "010-8112-9879",
    "instagram": null
   },
@@ -10288,7 +10288,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "070-7757-9018",
    "instagram": "@salon_de_solnae"
   },
@@ -10398,7 +10398,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-6348-1777",
    "instagram": "@bobsbarbie_yn"
   },
@@ -10509,7 +10509,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-330-7900",
    "instagram": null
   },
@@ -10728,7 +10728,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "070-4643-2457, 010-8549-2457",
    "instagram": null
   },
@@ -10865,7 +10865,7 @@
     "와인"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0507-1448-0494",
    "instagram": "@mull__yeonnam"
   },
@@ -10994,7 +10994,7 @@
     "요리주점"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "0507-1336-0394",
    "instagram": "@hamban393"
   },
@@ -11104,7 +11104,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-2088-3309",
    "instagram": "@langt.official"
   },
@@ -11214,7 +11214,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-322-6110",
    "instagram": "@raymond.official2023"
   },
@@ -11321,7 +11321,7 @@
     "브레이크 없음"
    ],
    "verified_at": null,
-   "basis_at": "2026-12-16",
+   "basis_at": "2026-12-18",
    "telephone": "02-322-4303",
    "instagram": "@peridot_mangwon"
   },
@@ -11583,6 +11583,7 @@
    "zone": "범계",
    "category": "칵테일·위스키",
    "drinks": [
+    "위스키",
     "와인",
     "칵테일"
    ],
@@ -11679,6 +11680,7 @@
    "app_url": "https://owhoo2.com/#store=103",
    "map_url": "https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%ED%8F%AC%ED%86%A0%20%EB%B2%94%EA%B3%84",
    "drinks_tags": [
+    "위스키",
     "와인",
     "칵테일",
     "브레이크 없음"
@@ -19715,6 +19717,7 @@
    "zone": "전포",
    "category": "카페&바·위스키",
    "drinks": [
+    "위스키",
     "와인",
     "칵테일"
    ],
@@ -19812,6 +19815,7 @@
    "app_url": "https://owhoo2.com/#store=176",
    "map_url": "https://map.naver.com/p/search/전포다락",
    "drinks_tags": [
+    "위스키",
     "와인",
     "칵테일",
     "브레이크 없음"
@@ -31412,6 +31416,7 @@
    "zone": "광명사거리역",
    "category": "카페&바(위스키·하이볼)",
    "drinks": [
+    "위스키",
     "칵테일",
     "와인"
    ],
@@ -31516,6 +31521,7 @@
    "app_url": "https://owhoo2.com/#store=281",
    "map_url": "https://map.naver.com/p/search/%ED%81%B4%ED%81%B4%20%EA%B4%91%EB%AA%85%EC%82%AC%EA%B1%B0%EB%A6%AC%EC%A0%90",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "와인",
     "브레이크 없음"
@@ -36063,6 +36069,7 @@
    "zone": "신대방역",
    "category": "위스키바",
    "drinks": [
+    "위스키",
     "칵테일",
     "하이볼"
    ],
@@ -36152,6 +36159,7 @@
    "app_url": "https://owhoo2.com/#store=322",
    "map_url": "https://map.naver.com/p/entry/place/1792286401",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "하이볼",
     "브레이크 없음"
@@ -36272,6 +36280,7 @@
    "zone": "거제",
    "category": "위스키·칵테일바",
    "drinks": [
+    "위스키",
     "칵테일",
     "하이볼"
    ],
@@ -36360,6 +36369,7 @@
    "app_url": "https://owhoo2.com/#store=324",
    "map_url": "https://map.naver.com/p/entry/place/2095345045",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "하이볼",
     "브레이크 없음"
@@ -36376,6 +36386,7 @@
    "zone": "창원",
    "category": "위스키·몰트바",
    "drinks": [
+    "위스키",
     "칵테일",
     "와인"
    ],
@@ -36468,6 +36479,7 @@
    "app_url": "https://owhoo2.com/#store=325",
    "map_url": "https://map.naver.com/p/entry/place/1926798783",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "와인",
     "브레이크 없음"
@@ -36484,6 +36496,7 @@
    "zone": "창원",
    "category": "칵테일·위스키바",
    "drinks": [
+    "위스키",
     "칵테일"
    ],
    "address": "경남 창원시 성산구 마디미로31번길 9 202호",
@@ -36575,6 +36588,7 @@
    "app_url": "https://owhoo2.com/#store=326",
    "map_url": "https://map.naver.com/p/entry/place/1661511370",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "브레이크 없음"
    ],
@@ -36590,6 +36604,7 @@
    "zone": "창원",
    "category": "위스키바",
    "drinks": [
+    "위스키",
     "칵테일",
     "하이볼"
    ],
@@ -36680,6 +36695,7 @@
    "app_url": "https://owhoo2.com/#store=327",
    "map_url": "https://map.naver.com/p/entry/place/1929161575",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "하이볼",
     "브레이크 없음"
@@ -37091,6 +37107,7 @@
    "zone": "병점역",
    "category": "칵테일·위스키바",
    "drinks": [
+    "위스키",
     "칵테일",
     "하이볼"
    ],
@@ -37179,6 +37196,7 @@
    "app_url": "https://owhoo2.com/#store=331",
    "map_url": "https://map.naver.com/p/entry/place/1357077287",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "하이볼",
     "브레이크 없음"
@@ -37195,6 +37213,7 @@
    "zone": "인계동",
    "category": "칵테일·위스키바",
    "drinks": [
+    "위스키",
     "칵테일",
     "하이볼"
    ],
@@ -37283,6 +37302,7 @@
    "app_url": "https://owhoo2.com/#store=332",
    "map_url": "https://map.naver.com/p/entry/place/2036942053",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "하이볼",
     "브레이크 없음"
@@ -37299,6 +37319,7 @@
    "zone": "장안구",
    "category": "위스키·수제맥주",
    "drinks": [
+    "위스키",
     "맥주",
     "칵테일"
    ],
@@ -37388,6 +37409,7 @@
    "app_url": "https://owhoo2.com/#store=333",
    "map_url": "https://map.naver.com/p/entry/place/1879187894",
    "drinks_tags": [
+    "위스키",
     "맥주",
     "칵테일",
     "브레이크 없음"
@@ -37506,6 +37528,7 @@
    "zone": "송도",
    "category": "위스키·칵테일바",
    "drinks": [
+    "위스키",
     "칵테일",
     "하이볼"
    ],
@@ -37595,6 +37618,7 @@
    "app_url": "https://owhoo2.com/#store=335",
    "map_url": "https://map.naver.com/p/entry/place/1156867230",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "하이볼",
     "브레이크 없음"
@@ -37817,6 +37841,7 @@
    "zone": "역삼",
    "category": "위스키·양식",
    "drinks": [
+    "위스키",
     "칵테일",
     "와인"
    ],
@@ -37910,6 +37935,7 @@
    "app_url": "https://owhoo2.com/#store=338",
    "map_url": "https://map.naver.com/p/entry/place/1027184230",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "와인",
     "브레이크 없음"
@@ -38146,6 +38172,7 @@
    "zone": "인계동",
    "category": "위스키바",
    "drinks": [
+    "위스키",
     "칵테일"
    ],
    "address": "경기 수원시 팔달구 효원로235번길 46-2 101호",
@@ -38237,6 +38264,7 @@
    "app_url": "https://owhoo2.com/#store=341",
    "map_url": "https://map.naver.com/p/entry/place/1545156967",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "브레이크 없음"
    ],
@@ -38885,6 +38913,7 @@
    "zone": "인천 남동",
    "category": "위스키바",
    "drinks": [
+    "위스키",
     "칵테일",
     "하이볼"
    ],
@@ -38974,6 +39003,7 @@
    "app_url": "https://owhoo2.com/#store=348",
    "map_url": "https://map.naver.com/p/entry/place/1176259682",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "하이볼",
     "브레이크 없음"
@@ -38990,6 +39020,7 @@
    "zone": "매봉역",
    "category": "위스키·칵테일바",
    "drinks": [
+    "위스키",
     "칵테일"
    ],
    "address": "서울 강남구 양재천로 181",
@@ -39089,6 +39120,7 @@
    "app_url": "https://owhoo2.com/#store=349",
    "map_url": "https://map.naver.com/p/entry/place/1692149118",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "브레이크 없음"
    ],
@@ -39216,6 +39248,7 @@
    "zone": "교대역",
    "category": "위스키·칵테일바",
    "drinks": [
+    "위스키",
     "칵테일",
     "하이볼"
    ],
@@ -39304,6 +39337,7 @@
    "app_url": "https://owhoo2.com/#store=351",
    "map_url": "https://map.naver.com/p/entry/place/1262394118",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "하이볼",
     "브레이크 없음"
@@ -39628,6 +39662,7 @@
    "zone": "선릉역",
    "category": "위스키·와인바",
    "drinks": [
+    "위스키",
     "와인",
     "칵테일"
    ],
@@ -39716,6 +39751,7 @@
    "app_url": "https://owhoo2.com/#store=355",
    "map_url": "https://map.naver.com/p/entry/place/35524029",
    "drinks_tags": [
+    "위스키",
     "와인",
     "칵테일",
     "브레이크 없음"
@@ -40047,6 +40083,7 @@
    "zone": "유성",
    "category": "위스키·칵테일바",
    "drinks": [
+    "위스키",
     "칵테일",
     "하이볼"
    ],
@@ -40135,6 +40172,7 @@
    "app_url": "https://owhoo2.com/#store=359",
    "map_url": "https://map.naver.com/p/entry/place/1325232998",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "하이볼",
     "브레이크 없음"
@@ -40254,6 +40292,7 @@
    "zone": "동인천역",
    "category": "위스키바",
    "drinks": [
+    "위스키",
     "칵테일",
     "와인"
    ],
@@ -40346,6 +40385,7 @@
    "app_url": "https://owhoo2.com/#store=361",
    "map_url": "https://map.naver.com/p/entry/place/1149033340",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "와인",
     "브레이크 없음"
@@ -40569,6 +40609,7 @@
    "zone": "신도림역",
    "category": "피자·위스키바",
    "drinks": [
+    "위스키",
     "맥주",
     "칵테일"
    ],
@@ -40661,6 +40702,7 @@
    "app_url": "https://owhoo2.com/#store=364",
    "map_url": "https://map.naver.com/p/entry/place/1850113339",
    "drinks_tags": [
+    "위스키",
     "맥주",
     "칵테일",
     "브레이크 없음"
@@ -41195,6 +41237,7 @@
    "zone": "영등포구청역",
    "category": "위스키바",
    "drinks": [
+    "위스키",
     "칵테일",
     "하이볼"
    ],
@@ -41288,6 +41331,7 @@
    "app_url": "https://owhoo2.com/#store=370",
    "map_url": "https://map.naver.com/p/entry/place/1191016722",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "하이볼",
     "브레이크 없음"
@@ -41304,6 +41348,7 @@
    "zone": "합정역",
    "category": "위스키바",
    "drinks": [
+    "위스키",
     "칵테일",
     "와인"
    ],
@@ -41396,6 +41441,7 @@
    "app_url": "https://owhoo2.com/#store=371",
    "map_url": "https://map.naver.com/p/entry/place/1104169755",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "와인",
     "브레이크 없음"
@@ -42040,6 +42086,7 @@
    "zone": "구래역",
    "category": "위스키바",
    "drinks": [
+    "위스키",
     "칵테일",
     "하이볼"
    ],
@@ -42126,6 +42173,7 @@
    "app_url": "https://owhoo2.com/#store=378",
    "map_url": "https://map.naver.com/p/entry/place/1613390630",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "하이볼",
     "브레이크 없음"
@@ -42405,6 +42453,7 @@
    "zone": "답십리역",
    "category": "위스키바",
    "drinks": [
+    "위스키",
     "칵테일",
     "하이볼"
    ],
@@ -42498,6 +42547,7 @@
    "app_url": "https://owhoo2.com/#store=381",
    "map_url": "https://map.naver.com/p/entry/place/1827136953",
    "drinks_tags": [
+    "위스키",
     "칵테일",
     "하이볼",
     "브레이크 없음"
@@ -42506,6 +42556,6498 @@
    "basis_at": "2026-12-16",
    "telephone": "0507-1410-4952",
    "instagram": null
+  },
+  {
+   "id": 382,
+   "name": "Keepers",
+   "area": "강남·잠실",
+   "zone": "청담역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 선릉로152길 18",
+   "lat": 37.524066,
+   "lng": 127.040973,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "19:00 ~ 03:00",
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~목·토·일",
+      "time": "19:00 ~ 02:00"
+     },
+     {
+      "days": "금",
+      "time": "19:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "청담역 인근 서울 강남구 선릉로152길 18의 칵테일바(위스키 취급). 월~목·토·일 19:00~02:00, 금 19:00~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/382/",
+   "app_url": "https://owhoo2.com/#store=382",
+   "map_url": "https://map.naver.com/p/entry/place/37643054",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-549-9992",
+   "instagram": null
+  },
+  {
+   "id": 383,
+   "name": "R Bar",
+   "area": "강남·잠실",
+   "zone": "청담역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 도산대로75길 28 지하1층",
+   "lat": 37.5260069,
+   "lng": 127.0454075,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "19:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "김렛, 오므라이스",
+   "description": "청담동의 바로, 클래식 칵테일과 여러 종류의 싱글몰트 위스키를 갖추고 있습니다. 청담역 인근 서울 강남구 도산대로75길 28 지하1층의 칵테일바(위스키 취급). 월~토 19:00~02:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/383/",
+   "app_url": "https://owhoo2.com/#store=383",
+   "map_url": "https://map.naver.com/p/entry/place/1373378925",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-4947-1807",
+   "instagram": "@r.bar_cheongdam"
+  },
+  {
+   "id": 384,
+   "name": "barJUNK",
+   "area": "강남·잠실",
+   "zone": "청담역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 도산대로53길 32 지하1층",
+   "lat": 37.5252389,
+   "lng": 127.0389445,
+   "hours": {
+    "weekday": "20:00 ~ 05:00",
+    "weekend": "20:00 ~ 05:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "20:00 ~ 05:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "20:00 ~ 05:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "20:00 ~ 05:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "20:00 ~ 05:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "20:00 ~ 05:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "20:00 ~ 05:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "20:00 ~ 05:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "압구정로데오 지하에 있는 시가 바입니다. 청담역 인근 서울 강남구 도산대로53길 32 지하1층의 몰트바·위스키바. 월~토 20:00~05:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/384/",
+   "app_url": "https://owhoo2.com/#store=384",
+   "map_url": "https://map.naver.com/p/entry/place/21705442",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-548-2083",
+   "instagram": null
+  },
+  {
+   "id": 385,
+   "name": "노마드",
+   "area": "강남·잠실",
+   "zone": "청담역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 도산대로101길 28 1층",
+   "lat": 37.5265002,
+   "lng": 127.0534471,
+   "hours": {
+    "weekday": "19:00 ~ 04:00",
+    "weekend": "19:00 ~ 04:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 04:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "칵테일과 위스키를 갖췄고 여럿이 앉을 수 있는 단체석이 있으며, 후카를 즐길 수 있는 점도 특징입니다. 청담역 인근 서울 강남구 도산대로101길 28 1층의 몰트바·위스키바. 월~일 19:00~04:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/385/",
+   "app_url": "https://owhoo2.com/#store=385",
+   "map_url": "https://map.naver.com/p/entry/place/35742830",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-511-1283",
+   "instagram": null
+  },
+  {
+   "id": 386,
+   "name": "노터블",
+   "area": "강남·잠실",
+   "zone": "청담역",
+   "category": "와인·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 압구정로46길 5-6 로데오스타빌딩 A동 204호",
+   "lat": 37.527937,
+   "lng": 127.037191,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "19:00 ~ 01:00",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "19:00 ~ 01:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "모엣샹동",
+   "description": "압구정에 있는 신 사장이 운영하는 비밀 공간입니다. 청담역 인근 서울 강남구 압구정로46길 5-6 로데오스타빌딩 A동 204호의 와인·위스키바. 월~토 18:00~02:00, 일 19:00~01:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/386/",
+   "app_url": "https://owhoo2.com/#store=386",
+   "map_url": "https://map.naver.com/p/entry/place/1871889886",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "070-7783-6413",
+   "instagram": null
+  },
+  {
+   "id": 387,
+   "name": "루팡",
+   "area": "강남·잠실",
+   "zone": "청담역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 선릉로160길 5 1층",
+   "lat": 37.5263912,
+   "lng": 127.0407592,
+   "hours": {
+    "weekday": "19:30 ~ 03:00",
+    "weekend": "19:30 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "19:30 ~ 02:00",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "19:30 ~ 03:00"
+     },
+     {
+      "days": "일",
+      "time": "19:30 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:30 ~ 03:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:30 ~ 03:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:30 ~ 03:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:30 ~ 03:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:30 ~ 03:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:30 ~ 03:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:30 ~ 02:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "스모키 밀크 펀치, 코리안 멜론 네그로니",
+   "description": "청담동에서 몰트위스키와 칵테일을 내는 바입니다. 청담역 인근 서울 강남구 선릉로160길 5 1층의 칵테일바(위스키 취급). 월~토 19:30~03:00, 일 19:30~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/387/",
+   "app_url": "https://owhoo2.com/#store=387",
+   "map_url": "https://map.naver.com/p/entry/place/33811078",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-511-8418",
+   "instagram": null
+  },
+  {
+   "id": 388,
+   "name": "르챔버",
+   "area": "강남·잠실",
+   "zone": "청담역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 도산대로55길 42 지하 1층",
+   "lat": 37.5262177,
+   "lng": 127.0410396,
+   "hours": {
+    "weekday": "19:00 ~ 03:00",
+    "weekend": "19:00 ~ 04:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "19:00 ~ 04:00",
+    "sat": null,
+    "sun": "19:00 ~ 02:00",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "19:00 ~ 03:00"
+     },
+     {
+      "days": "금·토",
+      "time": "19:00 ~ 04:00"
+     },
+     {
+      "days": "일",
+      "time": "19:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "숨겨진 책을 찾아 문을 여는 스피크이지 바로, 청담동에 있습니다. 청담역 인근 서울 강남구 도산대로55길 42 지하 1층의 칵테일바(위스키 취급). 월~목 19:00~03:00, 금·토 19:00~04:00, 일 19:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/388/",
+   "app_url": "https://owhoo2.com/#store=388",
+   "map_url": "https://map.naver.com/p/entry/place/35507086",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-9903-3789",
+   "instagram": "@le_chamber"
+  },
+  {
+   "id": 389,
+   "name": "몰트바배럴",
+   "area": "강남·잠실",
+   "zone": "대치",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 삼성로104길 10 이호빌딩 2층",
+   "lat": 37.5107202,
+   "lng": 127.0554776,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "18:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "대치 인근 서울 강남구 삼성로104길 10 이호빌딩 2층의 몰트바·위스키바. 월~일 18:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/389/",
+   "app_url": "https://owhoo2.com/#store=389",
+   "map_url": "https://map.naver.com/p/entry/place/18814890",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-568-2589",
+   "instagram": null
+  },
+  {
+   "id": 390,
+   "name": "몰트바오프",
+   "area": "강남·잠실",
+   "zone": "선릉역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 선릉로122길 14 1층",
+   "lat": 37.5149538,
+   "lng": 127.0426686,
+   "hours": {
+    "weekday": "19:00 ~ 01:00",
+    "weekend": "19:00 ~ 00:30",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~금",
+      "time": "19:00 ~ 01:00"
+     },
+     {
+      "days": "토",
+      "time": "19:00 ~ 00:30"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 00:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "지역과 빈티지, 숙성 캐스크별로 분류한 250여 종의 싱글몰트 위스키를 갖춘 삼성동의 몰트 바입니다. 선릉역 인근 서울 강남구 선릉로122길 14 1층의 몰트바·위스키바. 월~금 19:00~01:00, 토 19:00~00:30, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/390/",
+   "app_url": "https://owhoo2.com/#store=390",
+   "map_url": "https://map.naver.com/p/entry/place/13414926",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-516-6201",
+   "instagram": null
+  },
+  {
+   "id": 391,
+   "name": "몰트앤모어",
+   "area": "강남·잠실",
+   "zone": "송파역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 송파구 오금로36길 21 광산빌딩 1층 104호",
+   "lat": 37.5016489,
+   "lng": 127.1246711,
+   "hours": {
+    "weekday": "18:00 ~ 23:00",
+    "weekend": "18:00 ~ 00:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "18:00 ~ 00:00",
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "18:00 ~ 23:00"
+     },
+     {
+      "days": "금·토",
+      "time": "18:00 ~ 00:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 23:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "18:00 ~ 23:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "18:00 ~ 23:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "18:00 ~ 23:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "23:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "18:00 ~ 00:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "18:00 ~ 00:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "쓸쓸함, 3 course cocktail",
+   "description": "오금역 근처에서 싱글몰트 위스키와 칵테일을 함께 내는 몰트 바입니다. 송파역 인근 서울 송파구 오금로36길 21 광산빌딩 1층 104호의 몰트바·위스키바. 월~목 18:00~23:00, 금·토 18:00~00:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/391/",
+   "app_url": "https://owhoo2.com/#store=391",
+   "map_url": "https://map.naver.com/p/entry/place/1032378679",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-2985-8876",
+   "instagram": "@maltnmore"
+  },
+  {
+   "id": 392,
+   "name": "믹솔로지",
+   "area": "강남·잠실",
+   "zone": "청담역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 도산대로58길 18",
+   "lat": 37.5220856,
+   "lng": 127.0412029,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "블랑 드 블랑",
+   "description": "서울 강남구의 칵테일 바입니다. 청담역 인근 서울 강남구 도산대로58길 18의 칵테일바(위스키 취급). 월~일 19:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/392/",
+   "app_url": "https://owhoo2.com/#store=392",
+   "map_url": "https://map.naver.com/p/entry/place/37558842",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-511-8214",
+   "instagram": "@themixology"
+  },
+  {
+   "id": 393,
+   "name": "볼트82",
+   "area": "강남·잠실",
+   "zone": "청담역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 압구정로72길 22 B1",
+   "lat": 37.5250062,
+   "lng": 127.0450458,
+   "hours": {
+    "weekday": "18:30 ~ 03:00",
+    "weekend": "18:30 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "18:30 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:30 ~ 03:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:30 ~ 03:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:30 ~ 03:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:30 ~ 03:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:30 ~ 03:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:30 ~ 03:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:30 ~ 03:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "03:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "강남 압구정로에 있는 위스키와 클래식 칵테일 바입니다. 청담역 인근 서울 강남구 압구정로72길 22 B1의 몰트바·위스키바. 월~일 18:30~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/393/",
+   "app_url": "https://owhoo2.com/#store=393",
+   "map_url": "https://map.naver.com/p/entry/place/67487254",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-544-9234",
+   "instagram": "@vault82_cheongdam"
+  },
+  {
+   "id": 394,
+   "name": "샴",
+   "area": "강남·잠실",
+   "zone": "청담역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 압구정로46길 5-6 압구정로데오스타 A동 104호",
+   "lat": 37.5279733,
+   "lng": 127.0372002,
+   "hours": {
+    "weekday": "19:00 ~ 03:00",
+    "weekend": "19:00 ~ 04:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "19:00 ~ 04:00",
+    "sat": null,
+    "sun": "20:00 ~ 02:00",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "19:00 ~ 03:00"
+     },
+     {
+      "days": "금·토",
+      "time": "19:00 ~ 04:00"
+     },
+     {
+      "days": "일",
+      "time": "20:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "2010년부터 운영해 왔다고 소개하며, 칵테일과 싱글몰트, 와인, 기네스 생맥주를 냅니다. 청담역 인근 서울 강남구 압구정로46길 5-6 압구정로데오스타 A동 104호의 칵테일바(위스키 취급). 월~목 19:00~03:00, 금·토 19:00~04:00, 일 20:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/394/",
+   "app_url": "https://owhoo2.com/#store=394",
+   "map_url": "https://map.naver.com/p/entry/place/20601408",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "070-4125-6413",
+   "instagram": "@bar_sahm"
+  },
+  {
+   "id": 395,
+   "name": "앨리스 청담",
+   "area": "강남·잠실",
+   "zone": "청담역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 도산대로55길 47 지하 1층",
+   "lat": 37.5266874,
+   "lng": 127.040951,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "18:00 ~ 03:00",
+    "sat": null,
+    "sun": "18:00 ~ 02:00",
+    "lines": [
+     {
+      "days": "월~목·일",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "금·토",
+      "time": "18:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "청담의 바로, 캐치테이블로 예약을 받습니다. 청담역 인근 서울 강남구 도산대로55길 47 지하 1층의 칵테일바(위스키 취급). 월~목·일 18:00~02:00, 금·토 18:00~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/395/",
+   "app_url": "https://owhoo2.com/#store=395",
+   "map_url": "https://map.naver.com/p/entry/place/36508403",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-2788-8420",
+   "instagram": "@alice_cheongdam"
+  },
+  {
+   "id": 396,
+   "name": "에이치 위스키 바",
+   "area": "강남·잠실",
+   "zone": "청담역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 도산대로89길 21 지하1층",
+   "lat": 37.5258821,
+   "lng": 127.0510858,
+   "hours": {
+    "weekday": "19:00 ~ 01:00",
+    "weekend": "19:00 ~ 01:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "19:00 ~ 01:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "청담동에서 재즈를 들을 수 있는 몰트 바입니다. 청담역 인근 서울 강남구 도산대로89길 21 지하1층의 몰트바·위스키바. 월~토 19:00~01:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/396/",
+   "app_url": "https://owhoo2.com/#store=396",
+   "map_url": "https://map.naver.com/p/entry/place/1721473317",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-4747-6906",
+   "instagram": null
+  },
+  {
+   "id": 397,
+   "name": "작",
+   "area": "강남·잠실",
+   "zone": "역삼",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 논현로95길 14 101호",
+   "lat": 37.502337,
+   "lng": 127.034633,
+   "hours": {
+    "weekday": "18:00 ~ 01:00",
+    "weekend": "19:00 ~ 00:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~금",
+      "time": "18:00 ~ 01:00"
+     },
+     {
+      "days": "토",
+      "time": "19:00 ~ 00:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 00:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "국내 최초의 우리술 전문 바로 문을 연 역삼의 바입니다. 역삼 인근 서울 강남구 논현로95길 14 101호의 칵테일바(위스키 취급). 월~금 18:00~01:00, 토 19:00~00:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/397/",
+   "app_url": "https://owhoo2.com/#store=397",
+   "map_url": "https://map.naver.com/p/entry/place/38709366",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-501-2342",
+   "instagram": "@bar_zac0901"
+  },
+  {
+   "id": 398,
+   "name": "챕터원",
+   "area": "강남·잠실",
+   "zone": "신사·가로수길",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 논현로175길 101 B1층",
+   "lat": 37.5226481,
+   "lng": 127.021152,
+   "hours": {
+    "weekday": "18:30 ~ 02:00",
+    "weekend": "18:30 ~ 03:30",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "18:30 ~ 03:30",
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "18:30 ~ 02:00"
+     },
+     {
+      "days": "금·토",
+      "time": "18:30 ~ 03:30"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:30 ~ 03:30",
+      "closed": false,
+      "open": "18:30",
+      "close": "03:30",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:30 ~ 03:30",
+      "closed": false,
+      "open": "18:30",
+      "close": "03:30",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "Cherry Cloud, Milky Sand",
+   "description": "가로수길 골목 지하의 클래식 바입니다. 신사·가로수길 인근 서울 강남구 논현로175길 101 B1층의 칵테일바(위스키 취급). 월~목 18:30~02:00, 금·토 18:30~03:30, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/398/",
+   "app_url": "https://owhoo2.com/#store=398",
+   "map_url": "https://map.naver.com/p/entry/place/608623130",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-543-0308",
+   "instagram": "@bar_chapter.one"
+  },
+  {
+   "id": 399,
+   "name": "판테라",
+   "area": "강남·잠실",
+   "zone": "삼성역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 송파구 올림픽로10길 24",
+   "lat": 37.509433,
+   "lng": 127.0812734,
+   "hours": {
+    "weekday": "20:00 ~ 04:00",
+    "weekend": "20:00 ~ 04:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "20:00 ~ 04:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "20:00 ~ 04:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "20:00 ~ 04:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "20:00 ~ 04:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "20:00 ~ 04:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "20:00 ~ 04:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "20:00 ~ 04:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "잠실새내에서 은은한 조명 아래 차분하게 마시는 바입니다. 삼성역 인근 서울 송파구 올림픽로10길 24의 몰트바·위스키바. 월~토 20:00~04:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/399/",
+   "app_url": "https://owhoo2.com/#store=399",
+   "map_url": "https://map.naver.com/p/entry/place/36543385",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-419-4949",
+   "instagram": "@bar_pantera"
+  },
+  {
+   "id": 400,
+   "name": "폴스타",
+   "area": "강남·잠실",
+   "zone": "청담역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강남구 언주로168길 20 지하1층",
+   "lat": 37.5261432,
+   "lng": 127.0351595,
+   "hours": {
+    "weekday": "19:00 ~ 03:00",
+    "weekend": "19:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "가츠샌드",
+   "description": "신사동의 클래식 바입니다. 청담역 인근 서울 강남구 언주로168길 20 지하1층의 칵테일바(위스키 취급). 월~일 19:00~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/400/",
+   "app_url": "https://owhoo2.com/#store=400",
+   "map_url": "https://map.naver.com/p/entry/place/756926101",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-514-3450",
+   "instagram": "@polestar_seoul"
+  },
+  {
+   "id": 401,
+   "name": "더몰트마곡",
+   "area": "마곡·발산",
+   "zone": "발산역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강서구 마곡중앙로 76 힐스테이트에코 마곡역 2층 209호",
+   "lat": 37.5603091,
+   "lng": 126.8273203,
+   "hours": {
+    "weekday": "18:30 ~ 01:00",
+    "weekend": "18:30 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "18:30 ~ 02:00",
+    "sat": null,
+    "sun": "18:30 ~ 01:00",
+    "lines": [
+     {
+      "days": "월~목·일",
+      "time": "18:30 ~ 01:00"
+     },
+     {
+      "days": "금·토",
+      "time": "18:30 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:30 ~ 01:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:30 ~ 01:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:30 ~ 01:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:30 ~ 01:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:30 ~ 01:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 샴페인(병)",
+   "description": "마곡에 있는 몰트바입니다. 발산역 인근 서울 강서구 마곡중앙로 76 힐스테이트에코 마곡역 2층 209호의 몰트바·위스키바. 월~목·일 18:30~01:00, 금·토 18:30~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/401/",
+   "app_url": "https://owhoo2.com/#store=401",
+   "map_url": "https://map.naver.com/p/entry/place/1243267800",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-8777-5780",
+   "instagram": "@themaltmagok"
+  },
+  {
+   "id": 402,
+   "name": "몰트맨",
+   "area": "마곡·발산",
+   "zone": "발산역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강서구 강서로 401 1층 110호",
+   "lat": 37.5615455,
+   "lng": 126.8387691,
+   "hours": {
+    "weekday": "20:00 ~ 02:00",
+    "weekend": "20:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "20:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "몰트맨 시그니처와 50여 종의 칵테일",
+   "description": "발산역 인근의 위스키 바입니다. 발산역 인근 서울 강서구 강서로 401 1층 110호의 몰트바·위스키바. 월~일 20:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/402/",
+   "app_url": "https://owhoo2.com/#store=402",
+   "map_url": "https://map.naver.com/p/entry/place/1839120208",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "0507-1355-3708",
+   "instagram": "@maltman_bar"
+  },
+  {
+   "id": 403,
+   "name": "위스키하우스 화곡",
+   "area": "마곡·발산",
+   "zone": "발산역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강서구 강서로45가길 19 102호",
+   "lat": 37.5470753,
+   "lng": 126.8356786,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "퀵샷",
+   "description": "서울 강서구의 위스키·칵테일 바입니다. 발산역 인근 서울 강서구 강서로45가길 19 102호의 몰트바·위스키바. 월~일 19:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/403/",
+   "app_url": "https://owhoo2.com/#store=403",
+   "map_url": "https://map.naver.com/p/entry/place/1977144024",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "0507-1358-4263",
+   "instagram": null
+  },
+  {
+   "id": 404,
+   "name": "인하",
+   "area": "마곡·발산",
+   "zone": "발산역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 강서구 마곡중앙로 161-8 두산더랜드파크 B동 2층 205호 비밀의방",
+   "lat": 37.5688898,
+   "lng": 126.8273139,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": "휴무 (화)",
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월·수~일",
+      "time": "19:00 ~ 02:00"
+     },
+     {
+      "days": "화",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "휴무 (화)",
+      "closed": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "마곡의 위스키·칵테일 바입니다. 발산역 인근 서울 강서구 마곡중앙로 161-8 두산더랜드파크 B동 2층 205호 비밀의방의 칵테일바(위스키 취급). 월·수~일 19:00~02:00, 화 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/404/",
+   "app_url": "https://owhoo2.com/#store=404",
+   "map_url": "https://map.naver.com/p/entry/place/1695082950",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-4031-0532",
+   "instagram": "@bar_inha"
+  },
+  {
+   "id": 405,
+   "name": "그로떼 와인&위스키",
+   "area": "마포",
+   "zone": "홍대입구역",
+   "category": "와인·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 마포구 성미산로29길 35 B01호",
+   "lat": 37.5654974,
+   "lng": 126.9217036,
+   "hours": {
+    "weekday": "18:00 ~ 01:00",
+    "weekend": "18:00 ~ 01:00",
+    "mon": null,
+    "tue": null,
+    "wed": "휴무 (수)",
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월·화·목~일",
+      "time": "18:00 ~ 01:00"
+     },
+     {
+      "days": "수",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "휴무 (수)",
+      "closed": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키(잔)",
+   "description": "연남동 경의선숲길 끝자락의 와인·위스키 바입니다. 홍대입구역 인근 서울 마포구 성미산로29길 35 B01호의 와인·위스키바. 월·화·목~일 18:00~01:00, 수 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/405/",
+   "app_url": "https://owhoo2.com/#store=405",
+   "map_url": "https://map.naver.com/p/entry/place/1297071053",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "0507-1337-0085",
+   "instagram": "@grotte_winewhisky"
+  },
+  {
+   "id": 406,
+   "name": "디스틸",
+   "area": "마포",
+   "zone": "합정역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 마포구 와우산로15길 10 1층",
+   "lat": 37.5499568,
+   "lng": 126.9224828,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "반려동물과 함께 갈 수 있습니다. 합정역 인근 서울 마포구 와우산로15길 10 1층의 몰트바·위스키바. 월~일 19:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/406/",
+   "app_url": "https://owhoo2.com/#store=406",
+   "map_url": "https://map.naver.com/p/entry/place/19494374",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-337-7560",
+   "instagram": "@bar_dstill"
+  },
+  {
+   "id": 407,
+   "name": "마하세븐 싱글몰트 위스키 바",
+   "area": "마포",
+   "zone": "상암",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 마포구 월드컵북로44길 32 상암글로벌센터 7층",
+   "lat": 37.5764934,
+   "lng": 126.8955498,
+   "hours": {
+    "weekday": "18:30 ~ 02:00",
+    "weekend": "19:00 ~ 00:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~금",
+      "time": "18:30 ~ 02:00"
+     },
+     {
+      "days": "토",
+      "time": "19:00 ~ 00:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 00:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "상암동 DMC에서 싱글몰트 위스키를 중심으로 버번, 꼬냑, 칵테일을 내는 바입니다. 상암 인근 서울 마포구 월드컵북로44길 32 상암글로벌센터 7층의 몰트바·위스키바. 월~금 18:30~02:00, 토 19:00~00:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/407/",
+   "app_url": "https://owhoo2.com/#store=407",
+   "map_url": "https://map.naver.com/p/entry/place/1839237892",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-2417-7740",
+   "instagram": "@maha7_whiskylove"
+  },
+  {
+   "id": 408,
+   "name": "몰트바 올로로소",
+   "area": "마포",
+   "zone": "응암",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 은평구 응암로11길 11-5",
+   "lat": 37.588519,
+   "lng": 126.9152626,
+   "hours": {
+    "weekday": "19:00 ~ 06:00",
+    "weekend": "19:00 ~ 06:00",
+    "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월",
+      "time": "휴무"
+     },
+     {
+      "days": "화~일",
+      "time": "19:00 ~ 06:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 06:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "06:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 06:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "06:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 06:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "06:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 06:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "06:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 06:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "06:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 06:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "06:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "수제 요리",
+   "description": "응암동의 몰트 바로, 1,400여 종의 위스키를 갖췄습니다. 응암 인근 서울 은평구 응암로11길 11-5의 몰트바·위스키바. 월 휴무, 화~일 19:00~06:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/408/",
+   "app_url": "https://owhoo2.com/#store=408",
+   "map_url": "https://map.naver.com/p/entry/place/1816721337",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-7359-7222",
+   "instagram": "@bar_oloroso"
+  },
+  {
+   "id": 409,
+   "name": "바 틸트",
+   "area": "마포",
+   "zone": "신촌역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 서대문구 연세로11길 27 2층",
+   "lat": 37.5588334,
+   "lng": 126.9352612,
+   "hours": {
+    "weekday": "18:30 ~ 01:00",
+    "weekend": "18:30 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "18:30 ~ 03:00",
+    "sat": null,
+    "sun": "18:30 ~ 01:00",
+    "lines": [
+     {
+      "days": "월~목·일",
+      "time": "18:30 ~ 01:00"
+     },
+     {
+      "days": "금·토",
+      "time": "18:30 ~ 03:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:30 ~ 01:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:30 ~ 01:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:30 ~ 01:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:30 ~ 01:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:30 ~ 03:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:30 ~ 03:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:30 ~ 01:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "신촌역 인근 서울 서대문구 연세로11길 27 2층의 칵테일바(위스키 취급). 월~목·일 18:30~01:00, 금·토 18:30~03:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/409/",
+   "app_url": "https://owhoo2.com/#store=409",
+   "map_url": "https://map.naver.com/p/entry/place/32308134",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-322-8279",
+   "instagram": "@bartilt.sinchon"
+  },
+  {
+   "id": 410,
+   "name": "상수리",
+   "area": "마포",
+   "zone": "합정역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 마포구 독막로 86 목원빌딩 지층",
+   "lat": 37.5474575,
+   "lng": 126.9227409,
+   "hours": {
+    "weekday": "20:00 ~ 02:00",
+    "weekend": "20:00 ~ 04:00",
+    "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "20:00 ~ 04:00",
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월·일",
+      "time": "휴무"
+     },
+     {
+      "days": "화~목",
+      "time": "20:00 ~ 02:00"
+     },
+     {
+      "days": "금·토",
+      "time": "20:00 ~ 04:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "20:00 ~ 04:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "20:00 ~ 04:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "상수역 근처에서 아버지에 이어 아들이 대를 이어 운영하는 곳입니다. 합정역 인근 서울 마포구 독막로 86 목원빌딩 지층의 칵테일바(위스키 취급). 월·일 휴무, 화~목 20:00~02:00, 금·토 20:00~04:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/410/",
+   "app_url": "https://owhoo2.com/#store=410",
+   "map_url": "https://map.naver.com/p/entry/place/1085229767",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-338-0413",
+   "instagram": "@sangsuri_bar"
+  },
+  {
+   "id": 411,
+   "name": "안티 소셜 위스키 클럽",
+   "area": "마포",
+   "zone": "합정역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 마포구 동교로 43 2층",
+   "lat": 37.5529197,
+   "lng": 126.9070125,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "망원동에서 위스키를 즐기는 바입니다. 합정역 인근 서울 마포구 동교로 43 2층의 몰트바·위스키바. 월~일 19:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/411/",
+   "app_url": "https://owhoo2.com/#store=411",
+   "map_url": "https://map.naver.com/p/entry/place/1189193560",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "0507-1325-0929",
+   "instagram": null
+  },
+  {
+   "id": 412,
+   "name": "올드패션드",
+   "area": "마포",
+   "zone": "홍대입구역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 마포구 신촌로2안길 44 1.5층 좌측",
+   "lat": 37.5566388,
+   "lng": 126.9293454,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "신촌의 칵테일 바로, 직접 고른 플레이리스트와 칵테일을 내세우고 시즈널 칵테일을 선보입니다. 홍대입구역 인근 서울 마포구 신촌로2안길 44 1.5층 좌측의 칵테일바(위스키 취급). 월~일 19:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/412/",
+   "app_url": "https://owhoo2.com/#store=412",
+   "map_url": "https://map.naver.com/p/entry/place/1800240330",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-4143-2180",
+   "instagram": "@bar.oldfashioned"
+  },
+  {
+   "id": 413,
+   "name": "책바",
+   "area": "마포",
+   "zone": "합정역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 마포구 포은로 90 301호",
+   "lat": 37.5550858,
+   "lng": 126.9052635,
+   "hours": {
+    "weekday": "17:30 ~ 00:00",
+    "weekend": "15:30 ~ 01:30",
+    "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "17:30 ~ 01:30",
+    "sat": null,
+    "sun": "15:30 ~ 00:00",
+    "lines": [
+     {
+      "days": "월",
+      "time": "휴무"
+     },
+     {
+      "days": "화~목",
+      "time": "17:30 ~ 00:00"
+     },
+     {
+      "days": "금",
+      "time": "17:30 ~ 01:30"
+     },
+     {
+      "days": "토",
+      "time": "15:30 ~ 01:30"
+     },
+     {
+      "days": "일",
+      "time": "15:30 ~ 00:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "17:30 ~ 00:00",
+      "closed": false,
+      "open": "17:30",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "17:30 ~ 00:00",
+      "closed": false,
+      "open": "17:30",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "17:30 ~ 00:00",
+      "closed": false,
+      "open": "17:30",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "17:30 ~ 01:30",
+      "closed": false,
+      "open": "17:30",
+      "close": "01:30",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "15:30 ~ 01:30",
+      "closed": false,
+      "open": "15:30",
+      "close": "01:30",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "15:30 ~ 00:00",
+      "closed": false,
+      "open": "15:30",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "소설 속에 나오는 칵테일과 위스키를 내는 망원동의 북 바입니다. 합정역 인근 서울 마포구 포은로 90 301호의 칵테일바(위스키 취급). 월 휴무, 화~목 17:30~00:00, 금 17:30~01:30, 토 15:30~01:30, 일 15:30~00:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/413/",
+   "app_url": "https://owhoo2.com/#store=413",
+   "map_url": "https://map.naver.com/p/entry/place/37069823",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "0507-1402-5858",
+   "instagram": "@chaegbar"
+  },
+  {
+   "id": 414,
+   "name": "티플러",
+   "area": "마포",
+   "zone": "상암",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 마포구 월드컵북로 328-12 1층",
+   "lat": 37.5760333,
+   "lng": 126.8955894,
+   "hours": {
+    "weekday": "19:00 ~ 04:00",
+    "weekend": "19:00 ~ 04:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "19:00 ~ 04:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "상암동에서 위스키와 증류주를 전문으로 다루는 바로, 서교동에서 옮겨 왔습니다. 상암 인근 서울 마포구 월드컵북로 328-12 1층의 몰트바·위스키바. 월~토 19:00~04:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/414/",
+   "app_url": "https://owhoo2.com/#store=414",
+   "map_url": "https://map.naver.com/p/entry/place/37747195",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "0507-1305-5944",
+   "instagram": null
+  },
+  {
+   "id": 415,
+   "name": "씩스어클락",
+   "area": "부천",
+   "zone": "소사",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "경기 부천시 소사구 경인로 505 114호",
+   "lat": 37.4844322,
+   "lng": 126.8111,
+   "hours": {
+    "weekday": "18:00 ~ 00:00",
+    "weekend": "18:00 ~ 01:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "18:00 ~ 01:00",
+    "sat": null,
+    "sun": "18:00 ~ 00:00",
+    "lines": [
+     {
+      "days": "월~목·일",
+      "time": "18:00 ~ 00:00"
+     },
+     {
+      "days": "금·토",
+      "time": "18:00 ~ 01:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 00:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "18:00 ~ 00:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "18:00 ~ 00:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "18:00 ~ 00:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 00:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "내부 좌석이 바 형태뿐인 작은 위스키 바입니다. 소사 인근 경기 부천시 소사구 경인로 505 114호의 몰트바·위스키바. 월~목·일 18:00~00:00, 금·토 18:00~01:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/415/",
+   "app_url": "https://owhoo2.com/#store=415",
+   "map_url": "https://map.naver.com/p/entry/place/35744204",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "032-345-8772",
+   "instagram": "@bar_6oclock"
+  },
+  {
+   "id": 416,
+   "name": "골목위스키",
+   "area": "분당·판교",
+   "zone": "단대",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "경기 성남시 수정구 단대로3번길 8-1 1층",
+   "lat": 37.4514888,
+   "lng": 127.1591847,
+   "hours": {
+    "weekday": "20:00 ~ 00:00",
+    "weekend": "19:00 ~ 00:00",
+    "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월·일",
+      "time": "휴무"
+     },
+     {
+      "days": "화~금",
+      "time": "20:00 ~ 00:00"
+     },
+     {
+      "days": "토",
+      "time": "19:00 ~ 00:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "20:00 ~ 00:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "20:00 ~ 00:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "20:00 ~ 00:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "20:00 ~ 00:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sat": {
+      "raw": "19:00 ~ 00:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "성남 수정구의 작은 위스키 바입니다. 단대 인근 경기 성남시 수정구 단대로3번길 8-1 1층의 몰트바·위스키바. 월·일 휴무, 화~금 20:00~00:00, 토 19:00~00:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/416/",
+   "app_url": "https://owhoo2.com/#store=416",
+   "map_url": "https://map.naver.com/p/entry/place/1119657739",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-2239-7428",
+   "instagram": "@backstreet_whiskey"
+  },
+  {
+   "id": 417,
+   "name": "몰트 바 소마",
+   "area": "분당·판교",
+   "zone": "판교",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "경기 성남시 분당구 대왕판교로 660 유스페이스1 B동 3층 326호",
+   "lat": 37.4010385,
+   "lng": 127.1072709,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "휴무 (토·일)",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": "휴무 (토)",
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~금",
+      "time": "19:00 ~ 02:00"
+     },
+     {
+      "days": "토·일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "휴무 (토)",
+      "closed": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "판교의 몰트 바로, 비밀스럽고 아늑한 공간입니다. 판교 인근 경기 성남시 분당구 대왕판교로 660 유스페이스1 B동 3층 326호의 몰트바·위스키바. 월~금 19:00~02:00, 토·일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/417/",
+   "app_url": "https://owhoo2.com/#store=417",
+   "map_url": "https://map.naver.com/p/entry/place/1166180835",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-8330-0999",
+   "instagram": "@pangyo.soma"
+  },
+  {
+   "id": 418,
+   "name": "몰트바 케이브",
+   "area": "분당·판교",
+   "zone": "판교역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "경기 성남시 분당구 분당내곡로 151 삼도타워 2층 201호",
+   "lat": 37.3973715,
+   "lng": 127.11242,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "19:00 ~ 00:00",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "19:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "19:00 ~ 00:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 00:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "위스키 오마카세",
+   "description": "판교역 가까이의 위스키·칵테일 바입니다. 판교역 인근 경기 성남시 분당구 분당내곡로 151 삼도타워 2층 201호의 몰트바·위스키바. 월~토 19:00~02:00, 일 19:00~00:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/418/",
+   "app_url": "https://owhoo2.com/#store=418",
+   "map_url": "https://map.naver.com/p/entry/place/1238132967",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-5106-7012",
+   "instagram": "@maltbarcave.pangyo"
+  },
+  {
+   "id": 419,
+   "name": "위스키볼트",
+   "area": "분당·판교",
+   "zone": "수지",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "경기 용인시 수지구 수지로 124 지하1층 B03호",
+   "lat": 37.3126636,
+   "lng": 127.0796547,
+   "hours": {
+    "weekday": "19:00 ~ 01:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "19:00 ~ 02:00",
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "19:00 ~ 01:00"
+     },
+     {
+      "days": "금·토",
+      "time": "19:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 01:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "용인 수지의 몰트 바로, 위스키를 전문으로 다룹니다. 수지 인근 경기 용인시 수지구 수지로 124 지하1층 B03호의 몰트바·위스키바. 월~목 19:00~01:00, 금·토 19:00~02:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/419/",
+   "app_url": "https://owhoo2.com/#store=419",
+   "map_url": "https://map.naver.com/p/entry/place/1280525630",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "031-264-6424",
+   "instagram": "@whisky__vault"
+  },
+  {
+   "id": 420,
+   "name": "테일스",
+   "area": "분당·판교",
+   "zone": "정자동",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "경기 성남시 분당구 성남대로 381 폴라리스빌딩 105호",
+   "lat": 37.3701774,
+   "lng": 127.1076194,
+   "hours": {
+    "weekday": "19:00 ~ 02:30",
+    "weekend": "19:00 ~ 02:30",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 02:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:30",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "손님의 취향과 원하는 도수에 맞춰 기주와 재료를 조율하는 정자역 근처의 바입니다. 정자동 인근 경기 성남시 분당구 성남대로 381 폴라리스빌딩 105호의 몰트바·위스키바. 월~일 19:00~02:30.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/420/",
+   "app_url": "https://owhoo2.com/#store=420",
+   "map_url": "https://map.naver.com/p/entry/place/38403350",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "031-714-3551",
+   "instagram": "@tales_korea"
+  },
+  {
+   "id": 421,
+   "name": "TEUM",
+   "area": "서초",
+   "zone": "신반포역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 서초구 서래로 13 B1 틈",
+   "lat": 37.4962547,
+   "lng": 126.9979698,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "18:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "글렌피딕 12년 (바틀), 몰트위스키글라스 (45ml)",
+   "description": "서울 서초구의 칵테일·위스키 바입니다. 신반포역 인근 서울 서초구 서래로 13 B1 틈의 칵테일바(위스키 취급). 월~일 18:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/421/",
+   "app_url": "https://owhoo2.com/#store=421",
+   "map_url": "https://map.naver.com/p/entry/place/34358061",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-534-7774",
+   "instagram": null
+  },
+  {
+   "id": 422,
+   "name": "로프트",
+   "area": "서초",
+   "zone": "강남역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 서초구 서초대로74길 29 203호",
+   "lat": 37.4949034,
+   "lng": 127.0274129,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "18:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "서울 서초구의 위스키·칵테일 바입니다. 강남역 인근 서울 서초구 서초대로74길 29 203호의 몰트바·위스키바. 월~일 18:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/422/",
+   "app_url": "https://owhoo2.com/#store=422",
+   "map_url": "https://map.naver.com/p/entry/place/1273697818",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-522-9888",
+   "instagram": null
+  },
+  {
+   "id": 423,
+   "name": "리퀴드소울",
+   "area": "서초",
+   "zone": "신반포역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 서초구 서래로 46 지하1층",
+   "lat": 37.4990686,
+   "lng": 126.9985755,
+   "hours": {
+    "weekday": "19:00 ~ 02:30",
+    "weekend": "19:00 ~ 02:30",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 02:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:30",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:30",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:30",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "서래마을에서 싱글몰트 위스키와 칵테일, 와인을 내는 바입니다. 신반포역 인근 서울 서초구 서래로 46 지하1층의 몰트바·위스키바. 월~일 19:00~02:30.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/423/",
+   "app_url": "https://owhoo2.com/#store=423",
+   "map_url": "https://map.naver.com/p/entry/place/1054104154",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-533-9215",
+   "instagram": "@barliquidsoul"
+  },
+  {
+   "id": 424,
+   "name": "레스",
+   "area": "성수",
+   "zone": "건대입구역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 성동구 동일로 73-11 1층",
+   "lat": 37.539715,
+   "lng": 127.0620045,
+   "hours": {
+    "weekday": "17:00 ~ 00:00",
+    "weekend": "17:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "17:00 ~ 02:00",
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "17:00 ~ 00:00"
+     },
+     {
+      "days": "금·토",
+      "time": "17:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "17:00 ~ 00:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "tue": {
+      "raw": "17:00 ~ 00:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "wed": {
+      "raw": "17:00 ~ 00:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "thu": {
+      "raw": "17:00 ~ 00:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "fri": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "Kobe Highball, 바텐더가 좋아하는 위스키",
+   "description": "건대입구와 성수 사이에 있는 티 하우스 겸 바입니다. 건대입구역 인근 서울 성동구 동일로 73-11 1층의 칵테일바(위스키 취급). 월~목 17:00~00:00, 금·토 17:00~02:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/424/",
+   "app_url": "https://owhoo2.com/#store=424",
+   "map_url": "https://map.naver.com/p/entry/place/2087827394",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "0507-1477-3583",
+   "instagram": "@less.seoul"
+  },
+  {
+   "id": 425,
+   "name": "몰트바 모리",
+   "area": "성수",
+   "zone": "성수역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 성동구 아차산로7길 14-1 2층",
+   "lat": 37.5464333,
+   "lng": 127.0547789,
+   "hours": {
+    "weekday": "18:00 ~ 01:00",
+    "weekend": "18:00 ~ 01:00",
+    "mon": "휴무 (월)",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "18:00 ~ 00:00",
+    "lines": [
+     {
+      "days": "월",
+      "time": "휴무"
+     },
+     {
+      "days": "화~토",
+      "time": "18:00 ~ 01:00"
+     },
+     {
+      "days": "일",
+      "time": "18:00 ~ 00:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 01:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 00:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "칵테일 없습니다 칵테일×, 음식 포장 배달 가능",
+   "description": "서울 성동구의 위스키 바입니다. 성수역 인근 서울 성동구 아차산로7길 14-1 2층의 몰트바·위스키바. 월 휴무, 화~토 18:00~01:00, 일 18:00~00:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/425/",
+   "app_url": "https://owhoo2.com/#store=425",
+   "map_url": "https://map.naver.com/p/entry/place/1443903348",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "0507-1379-1420",
+   "instagram": "@moribar_seongsu"
+  },
+  {
+   "id": 426,
+   "name": "싱글하우스",
+   "area": "성수",
+   "zone": "건대입구역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 광진구 아차산로26길 19",
+   "lat": 37.5403938,
+   "lng": 127.0659855,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "광진구 건대입구 쪽의 바로, 싱글몰트 위스키와 칵테일, 맥주를 냅니다. 건대입구역 인근 서울 광진구 아차산로26길 19의 몰트바·위스키바. 월~토 18:00~02:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/426/",
+   "app_url": "https://owhoo2.com/#store=426",
+   "map_url": "https://map.naver.com/p/entry/place/1003873735",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "070-8866-1256",
+   "instagram": null
+  },
+  {
+   "id": 427,
+   "name": "몰트커피바",
+   "area": "영등포",
+   "zone": "여의도역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 영등포구 국제금융로2길 37 1층 107호",
+   "lat": 37.5228981,
+   "lng": 126.9241006,
+   "hours": {
+    "weekday": "07:30 ~ 00:30",
+    "weekend": "07:30 ~ 00:30",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "07:30 ~ 00:30"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "07:30 ~ 00:30",
+      "closed": false,
+      "open": "07:30",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "07:30 ~ 00:30",
+      "closed": false,
+      "open": "07:30",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "07:30 ~ 00:30",
+      "closed": false,
+      "open": "07:30",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "07:30 ~ 00:30",
+      "closed": false,
+      "open": "07:30",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "07:30 ~ 00:30",
+      "closed": false,
+      "open": "07:30",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "07:30 ~ 00:30",
+      "closed": false,
+      "open": "07:30",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "낮에는 카페, 밤에는 바로 운영하며 커피와 위스키, 음악을 함께 냅니다. 여의도역 인근 서울 영등포구 국제금융로2길 37 1층 107호의 몰트바·위스키바. 월~토 07:30~00:30, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/427/",
+   "app_url": "https://owhoo2.com/#store=427",
+   "map_url": "https://map.naver.com/p/entry/place/1734927610",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-780-5886",
+   "instagram": "@malt_coffeebar"
+  },
+  {
+   "id": 428,
+   "name": "미트앤몰트",
+   "area": "영등포",
+   "zone": "영등포역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 영등포구 영중로 36 2층",
+   "lat": 37.5194658,
+   "lng": 126.9053713,
+   "hours": {
+    "weekday": "17:00 ~ 01:00",
+    "weekend": "17:00 ~ 01:00",
+    "mon": null,
+    "tue": null,
+    "wed": "휴무 (수)",
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월·화·목~일",
+      "time": "17:00 ~ 01:00"
+     },
+     {
+      "days": "수",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "17:00 ~ 01:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "17:00 ~ 01:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "휴무 (수)",
+      "closed": true
+     },
+     "thu": {
+      "raw": "17:00 ~ 01:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "17:00 ~ 01:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "17:00 ~ 01:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "17:00 ~ 01:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "01:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "드라이에이징 소고기 요리와 칵테일을 함께 내는 영등포의 다이닝 바입니다. 영등포역 인근 서울 영등포구 영중로 36 2층의 칵테일바(위스키 취급). 월·화·목~일 17:00~01:00, 수 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/428/",
+   "app_url": "https://owhoo2.com/#store=428",
+   "map_url": "https://map.naver.com/p/entry/place/2088446411",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-4318-9905",
+   "instagram": "@meat.and.malt"
+  },
+  {
+   "id": 429,
+   "name": "요츠바",
+   "area": "영등포",
+   "zone": "여의도역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 영등포구 여의대방로 383 2층 12호",
+   "lat": 37.519303,
+   "lng": 126.9314898,
+   "hours": {
+    "weekday": "11:00 ~ 01:00",
+    "weekend": "17:00 ~ 23:30",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~금",
+      "time": "11:00 ~ 01:00"
+     },
+     {
+      "days": "토",
+      "time": "17:00 ~ 23:30"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "11:00 ~ 01:00",
+      "closed": false,
+      "open": "11:00",
+      "close": "01:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "17:00 ~ 23:30",
+      "closed": false,
+      "open": "17:00",
+      "close": "23:30",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "여의도에서 육향을 살린 한우 암소 스테이크를 내는 바 겸 다이닝입니다. 여의도역 인근 서울 영등포구 여의대방로 383 2층 12호의 칵테일바(위스키 취급). 월~금 11:00~01:00, 토 17:00~23:30, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/429/",
+   "app_url": "https://owhoo2.com/#store=429",
+   "map_url": "https://map.naver.com/p/entry/place/12863990",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-863-5455",
+   "instagram": "@yotsbar"
+  },
+  {
+   "id": 430,
+   "name": "헬리콘바",
+   "area": "영등포",
+   "zone": "영등포구청역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 영등포구 선유서로25길 6-1 1층 영등포구 양평동2가 33-28",
+   "lat": 37.5244904,
+   "lng": 126.8852018,
+   "hours": {
+    "weekday": "18:30 ~ 02:00",
+    "weekend": "18:30 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "18:30 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:30 ~ 02:00",
+      "closed": false,
+      "open": "18:30",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "영등포구에서 클래식 칵테일과 몰트위스키, 꼬냑, 데킬라, 럼, 진 등을 잔 단위로 파는 바입니다. 영등포구청역 인근 서울 영등포구 선유서로25길 6-1 1층 영등포구 양평동2가 33-28의 칵테일바(위스키 취급). 월~토 18:30~02:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/430/",
+   "app_url": "https://owhoo2.com/#store=430",
+   "map_url": "https://map.naver.com/p/entry/place/38705077",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-2636-5747",
+   "instagram": "@bar_helicon"
+  },
+  {
+   "id": 431,
+   "name": "개나리위스키 한남",
+   "area": "용산·종로",
+   "zone": "한남",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 용산구 이태원로54길 78 2층",
+   "lat": 37.5351933,
+   "lng": 127.0008161,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 00:00",
+    "mon": "휴무 (월)",
+    "tue": "휴무 (화)",
+    "wed": "휴무 (수)",
+    "thu": "휴무 (목)",
+    "fri": null,
+    "sat": null,
+    "sun": "18:00 ~ 02:00",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "휴무"
+     },
+     {
+      "days": "금·일",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "토",
+      "time": "18:00 ~ 00:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "휴무 (월)",
+      "closed": true
+     },
+     "tue": {
+      "raw": "휴무 (화)",
+      "closed": true
+     },
+     "wed": {
+      "raw": "휴무 (수)",
+      "closed": true
+     },
+     "thu": {
+      "raw": "휴무 (목)",
+      "closed": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 00:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     },
+     "sun": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "남산이 내려다보이는 루프탑이 있는 한남동의 위스키 바입니다. 한남 인근 서울 용산구 이태원로54길 78 2층의 몰트바·위스키바. 월~목 휴무, 금·일 18:00~02:00, 토 18:00~00:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/431/",
+   "app_url": "https://owhoo2.com/#store=431",
+   "map_url": "https://map.naver.com/p/entry/place/1547906453",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-6012-4797",
+   "instagram": "@gaenari_hannam"
+  },
+  {
+   "id": 432,
+   "name": "더부즈",
+   "area": "용산·종로",
+   "zone": "한남",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 용산구 한남대로20길 47-10 지하1층",
+   "lat": 37.5351798,
+   "lng": 127.0099054,
+   "hours": {
+    "weekday": "20:00 ~ 02:00",
+    "weekend": "20:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "20:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "20:00 ~ 02:00",
+      "closed": false,
+      "open": "20:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "한남동의 위스키·칵테일 바입니다. 한남 인근 서울 용산구 한남대로20길 47-10 지하1층의 몰트바·위스키바. 월~일 20:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/432/",
+   "app_url": "https://owhoo2.com/#store=432",
+   "map_url": "https://map.naver.com/p/entry/place/362103165",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "0507-1422-8023",
+   "instagram": "@booze.hannam"
+  },
+  {
+   "id": 433,
+   "name": "마이너스",
+   "area": "용산·종로",
+   "zone": "한남",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 용산구 한남대로21길 24 지하 1층",
+   "lat": 37.5338887,
+   "lng": 127.0062125,
+   "hours": {
+    "weekday": "19:30 ~ 03:00",
+    "weekend": "19:30 ~ 05:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": "19:30 ~ 05:00",
+    "fri": "19:30 ~ 05:00",
+    "sat": null,
+    "sun": "19:30 ~ 03:00",
+    "lines": [
+     {
+      "days": "월~수·일",
+      "time": "19:30 ~ 03:00"
+     },
+     {
+      "days": "목~토",
+      "time": "19:30 ~ 05:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:30 ~ 03:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:30 ~ 03:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:30 ~ 03:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:30 ~ 05:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:30 ~ 05:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:30 ~ 05:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "05:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:30 ~ 03:00",
+      "closed": false,
+      "open": "19:30",
+      "close": "03:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "커버차지",
+   "description": "한강진역 가까이에 있는 한남동의 싱글몰트·칵테일 바입니다. 한남 인근 서울 용산구 한남대로21길 24 지하 1층의 몰트바·위스키바. 월~수·일 19:30~03:00, 목~토 19:30~05:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/433/",
+   "app_url": "https://owhoo2.com/#store=433",
+   "map_url": "https://map.naver.com/p/entry/place/38415626",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-5900-2111",
+   "instagram": null
+  },
+  {
+   "id": 434,
+   "name": "모어댄위스키",
+   "area": "용산·종로",
+   "zone": "신용산역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 용산구 한강대로52길 25 1층",
+   "lat": 37.531883,
+   "lng": 126.9724749,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "18:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "용리단길에 있는 위스키 바로, 차분한 분위기 속에서 진지한 대화를 나눌 수 있습니다. 신용산역 인근 서울 용산구 한강대로52길 25 1층의 몰트바·위스키바. 월~일 18:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/434/",
+   "app_url": "https://owhoo2.com/#store=434",
+   "map_url": "https://map.naver.com/p/entry/place/1514439597",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "0507-1352-0236",
+   "instagram": null
+  },
+  {
+   "id": 435,
+   "name": "백룸",
+   "area": "용산·종로",
+   "zone": "삼각지역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 용산구 백범로87길 54 지하1층",
+   "lat": 37.5394651,
+   "lng": 126.9695636,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "제철 과일을 쓴 시즌 칵테일과 클래식 칵테일이 있고 위스키는 400여 종을 갖췄습니다. 삼각지역 인근 서울 용산구 백범로87길 54 지하1층의 칵테일바(위스키 취급). 월~토 18:00~02:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/435/",
+   "app_url": "https://owhoo2.com/#store=435",
+   "map_url": "https://map.naver.com/p/entry/place/36413831",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-8675-1902",
+   "instagram": "@bar_backroom"
+  },
+  {
+   "id": 436,
+   "name": "블라인드피그",
+   "area": "용산·종로",
+   "zone": "한남",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 용산구 대사관로 62 지하1층",
+   "lat": 37.533177,
+   "lng": 127.0050142,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "17:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "18:00 ~ 03:00",
+    "sat": null,
+    "sun": "18:00 ~ 01:30",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "금",
+      "time": "18:00 ~ 03:00"
+     },
+     {
+      "days": "토",
+      "time": "17:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "18:00 ~ 01:30"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 03:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "17:00 ~ 02:00",
+      "closed": false,
+      "open": "17:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 01:30",
+      "closed": false,
+      "open": "18:00",
+      "close": "01:30",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "싱글몰트 위스키, 위스키 칵테일",
+   "description": "한남동 대사관로 골목의 지하에 자리한 위스키·칵테일 바입니다. 한남 인근 서울 용산구 대사관로 62 지하1층의 몰트바·위스키바. 월~목 18:00~02:00, 금 18:00~03:00, 토 17:00~02:00, 일 18:00~01:30.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/436/",
+   "app_url": "https://owhoo2.com/#store=436",
+   "map_url": "https://map.naver.com/p/entry/place/2083134898",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "0507-1389-0505",
+   "instagram": null
+  },
+  {
+   "id": 437,
+   "name": "사우스사이드 팔러",
+   "area": "용산·종로",
+   "zone": "해방촌",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 용산구 녹사평대로 218 1층, 4층",
+   "lat": 37.5370925,
+   "lng": 126.9870429,
+   "hours": {
+    "weekday": "18:00 ~ 00:30",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": "18:00 ~ 02:00",
+    "sat": null,
+    "sun": "18:00 ~ 00:00",
+    "lines": [
+     {
+      "days": "월~목",
+      "time": "18:00 ~ 00:30"
+     },
+     {
+      "days": "금·토",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "18:00 ~ 00:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 00:30",
+      "closed": false,
+      "open": "18:00",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 00:30",
+      "closed": false,
+      "open": "18:00",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 00:30",
+      "closed": false,
+      "open": "18:00",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 00:30",
+      "closed": false,
+      "open": "18:00",
+      "close": "00:30",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 00:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "24:00",
+      "close_next_day": false
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "미국 남부 텍사스를 콘셉트로 한 크래프트 칵테일 바입니다. 해방촌 인근 서울 용산구 녹사평대로 218 1층, 4층의 칵테일바(위스키 취급). 월~목 18:00~00:30, 금·토 18:00~02:00, 일 18:00~00:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/437/",
+   "app_url": "https://owhoo2.com/#store=437",
+   "map_url": "https://map.naver.com/p/entry/place/33510587",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-749-9522",
+   "instagram": "@southsideparlor"
+  },
+  {
+   "id": 438,
+   "name": "소코",
+   "area": "용산·종로",
+   "zone": "한남",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 용산구 한남대로20길 47",
+   "lat": 37.534872,
+   "lng": 127.00948,
+   "hours": {
+    "weekday": "19:00 ~ 02:00",
+    "weekend": "19:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null,
+    "lines": [
+     {
+      "days": "월~일",
+      "time": "19:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "한남동의 바로, 다양한 증류주와 와인, 클래식 칵테일을 팔고 음식도 냅니다. 한남 인근 서울 용산구 한남대로20길 47의 칵테일바(위스키 취급). 월~일 19:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/438/",
+   "app_url": "https://owhoo2.com/#store=438",
+   "map_url": "https://map.naver.com/p/entry/place/880392273",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "02-796-4486",
+   "instagram": "@soko_bar"
+  },
+  {
+   "id": 439,
+   "name": "와이낫",
+   "area": "용산·종로",
+   "zone": "한남",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 용산구 대사관로31길 17 2층",
+   "lat": 37.534039,
+   "lng": 127.005792,
+   "hours": {
+    "weekday": "19:00 ~ 04:00",
+    "weekend": "19:00 ~ 04:00",
+    "mon": "19:00 ~ 02:00",
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "19:00 ~ 02:00",
+    "lines": [
+     {
+      "days": "월·일",
+      "time": "19:00 ~ 02:00"
+     },
+     {
+      "days": "화~토",
+      "time": "19:00 ~ 04:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 04:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "04:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "19:00 ~ 02:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "진토닉, 마티니",
+   "description": "한남동의 바로, 싱글몰트 위스키와 하이볼, 칵테일, 샴페인을 냅니다. 한남 인근 서울 용산구 대사관로31길 17 2층의 몰트바·위스키바. 월·일 19:00~02:00, 화~토 19:00~04:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/439/",
+   "app_url": "https://owhoo2.com/#store=439",
+   "map_url": "https://map.naver.com/p/entry/place/35418291",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "010-8309-3226",
+   "instagram": "@whynot_seoul"
+  },
+  {
+   "id": 440,
+   "name": "코블러",
+   "area": "용산·종로",
+   "zone": "경복궁역",
+   "category": "칵테일바(위스키 취급)",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 종로구 사직로12길 16 단독1층",
+   "lat": 37.5753045,
+   "lng": 126.9709071,
+   "hours": {
+    "weekday": "19:00 ~ 03:00",
+    "weekend": "19:00 ~ 03:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "18:00 ~ 02:00",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "19:00 ~ 03:00"
+     },
+     {
+      "days": "일",
+      "time": "18:00 ~ 02:00"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "19:00 ~ 03:00",
+      "closed": false,
+      "open": "19:00",
+      "close": "03:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     }
+    }
+   },
+   "signature": "위스키 칵테일, 싱글몰트",
+   "description": "종로구 내자동의 바입니다. 경복궁역 인근 서울 종로구 사직로12길 16 단독1층의 칵테일바(위스키 취급). 월~토 19:00~03:00, 일 18:00~02:00.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/440/",
+   "app_url": "https://owhoo2.com/#store=440",
+   "map_url": "https://map.naver.com/p/entry/place/613946890",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "0507-1345-6421",
+   "instagram": "@cobbler_seoul"
+  },
+  {
+   "id": 441,
+   "name": "78도 광화문 몰트위스키바",
+   "area": "종각·명동",
+   "zone": "시청역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 중구 세종대로21길 58 2층",
+   "lat": 37.5688792,
+   "lng": 126.9761575,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "18:00 ~ 02:00",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~토",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "위스키 글라스와 브리 치즈 구이",
+   "description": "광화문의 몰트 위스키 바입니다. 시청역 인근 서울 중구 세종대로21길 58 2층의 몰트바·위스키바. 월~토 18:00~02:00, 일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/441/",
+   "app_url": "https://owhoo2.com/#store=441",
+   "map_url": "https://map.naver.com/p/entry/place/1725336939",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "070-4800-4441",
+   "instagram": "@bar_78degrees"
+  },
+  {
+   "id": 442,
+   "name": "78도 덕수궁 몰트위스키바",
+   "area": "종각·명동",
+   "zone": "시청역",
+   "category": "몰트바·위스키바",
+   "drinks": [
+    "위스키",
+    "칵테일"
+   ],
+   "address": "서울 중구 서소문로11길 8 한성빌딩 3층",
+   "lat": 37.5633202,
+   "lng": 126.9730375,
+   "hours": {
+    "weekday": "18:00 ~ 02:00",
+    "weekend": "휴무 (토·일)",
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": "휴무 (토)",
+    "sun": "휴무 (일)",
+    "lines": [
+     {
+      "days": "월~금",
+      "time": "18:00 ~ 02:00"
+     },
+     {
+      "days": "토·일",
+      "time": "휴무"
+     }
+    ],
+    "break": {
+     "weekday": null,
+     "weekend": null,
+     "raw": null
+    },
+    "no_break": true,
+    "by_day": {
+     "mon": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "tue": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "wed": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "thu": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "fri": {
+      "raw": "18:00 ~ 02:00",
+      "closed": false,
+      "open": "18:00",
+      "close": "02:00",
+      "close_next_day": true
+     },
+     "sat": {
+      "raw": "휴무 (토)",
+      "closed": true
+     },
+     "sun": {
+      "raw": "휴무 (일)",
+      "closed": true
+     }
+    }
+   },
+   "signature": "위스키 글라스, 위스키 테이스팅 코스",
+   "description": "덕수궁 인근에서 몰트위스키와 하이볼, 칵테일을 내는 바입니다. 시청역 인근 서울 중구 서소문로11길 8 한성빌딩 3층의 몰트바·위스키바. 월~금 18:00~02:00, 토·일 휴무.",
+   "benefit": null,
+   "photo_url": null,
+   "url": "https://owhoo2.com/store/442/",
+   "app_url": "https://owhoo2.com/#store=442",
+   "map_url": "https://map.naver.com/p/entry/place/1342443966",
+   "drinks_tags": [
+    "위스키",
+    "칵테일",
+    "브레이크 없음"
+   ],
+   "verified_at": "2026-12-18",
+   "basis_at": "2026-12-18",
+   "telephone": "070-4172-3939",
+   "instagram": "@bar_78degrees"
   }
  ]
 }

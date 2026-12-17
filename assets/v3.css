@@ -1081,3 +1081,7 @@ body.isModal .toast.show { transform: translate(-50%, 0); }
 .shareOpt.isDone .shareOptIcon { background: #DCFCE7; color: #15803D; }
 .shareOpt.isDone .shareOptLabel { color: #15803D; font-weight: 800; }
 .shareUrlCopy.isDone { background: #15803D; }
+
+/* 저녁 오픈(16시 이후 오픈) 구분 — 2026-12-18 몰트바 등록과 함께 추가 */
+.tag--evening { background: #EEF2FF; color: #3730A3; }
+.metaEvening { font-style: normal; font-weight: 700; color: #3730A3; background: #EEF2FF; border-radius: 6px; padding: 1px 6px; }
