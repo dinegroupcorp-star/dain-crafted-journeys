@@ -1066,7 +1066,9 @@ function renderDetail(s) {
         esc(t('detail.dir.call')) + '</a>'
       : '') +
     '</div>' +
-    '<div class="detailFoot">' + esc(t('detail.foot')) + '<br>' + esc(t('detail.passFoot', { days: CONFIG.COUPON_DAYS })) + '</div>' +
+    '<div class="detailFoot">' + esc(t('detail.foot')) +
+    (bt || cp ? '<br>' + esc(t('detail.passFoot', { days: CONFIG.COUPON_DAYS })) : '') +
+    '</div>' +
     '</div>' +
     (cta ? '<div class="ctaBar">' + cta + '</div>' : '');
 
