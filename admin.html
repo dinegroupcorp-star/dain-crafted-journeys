@@ -1441,6 +1441,7 @@ import './src/data.js?v=1';
       '<div class="claimTop"><b>' + esc(c.store_name || c.business_name || '—') + '</b>' + claimBadge(c.status) +
       '<span class="claimKind">' + (c.kind === 'new_store' ? '새 매장 등록' : '매장 연결') + '</span></div>' +
       (meta ? '<div class="claimMeta">' + meta + '</div>' : '') +
+      (c.note ? '<div class="claimMeta"><b>비고:</b> ' + esc(c.note) + '</div>' : '') +
       lic +
       '<div class="claimMeta">신청 ' + esc(fmtDate(c.created_at)) +
       (c.decided_at ? ' · 처리 ' + esc(fmtDate(c.decided_at)) : '') +

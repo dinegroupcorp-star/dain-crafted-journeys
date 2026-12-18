@@ -1829,6 +1829,14 @@ h1.brandName { margin: 0; font-size: 17.5px; font-weight: 900; }
 .obFileDrop span { font-size: 22px; line-height: 1; }
 .obFileDrop b { font-size: 12.5px; font-weight: 900; letter-spacing: -.3px; }
 .obFileDrop em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--ink-3); }
+.obBeerConsent {
+  display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; padding: 10px 11px;
+  border: 1px solid var(--line-2); border-radius: 12px; background: #FFFDF8; cursor: pointer;
+}
+.obBeerConsent input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--amber); }
+.obBeerConsentText { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.obBeerConsentText b { font-size: 12px; font-weight: 900; color: var(--ink); line-height: 1.45; letter-spacing: -.2px; word-break: keep-all; }
+.obBeerConsentText em { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--ink-3); line-height: 1.55; word-break: keep-all; }
 .obStoreItem.isOn { border-color: var(--amber); background: var(--amber-soft); }
 .beerJoin .beerChev { flex: 0 0 auto; color: var(--ink-3); font-size: 14px; }
 /* 매장 상세: 점주가 올린 추가 사진 */

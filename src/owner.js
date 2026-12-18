@@ -1191,7 +1191,7 @@ export function createOwnerCenter(ctx) {
 
   /** 점주 신청 접수 직후 운영팀(hoyoul@dinegroup.net) 승인 요청 메일 발송을 Edge Function 에 맡긴다.
       실패해도 신청 자체는 이미 접수된 상태라 화면 흐름은 막지 않는다. */
-  async function notifyOwnerApproval(claimId) {
+  async function notifyOwnerApproval(claimId, beerJoin) {
     if (!claimId) return;
     try {
       const base = String(CONFIG.OWNER_APPROVAL_URL || '').trim().replace(/\/+$/, '');
@@ -1202,7 +1202,11 @@ export function createOwnerCenter(ctx) {
       await fetch(base + '/notify', {
         method: 'POST',
         headers,
-        body: JSON.stringify({ application_id: claimId }),
+        body: JSON.stringify({
+          application_id: claimId,
+          beerstacks_signup: !!beerJoin,
+          note: beerJoin ? BEER_CONSENT_NOTE : '',
+        }),
       });
     } catch (e) {}
   }
@@ -1461,6 +1465,23 @@ export function createOwnerCenter(ctx) {
       '</label>'
     );
   }
+  const BEER_CONSENT_NOTE = '비어스택스(BEERSTACKS) 동시 가입 신청 포함 (사업자등록증 정보 연계 동의)';
+  function beerConsentHtml() {
+    return (
+      '<label class="obBeerConsent" for="obBeerJoin">' +
+      '<input type="checkbox" id="obBeerJoin" />' +
+      '<span class="obBeerConsentText">' +
+      '<b>[선택] 비어스택스(BEERSTACKS) 도매 직발주 무료 동시 가입 및 사업자 정보 연계 동의</b>' +
+      '<em>선택 항목에 동의하지 않으셔도 오후 2시 입점 및 서비스 이용에는 어떠한 제한이나 불이익도 없습니다. ' +
+      '오후 2시와 비어스택스는 모두 다인그룹 주식회사가 운영하는 서비스입니다. ' +
+      '제출한 사업자등록증 정보(상호·사업자등록번호·대표자명·사업장 소재지·업태·종목·담당자 연락처·이메일·사업자등록증 사본)는 ' +
+      '비어스택스(B2B 주류 직발주 플랫폼) 회원가입 심사·계정 연동 및 이용 안내 목적으로만 이용되며, ' +
+      '비어스택스 회원 탈퇴 또는 연계 동의 철회 시까지 보유합니다(관계 법령에 따라 보존할 필요가 있는 경우 해당 기간). ' +
+      '동의는 언제든 hoyoul@dinegroup.net 으로 철회할 수 있습니다.</em>' +
+      '</span>' +
+      '</label>'
+    );
+  }
   function bindLicenseName() {
     const f = $('#obLicenseFile');
     if (!f) return;
@@ -1479,6 +1500,7 @@ export function createOwnerCenter(ctx) {
         '<div class="field"><label for="obClaimName">대표자명</label><input id="obClaimName" placeholder="홍길동" autocomplete="name" /></div>' +
         '<div class="field"><label for="obClaimPhone">연락처</label><input id="obClaimPhone" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" /></div>' +
         licenseFieldHtml() +
+        beerConsentHtml() +
         '<div class="modalActions"><button class="btn btn--ghostLine" id="obClaimCancel">취소</button>' +
         '<button class="btn btn--amber" id="obClaimGo">소유 확인 신청</button></div>' +
         '<div class="loginNote">올린 서류는 매장 확인 목적으로만 쓰고 비공개 저장소에 보관해요.</div>'
@@ -1493,6 +1515,7 @@ export function createOwnerCenter(ctx) {
     const name = ($('#obClaimName').value || '').trim();
     const phone = ($('#obClaimPhone').value || '').trim();
     const file = ($('#obLicenseFile').files || [])[0];
+    const beerJoin = !!($('#obBeerJoin') && $('#obBeerJoin').checked);
     if (bizNo.length !== 10) {
       toast('사업자등록번호 10자리를 입력해 주세요');
       $('#obClaimBizNo').focus();
@@ -1513,10 +1536,10 @@ export function createOwnerCenter(ctx) {
         p_business_number: bizNo.replace(/^(\d{3})(\d{2})(\d{5})$/, '$1-$2-$3'),
         p_phone: phone,
         p_license_path: path,
-        p_note: null,
+        p_note: beerJoin ? BEER_CONSENT_NOTE : null,
       });
       if (res && (res.ok || res.reason === 'pending')) {
-        if (res.ok && res.reason !== 'pending') notifyOwnerApproval(res.claim_id);
+        if (res.ok && res.reason !== 'pending') notifyOwnerApproval(res.claim_id, beerJoin);
         closeModal();
         st.tab = 'link';
         toast('소유 확인을 신청했어요. 확인되면 알려드릴게요', 3200);
@@ -1542,6 +1565,7 @@ export function createOwnerCenter(ctx) {
         '<div class="field"><label for="obNewOwner">대표자명</label><input id="obNewOwner" placeholder="홍길동" /></div>' +
         '<div class="field"><label for="obNewPhone">연락처</label><input id="obNewPhone" inputmode="tel" placeholder="010-0000-0000" /></div>' +
         licenseFieldHtml() +
+        beerConsentHtml() +
         '<div class="modalActions"><button class="btn btn--ghostLine" id="obNewCancel">취소</button>' +
         '<button class="btn btn--amber" id="obNewGo">등록 신청</button></div>'
     );
@@ -1557,6 +1581,7 @@ export function createOwnerCenter(ctx) {
     const owner = ($('#obNewOwner').value || '').trim();
     const phone = ($('#obNewPhone').value || '').trim();
     const file = ($('#obLicenseFile').files || [])[0];
+    const beerJoin = !!($('#obBeerJoin') && $('#obBeerJoin').checked);
     if (!name) { toast('상호명을 입력해 주세요'); $('#obNewName').focus(); return; }
     if (!address) { toast('주소를 입력해 주세요'); $('#obNewAddr').focus(); return; }
     if (!file) { toast('사업자등록증 사진 1장을 올려 주세요'); return; }
@@ -1575,10 +1600,12 @@ export function createOwnerCenter(ctx) {
           licensePath: path,
           area: '신규',
           category: '일반음식점·주점',
+          note: beerJoin ? BEER_CONSENT_NOTE : '',
+          beerstacksSignup: beerJoin,
         },
       });
       if (res && res.ok) {
-        notifyOwnerApproval(res.claim_id);
+        notifyOwnerApproval(res.claim_id, beerJoin);
         closeModal();
         st.tab = 'link';
         toast('등록 신청을 접수했어요. 확인 후 연락드릴게요', 3400);

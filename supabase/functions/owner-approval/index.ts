@@ -228,6 +228,11 @@ function buildEmailHtml(app: AppRow, approveUrl: string, rejectUrl: string, lice
   ];
   if (category) rows.push(['업종', category]);
   if (app.note) rows.push(['메모', app.note]);
+  const beerstacksJoin =
+    payload.beerstacksSignup === true ||
+    /비어스택스/.test(String(app.note || '')) ||
+    /비어스택스/.test(String(payload.note || ''));
+  if (beerstacksJoin) rows.push(['비어스택스 동시 가입', '신청 포함 ✓ (사업자등록증 정보 연계 동의)']);
 
   const detailRows = rows
     .map(
@@ -302,6 +307,7 @@ function buildEmailHtml(app: AppRow, approveUrl: string, rejectUrl: string, lice
 }
 
 function buildEmailText(app: AppRow, approveUrl: string, rejectUrl: string, licenseUrl: string, exp: number): string {
+  const payload = app.payload || {};
   const lines = [
     `[오후 2시] ${kindLabel(app.kind)} — ${storeName(app)}`,
     '',
@@ -314,6 +320,10 @@ function buildEmailText(app: AppRow, approveUrl: string, rejectUrl: string, lice
     `신청자 이메일: ${app.user_email || '—'}`,
     `신청 시각: ${fmtKst(app.created_at)}`,
     app.license_path ? `사업자등록증: ${licenseUrl || app.license_path}` : '',
+    (payload.beerstacksSignup === true || /비어스택스/.test(String(app.note || '')) || /비어스택스/.test(String(payload.note || '')))
+      ? '비어스택스 동시 가입: 신청 포함 ✓ (사업자등록증 정보 연계 동의)'
+      : '',
+    app.note ? `메모: ${app.note}` : '',
     '',
     `승인하기: ${approveUrl}`,
     `반려하기: ${rejectUrl}`,
