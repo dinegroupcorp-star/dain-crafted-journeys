@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=51';
+} from './i18n.js?v=52';
 import { createOwnerCenter } from './owner.js?v=13';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -2149,18 +2149,19 @@ function openPartnerModal() {
       '<span class="partnerOwnerText"><b>' + esc(t('owner.centerCta')) + '</b><em>' + esc(t('owner.centerCtaSub')) + '</em></span>' +
       '<span class="partnerOwnerChev" aria-hidden="true">›</span>' +
       '</button>' +
-      '<div class="partnerCard">' +
+      '<div class="partnerCard partnerCard--main">' +
       '<div class="partnerCardTitle">' + esc(t('partner.freeTitle')) + '</div>' +
       '<ul class="partnerList">' +
       '<li>' + esc(t('partner.free1')) + '</li>' +
       '<li>' + esc(t('partner.free2')) + '</li>' +
       '<li>' + esc(t('partner.free3')) + '</li>' +
       '</ul>' +
+      '<button class="btn partnerCta partnerCta--main" id="partnerStart" type="button">' + esc(t('partner.freeCta')) + '</button>' +
       '</div>' +
-      '<div class="partnerCard partnerCard--brand">' +
+      '<div class="partnerCard partnerCard--sub">' +
       '<div class="partnerCardTitle">' + esc(t('partner.beerTitle')) + '</div>' +
       '<p class="partnerCardDesc">' + esc(t('partner.beerDesc')) + '</p>' +
-      '<a class="btn btn--amber partnerCta" href="https://www.beerstacks.com/signup" target="_blank" rel="noopener">' + esc(t('partner.signup')) + ' ↗</a>' +
+      '<a class="btn partnerCta partnerCta--sub" href="https://www.beerstacks.com/signup" target="_blank" rel="noopener">' + esc(t('partner.signup')) + ' ↗</a>' +
       '</div>' +
       '<div class="partnerContact">' +
       '<div><b>' + esc(t('partner.contact')) + '</b><span>' + esc(t('partner.contactDesc')) + '</span></div>' +
@@ -2171,6 +2172,11 @@ function openPartnerModal() {
   );
   const c = $('#partnerClose');
   if (c) c.onclick = closeModal;
+  const start = $('#partnerStart');
+  if (start) start.onclick = () => {
+    closeModal();
+    OWNER.openCenter({ tab: 'link' });
+  };
   const po = $('#partnerOwner');
   if (po) po.onclick = () => {
     closeModal();

@@ -941,12 +941,25 @@ h1, h2, h3, p { margin: 0; }
   margin-top: 12px; padding: 12px;
   border: 1px solid var(--line); border-radius: 13px; background: var(--cream);
 }
-.partnerCard--brand { background: linear-gradient(150deg, #FFF6EC 0%, #FFEAD6 100%); border-color: #F8D2B4; }
+.partnerCard--main {
+  background: linear-gradient(160deg, #FFF9F3 0%, #FFEEDF 100%);
+  border: 1.5px solid #F6B98E;
+  box-shadow: 0 6px 18px rgba(242, 107, 33, .12);
+}
+.partnerCard--sub { background: #FAFAFA; border-color: var(--line); box-shadow: none; }
 .partnerCardTitle { font-size: 14.5px; font-weight: 900; color: var(--ink); letter-spacing: -.3px; }
 .partnerCardDesc { margin-top: 5px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); line-height: 1.62; letter-spacing: -.2px; }
 .partnerList { margin: 6px 0 0; padding-left: 15px; }
 .partnerList li { font-size: 12.5px; font-weight: 600; color: var(--ink-3); line-height: 1.6; margin-bottom: 2px; letter-spacing: -.2px; }
-.partnerCta { display: block; width: 100%; margin-top: 10px; text-align: center; text-decoration: none; line-height: 44px; height: 44px; border-radius: 12px; font-size: 13.5px; font-weight: 900; }
+.partnerCta { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; margin-top: 10px; text-align: center; text-decoration: none; height: 44px; padding: 0 12px; border-radius: 12px; font-size: 13.5px; font-weight: 900; letter-spacing: -.3px; }
+.partnerCta.partnerCta--main {
+  margin-top: 12px; height: 50px; border-radius: 13px; font-size: 15px;
+  background: linear-gradient(135deg, #FF8A3D 0%, var(--amber) 48%, #DF5A12 100%);
+  color: #fff; box-shadow: 0 8px 20px rgba(242, 107, 33, .30);
+}
+.partnerCta.partnerCta--main:active { transform: scale(.99); }
+.partnerCta.partnerCta--sub { background: #fff; color: var(--ink-2); border: 1.5px solid var(--line-2); box-shadow: none; font-size: 13.5px; font-weight: 800; }
+.partnerCta.partnerCta--sub:active { transform: scale(.99); }
 .partnerContact {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   margin-top: 12px; padding: 10px 12px;

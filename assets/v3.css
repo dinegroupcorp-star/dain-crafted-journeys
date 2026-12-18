@@ -526,8 +526,10 @@ img.loginMark { display: inline-block; vertical-align: middle; background: none;
 .partnerEmoji { display: none; }
 .partnerOwnerIcon { display: none; }
 .partnerCard { background: #FAFAFA; border-color: var(--line); box-shadow: none; }
-.partnerCard--brand { background: #FFF8F3; border-color: #FBD5BD; }
-.partnerCta { background: var(--amber); }
+.partnerCard--main { background: linear-gradient(160deg, #FFF9F3 0%, #FFEEDF 100%); border-color: #F6B98E; box-shadow: 0 6px 18px rgba(242, 107, 33, .12); }
+.partnerCard--sub { background: #FAFAFA; border-color: var(--line); box-shadow: none; }
+.partnerCta.partnerCta--main { background: linear-gradient(135deg, #FF8A3D 0%, var(--amber) 48%, #DF5A12 100%); box-shadow: 0 8px 20px rgba(242, 107, 33, .30); }
+.partnerCta.partnerCta--sub { background: #fff; border: 1.5px solid var(--line-2); color: var(--ink-2); box-shadow: none; }
 .beerJoin { background: #FAFAFA; border-color: var(--line); border-radius: 13px; }
 .beerJoinBadge { display: none; }
 
