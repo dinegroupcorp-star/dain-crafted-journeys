@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=50';
+} from './i18n.js?v=51';
 import { createOwnerCenter } from './owner.js?v=12';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -1574,7 +1574,11 @@ function openLoginModal(purpose) {
       (demo
         ? '<div class="loginNote">' + esc(t('pass.loginNoteDemo', { pin: CONFIG.DEMO_PIN })) + '</div>'
         : '<div class="loginNote">' + esc(t('login.note')) + '</div>') +
+      '<div class="loginOwnerBlock">' +
+      '<div class="loginOwnerAsk">' + esc(t('login.ownerAsk')) + '</div>' +
+      '<button type="button" class="loginOwnerCenter" id="loginOwnerCenter">' + esc(t('login.ownerCenter')) + '</button>' +
       '<a class="loginOwnerBeer" href="https://www.beerstacks.com/signup" target="_blank" rel="noopener">' + esc(t('login.ownerBeer')) + '</a>' +
+      '</div>' +
       '<button class="btn btn--ghostLine modalClose" id="loginCancel">' + esc(t('pass.later')) + '</button>',
     'modalCard--login'
   );
@@ -1583,6 +1587,14 @@ function openLoginModal(purpose) {
     S.pendingAction = null;
     closeModal();
   };
+  const ownerCenterGo = $('#loginOwnerCenter');
+  if (ownerCenterGo) {
+    ownerCenterGo.onclick = () => {
+      S.pendingAction = null;
+      closeModal();
+      OWNER.openCenter({ tab: 'link' });
+    };
+  }
   bindSnsButtons('#modalCard');
   const mailGo = $('#loginEmailGo');
   if (mailGo) mailGo.onclick = () => startEmailLogin();

@@ -1223,11 +1223,24 @@ img.footMark { display: block; background: none; padding: 0; object-fit: cover; 
 .beerJoinText em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.5; letter-spacing: -.2px; }
 .beerJoinChev { font-size: 15.5px; font-weight: 900; color: var(--amber-deep); flex: 0 0 auto; }
 .beerJoin:hover { border-color: var(--amber); }
-.loginOwnerBeer {
-  display: block; margin-top: 11px; padding-top: 9px;
+.loginOwnerBlock {
+  margin-top: 12px; padding-top: 10px;
   border-top: 1px dashed var(--line-2);
+  text-align: center;
+}
+.loginOwnerAsk { font-size: 12px; font-weight: 800; color: var(--ink-3); }
+.loginOwnerCenter {
+  display: block; width: 100%; margin-top: 7px; height: 42px;
+  border-radius: 12px; border: 1px solid var(--amber);
+  background: #FFF7EE; color: var(--amber-deep);
+  font-size: 13px; font-weight: 900; cursor: pointer;
+}
+.loginOwnerCenter:hover { background: #FFEEDD; }
+.loginOwnerCenter:active { transform: scale(.98); }
+.loginOwnerBeer {
+  display: inline-block; margin-top: 8px;
   font-size: 12px; font-weight: 800; color: var(--amber-deep);
-  text-decoration: none; text-align: center;
+  text-decoration: underline; text-underline-offset: 3px;
 }
 
 /* 회사 정보 모달 (비어스택스 푸터와 같은 항목 구성) */
