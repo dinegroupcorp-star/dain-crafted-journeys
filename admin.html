@@ -735,8 +735,8 @@ import './src/data.js?v=1';
   var ADMIN_ALIASES = ['hoyoul'];                    // 이메일 앞부분도 허용
   var ADMIN_NAME = '최호열 대표';
   var PASS_SALT = 'owhoo2-admin-v1:';
-  /* sha256(PASS_SALT + 'owhoo2admin!') — 초기 비밀번호의 해시값만 저장 */
-  var PASS_HASH = '8d3f188733dee54fc84427e72a7aa04e0f4f9cb7d93eea17a1d85547090e6052';
+  /* sha256(PASS_SALT + password) — 비밀번호 해시값만 저장 */
+  var PASS_HASH = 'ab4bfed70f972d7fdc17d68c83d6500fe2111772d2780fbafb74102c25b32b4d';
 
   var KEY_SESSION = 'owhoo2.admin.session';
   var KEY_PARTNERS = 'owhoo2.admin.partners';
@@ -809,7 +809,7 @@ import './src/data.js?v=1';
       if (key !== ADMIN_ID && ADMIN_ALIASES.indexOf(key) === -1) return { ok: false, reason: 'bad_id' };
       var h;
       try {
-        h = await sha256Hex(PASS_SALT + String(pw || ''));
+        h = await sha256Hex(PASS_SALT + String(pw || '').trim());
       } catch (e) {
         return { ok: false, reason: 'no_crypto' };
       }
