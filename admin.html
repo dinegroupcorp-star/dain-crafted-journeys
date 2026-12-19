@@ -633,8 +633,9 @@ table.ct.vt{min-width:0}
     <section class="panel" id="panel-visits" role="tabpanel" aria-labelledby="tab-visits" hidden>
       <div class="vbar">
         <div class="vseg" role="group" aria-label="조회 기간">
+          <button type="button" data-vdays="all" aria-pressed="true">전체</button>
           <button type="button" data-vdays="7" aria-pressed="false">7일</button>
-          <button type="button" data-vdays="14" aria-pressed="true">14일</button>
+          <button type="button" data-vdays="14" aria-pressed="false">14일</button>
           <button type="button" data-vdays="30" aria-pressed="false">30일</button>
         </div>
         <span id="visitRange" class="muted" style="font-size:12px"></span>
@@ -969,7 +970,7 @@ import './src/data.js?v=1';
   }
 
   /* ── 화면 상태 ────────────────────────────────────────── */
-  var state = { tab: 'stores', area: 'all', q: '', passOnly: false, couponStatus: 'all', openId: null, visitsDays: 14 };
+  var state = { tab: 'stores', area: 'all', q: '', passOnly: false, couponStatus: 'all', openId: null, visitsDays: 'all' };
   var entered = false;
 
   /* ── 로그인 화면 ──────────────────────────────────────── */
@@ -1620,13 +1621,23 @@ import './src/data.js?v=1';
     }).join('');
     $('tabCountVisits').textContent = fmtNum(s.today_uv);
 
-    // 2) 일별 추이 막대 차트 + 일별 상세 표
-    var daily = v.daily || [];
+    // 2) 일별 추이 막대 차트 + 일별 상세 표 — 수집 시작일(첫 기록일) 이전 빈 날짜는 표시하지 않는다
+    var rangeAll = state.visitsDays === 'all';
+    var rangeName = rangeAll ? '전체' : ('최근 ' + v.days + '일');
+    var listNote = rangeAll ? '수집 시작일 이후' : ('최근 ' + v.days + '일(수집 시작일 이후)');
+    var dailyRaw = v.daily || [];
+    var startIdx = -1;
+    for (var di = 0; di < dailyRaw.length; di++) {
+      if ((dailyRaw[di].uv || 0) > 0 || (dailyRaw[di].pv || 0) > 0) { startIdx = di; break; }
+    }
+    var daily = startIdx >= 0 ? dailyRaw.slice(startIdx) : [];
+    var hasData = daily.length > 0;
+    var firstDate = hasData ? daily[0].date : null;
     var maxV = 1;
     daily.forEach(function (d) { if (d.pv > maxV) maxV = d.pv; if (d.uv > maxV) maxV = d.uv; });
     var bars = daily.map(function (d, i) {
       var isToday = d.date === today;
-      var showLabel = v.days <= 14 || isToday || ((daily.length - 1 - i) % 2 === 0);
+      var showLabel = daily.length <= 14 || isToday || ((daily.length - 1 - i) % 2 === 0);
       var uh = d.uv ? Math.max(3, Math.round(d.uv / maxV * 100)) : 0;
       var ph = d.pv ? Math.max(3, Math.round(d.pv / maxV * 100)) : 0;
       var tip = shortDate(d.date) + ' (' + weekdayKo(d.date) + ') · 접속자 ' + d.uv + '명 · 조회 ' + d.pv + '회';
@@ -1638,7 +1649,9 @@ import './src/data.js?v=1';
         '<div class="vx">' + (showLabel ? esc(shortDate(d.date)) : '&nbsp;') + '</div>' +
       '</div>';
     }).join('');
-    var chartInner = '<div class="vinner' + (v.days >= 30 ? ' d30' : (v.days > 7 ? ' d14' : '')) + '">' + bars + '</div>';
+    var chartInner = hasData
+      ? '<div class="vinner' + (daily.length >= 30 ? ' d30' : (daily.length > 7 ? ' d14' : '')) + '">' + bars + '</div>'
+      : '<div class="empty" style="padding:34px 10px"><b>아직 기록이 없습니다.</b>첫 접속이 기록된 날부터 오늘까지의 추이가 여기에 표시됩니다.</div>';
     var withDelta = daily.map(function (d, i) {
       var prev = i > 0 ? daily[i - 1] : null;
       return { date: d.date, uv: d.uv, pv: d.pv, duv: prev ? d.uv - prev.uv : null };
@@ -1653,9 +1666,11 @@ import './src/data.js?v=1';
         '<td>' + (d.duv == null ? '<span class="muted">—</span>' : (d.duv === 0 ? '<span class="muted">0</span>' : '<span class="vdelta ' + (d.duv > 0 ? 'up' : 'down') + '">' + (d.duv > 0 ? '+' : '') + d.duv + '</span>')) + '</td>' +
         '</tr>';
     }).join('');
-    var tableHtml = '<div class="table-scroll"><table class="ct vt">' +
-      '<thead><tr><th>날짜</th><th>요일</th><th>접속자 (UV)</th><th>조회수 (PV)</th><th>전일 대비 UV</th></tr></thead>' +
-      '<tbody>' + trs + '</tbody></table></div>';
+    var tableHtml = hasData
+      ? '<div class="table-scroll"><table class="ct vt">' +
+          '<thead><tr><th>날짜</th><th>요일</th><th>접속자 (UV)</th><th>조회수 (PV)</th><th>전일 대비 UV</th></tr></thead>' +
+          '<tbody>' + trs + '</tbody></table></div>'
+      : '<div class="empty" style="padding:24px 10px"><b>아직 기록이 없습니다.</b>수집 시작일부터의 일별 상세가 여기에 표시됩니다.</div>';
 
     // 3) 인기 상권 / 주요 유입 경로 / 많이 본 화면
     var refs = (v.referrers || []).slice();
@@ -1664,7 +1679,7 @@ import './src/data.js?v=1';
 
     $('visitBody').innerHTML =
       '<div class="card">' +
-        '<div class="card-h"><div><h2>일별 추이</h2><p>최근 ' + v.days + '일 · 한국 시간(KST) 날짜 기준</p></div></div>' +
+        '<div class="card-h"><div><h2>일별 추이</h2><p>' + esc(rangeName) + (hasData ? ' · ' + shortDate(firstDate) + ' ~ ' + shortDate(today) + ' (' + daily.length + '일)' : '') + ' · 한국 시간(KST) 날짜 기준</p></div></div>' +
         '<div class="vlegend" aria-hidden="true"><span><i style="background:#F97316"></i>접속자(UV)</span><span><i style="background:#FBD9B8"></i>조회수(PV)</span></div>' +
         '<div class="vchart">' + chartInner + '</div>' +
       '</div>' +
@@ -1673,11 +1688,11 @@ import './src/data.js?v=1';
         tableHtml +
       '</div>' +
       '<div class="vgrid">' +
-        '<div class="card"><div class="card-h"><div><h2>인기 상권</h2><p>손님이 상권을 고르거나 매장을 열어 본 횟수 · 최근 ' + v.days + '일</p></div></div><div class="card-b">' + visitTopList(v.areas, 'area') + '</div></div>' +
-        '<div class="card"><div class="card-h"><div><h2>주요 유입 경로</h2><p>외부에서 들어온 도메인 · 나머지는 직접 방문 · 최근 ' + v.days + '일</p></div></div><div class="card-b">' + visitTopList(refs, 'ref') + '</div></div>' +
+        '<div class="card"><div class="card-h"><div><h2>인기 상권</h2><p>손님이 상권을 고르거나 매장을 열어 본 횟수 · ' + esc(listNote) + '</p></div></div><div class="card-b">' + visitTopList(v.areas, 'area') + '</div></div>' +
+        '<div class="card"><div class="card-h"><div><h2>주요 유입 경로</h2><p>외부에서 들어온 도메인 · 나머지는 직접 방문 · ' + esc(listNote) + '</p></div></div><div class="card-b">' + visitTopList(refs, 'ref') + '</div></div>' +
       '</div>' +
       '<div class="card" style="margin-top:14px">' +
-        '<div class="card-h"><div><h2>많이 본 화면</h2><p>경로별 방문자(UV)·조회수(PV) · 최근 ' + v.days + '일</p></div></div>' +
+        '<div class="card-h"><div><h2>많이 본 화면</h2><p>경로별 방문자(UV)·조회수(PV) · ' + esc(listNote) + '</p></div></div>' +
         '<div class="card-b">' + visitTopList(v.paths, 'path') + '</div>' +
       '</div>' +
       '<div class="card" style="margin-top:14px"><div class="card-b"><div class="note">' +
@@ -1685,8 +1700,8 @@ import './src/data.js?v=1';
         '<div><b>개인정보는 저장하지 않습니다. </b>IP 주소·이름·이메일·계정·쿠키 식별값 없이, 브라우저마다 생성한 랜덤 UUID(visitor_id)와 한국 시간(KST) 날짜만으로 접속자(UV)와 조회수(PV)를 셀니다. 유입 경로는 도메인만 남기고 검색어·전체 주소는 버리며, 봇과 관리자 화면은 집계에서 빠집니다. 숫자는 Supabase 테이블 <code>visit_events</code>·<code>daily_visits</code>에 쌓이고 이 화면은 <code>get_visit_stats</code> RPC로만 읽습니다.</div>' +
       '</div></div></div>';
 
-    // 기간 표시
-    if (daily.length) $('visitRange').textContent = shortDate(daily[0].date) + ' ~ ' + shortDate(today) + ' · 최근 ' + v.days + '일';
+    // 기간 표시 (수집 시작일 ~ 오늘)
+    $('visitRange').textContent = hasData ? (shortDate(firstDate) + ' ~ ' + shortDate(today) + ' · ' + rangeName + ' (' + daily.length + '일)') : '아직 기록 없음';
     try {
       var kp = kstParts(new Date(v.generated_at || Date.now()));
       $('visitStamp').textContent = '기준 ' + kp.month + '.' + kp.day + ' ' + kp.hour + ':' + kp.minute + ' KST';
@@ -1703,7 +1718,8 @@ import './src/data.js?v=1';
     if (visitsBusy) return;
     visitsBusy = true;
     try {
-      var res = await sbRpc('get_visit_stats', { p_admin_key: ADMIN_SYNC_KEY, p_days: state.visitsDays });
+      var pDays = state.visitsDays === 'all' ? 90 : (Number(state.visitsDays) || 14);
+      var res = await sbRpc('get_visit_stats', { p_admin_key: ADMIN_SYNC_KEY, p_days: pDays });
       if (!res || !res.ok) throw new Error((res && res.reason) || 'error');
       VISITS = res;
       renderVisits();
@@ -1851,7 +1867,8 @@ import './src/data.js?v=1';
   $('visitsRefresh').addEventListener('click', function () { loadVisits(true); });
   document.querySelectorAll('#panel-visits [data-vdays]').forEach(function (b) {
     b.addEventListener('click', function () {
-      state.visitsDays = Number(this.getAttribute('data-vdays')) || 14;
+      var vd = this.getAttribute('data-vdays');
+      state.visitsDays = vd === 'all' ? 'all' : (Number(vd) || 14);
       document.querySelectorAll('#panel-visits [data-vdays]').forEach(function (x) {
         x.setAttribute('aria-pressed', String(x === b));
       });
