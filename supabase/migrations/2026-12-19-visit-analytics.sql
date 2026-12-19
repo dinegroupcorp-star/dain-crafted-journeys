@@ -191,6 +191,7 @@ declare
   v_last7_uv   integer := 0;  v_last7_pv   integer := 0;
   v_last30_uv  integer := 0;  v_last30_pv  integer := 0;
   v_total_uv   integer := 0;  v_total_pv   integer := 0;
+  v_first_date date;
   v_direct_uv  integer := 0;  v_direct_pv  integer := 0;
 
   v_daily      jsonb := '[]'::jsonb;
@@ -221,6 +222,11 @@ begin
          count(distinct e.visitor_id),
          count(*)
     into v_last7_uv, v_last7_pv, v_last30_uv, v_last30_pv, v_total_uv, v_total_pv
+    from public.visit_events e
+   where e.visit_date <= v_today;
+
+  -- 최초 기록일 — 기간 필터(p_days)·90일 창과 무관한 전체 기간의 첫 방문 날짜
+  select min(e.visit_date) into v_first_date
     from public.visit_events e
    where e.visit_date <= v_today;
 
@@ -312,7 +318,8 @@ begin
       'last30_uv',     v_last30_uv,
       'last30_pv',     v_last30_pv,
       'total_uv',      v_total_uv,
-      'total_pv',      v_total_pv
+      'total_pv',      v_total_pv,
+      'first_date',    case when v_first_date is null then null else to_char(v_first_date, 'YYYY-MM-DD') end
     ),
     'daily',     v_daily,
     'areas',     v_areas,
