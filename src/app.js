@@ -201,6 +201,68 @@ function deviceId() {
   }
 }
 
+/* ───────────── 방문자 통계 (비식별 · 개인정보 없음) ─────────────
+ * 브라우저마다 랜덤 UUID 하나(visitor_id)만 localStorage 에 두고, 화면이 열릴 때 1회 기록한다.
+ * IP·이름·이메일·쿠키 등 식별 정보는 보내지 않는다. 봇·관리자 화면은 세지 않는다.
+ * 실패해도 앱 동작에는 아무 영향이 없다(try/catch·catch 무시). */
+const VISITOR_KEY = 'owhoo2.visitor';
+function visitorId() {
+  try {
+    let v = localStorage.getItem(VISITOR_KEY);
+    if (!v || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v)) {
+      v = crypto.randomUUID
+        ? crypto.randomUUID()
+        : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+            const r = (Math.random() * 16) | 0;
+            return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+          });
+      localStorage.setItem(VISITOR_KEY, v);
+    }
+    return v;
+  } catch (e) {
+    return null;
+  }
+}
+function isBotVisit() {
+  try {
+    if (navigator.webdriver) return true;
+    const ua = navigator.userAgent || '';
+    if (/bot|crawler|spider|slurp|bingpreview|facebookexternalhit|kakaotalk-scrap|yeti|daumoa|googlebot|petalbot|gptbot|claudebot|anthropic|ccbot|curl|wget|python-|node-fetch|headlesschrome|lighthouse|pagespeed/i.test(ua)) return true;
+    if (/^\/admin(\.html)?(\/|$)/i.test(location.pathname || '')) return true;
+    if (document.prerendering) return true;
+  } catch (e) {}
+  return false;
+}
+const visitSent = new Set();   // 이 화면(세션)에서 이미 보낸 기록 — 같은 경로·상권은 한 번만
+function recordVisit(path, area, referrer) {
+  try {
+    if (!isSupabaseConfigured() || isBotVisit()) return;
+    const vid = visitorId();
+    if (!vid) return;
+    const p = String(path || '/').slice(0, 120);
+    const a = area && area !== 'all' ? String(area).slice(0, 40) : null;
+    const key = p + '|' + (a || '');
+    if (visitSent.has(key)) return;
+    visitSent.add(key);
+    fetch(sbRpcUrl('record_visit'), {
+      method: 'POST',
+      headers: { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_visitor_id: vid, p_path: p, p_area: a, p_referrer: referrer || null }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch (e) { /* 통계 기록 실패는 조용히 무시 */ }
+}
+function trackPageLoad() {
+  const path = location.pathname && location.pathname !== '/index.html' ? location.pathname : '/';
+  recordVisit(path, S.area, document.referrer || null);
+}
+function trackArea(area) {
+  if (area && area !== 'all') recordVisit('/area/' + area, area, null);
+}
+function trackStore(s) {
+  if (s) recordVisit('/store/' + s.id, s.area, null);
+}
+
 function agoText(iso) {
   const t0 = new Date(iso).getTime();
   if (!t0) return '';
@@ -579,6 +641,7 @@ function renderAreaRow() {
     b.onclick = () => {
       S.area = b.getAttribute('data-area');
       S.near = false;
+      trackArea(S.area);
       renderAreaRow();
       renderRail();
       refreshAll({ fit: true });
@@ -649,6 +712,7 @@ function openAreaPicker() {
     b.onclick = () => {
       S.area = b.getAttribute('data-pick');
       S.near = false;
+      trackArea(S.area);
       closeModal();
       renderAreaRow();
       refreshAll({ fit: true });
@@ -700,6 +764,7 @@ function renderFilterPanel() {
   $$('#areaGrid [data-farea]').forEach((b) => {
     b.onclick = () => {
       S.area = b.getAttribute('data-farea');
+      trackArea(S.area);
       renderFilterPanel();
       updateFilterPreview();
     };
@@ -896,6 +961,7 @@ function openDetail(id) {
   const s = storeById(id);
   if (!s) return;
   S.selectedId = id;
+  trackStore(s);
   refreshStatuses();
   renderDetail(s);
   syncStoreSeo(s);
@@ -2804,6 +2870,7 @@ function handleHash() {
 
 /* ───────────── 부팅 ───────────── */
 async function boot() {
+  trackPageLoad(); // 방문자 통계(비식별) — 실패해도 앱에는 영향 없음
   OWNER.load(); // 점주 매장·혜택(localStorage)을 먼저 불러와 목록·지도에 반영
   await loadStoreOverrides(); // 점주가 고친 영업시간·사진·혜택을 서버에서 얹는다
   syncLayout();

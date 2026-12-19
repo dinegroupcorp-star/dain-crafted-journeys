@@ -369,6 +369,47 @@ table.ct tbody tr:last-child td{border-bottom:0}
 .kv span{color:var(--ink-3);font-weight:600}
 .kv b{font-weight:700;color:var(--ink-2);text-align:right;word-break:break-all}
 
+/* ── 방문자 통계 ───────────────────────────────────────── */
+.vbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.vseg{display:inline-flex;background:#F6EFE5;border:1px solid var(--line-2);border-radius:10px;padding:3px;gap:2px}
+.vseg button{padding:6px 13px;border-radius:8px;font-size:12.5px;font-weight:800;color:var(--ink-3)}
+.vseg button:hover{color:var(--ink-2)}
+.vseg button[aria-pressed="true"]{background:#fff;color:var(--orange-deep);box-shadow:var(--shadow-s)}
+.vseg button:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.vchart{overflow-x:auto;padding:4px 16px 12px}
+.vinner{display:flex;align-items:flex-end;gap:6px;height:200px}
+.vinner.d14{min-width:420px}
+.vinner.d30{min-width:620px;gap:4px}
+.vcol{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+.vbars{display:flex;align-items:flex-end;justify-content:center;gap:2px;width:100%;height:170px}
+.vb{display:block;width:44%;max-width:16px;border-radius:4px 4px 0 0;transition:height .2s}
+.vb--uv{background:linear-gradient(180deg,#FB923C,#F97316)}
+.vb--pv{background:#FBD9B8}
+.vb.zero{background:#F1E7D9;height:2px !important}
+.vx{font-size:10.5px;line-height:1;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.vcol.isToday .vx{color:var(--orange-deep);font-weight:800}
+.vlegend{display:flex;gap:14px;padding:0 18px;font-size:11.5px;font-weight:700;color:var(--ink-3)}
+.vlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:start}
+@media (max-width:900px){.vgrid{grid-template-columns:1fr}}
+.vhead,.vrow{display:grid;grid-template-columns:24px minmax(0,1fr) 62px 54px;gap:8px;align-items:center}
+.vhead{padding:0 2px 7px;border-bottom:1px solid var(--line);font-size:10.5px;font-weight:800;color:var(--ink-3);letter-spacing:.3px}
+.vhead span:nth-child(3),.vhead span:nth-child(4){text-align:right}
+.vrow{padding:9px 2px;border-bottom:1px dashed var(--line);font-size:13px}
+.vrow:last-child{border-bottom:0}
+.rn{font-size:11px;font-weight:800;color:var(--ink-3);text-align:center}
+.rk{min-width:0;font-weight:700;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vmeter{display:block;height:5px;border-radius:99px;background:#F3ECE1;margin-top:5px;overflow:hidden}
+.vmeter i{display:block;height:100%;border-radius:99px;background:var(--orange)}
+.rv{text-align:right;font-variant-numeric:tabular-nums;font-weight:800;color:var(--ink-2)}
+.vdelta{font-size:12.5px;font-weight:800}
+.vdelta.up{color:var(--green)} .vdelta.down{color:var(--red)} .vdelta.flat{color:var(--ink-3)}
+table.ct.vt{min-width:0}
+@media (max-width:520px){
+  .vhead,.vrow{grid-template-columns:20px minmax(0,1fr) 52px 46px;gap:6px}
+  .vbars{height:150px}
+}
+
 /* 토스트 */
 .toast{
   position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:200;
@@ -485,6 +526,9 @@ table.ct tbody tr:last-child td{border-bottom:0}
       <button class="tab" id="tab-claims" role="tab" aria-selected="false" aria-controls="panel-claims" data-tab="claims" type="button">
         점주 승인 <span class="cnt" id="tabCountClaims">0</span>
       </button>
+      <button class="tab" id="tab-visits" role="tab" aria-selected="false" aria-controls="panel-visits" data-tab="visits" type="button">
+        방문자 통계 <span class="cnt" id="tabCountVisits">—</span>
+      </button>
       <button class="tab" id="tab-settings" role="tab" aria-selected="false" aria-controls="panel-settings" data-tab="settings" type="button">
         실서버 연동<span class="tw">(Supabase)</span>
       </button>
@@ -583,6 +627,24 @@ table.ct tbody tr:last-child td{border-bottom:0}
           <div id="claimsBody"></div>
         </div>
       </div>
+    </section>
+
+    <!-- 방문자 통계 -->
+    <section class="panel" id="panel-visits" role="tabpanel" aria-labelledby="tab-visits" hidden>
+      <div class="vbar">
+        <div class="vseg" role="group" aria-label="조회 기간">
+          <button type="button" data-vdays="7" aria-pressed="false">7일</button>
+          <button type="button" data-vdays="14" aria-pressed="true">14일</button>
+          <button type="button" data-vdays="30" aria-pressed="false">30일</button>
+        </div>
+        <span id="visitRange" class="muted" style="font-size:12px"></span>
+        <div class="toolbar-right">
+          <span id="visitStamp" class="muted" style="font-size:12px;align-self:center"></span>
+          <button id="visitsRefresh" class="btn btn--ghost btn--sm" type="button">새로고침</button>
+        </div>
+      </div>
+      <section class="stats" id="visitSummary" aria-label="오늘 방문 요약"></section>
+      <div id="visitBody"></div>
     </section>
 
     <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
@@ -907,7 +969,7 @@ import './src/data.js?v=1';
   }
 
   /* ── 화면 상태 ────────────────────────────────────────── */
-  var state = { tab: 'stores', area: 'all', q: '', passOnly: false, couponStatus: 'all', openId: null };
+  var state = { tab: 'stores', area: 'all', q: '', passOnly: false, couponStatus: 'all', openId: null, visitsDays: 14 };
   var entered = false;
 
   /* ── 로그인 화면 ──────────────────────────────────────── */
@@ -968,7 +1030,11 @@ import './src/data.js?v=1';
       store: '<path d="M4 9h16l-1 10H5L4 9Zm1-4h14l1 4H4l1-4Z"/><path d="M9 13v3M15 13v3"/>',
       ticket: '<path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4V7Z"/><path d="M13 8v1M13 12v1M13 16v1"/>',
       clock: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/>',
-      pin: '<path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>'
+      pin: '<path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
+      users: '<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.6-3.4 3.1-5.4 6.5-5.4s5.9 2 6.5 5.4"/><path d="M16 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.9c2.2.5 3.7 2.2 4 5.1"/>',
+      eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+      trend: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+      cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/>'
     }[kind] || '';
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
   }
@@ -1500,11 +1566,162 @@ import './src/data.js?v=1';
     }
   }
 
-  /* ── 탭 전환 ──────────────────────────────────────────── */
+  /* ── 방문자 통계 탭 ───────────────────────────────────── */
+  var VISITS = null;          // 마지막 get_visit_stats 응답
+  var visitsBusy = false;
+  function fmtNum(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+  function shortDate(iso) { return String(iso || '').slice(5).replace('-', '.'); }
+  function weekdayKo(iso) {
+    try {
+      var d = new Date(iso + 'T00:00:00+09:00');
+      return new Intl.DateTimeFormat('ko-KR', { weekday: 'short', timeZone: TZ }).format(d);
+    } catch (e) { return ''; }
+  }
+  function visitTopList(items, kind) {
+    var label = kind === 'area' ? '상권' : (kind === 'ref' ? '유입 도메인' : '화면 경로');
+    var rows = items || [];
+    if (!rows.length) return '<div class="empty" style="padding:24px 10px"><b>아직 기록이 없습니다.</b>접속이 쌓이면 여기에 표시됩니다.</div>';
+    var maxPv = 1;
+    rows.forEach(function (x) { if ((x.pv || 0) > maxPv) maxPv = x.pv; });
+    return '<div class="vhead"><span>#</span><span>' + label + '</span><span>방문자</span><span>조회</span></div>' +
+      rows.map(function (x, i) {
+        var name = kind === 'area' ? x.area : (kind === 'ref' ? x.referrer : x.path);
+        var pct = Math.max(4, Math.round((x.pv || 0) / maxPv * 100));
+        return '<div class="vrow">' +
+          '<span class="rn">' + (i + 1) + '</span>' +
+          '<span class="rk">' + esc(name) + '<span class="vmeter"><i style="width:' + pct + '%"></i></span></span>' +
+          '<span class="rv">' + fmtNum(x.uv) + '</span>' +
+          '<span class="rv">' + fmtNum(x.pv) + '</span>' +
+          '</div>';
+      }).join('');
+  }
+
+  function renderVisits() {
+    var v = VISITS;
+    if (!v || !v.ok) return;
+    var s = v.summary || {};
+    var today = v.today, yday = v.yesterday;
+    var dUv = s.delta_uv || 0;
+
+    // 1) 요약 카드 4개
+    var cards = [
+      { cls: '', label: '오늘 접속자 (UV)', val: fmtNum(s.today_uv), unit: '명', note: '고유 방문자 · ' + shortDate(today) + ' (' + weekdayKo(today) + ') KST 기준', ic: 'users' },
+      { cls: 'stat--gold', label: '오늘 조회수 (PV)', val: fmtNum(s.today_pv), unit: '회', note: '페이지 열람 + 매장·상권 조회 합계', ic: 'eye' },
+      { cls: 'stat--green', label: '어제 대비', val: (dUv > 0 ? '+' : dUv < 0 ? '−' : '') + fmtNum(Math.abs(dUv)), unit: '명',
+        note: '어제 UV ' + fmtNum(s.yesterday_uv) + '명' + (s.delta_uv_pct != null ? ' · ' + (s.delta_uv_pct > 0 ? '+' : '') + s.delta_uv_pct + '%' : (s.today_uv > 0 && s.yesterday_uv === 0 ? ' · 어제는 기록 없음' : ' · 변동 없음')),
+        ic: 'trend', color: dUv > 0 ? 'var(--green)' : (dUv < 0 ? 'var(--red)' : '') },
+      { cls: 'stat--ink', label: '최근 7일 누적 접속자', val: fmtNum(s.last7_uv), unit: '명', note: '7일 고유 방문자 · 조회 ' + fmtNum(s.last7_pv) + '회', ic: 'cal' }
+    ];
+    $('visitSummary').innerHTML = cards.map(function (c) {
+      return '<article class="stat ' + c.cls + '">' +
+        '<div class="stat-top"><span class="stat-label">' + c.label + '</span><span class="stat-ico">' + icon(c.ic) + '</span></div>' +
+        '<div class="stat-val"' + (c.color ? ' style="color:' + c.color + '"' : '') + '>' + c.val + '<em>' + c.unit + '</em></div>' +
+        '<div class="stat-note">' + esc(c.note) + '</div></article>';
+    }).join('');
+    $('tabCountVisits').textContent = fmtNum(s.today_uv);
+
+    // 2) 일별 추이 막대 차트 + 일별 상세 표
+    var daily = v.daily || [];
+    var maxV = 1;
+    daily.forEach(function (d) { if (d.pv > maxV) maxV = d.pv; if (d.uv > maxV) maxV = d.uv; });
+    var bars = daily.map(function (d, i) {
+      var isToday = d.date === today;
+      var showLabel = v.days <= 14 || isToday || ((daily.length - 1 - i) % 2 === 0);
+      var uh = d.uv ? Math.max(3, Math.round(d.uv / maxV * 100)) : 0;
+      var ph = d.pv ? Math.max(3, Math.round(d.pv / maxV * 100)) : 0;
+      var tip = shortDate(d.date) + ' (' + weekdayKo(d.date) + ') · 접속자 ' + d.uv + '명 · 조회 ' + d.pv + '회';
+      return '<div class="vcol' + (isToday ? ' isToday' : '') + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
+        '<div class="vbars">' +
+          '<span class="vb vb--uv' + (d.uv ? '' : ' zero') + '" style="height:' + uh + '%"></span>' +
+          '<span class="vb vb--pv' + (d.pv ? '' : ' zero') + '" style="height:' + ph + '%"></span>' +
+        '</div>' +
+        '<div class="vx">' + (showLabel ? esc(shortDate(d.date)) : '&nbsp;') + '</div>' +
+      '</div>';
+    }).join('');
+    var chartInner = '<div class="vinner' + (v.days >= 30 ? ' d30' : (v.days > 7 ? ' d14' : '')) + '">' + bars + '</div>';
+    var withDelta = daily.map(function (d, i) {
+      var prev = i > 0 ? daily[i - 1] : null;
+      return { date: d.date, uv: d.uv, pv: d.pv, duv: prev ? d.uv - prev.uv : null };
+    });
+    var trs = withDelta.slice().reverse().map(function (d) {
+      var isToday = d.date === today;
+      return '<tr' + (isToday ? ' style="background:#FFF7EA"' : '') + '>' +
+        '<td><b>' + esc(d.date.replace(/-/g, '.')) + '</b>' + (isToday ? ' <span class="badge badge--amber">오늘</span>' : '') + '</td>' +
+        '<td>' + esc(weekdayKo(d.date)) + '</td>' +
+        '<td><b>' + fmtNum(d.uv) + '</b></td>' +
+        '<td>' + fmtNum(d.pv) + '</td>' +
+        '<td>' + (d.duv == null ? '<span class="muted">—</span>' : (d.duv === 0 ? '<span class="muted">0</span>' : '<span class="vdelta ' + (d.duv > 0 ? 'up' : 'down') + '">' + (d.duv > 0 ? '+' : '') + d.duv + '</span>')) + '</td>' +
+        '</tr>';
+    }).join('');
+    var tableHtml = '<div class="table-scroll"><table class="ct vt">' +
+      '<thead><tr><th>날짜</th><th>요일</th><th>접속자 (UV)</th><th>조회수 (PV)</th><th>전일 대비 UV</th></tr></thead>' +
+      '<tbody>' + trs + '</tbody></table></div>';
+
+    // 3) 인기 상권 / 주요 유입 경로 / 많이 본 화면
+    var refs = (v.referrers || []).slice();
+    if (v.direct && v.direct.pv) refs.push({ referrer: '직접 방문 · 기타', uv: v.direct.uv || 0, pv: v.direct.pv });
+    refs.sort(function (a, b) { return b.pv - a.pv; });
+
+    $('visitBody').innerHTML =
+      '<div class="card">' +
+        '<div class="card-h"><div><h2>일별 추이</h2><p>최근 ' + v.days + '일 · 한국 시간(KST) 날짜 기준</p></div></div>' +
+        '<div class="vlegend" aria-hidden="true"><span><i style="background:#F97316"></i>접속자(UV)</span><span><i style="background:#FBD9B8"></i>조회수(PV)</span></div>' +
+        '<div class="vchart">' + chartInner + '</div>' +
+      '</div>' +
+      '<div class="card" style="margin-top:14px">' +
+        '<div class="card-h"><div><h2>일별 상세</h2><p>날짜·요일·접속자(UV)·조회수(PV)·전일 대비 (KST)</p></div></div>' +
+        tableHtml +
+      '</div>' +
+      '<div class="vgrid">' +
+        '<div class="card"><div class="card-h"><div><h2>인기 상권</h2><p>손님이 상권을 고르거나 매장을 열어 본 횟수 · 최근 ' + v.days + '일</p></div></div><div class="card-b">' + visitTopList(v.areas, 'area') + '</div></div>' +
+        '<div class="card"><div class="card-h"><div><h2>주요 유입 경로</h2><p>외부에서 들어온 도메인 · 나머지는 직접 방문 · 최근 ' + v.days + '일</p></div></div><div class="card-b">' + visitTopList(refs, 'ref') + '</div></div>' +
+      '</div>' +
+      '<div class="card" style="margin-top:14px">' +
+        '<div class="card-h"><div><h2>많이 본 화면</h2><p>경로별 방문자(UV)·조회수(PV) · 최근 ' + v.days + '일</p></div></div>' +
+        '<div class="card-b">' + visitTopList(v.paths, 'path') + '</div>' +
+      '</div>' +
+      '<div class="card" style="margin-top:14px"><div class="card-b"><div class="note">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>' +
+        '<div><b>개인정보는 저장하지 않습니다. </b>IP 주소·이름·이메일·계정·쿠키 식별값 없이, 브라우저마다 생성한 랜덤 UUID(visitor_id)와 한국 시간(KST) 날짜만으로 접속자(UV)와 조회수(PV)를 셀니다. 유입 경로는 도메인만 남기고 검색어·전체 주소는 버리며, 봇과 관리자 화면은 집계에서 빠집니다. 숫자는 Supabase 테이블 <code>visit_events</code>·<code>daily_visits</code>에 쌓이고 이 화면은 <code>get_visit_stats</code> RPC로만 읽습니다.</div>' +
+      '</div></div></div>';
+
+    // 기간 표시
+    if (daily.length) $('visitRange').textContent = shortDate(daily[0].date) + ' ~ ' + shortDate(today) + ' · 최근 ' + v.days + '일';
+    try {
+      var kp = kstParts(new Date(v.generated_at || Date.now()));
+      $('visitStamp').textContent = '기준 ' + kp.month + '.' + kp.day + ' ' + kp.hour + ':' + kp.minute + ' KST';
+    } catch (e) {}
+  }
+
+  async function loadVisits(showToast) {
+    if (!isSupabaseConfigured()) {
+      $('visitSummary').innerHTML = '';
+      $('visitBody').innerHTML = '<div class="card"><div class="card-b"><div class="empty"><b>실서버가 연결되지 않았습니다.</b>Supabase 설정을 확인하면 방문자 통계를 볼 수 있습니다.</div></div></div>';
+      $('tabCountVisits').textContent = '—';
+      return;
+    }
+    if (visitsBusy) return;
+    visitsBusy = true;
+    try {
+      var res = await sbRpc('get_visit_stats', { p_admin_key: ADMIN_SYNC_KEY, p_days: state.visitsDays });
+      if (!res || !res.ok) throw new Error((res && res.reason) || 'error');
+      VISITS = res;
+      renderVisits();
+      if (showToast) toast('방문자 통계를 다시 읽었습니다.');
+    } catch (e) {
+      $('visitSummary').innerHTML = '';
+      $('visitBody').innerHTML = '<div class="card"><div class="card-b"><div class="empty"><b>방문자 통계를 읽지 못했습니다.</b>' + esc(e && e.message ? e.message : String(e)) + '</div></div></div>';
+      $('tabCountVisits').textContent = '—';
+    } finally {
+      visitsBusy = false;
+    }
+  }
+
+  /* ── 탭 전환 ─────────────────────────────────────────── */
   function switchTab(name) {
-    if (['stores', 'coupons', 'claims', 'settings'].indexOf(name) === -1) name = 'stores';
+    if (['stores', 'coupons', 'claims', 'visits', 'settings'].indexOf(name) === -1) name = 'stores';
     state.tab = name;
-    ['stores', 'coupons', 'claims', 'settings'].forEach(function (k) {
+    ['stores', 'coupons', 'claims', 'visits', 'settings'].forEach(function (k) {
       var tab = $('tab-' + k);
       var panel = $('panel-' + k);
       var on = k === name;
@@ -1513,6 +1730,7 @@ import './src/data.js?v=1';
     });
     if (name === 'coupons') renderCoupons();
     if (name === 'claims') loadClaims();
+    if (name === 'visits') loadVisits();
     if (name === 'settings') { loadSettingsForm(); renderMode(); }
     if (location.hash !== '#' + name) {
       try { history.replaceState(null, '', '#' + name); } catch (e) {}
@@ -1543,9 +1761,10 @@ import './src/data.js?v=1';
       renderMode();
       renderCoupons();
       loadLive();   // Supabase 매장·쿠폰을 실시간으로 읽어온다
+      loadVisits(); // 오늘 방문자 수(탭 배지) — 실패해도 조용히 넘어간다
     }
     var h = (location.hash || '').replace('#', '');
-    switchTab(['stores', 'coupons', 'claims', 'settings'].indexOf(h) !== -1 ? h : state.tab);
+    switchTab(['stores', 'coupons', 'claims', 'visits', 'settings'].indexOf(h) !== -1 ? h : state.tab);
   }
 
   function logout() {
@@ -1629,12 +1848,23 @@ import './src/data.js?v=1';
   $('sbTest').addEventListener('click', testSupabase);
   $('sbClear').addEventListener('click', clearSupabase);
 
+  $('visitsRefresh').addEventListener('click', function () { loadVisits(true); });
+  document.querySelectorAll('#panel-visits [data-vdays]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.visitsDays = Number(this.getAttribute('data-vdays')) || 14;
+      document.querySelectorAll('#panel-visits [data-vdays]').forEach(function (x) {
+        x.setAttribute('aria-pressed', String(x === b));
+      });
+      loadVisits();
+    });
+  });
+
   document.querySelectorAll('.tab').forEach(function (t) {
     t.addEventListener('click', function () { switchTab(this.dataset.tab); });
   });
   window.addEventListener('hashchange', function () {
     var h = (location.hash || '').replace('#', '');
-    if (h && ['stores', 'coupons', 'settings'].indexOf(h) !== -1 && h !== state.tab) switchTab(h);
+    if (h && ['stores', 'coupons', 'claims', 'visits', 'settings'].indexOf(h) !== -1 && h !== state.tab) switchTab(h);
   });
 
   /* ── 시작 ─────────────────────────────────────────────── */
