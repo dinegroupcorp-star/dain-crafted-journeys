@@ -62,6 +62,9 @@ alter table public.daily_visits enable row level security;
 
 revoke all on public.visit_events from public, anon, authenticated;
 revoke all on public.daily_visits from public, anon, authenticated;
+-- service_role(서버·운영용)은 정리·점검을 위해 읽고 지울 수 있게 둔다.
+grant all on public.visit_events to service_role;
+grant all on public.daily_visits to service_role;
 do $$
 begin
   if exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
