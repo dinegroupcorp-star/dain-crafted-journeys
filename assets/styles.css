@@ -951,6 +951,12 @@ h1, h2, h3, p { margin: 0; }
 .partnerCardDesc { margin-top: 5px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); line-height: 1.62; letter-spacing: -.2px; }
 .partnerList { margin: 6px 0 0; padding-left: 15px; }
 .partnerList li { font-size: 12.5px; font-weight: 600; color: var(--ink-3); line-height: 1.6; margin-bottom: 2px; letter-spacing: -.2px; }
+.partnerSummary {
+  margin-top: 9px; padding: 8px 10px; border-radius: 10px;
+  background: rgba(255, 255, 255, .72); border: 1px solid #F8D2B4;
+  font-size: 12.5px; font-weight: 800; color: var(--amber-deep);
+  line-height: 1.5; letter-spacing: -.2px; text-align: center; word-break: keep-all;
+}
 .partnerCta { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; margin-top: 10px; text-align: center; text-decoration: none; height: 44px; padding: 0 12px; border-radius: 12px; font-size: 13.5px; font-weight: 900; letter-spacing: -.3px; }
 .partnerCta.partnerCta--main {
   margin-top: 10px; height: 50px; border-radius: 13px; font-size: 15px;
@@ -1685,21 +1691,6 @@ img.footMark { display: block; background: none; padding: 0; object-fit: cover; 
 .ownerBenefitBannerFoot { font-size: 11px; font-weight: 700; color: #A8735A; margin-top: 3px; }
 
 /* 사장님 입점 모달 상단 진입 카드 */
-.partnerOwnerCta {
-  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
-  margin-bottom: 10px; padding: 11px 12px; border-radius: 14px;
-  background: linear-gradient(145deg, #2A211A 0%, #191512 100%);
-  box-shadow: 0 8px 20px rgba(25, 21, 18, .2);
-}
-.partnerOwnerIcon {
-  flex: 0 0 auto; width: 36px; height: 36px; line-height: 36px; text-align: center;
-  border-radius: 10px; background: rgba(255, 255, 255, .1); font-size: 20px;
-}
-.partnerOwnerText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.partnerOwnerText b { font-size: 13.5px; font-weight: 900; color: #fff; letter-spacing: -.3px; }
-.partnerOwnerText em { font-style: normal; font-size: 11px; font-weight: 600; color: #FFC79B; line-height: 1.4; }
-.partnerOwnerChev { flex: 0 0 auto; color: #FFC79B; font-size: 17.5px; font-weight: 900; }
-
 @media (min-width: 900px) {
   #ownerPanel {
     position: fixed; top: 50%; bottom: auto; left: 50%; right: auto;

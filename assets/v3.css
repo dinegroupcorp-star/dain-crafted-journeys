@@ -524,7 +524,6 @@ img.loginMark { display: inline-block; vertical-align: middle; background: none;
 
 /* 사장님 입점 모달 톤 */
 .partnerEmoji { display: none; }
-.partnerOwnerIcon { display: none; }
 .partnerCard { background: #FAFAFA; border-color: var(--line); box-shadow: none; }
 .partnerCard--main { background: linear-gradient(160deg, #FFF9F3 0%, #FFEEDF 100%); border-color: #F6B98E; box-shadow: 0 6px 18px rgba(242, 107, 33, .12); }
 .partnerCard--sub { background: #FAFAFA; border-color: var(--line); box-shadow: none; }
@@ -887,6 +886,7 @@ body { display: block; }
 .partnerCardTitle { font-size: 15px; }
 .partnerCardDesc { font-size: 13px; }
 .partnerList li { font-size: 13px; }
+.partnerSummary { font-size: 13px; }
 .partnerContact b { font-size: 13px; }
 .partnerContact span { font-size: 14px; }
 

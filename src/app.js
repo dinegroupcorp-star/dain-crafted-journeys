@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=53';
+} from './i18n.js?v=54';
 import { createOwnerCenter } from './owner.js?v=13';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -2210,11 +2210,6 @@ function openPartnerModal() {
       '<h2 class="modalTitle">' + esc(t('partner.title')) + '</h2>' +
       '<p class="modalDesc">' + esc(t('partner.sub')) + '</p>' +
       '</div>' +
-      '<button class="partnerOwnerCta" id="partnerOwner">' +
-      '<span class="partnerOwnerIcon" aria-hidden="true">🧑‍🍳</span>' +
-      '<span class="partnerOwnerText"><b>' + esc(t('owner.centerCta')) + '</b><em>' + esc(t('owner.centerCtaSub')) + '</em></span>' +
-      '<span class="partnerOwnerChev" aria-hidden="true">›</span>' +
-      '</button>' +
       '<div class="partnerCard partnerCard--main">' +
       '<div class="partnerCardTitle">' + esc(t('partner.freeTitle')) + '</div>' +
       '<ul class="partnerList">' +
@@ -2222,6 +2217,7 @@ function openPartnerModal() {
       '<li>' + esc(t('partner.free2')) + '</li>' +
       '<li>' + esc(t('partner.free3')) + '</li>' +
       '</ul>' +
+      '<p class="partnerSummary">' + esc(t('partner.freeSummary')) + '</p>' +
       '<button class="btn partnerCta partnerCta--main" id="partnerStart" type="button">' + esc(t('partner.freeCta')) + '</button>' +
       '</div>' +
       '<div class="partnerCard partnerCard--sub">' +
@@ -2240,11 +2236,6 @@ function openPartnerModal() {
   if (c) c.onclick = closeModal;
   const start = $('#partnerStart');
   if (start) start.onclick = () => {
-    closeModal();
-    OWNER.openCenter({ tab: 'link' });
-  };
-  const po = $('#partnerOwner');
-  if (po) po.onclick = () => {
     closeModal();
     OWNER.openCenter({ tab: 'link' });
   };
