@@ -713,13 +713,15 @@ class KakaoEngine {
     const sw = b.getSouthWest();
     const out = { south: sw.getLat(), north: ne.getLat(), west: sw.getLng(), east: ne.getLng() };
     if (insetBottom > 0) {
-      const size = this.map.getSize();
-      if (size.height - insetBottom > 24) {
+      // 카카오 Map 에는 getSize() 가 없다 → 지도 컨테이너 DOM 크기를 쓴다
+      const w = this.container ? this.container.clientWidth : 0;
+      const h = this.container ? this.container.clientHeight : 0;
+      if (w > 0 && h - insetBottom > 24) {
         let south = null;
         try {
           const proj = this.map.getProjection && this.map.getProjection();
-          if (proj && proj.coordsFromPoint) {
-            const ll = proj.coordsFromPoint(new kakao.maps.Point(size.width / 2, size.height - insetBottom));
+          if (proj && proj.coordsFromContainerPoint) {
+            const ll = proj.coordsFromContainerPoint(new kakao.maps.Point(w / 2, h - insetBottom));
             if (ll && ll.getLat) south = ll.getLat();
           }
         } catch (e) {}

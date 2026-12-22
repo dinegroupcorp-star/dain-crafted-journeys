@@ -4,7 +4,7 @@
 import DATA from './data.js?v=35';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines, applyHoursToStore, photoUrl } from './hours.js?v=27';
 import { createBackend, REASON_TEXT } from './backend.js?v=30';
-import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=35';
+import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=36';
 import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from './config.js?v=31';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
