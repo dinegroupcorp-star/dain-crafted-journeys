@@ -1,13 +1,15 @@
 /* 지도 엔진 어댑터
  * 앱은 엔진 API만 알고, 타일·SDK 교체는 여기서만 한다.
- *   엔진 API: setPins / setCenter / setHome / fitPoints / setMe / invalidate / onMoveEnd / destroy
+ *   엔진 API: setPins / setCenter / setHome / fitPoints / setMe / invalidate / getBounds / onMoveEnd / destroy
+ *   onMoveEnd(cb) 의 cb 는 { user: true|false } 를 받는다 — 앱이 프로그램으로 옮긴(setCenter·fitPoints·setHome·nudge) 것이 아니라
+ *   사용자가 지도를 드래그·줌해서 옮겼을 때만 user=true 다.
  *
  * 기본: Leaflet + CartoDB Voyager(고대비·깔끔)
  * 카카오: KAKAO_JS_KEY + 도메인 등록 후 CONFIG.TILE_PROVIDER='kakao' 로 전환.
  *        (미등록 상태에서는 자동으로 Leaflet으로 폴백하고 안내 로그만 남긴다)
  */
 import { CONFIG, isKakaoConfigured } from './config.js?v=31';
-import { t, getLang, translateArea, translateRegion, REGION_OF } from './i18n.js?v=36';
+import { t, getLang, translateArea, translateRegion, REGION_OF } from './i18n.js?v=55';
 
 /* ─── 지도 표시 범위 ───
  * 기본 화면과 이동·축소에서 북한 지역이 나오지 않도록 남한 범위로 묶는다.
@@ -133,7 +135,10 @@ class LeafletEngine {
     this.markerLayer = L.layerGroup().addTo(this.map);
     this.meMarker = null;
     this._moveCb = null;
-    this.map.on('moveend', () => this._moveCb && this._moveCb());
+    this._progAt = 0; // 앱이 프로그램으로 지도를 옮긴 시각 — 곧바로 오는 moveend 는 사용자 조작이 아니다
+    this.map.on('moveend', () => {
+      if (this._moveCb) this._moveCb({ user: performance.now() - this._progAt > 1500 });
+    });
   }
   onMoveEnd(cb) {
     this._moveCb = cb;
@@ -286,15 +291,18 @@ class LeafletEngine {
     mk.addTo(this.markerLayer);
   }
   setCenter(lat, lng, zoom) {
+    this._progAt = performance.now();
     if (zoom) this.map.flyTo([lat, lng], Math.max(zoom, MAP_MIN_ZOOM), { duration: 0.65 });
     else this.map.panTo([lat, lng], { duration: 0.65 });
   }
   /** 첫 화면(수도권)으로 — 애니메이션 없이 */
   setHome() {
+    this._progAt = performance.now();
     this.map.setView([HOME_VIEW.lat, HOME_VIEW.lng], HOME_VIEW.zoom, { animate: false });
   }
   fitPoints(points, opts = {}) {
     if (!points.length) return;
+    this._progAt = performance.now();
     this.map.stop();
     const b = L.latLngBounds(points.map((p) => [p.lat, p.lng]));
     this.map.flyToBounds(b, {
@@ -321,10 +329,23 @@ class LeafletEngine {
     const b = L.latLngBounds(points.map((p) => [p.lat, p.lng]));
     return { center: b.getCenter(), zoom: this.map.getBoundsZoom(b) };
   }
+  /** 화면에 보이는 지도 범위. insetBottom(px) 은 하단 목록 시트에 가려진 높이를 뺀다 */
+  getBounds(insetBottom = 0) {
+    const b = this.map.getBounds();
+    const out = { south: b.getSouth(), north: b.getNorth(), west: b.getWest(), east: b.getEast() };
+    if (insetBottom > 0) {
+      const size = this.map.getSize();
+      const y = size.y - insetBottom;
+      if (y > 24) out.south = this.map.containerPointToLatLng([size.x / 2, y]).lat;
+    }
+    return out;
+  }
   nudge(dy) {
+    this._progAt = performance.now();
     this.map.panBy([0, dy], { animate: false });
   }
   invalidate() {
+    this._progAt = performance.now();
     this.map.invalidateSize();
   }
   destroy() {
@@ -365,6 +386,14 @@ function worldPoint(lat, lng, zoom) {
     x: ((lng + 180) / 360) * size,
     y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * size,
   };
+}
+function latToWorldY(lat, zoom) {
+  return worldPoint(lat, 0, zoom).y;
+}
+function worldYToLat(y, zoom) {
+  const size = 256 * Math.pow(2, zoom);
+  const n = Math.PI - (2 * Math.PI * y) / size;
+  return (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
 }
 /** 현위치 마커 이미지 (파란 점 + 옅은 후광) */
 let meImageCache = null;
@@ -411,6 +440,7 @@ class KakaoEngine {
     this._animating = false;
     this._raf = null;
     this._idleTimer = null;
+    this._progAt = 0; // 앱이 프로그램으로 지도를 옮긴 시각
     kakao.maps.event.addListener(this.map, 'idle', () => {
       if (this._animating) return;
       clearTimeout(this._idleTimer);
@@ -419,9 +449,12 @@ class KakaoEngine {
         // 북한·해외가 화면에 들어오면 중심을 되돌리고, 다음 idle 에서 마무리한다
         if (this._keepInSouthKorea()) return;
         this._reattachMe();
-        if (this._moveCb) this._moveCb();
+        this._emitMove();
       }, 80);
     });
+  }
+  _emitMove() {
+    if (this._moveCb) this._moveCb({ user: performance.now() - this._progAt > 1500 });
   }
   /** 지도 중심을 남한 범위 안으로 되돌린다 (카카오 SDK 에는 범위 제한이 없다) */
   _keepInSouthKorea() {
@@ -437,6 +470,7 @@ class KakaoEngine {
     else if (sw.getLng() < SOUTH_KOREA.west) dLng += SOUTH_KOREA.west - sw.getLng();
     if (Math.abs(dLat) < 0.0015 && Math.abs(dLng) < 0.0015) return false;
     const c = this.map.getCenter();
+    this._progAt = performance.now(); // 범위 밖으로 나가 되돌리는 이동은 사용자 조작이 아니다
     this.map.panTo(new kakao.maps.LatLng(c.getLat() + dLat, c.getLng() + dLng));
     return true;
   }
@@ -598,7 +632,7 @@ class KakaoEngine {
     if (Math.abs(from.lat - lat) < 1e-7 && Math.abs(from.lng - lng) < 1e-7) {
       this._animating = false;
       this._reattachMe();
-      if (this._moveCb) this._moveCb();
+      this._emitMove();
       return;
     }
     this._animating = true;
@@ -614,7 +648,7 @@ class KakaoEngine {
         this._raf = null;
         this._animating = false;
         this._reattachMe();
-        if (this._moveCb) this._moveCb();
+        this._emitMove();
       }
     };
     this._raf = requestAnimationFrame(step);
@@ -624,15 +658,17 @@ class KakaoEngine {
     if (this.meMarker && this.meMarker.getMap() == null) this.meMarker.setMap(this.map);
   }
   setCenter(lat, lng, zoom) {
+    this._progAt = performance.now();
     this._flyTo(lat, lng, zoom ? levelFromZoom(Math.max(zoom, MAP_MIN_ZOOM)) : this.map.getLevel());
   }
   /** 첫 화면(수도권)으로 */
   setHome() {
+    this._progAt = performance.now();
     if (this._raf) { cancelAnimationFrame(this._raf); this._raf = null; }
     this.map.setLevel(levelFromZoom(HOME_VIEW.zoom), { animate: false });
     this.map.setCenter(new kakao.maps.LatLng(HOME_VIEW.lat, HOME_VIEW.lng));
     this._reattachMe();
-    if (this._moveCb) this._moveCb();
+    this._emitMove();
   }
   _fit(points, opts = {}, subset) {
     if (!points.length) return;
@@ -647,6 +683,7 @@ class KakaoEngine {
     if (subset && subset.length === 1) this.map.setCenter(bounds.getSouthWest());
   }
   fitPoints(points, opts = {}) {
+    this._progAt = performance.now();
     this._fit(points, opts);
   }
   /** 현위치: 카카오 CustomOverlay 는 레벨 변경 뒤 DOM 재삽입이 누락되는 경우가 있어 Marker 로 그린다 */
@@ -669,10 +706,35 @@ class KakaoEngine {
       level: this.map.getLevel(),
     };
   }
+  /** 화면에 보이는 지도 범위. insetBottom(px) 은 하단 목록 시트에 가려진 높이를 뺀다 */
+  getBounds(insetBottom = 0) {
+    const b = this.map.getBounds();
+    const ne = b.getNorthEast();
+    const sw = b.getSouthWest();
+    const out = { south: sw.getLat(), north: ne.getLat(), west: sw.getLng(), east: ne.getLng() };
+    if (insetBottom > 0) {
+      const size = this.map.getSize();
+      if (size.height - insetBottom > 24) {
+        let south = null;
+        try {
+          const proj = this.map.getProjection && this.map.getProjection();
+          if (proj && proj.coordsFromPoint) {
+            const ll = proj.coordsFromPoint(new kakao.maps.Point(size.width / 2, size.height - insetBottom));
+            if (ll && ll.getLat) south = ll.getLat();
+          }
+        } catch (e) {}
+        if (south == null) south = worldYToLat(latToWorldY(out.south, this.zoom) - insetBottom, this.zoom);
+        out.south = south;
+      }
+    }
+    return out;
+  }
   nudge(dy) {
+    this._progAt = performance.now();
     this.map.panBy(0, dy);
   }
   invalidate() {
+    this._progAt = performance.now();
     this.map.relayout();
   }
   destroy() {

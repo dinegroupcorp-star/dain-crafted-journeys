@@ -4,12 +4,12 @@
 import DATA from './data.js?v=35';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines, applyHoursToStore, photoUrl } from './hours.js?v=27';
 import { createBackend, REASON_TEXT } from './backend.js?v=30';
-import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=34';
+import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=35';
 import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from './config.js?v=31';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=54';
+} from './i18n.js?v=55';
 import { createOwnerCenter } from './owner.js?v=13';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -75,6 +75,8 @@ const S = {
   me: null,
   near: false,
   nearRadius: 0,
+  mapRect: null, // 사용자가 지도를 직접 옮긴 뒤: 지금 화면 안(남한 범위)에 보이는 매장만 목록에 보여준다
+  filtered: [], // 현재 필터(영업중·혜택·권역…)에 맞는 전국 매장 — 지도 핀은 항상 이 목록을 그린다
   locAsked: false,
   sheetOpen: false,
   engine: null,
@@ -405,23 +407,33 @@ function applyFilters() {
   out.forEach((s) => {
     s.dist = S.me ? haversine(S.me, [s.lat, s.lng]) : null;
   });
-  // 내 주변 모드: 가까운 곳이 보이는 반경만 남킨다 (3km → 8km → 제한 없음)
-  if (S.near && S.me) {
+  const nearMode = !!(S.near && S.me);
+  // 내 주변 모드: 가까운 곳이 보이는 반경만 목록에 남긴다 (3km → 8km → 제한 없음)
+  let view = out;
+  if (nearMode) {
     S.nearRadius = nearRadiusFor(out);
-    if (S.nearRadius) out = out.filter((s) => s.dist != null && s.dist <= S.nearRadius);
+    if (S.nearRadius) view = out.filter((s) => s.dist != null && s.dist <= S.nearRadius);
   } else {
     S.nearRadius = 0;
   }
-  const nearMode = S.near && !!S.me;
-  out.sort((a, b) => {
+  // 지도를 직접 옮긴 뒤에는 지금 화면(mapRect) 안에 보이는 매장만 목록에 남긴다
+  const mapMode = !nearMode && !!S.mapRect;
+  if (mapMode) view = view.filter((s) => inRect(s, S.mapRect));
+  view.sort((a, b) => {
     if (a.rank !== b.rank) return a.rank - b.rank;
     if (nearMode && a.dist != null && b.dist != null && Math.abs(a.dist - b.dist) > 20) return a.dist - b.dist;
     if (a.pilot !== b.pilot) return a.pilot ? -1 : 1;
-    if (a.dist != null && b.dist != null && Math.abs(a.dist - b.dist) > 120) return a.dist - b.dist;
+    if (!mapMode && a.dist != null && b.dist != null && Math.abs(a.dist - b.dist) > 120) return a.dist - b.dist;
     if (areaOrder[a.area] !== areaOrder[b.area]) return areaOrder[a.area] - areaOrder[b.area];
     return a.id - b.id;
   });
-  S.view = out;
+  // 지도 핀은 반경·화면과 무관하게 현재 필터에 맞는 전국 매장을 모두 그린다
+  S.filtered = out;
+  S.view = view;
+}
+
+function inRect(s, r) {
+  return !!r && s.lat >= r.south && s.lat <= r.north && s.lng >= r.west && s.lng <= r.east;
 }
 
 /** 내 주변 반경 — 가까운 곳 몇 곳은 반드시 보이도록 넓힌다 */
@@ -609,6 +621,7 @@ function renderRail() {
       const a = b.getAttribute('data-jump');
       S.area = a;
       S.near = false;
+      S.mapRect = null;
       renderAreaRow();
       renderRail();
       refreshAll();
@@ -641,6 +654,7 @@ function renderAreaRow() {
     b.onclick = () => {
       S.area = b.getAttribute('data-area');
       S.near = false;
+      S.mapRect = null;
       trackArea(S.area);
       renderAreaRow();
       renderRail();
@@ -712,6 +726,7 @@ function openAreaPicker() {
     b.onclick = () => {
       S.area = b.getAttribute('data-pick');
       S.near = false;
+      S.mapRect = null;
       trackArea(S.area);
       closeModal();
       renderAreaRow();
@@ -772,11 +787,13 @@ function renderFilterPanel() {
   updateFilterPreview();
 }
 function updateFilterPreview() {
-  const saved = { view: S.view };
+  const saved = { view: S.view, filtered: S.filtered, nearRadius: S.nearRadius };
   const prevArea = S.area;
   applyFilters();
   $('#filterResult').textContent = S.view.length;
   S.view = saved.view;
+  S.filtered = saved.filtered;
+  S.nearRadius = saved.nearRadius;
   S.area = prevArea;
 }
 function syncFilterInputs() {
@@ -804,12 +821,15 @@ function badgeHtml(s) {
 }
 function renderList() {
   const nearOn = S.near && !!S.me;
-  const sub = (nearOn ? t('list.near') + ' · ' : '') + areaName(S.area) + ' ' + t('unit.places', { n: S.view.length });
+  const mapOn = !nearOn && !!S.mapRect;
+  const sub =
+    (nearOn ? t('list.near') + ' · ' : mapOn ? t('list.mapArea') + ' · ' : '') +
+    areaName(S.area) + ' ' + t('unit.places', { n: S.view.length });
   const subEl = $('#listSub');
   if (subEl) subEl.textContent = sub;
   if (!S.view.length) {
     $('#listBody').innerHTML =
-      '<div class="empty">' + esc(t('list.empty')) + '<br><b>' + esc(t('list.emptyHint')) + '</b></div>' +
+      '<div class="empty">' + esc(t('list.empty')) + '<br><b>' + esc(t(mapOn ? 'list.emptyMapHint' : 'list.emptyHint')) + '</b></div>' +
       listLegalHtml();
     bindListFoot();
     return;
@@ -891,8 +911,11 @@ function bindListFoot() {
 /* ───────────── 지도 ───────────── */
 function renderPins() {
   if (!S.engine) return;
+  // 핀은 목록(내 주변 반경·화면 안)과 무관하게 현재 필터에 맞는 전국 매장을 모두 그린다 —
+  // 지도를 다른 지역으로 옮겨도 그 지역 매장 핀이 바로 보이게 한다.
+  const list = S.filtered && S.filtered.length ? S.filtered : S.view;
   S.engine.setPins(
-    S.view.map((s) => ({
+    list.map((s) => ({
       store: s,
       lat: s.lat,
       lng: s.lng,
@@ -919,6 +942,50 @@ function nudgeForSheet() {
   if (isDesk() || !S.engine || !S.engine.nudge) return;
   const sheet = $('#listPanel') ? $('#listPanel').getBoundingClientRect().height : 320;
   S.engine.nudge(Math.round(sheet / 2));
+}
+
+/* ───────────── 지도를 직접 옮겼을 때 — 지금 화면 기준으로 목록 갱신 ─────────────
+ * 내 주변 모드에서 지도를 드래그·줌하면 반경 고정을 풀고, 지금 화면에 보이는 매장을
+ * 목록·개수에 바로 반영한다. 지도 핀은 이미 전국 매장(filtered)을 그리고 있어 그 지역 핀이 바로 보인다.
+ * ⌖ 현위치 버튼을 누르면 다시 내 주변 가까운 순으로 돌아온다.
+ */
+function mapBottomInset() {
+  if (isDesk()) return 0;
+  const list = $('#listPanel');
+  const mapEl = $('#map');
+  if (!list || !mapEl) return 0;
+  const lr = list.getBoundingClientRect();
+  const mr = mapEl.getBoundingClientRect();
+  return Math.max(0, Math.round(mr.bottom - lr.top)); // 시트에 가려진 아래쪽 높이
+}
+
+function currentMapRect() {
+  if (!S.engine || !S.engine.getBounds) return null;
+  return S.engine.getBounds(mapBottomInset());
+}
+
+function handleUserMapMove() {
+  if (!S.engine) return;
+  const rect = currentMapRect();
+  if (!rect) return;
+  if (S.area !== 'all') {
+    // 권역을 골라 둔 상태: 그 권역 매장이 아직 화면에 보이면 권역 보기를 유지한다.
+    // 크게 옮겨 고른 권역이 화면 밖으로 벗어나면 전체 권역으로 바꾸고 화면 안 매장을 보여준다.
+    const kept = S.stores.some((s) => s.area === S.area && inRect(s, rect));
+    if (kept) { renderPins(); return; }
+    S.area = 'all';
+    renderAreaRow();
+    renderRail();
+  }
+  if (S.near) S.near = false;
+  S.mapRect = rect;
+  refreshAll();
+}
+
+function onMapMove(info) {
+  if (!S.engine) return;
+  if (info && info.user) handleUserMapMove();
+  else renderPins();
 }
 
 function jumpToArea(area, opts = {}) {
@@ -2094,8 +2161,10 @@ function updateCounts() {
   $('#countUnit').textContent = t('unit.places', { n: '' }).trim();
   const whenTxt = S.mode === 'sim' ? t('mode.sim') : t('mode.now');
   const nearOn = S.near && !!S.me;
+  const mapOn = !nearOn && !!S.mapRect;
   $('#countSub').textContent = nearOn
     ? t('bottom.near')
+    : mapOn ? t('bottom.mapArea')
     : open ? t('bottom.nowOpen', { when: whenTxt, n: open }) : t('bottom.noOpen', { when: whenTxt });
   const n = activeFilterCount();
   $('#filterBadge').textContent = n;
@@ -2132,10 +2201,23 @@ function refreshAll(opts = {}) {
   updateCounts();
   renderQuickChips();
   if ($('#filterPanel').classList.contains('isOpen')) renderFilterPanel();
-  if (opts.fit) {
+  if (opts.fit && S.engine) {
     const pad = fitPad();
-    if (S.area === 'all') { S.engine.setHome(); nudgeForSheet(); }
-    else if (S.view.length) S.engine.fitPoints(pointsOf(S.view), Object.assign({ maxZoom: 15 }, pad));
+    if (S.near && S.me) {
+      focusNearby(); // 내 주변 모드 유지
+    } else if (S.mapRect) {
+      // 지도 화면 기준 보기 유지 — 지도를 옮기지 않고 지금 화면 안 매장만 다시 고른다
+      S.mapRect = currentMapRect() || S.mapRect;
+      applyFilters();
+      renderPins();
+      renderList();
+      updateCounts();
+    } else if (S.area === 'all') {
+      S.engine.setHome();
+      nudgeForSheet();
+    } else if (S.view.length) {
+      S.engine.fitPoints(pointsOf(S.view), Object.assign({ maxZoom: 15 }, pad));
+    }
   }
 }
 
@@ -2578,6 +2660,7 @@ function openLocHelp(opts = {}) {
       const a = b.getAttribute('data-loc-area');
       S.area = a;
       S.near = false;
+      S.mapRect = null;
       closeModal();
       renderAreaRow();
       renderRail();
@@ -2610,6 +2693,13 @@ function applyMyLocation(lat, lng) {
   }
   S.me = [lat, lng];
   S.near = true;
+  S.mapRect = null;
+  // 어느 권역을 보고 있었든 ⌖ 현위치를 누르면 내 주변 가까운 순으로 돌아온다
+  if (S.area !== 'all') {
+    S.area = 'all';
+    renderAreaRow();
+    renderRail();
+  }
   S.engine.setMe(lat, lng);
   refreshAll();
   const near = S.view.filter((s) => s.dist != null).sort((a, b) => a.dist - b.dist)[0];
@@ -2884,7 +2974,7 @@ async function boot() {
   OWNER.resumeAfterLogin(); // 카카오·구글 로그인하고 돌아오면 사장님 센터를 다시 연다
 
   S.engine = await createMapEngine($('#map'));
-  S.engine.onMoveEnd(() => renderPins());
+  S.engine.onMoveEnd((info) => onMapMove(info));
   // 첫 화면은 수도권(서울) — 전국에 맞추면 화면 위로 북한 지역이 들어온다
   S.engine.setHome();
   nudgeForSheet();
