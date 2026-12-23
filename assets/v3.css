@@ -1180,16 +1180,6 @@ html.pplSplashOn #pplSplash { display: block; }
 .pplBrand img { display: block; width: calc(26 * var(--u)); height: calc(26 * var(--u)); border-radius: calc(8 * var(--u)); }
 .pplBrand b { font-size: calc(16 * var(--u)); font-weight: 800; letter-spacing: calc(-.6 * var(--u)); color: #171512; line-height: 1.2; }
 .pplBrand span { margin-left: calc(1 * var(--u)); font-size: calc(9 * var(--u)); font-weight: 700; letter-spacing: calc(1.9 * var(--u)); color: #8A7F6D; line-height: 1.2; }
-.pplAdbadge {
-  display: inline-flex; align-items: center; gap: calc(6 * var(--u));
-  padding: calc(5 * var(--u)) calc(10 * var(--u)) calc(5 * var(--u)) calc(8 * var(--u));
-  border: 1px solid #171512; border-radius: 999px;
-  background: rgba(244, 238, 225, .7);
-  font-size: calc(10.5 * var(--u)); font-weight: 700; letter-spacing: calc(.3 * var(--u)); line-height: 1.2; color: #171512;
-  white-space: nowrap;
-}
-.pplAdbadge i { width: calc(5 * var(--u)); height: calc(5 * var(--u)); border-radius: 50%; background: #EA580C; }
-
 .pplRule {
   position: relative; z-index: 2; flex: none;
   margin: calc(14 * var(--u)) calc(24 * var(--u)) 0;
@@ -1248,17 +1238,16 @@ html.pplSplashOn #pplSplash { display: block; }
 #pplSplash.isOn .pplBar i { animation: pplBarFill 2.8s linear forwards; }
 @keyframes pplBarFill { from { width: 0; } to { width: 100%; } }
 .pplEnterText { font-size: calc(11 * var(--u)); font-weight: 500; line-height: 1.2; color: rgba(244, 238, 225, .72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+/* 건너뛰기 — 우측 상단은 비워 두고, 진행바 줄 끝에 아주 작게 */
 .pplSkip {
   flex: none; margin-left: auto;
   display: inline-flex; align-items: center;
-  padding: calc(4 * var(--u)) calc(8 * var(--u));
-  margin-right: calc(-8 * var(--u));
-  border: 0; border-radius: 999px; background: transparent;
-  font-family: inherit; font-size: calc(10.5 * var(--u)); font-weight: 700; line-height: 1.2; letter-spacing: calc(.2 * var(--u));
-  color: rgba(244, 238, 225, .86);
-  cursor: pointer;
+  padding: calc(6 * var(--u)) 0 calc(6 * var(--u)) calc(8 * var(--u));
+  border: 0; background: transparent;
+  font-family: inherit; font-size: calc(10 * var(--u)); font-weight: 600; line-height: 1.2; letter-spacing: calc(.2 * var(--u));
+  color: rgba(244, 238, 225, .58); white-space: nowrap; cursor: pointer;
 }
-.pplSkip:active { background: rgba(244, 238, 225, .12); }
+.pplSkip:active { color: rgba(244, 238, 225, .95); }
 .pplAge { font-size: calc(9 * var(--u)); font-weight: 500; line-height: 1.2; letter-spacing: calc(.1 * var(--u)); color: rgba(244, 238, 225, .48); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
