@@ -1088,10 +1088,10 @@ body.isModal .toast.show { transform: translate(-50%, 0); }
 .tag--evening { background: #EEF2FF; color: #3730A3; }
 .metaEvening { font-style: normal; font-weight: 700; color: #3730A3; background: #EEF2FF; border-radius: 6px; padding: 1px 6px; }
 
-/* ═════════ PPL 스플래시 — 오후 2시 × 젠니혼주류 「월계관 준마이 750」 ═════════
+/* ═════════ PPL 스플래시 — 오후 2시 × 젠니혼주류 「월계관 준마이」 ═════════
    실제 앱 스플래시 광고의 3층 문법(TMAP Ads·카카오T 디스플레이 광고 가이드):
    상단 중앙 로고—선—제품명 / 중하단 병 실사 / 맨 아래 광고주 로고. 글자·버튼·진행바 없음.
-   기본 D안(딥 에메랄드) · html.pplSplashE → E안(아이보리 미니멀).
+   기본 E안(아이보리 미니멀) · html.pplSplashD → D안(딥 에메랄드).
    설계 기준 390×844. --u(1 설계 px) 로 글자·여백·병을 균등 축소·확대해 화면 비율이 달라도 같은 구도를 유지한다.
    표시 여부·안 선택은 index.html 인라인 스크립트가 정한다(세션당 1회 · html.pplSplashOn). */
 @font-face { font-family: 'Owhoo PPL'; src: url('ppl/fonts/pretendard-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
@@ -1102,15 +1102,15 @@ body.isModal .toast.show { transform: translate(-50%, 0); }
   --u: min(0.25641vw, 0.11848vh, 1.3px);
   --safeT: env(safe-area-inset-top, 0px);
   --safeB: env(safe-area-inset-bottom, 0px);
-  /* D안(기본) · 딥 에메랄드 — 깊은 먹빛 초록 + 따뜻한 흰색 */
-  --pplBg: #0B1613;
-  --pplText: #EFEADB;
-  --pplProduct: #F7F3E8;
-  --pplRule: rgba(214, 197, 158, .55);
-  --pplMuted: rgba(239, 234, 219, .44);
-  --pplShadow: rgba(0, 0, 0, .6);
-  --pplGrainOp: .8;
-  --pplGrainBlend: normal;
+  /* E안(기본) · 아이보리 미니멀 — 따뜻한 종이 + 먹색 + 짙은 초록 제품명 */
+  --pplBg: #F2EDE2;
+  --pplText: #1B1A17;
+  --pplProduct: #1E4B2E;
+  --pplRule: rgba(27, 26, 23, .3);
+  --pplMuted: rgba(27, 26, 23, .46);
+  --pplShadow: rgba(58, 42, 16, .28);
+  --pplGrainOp: .55;
+  --pplGrainBlend: multiply;
   display: none;
   position: fixed; inset: 0; z-index: 9999;
   overflow: hidden;
@@ -1124,16 +1124,16 @@ body.isModal .toast.show { transform: translate(-50%, 0); }
   transition: opacity .34s ease;
   user-select: none; -webkit-user-select: none;
 }
-/* E안 · 아이보리 미니멀 — 따뜻한 종이 + 먹색 + 짙은 초록 제품명 */
-html.pplSplashE #pplSplash {
-  --pplBg: #F2EDE2;
-  --pplText: #1B1A17;
-  --pplProduct: #1E4B2E;
-  --pplRule: rgba(27, 26, 23, .3);
-  --pplMuted: rgba(27, 26, 23, .46);
-  --pplShadow: rgba(58, 42, 16, .28);
-  --pplGrainOp: .55;
-  --pplGrainBlend: multiply;
+/* D안 · 딥 에메랄드 — 깊은 먹빛 초록 + 따뜻한 흰색 */
+html.pplSplashD #pplSplash {
+  --pplBg: #0B1613;
+  --pplText: #EFEADB;
+  --pplProduct: #F7F3E8;
+  --pplRule: rgba(214, 197, 158, .55);
+  --pplMuted: rgba(239, 234, 219, .44);
+  --pplShadow: rgba(0, 0, 0, .6);
+  --pplGrainOp: .8;
+  --pplGrainBlend: normal;
 }
 html.pplSplashOn #pplSplash { display: block; }
 #pplSplash.isLeaving { opacity: 0; pointer-events: none; }
@@ -1163,13 +1163,13 @@ html.pplSplashOn #pplSplash { display: block; }
 .pplRule { display: block; flex: none; width: calc(26 * var(--u)); height: max(1px, calc(1 * var(--u))); margin: calc(14 * var(--u)) 0; background: var(--pplRule); }
 .pplProduct {
   margin: 0;
-  font-family: 'Owhoo PPL Serif', 'Noto Serif KR', serif; font-weight: 700;
-  font-size: calc(29 * var(--u)); line-height: 1.16; letter-spacing: calc(-.4 * var(--u));
+  font-family: 'Owhoo PPL', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-weight: 800; font-size: calc(28 * var(--u)); line-height: 1.16; letter-spacing: calc(-1 * var(--u));
   color: var(--pplProduct); white-space: nowrap;
 }
-html.pplSplashE .pplProduct {
-  font-family: 'Owhoo PPL', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-  font-weight: 800; font-size: calc(28 * var(--u)); letter-spacing: calc(-1 * var(--u));
+html.pplSplashD .pplProduct {
+  font-family: 'Owhoo PPL Serif', 'Noto Serif KR', serif; font-weight: 700;
+  font-size: calc(29 * var(--u)); letter-spacing: calc(-.4 * var(--u));
 }
 
 /* ── 중하단: 병 실사 (화면의 주인공). 병 앞에는 아무것도 얹지 않는다 ── */
@@ -1194,9 +1194,9 @@ html.pplSplashE .pplProduct {
   display: flex; flex-direction: column; align-items: center; gap: calc(9 * var(--u));
 }
 .pplPartner { display: block; height: calc(20 * var(--u)); width: auto; }
-.pplPartner--blue { display: none; }
-html.pplSplashE .pplPartner--white { display: none; }
-html.pplSplashE .pplPartner--blue { display: block; }
+.pplPartner--white { display: none; }
+html.pplSplashD .pplPartner--white { display: block; }
+html.pplSplashD .pplPartner--blue { display: none; }
 .pplCollab { font-size: calc(9 * var(--u)); font-weight: 500; line-height: 1; letter-spacing: calc(.3 * var(--u)); color: var(--pplMuted); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
