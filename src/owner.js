@@ -639,8 +639,6 @@ export function createOwnerCenter(ctx) {
     return (
       (demo ? demoBanner() : '') +
       storeRowHtml(s, demo) +
-      pinCardHtml(demo) +
-      statsCardHtml(demo) +
       statusCardHtml(s, demo) +
       '<div class="obCard obCard--main">' +
       '<div class="obCardTitle">오늘 손님께 줄 혜택 <span class="obCardTitleHint">터치 한 번</span></div>' +
@@ -674,6 +672,8 @@ export function createOwnerCenter(ctx) {
       '<div class="obPreviewTop"><b>' + esc(s.name) + '</b><span>지금 영업중</span></div>' +
       '<div class="obPreviewBenefit">🎁 ' + esc(title || '혜택을 골라 주세요') + '<em>' + esc(st.time) + '</em></div>' +
       '</div></div>' +
+      pinCardHtml(demo) +
+      statsCardHtml(demo) +
       couponCardHtml(s, demo) +
       beerCardHtml() +
       '<div class="obFoot">' + footNote(s, demo) + '</div>'
@@ -682,8 +682,9 @@ export function createOwnerCenter(ctx) {
 
   function footNote(s, demo) {
     if (demo) return '체험 모드 · 실제로 저장되지 않아요.';
-    const uid = (S.backend && S.backend.user && S.backend.user.id) || '';
-    return '점주 전용 화면 · 수정한 내용은 매장 정보(stores)에 저장되고 손님 화면에 바로 반영돼요.<br>로그인 계정 ' + esc(uid ? uid.slice(0, 8) + '…' : '');
+    const user = (S.backend && S.backend.user) || {};
+    const email = String(user.email || '').trim();
+    return '점주 전용 화면 · 수정한 내용은 매장 정보(stores)에 저장되고 손님 화면에 바로 반영돼요.<br>로그인 계정 ' + (email ? esc(email) : '소셜 계정 연결됨');
   }
 
   /* ───────────── 우리 매장 PIN 카드 ───────────── */
@@ -770,7 +771,7 @@ export function createOwnerCenter(ctx) {
       '<p class="obCardDesc">손님이 보여준 쿠폰 번호를 넣으면 사용 완료로 기록돼요.' + (demo ? '' : ' 내 매장 쿠폰은 PIN 없이 처리됩니다.') + '</p>' +
       '<div class="obCouponRow">' +
       '<input id="obCode" placeholder="OW2-XXXXXX" maxlength="12" autocapitalize="characters" autocomplete="off" aria-label="쿠폰 번호" />' +
-      (demo ? '<input id="obCouponPin" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off" aria-label="쿠폰 PIN" />' : '') +
+      (demo ? '<input id="obCouponPin" class="obCouponPin" inputmode="numeric" maxlength="4" placeholder="PIN" autocomplete="off" aria-label="쿠폰 PIN" />' : '') +
       '</div>' +
       '<button class="btn btn--primary obCouponBtn" id="obRedeem">사용 처리</button>' +
       '<div id="obCouponMsg" class="obCouponMsg" role="status" aria-live="polite"></div>' +
@@ -901,8 +902,8 @@ export function createOwnerCenter(ctx) {
       } else {
         slots +=
           (demo ? '<div class="obPhotoSlot empty"><span>사진 ' + (i + 1) + '</span></div>' :
-          '<label class="obPhotoSlot empty" for="obPhotoFile"><span aria-hidden="true">＋</span><em>사진 추가</em>' +
-            '<input type="file" id="obPhotoFile" accept="image/*" hidden /></label>');
+          '<label class="obPhotoSlot empty" for="obPhotoFile' + (i + 1) + '"><span aria-hidden="true">＋</span><em>사진 추가</em>' +
+            '<input type="file" id="obPhotoFile' + (i + 1) + '" data-photo-input="' + (i + 1) + '" accept="image/*" hidden /></label>');
       }
     }
     return (
@@ -1368,13 +1369,13 @@ export function createOwnerCenter(ctx) {
     const saveH = $('#obSaveHours');
     if (saveH) saveH.onclick = saveHours;
 
-    // 사진
-    const file = $('#obPhotoFile');
-    if (file)
-      file.onchange = () => {
-        const f = file.files && file.files[0];
+    // 사진 — 빈 슬롯마다 고유 id(obPhotoFile1~3)라 각각 파일을 고를 수 있다
+    $$('#ownerBody [data-photo-input]').forEach((inp) => {
+      inp.onchange = () => {
+        const f = inp.files && inp.files[0];
         if (f) addPhoto(f);
       };
+    });
     $$('#ownerBody [data-del-photo]').forEach((b) => {
       b.onclick = () => {
         const p = b.getAttribute('data-del-photo');

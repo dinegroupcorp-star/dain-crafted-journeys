@@ -395,6 +395,32 @@ begin
 end;
 $$;
 
+-- ── 11-1. RPC: 어드민 잠금 해제(비밀번호 해시 검증 → 동기화 키 반환) ──
+--    비밀번호 해시·동기화 키 값은 공개 저장소에 적지 않는다. SQL Editor 에서 따로 설정한다.
+--      admin_pass_hash : sha256('owhoo2-admin-v2:' + 어드민 비밀번호)
+--      admin_key       : 32자리 랜덤 hex
+create or replace function public.admin_unlock(p_pass_hash text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_stored text := (select value from public.app_settings where key = 'admin_pass_hash');
+  v_key    text := (select value from public.app_settings where key = 'admin_key');
+  v_try    text := lower(btrim(coalesce(p_pass_hash, '')));
+begin
+  if v_stored is null or btrim(v_stored) = '' or v_key is null or btrim(v_key) = '' then
+    return jsonb_build_object('ok', false, 'reason', 'not_configured');
+  end if;
+  if v_try = '' or v_try <> lower(btrim(v_stored)) then
+    perform pg_sleep(0.4);
+    return jsonb_build_object('ok', false, 'reason', 'bad_password');
+  end if;
+  return jsonb_build_object('ok', true, 'key', v_key);
+end;
+$$;
+
 -- ── 12. 권한 ──────────────────────────────────────────────────────────
 grant execute on function public.issue_coupon(integer)                     to anon, authenticated;
 grant execute on function public.redeem_coupon(text, text)                 to anon, authenticated;
@@ -402,12 +428,15 @@ grant execute on function public.update_store_benefit(integer, text, text, text)
 grant execute on function public.register_owner_store(jsonb)               to anon, authenticated;
 grant execute on function public.admin_set_partner(integer, boolean, text) to anon, authenticated;
 grant execute on function public.admin_coupon_stats(text)                  to anon, authenticated;
+grant execute on function public.admin_unlock(text)                       to anon, authenticated;
 
 -- 시드 후 시퀀스 불필요(앱은 max(id)+1 로 신규 id 부여)
 
 -- ── 13. 어드민 동기화 키 ──────────────────────────────────────────────
+-- 값은 여기 적지 않는다. 최초 설정 때 랜덤 키를 하나 만들어 두고,
+-- admin_pass_hash 는 운영자가 SQL Editor 에서 설정한다(미설정이면 admin_unlock 이 not_configured 를 반환).
 insert into public.app_settings (key, value)
-values ('admin_key', 'a31cd0bda9f021b7f4f40614023675bc')
-on conflict (key) do update set value = excluded.value;
+values ('admin_key', replace(gen_random_uuid()::text, '-', ''))
+on conflict (key) do nothing;
 
 -- 끝.

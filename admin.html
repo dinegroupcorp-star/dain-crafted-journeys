@@ -745,9 +745,9 @@ import './src/data.js?v=1';
   var ADMIN_ID = 'hoyoul@dinegroup.net';
   var ADMIN_ALIASES = ['hoyoul'];                    // 이메일 앞부분도 허용
   var ADMIN_NAME = '최호열 대표';
-  var PASS_SALT = 'owhoo2-admin-v1:';
-  /* sha256(PASS_SALT + password) — 비밀번호 해시값만 저장 */
-  var PASS_HASH = 'ab4bfed70f972d7fdc17d68c83d6500fe2111772d2780fbafb74102c25b32b4d';
+  var PASS_SALT = 'owhoo2-admin-v2:';
+  /* 비밀번호 검증과 동기화 키 발급은 서버 RPC admin_unlock(p_pass_hash)이 한다.
+   * 공개 소스에는 비밀번호 해시·동기화 키 값을 두지 않는다. */
 
   var KEY_SESSION = 'owhoo2.admin.session';
   var KEY_PARTNERS = 'owhoo2.admin.partners';
@@ -766,8 +766,8 @@ import './src/data.js?v=1';
     SUPABASE_URL: 'https://haoneatvwiliwueuunds.supabase.co',
     SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhhb25lYXR2d2lsaXd1ZXV1bmRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNjg5NjksImV4cCI6MjExMTg0NDk2OX0.pKqhfY6Sc-6uV2ARlUKTDjzzR1lUQR0wM_EtRQ3ZpcQ'
   };
-  /* 제휴 토글 RPC 전용 동기화 키(app_settings.admin_key). 화면 잠금과 같은 수준의 값. */
-  var ADMIN_SYNC_KEY = 'a31cd0bda9f021b7f4f40614023675bc';
+  /* 동기화 키는 로그인 성공 직후 admin_unlock 응답으로만 받아 이 탭의 세션에 보관한다. */
+  var ADMIN_KEY_STATE = '';
   var LIVE = false;   // Supabase 응답까지 확인되면 true
 
   /* ── 유틸 ─────────────────────────────────────────────── */
@@ -824,22 +824,39 @@ import './src/data.js?v=1';
       } catch (e) {
         return { ok: false, reason: 'no_crypto' };
       }
-      if (h !== PASS_HASH) return { ok: false, reason: 'bad_password' };
-      var now = Date.now();
+      if (!isSupabaseConfigured()) return { ok: false, reason: 'no_server' };
+      var res;
       try {
-        sessionStorage.setItem(KEY_SESSION, JSON.stringify({ sub: ADMIN_ID, name: ADMIN_NAME, at: now, exp: now + SESSION_MS }));
+        res = await sbRpc('admin_unlock', { p_pass_hash: h });
+      } catch (e) {
+        return { ok: false, reason: 'server_error', detail: e && e.message };
+      }
+      if (!res || !res.ok) {
+        if (res && res.reason === 'not_configured') return { ok: false, reason: 'not_configured' };
+        if (res && res.reason === 'bad_password') return { ok: false, reason: 'bad_password' };
+        return { ok: false, reason: 'server_error', detail: (res && res.reason) || '' };
+      }
+      var sessionKey = String(res.key || '');
+      if (!sessionKey) return { ok: false, reason: 'server_error' };
+      var now = Date.now();
+      ADMIN_KEY_STATE = sessionKey;
+      try {
+        sessionStorage.setItem(KEY_SESSION, JSON.stringify({ sub: ADMIN_ID, name: ADMIN_NAME, at: now, exp: now + SESSION_MS, k: sessionKey }));
       } catch (e) { /* 저장 실패 시에도 이번 탭에서는 진행 */ }
       return { ok: true };
     },
+    key() { return ADMIN_KEY_STATE; },
     session() {
       try {
         var s = JSON.parse(sessionStorage.getItem(KEY_SESSION) || 'null');
-        if (s && s.sub === ADMIN_ID && s.exp > Date.now()) return s;
+        if (s && s.sub === ADMIN_ID && s.exp > Date.now() && s.k) { ADMIN_KEY_STATE = s.k; return s; }
         if (s) sessionStorage.removeItem(KEY_SESSION);
       } catch (e) {}
+      ADMIN_KEY_STATE = '';
       return null;
     },
     signOut() {
+      ADMIN_KEY_STATE = '';
       try { sessionStorage.removeItem(KEY_SESSION); } catch (e) {}
     }
   };
@@ -923,7 +940,7 @@ import './src/data.js?v=1';
   async function loadStorePins() {
     var map = {};
     try {
-      var res = await sbRpc('admin_store_pins', { p_key: ADMIN_SYNC_KEY });
+      var res = await sbRpc('admin_store_pins', { p_key: Auth.key() });
       if (res && res.ok && Array.isArray(res.pins)) {
         res.pins.forEach(function (p) { map[p.store_id] = p.pin; });
       }
@@ -1019,6 +1036,12 @@ import './src/data.js?v=1';
           showLoginError('등록되지 않은 관리자 아이디입니다. (hoyoul@dinegroup.net)');
         } else if (r.reason === 'no_crypto') {
           showLoginError('보안 연결(https)에서만 로그인할 수 있습니다. https://owhoo2.com/admin.html 로 접속하세요.');
+        } else if (r.reason === 'no_server') {
+          showLoginError('실서버에 연결할 수 없어 로그인할 수 없습니다. 잠시 후 다시 시도하세요.');
+        } else if (r.reason === 'not_configured') {
+          showLoginError('서버에 어드민 비밀번호가 아직 설정되지 않았습니다. 운영 담당에게 알려 주세요.');
+        } else if (r.reason === 'server_error') {
+          showLoginError('서버 확인에 실패했습니다. 잠시 후 다시 시도하세요.' + (r.detail ? ' (' + r.detail + ')' : ''));
         } else {
           fails++;
           if (fails >= 5) { lockUntil = Date.now() + 30000; fails = 0; showLoginError('비밀번호를 5회 틀렸습니다. 30초 후 다시 시도하세요.'); }
@@ -1210,7 +1233,7 @@ import './src/data.js?v=1';
     var next = !isPartner(store);
     if (LIVE) {
       try {
-        var res = await sbRpc('admin_set_partner', { p_store_id: id, p_enabled: next, p_key: ADMIN_SYNC_KEY });
+        var res = await sbRpc('admin_set_partner', { p_store_id: id, p_enabled: next, p_key: Auth.key() });
         if (!res || !res.ok) throw new Error((res && res.reason) || 'error');
         store.passEnabled = next;
         updateRow(id);
@@ -1339,7 +1362,7 @@ import './src/data.js?v=1';
   async function renderCouponsLive() {
     var body = $('couponBody');
     try {
-      var res = await sbRpc('admin_coupon_stats', { p_key: ADMIN_SYNC_KEY });
+      var res = await sbRpc('admin_coupon_stats', { p_key: Auth.key() });
       if (!res || !res.ok) throw new Error((res && res.reason) || 'error');
       var counts = res.counts || { active: 0, used: 0, expired: 0, total: 0 };
       $('couponStats').innerHTML =
@@ -1544,7 +1567,7 @@ import './src/data.js?v=1';
       return;
     }
     try {
-      var res = await sbRpc('admin_list_owner_claims', { p_key: ADMIN_SYNC_KEY, p_status: null });
+      var res = await sbRpc('admin_list_owner_claims', { p_key: Auth.key(), p_status: null });
       if (!res || !res.ok) throw new Error((res && res.reason) || 'unauthorized');
       CLAIMS = res.claims || [];
       renderClaims();
@@ -1557,7 +1580,7 @@ import './src/data.js?v=1';
     btn.disabled = true;
     try {
       var res = await sbRpc('admin_decide_owner_claim', {
-        p_claim_id: id, p_decision: decision, p_key: ADMIN_SYNC_KEY, p_reason: reason || null
+        p_claim_id: id, p_decision: decision, p_key: Auth.key(), p_reason: reason || null
       });
       if (res && res.ok) {
         if (decision === 'approve') {
@@ -1750,7 +1773,7 @@ import './src/data.js?v=1';
     visitsBusy = true;
     try {
       var pDays = state.visitsDays === 'all' ? 90 : (Number(state.visitsDays) || 14);
-      var res = await sbRpc('get_visit_stats', { p_admin_key: ADMIN_SYNC_KEY, p_days: pDays });
+      var res = await sbRpc('get_visit_stats', { p_admin_key: Auth.key(), p_days: pDays });
       if (!res || !res.ok) throw new Error((res && res.reason) || 'error');
       VISITS = res;
       renderVisits();
