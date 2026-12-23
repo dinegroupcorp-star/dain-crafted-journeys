@@ -1024,7 +1024,48 @@ function scrollWithin(box, el, offset) {
   box.scrollTo({ top, behavior: 'smooth' });
 }
 
-function openDetail(id) {
+/* ───────────── 상세 히스토리 (안드로이드 시스템 뒤로가기) ─────────────
+ * 상세는 DOM 오버레이라 예전에는 히스토리 항목을 쌓지 않았다. 그래서 안드로이드 PWA 에서
+ * 상세를 연 채 시스템 뒤로가기를 누르면 상세가 닫히는 대신 앱이 종료돼 홈 화면으로 나갔다.
+ * 상세를 열 때 항목을 하나 쌓고(주소는 기존 딥링크 규칙 #store=ID), 뒤로가기(popstate·hashchange)로
+ * 해시가 사라지면 상세를 닫아 메인 화면으로 돌아온다. 메인 화면에는 항목이 하나뿐이라
+ * 거기서 뒤로가기는 기존처럼 앱을 나간다.
+ */
+const DETAIL_HASH_RE = /store=(\d+)/;
+function detailHashId() {
+  const m = DETAIL_HASH_RE.exec(location.hash || '');
+  return m ? +m[1] : null;
+}
+function detailHistoryEntry() {
+  return !!(history.state && history.state.owhoo2Detail != null);
+}
+function detailPanelOpen() {
+  const el = document.getElementById('detailPanel');
+  return !!(el && el.classList.contains('isOpen'));
+}
+function baseDetailUrl() {
+  return location.pathname + location.search;
+}
+function pushDetailHistory(id) {
+  try {
+    const url = baseDetailUrl() + '#store=' + id;
+    if (detailHashId() != null) history.replaceState({ owhoo2Detail: id }, '', url);
+    else history.pushState({ owhoo2Detail: id }, '', url);
+  } catch (e) {}
+}
+/** 공유 링크·주소로 #store=ID 를 바로 연 경우, 바닥에 메인 항목을 깔고 상세 항목을 쌓는다 */
+function initDetailHistory() {
+  const id = detailHashId();
+  if (id == null) return;
+  const st = history.state;
+  if (st && st.owhoo2Detail === id) return; // 이미 쌓아 둔 항목(새로고침·앞뒤 이동)
+  try {
+    history.replaceState({ owhoo2: 'base' }, '', baseDetailUrl());
+    history.pushState({ owhoo2Detail: id }, '', baseDetailUrl() + '#store=' + id);
+  } catch (e) {}
+}
+
+function openDetail(id, opts) {
   const s = storeById(id);
   if (!s) return;
   S.selectedId = id;
@@ -1033,6 +1074,7 @@ function openDetail(id) {
   renderDetail(s);
   syncStoreSeo(s);
   openPanel('detailPanel');
+  if (!(opts && opts.fromHistory)) pushDetailHistory(id);
   ensureVisible(s);
   // PC: 왼쪽 목록에서도 고른 매장이 보이게 표시하고 스크롤한다
   if (isDesk()) {
@@ -1521,9 +1563,23 @@ function openPanel(id) {
   const lp = $('#listPanel');
   if (lp && isDesk()) lp.setAttribute('aria-hidden', 'false');
 }
-function closePanel(id) {
+function closePanel(id, opts) {
   const el = document.getElementById(id);
   if (!el) return;
+  // 매장 상세를 X·뒤로 화살표·스크림·Esc 로 닫을 때는 열 때 쌓아 둔 히스토리 항목을 되돌린다.
+  // history.back() → popstate·hashchange → handleHash 가 실제로 패널을 닫는다.
+  if (id === 'detailPanel' && !(opts && opts.fromHistory)) {
+    if (detailHistoryEntry()) {
+      history.back();
+      return;
+    }
+    // 히스토리 항목 없이 해시만 남은 경우(직접 주소 입력 등) — 해시를 지워 메인 주소로 맞춘다
+    if (detailHashId() != null) {
+      try {
+        history.replaceState({ owhoo2: 'base' }, '', baseDetailUrl());
+      } catch (e) {}
+    }
+  }
   el.classList.remove('isOpen');
   el.setAttribute('aria-hidden', 'true');
   if (document.body.dataset.panel === id) delete document.body.dataset.panel;
@@ -1536,6 +1592,11 @@ function closePanel(id) {
   if (lp && isDesk()) lp.setAttribute('aria-hidden', 'false');
 }
 function closeAllPanels() {
+  // 매장 상세가 열려 있으면 상세 닫기 규칙(히스토리 되돌리기 포함)을 따른다
+  if (detailPanelOpen()) {
+    closePanel('detailPanel');
+    return;
+  }
   $$('.panel').forEach((p) => {
     p.classList.remove('isOpen');
     p.setAttribute('aria-hidden', 'true');
@@ -2476,8 +2537,9 @@ function bindUI() {
     });
   }
 
-  // 해시로 매장 열기 (#store=14)
+  // 해시로 매장 열기 (#store=14) · 안드로이드·브라우저 뒤로가기(popstate)
   window.addEventListener('hashchange', handleHash);
+  window.addEventListener('popstate', handleHash);
   window.addEventListener('resize', () => S.engine && S.engine.invalidate());
 
   // PC ↔ 모바일 폭 전환: DOM을 옮기고 지도를 다시 잡는다 (카카오 relayout 누락 방지)
@@ -2945,8 +3007,13 @@ function hideLocAskQuiet() {
 
 function handleHash() {
   if (OWNER.handleLink()) return;
-  const m = /store=(\d+)/.exec(location.hash || '');
-  if (m) openDetail(+m[1]);
+  const id = detailHashId();
+  if (id != null) {
+    if (!(detailPanelOpen() && S.selectedId === id)) openDetail(id, { fromHistory: true });
+    return;
+  }
+  // 해시가 사라졌다 = 뒤로가기로 상세 항목을 되돌렸다 → 상세를 닫아 메인 화면으로
+  if (detailPanelOpen()) closePanel('detailPanel', { fromHistory: true });
 }
 
 /* ───────────── 부팅 ───────────── */
@@ -3015,6 +3082,7 @@ async function boot() {
   }
 
   document.getElementById('app').setAttribute('aria-busy', 'false');
+  initDetailHistory();
   handleHash();
   if (S.pendingAction) {
     const fn = S.pendingAction;
