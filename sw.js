@@ -1,5 +1,5 @@
 /* 오후 2시 v2 — 앱 셸 캐시 (지도 타일은 캐시하지 않음) */
-const CACHE = 'owhoo2-v3.8.17';
+const CACHE = 'owhoo2-v3.8.18';
 const SHELL = [
   './',
   'index.html',
@@ -19,6 +19,11 @@ const SHELL = [
   'icons/icon-512.png',
   'icons/logo-192.png',
   'assets/share-default-800.jpg',
+  'assets/ppl/gekkeikan-junmai-750.webp',
+  'assets/ppl/zennihon-logo-white.webp',
+  'assets/ppl/grain.webp',
+  'assets/ppl/fonts/pretendard-900.woff2',
+  'assets/ppl/fonts/notoserifkr-700.woff2',
   'favicon.ico',
 ];
 

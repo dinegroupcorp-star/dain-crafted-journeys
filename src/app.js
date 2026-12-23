@@ -2839,6 +2839,12 @@ function maybeAskLocation() {
   }
 }
 
+/** index.html 이 띄운 PPL 스플래시가 닫힐 때까지 기다리는 약속 (스플래시가 없으면 바로 끝난다) */
+function pplSplashDone() {
+  const s = window.__owhoo2PplSplash;
+  return s && s.done ? s.done : Promise.resolve();
+}
+
 /* ───────────── 첫 방문 3스텝 가이드(코치마크) ───────────── */
 const TOUR_KEY = 'owhoo2.tourDone';
 const TOUR_STEPS = ['area', 'map', 'pass'];
@@ -3060,7 +3066,10 @@ async function boot() {
   if (!ownerLink && !tourSeen() && !/store=(\d+)/.test(location.hash || '')) {
     // 첫 방문: 가이드만 띄운다. '인근 위치를 확인할까요?' 카드는 첫 화면 지도를 가려
     // 답답해 보였으므로 자동으로 띄우지 않는다 — 위치는 지도의 ⌖ 버튼을 눌렀을 때만 확인한다.
-    setTimeout(() => openTour(), 520);
+    // PPL 스플래시(월계관 준마이 750)가 떠 있으면 닫힌 뒤에 가이드를 띄운다 — 겹치지 않게.
+    pplSplashDone().then(() => {
+      if (!tourSeen() && !tourOpen) setTimeout(() => { if (!tourSeen() && !tourOpen) openTour(); }, 520);
+    });
   }
 
   // 기준 시각 30초마다 갱신 (지금 모드)

@@ -1087,3 +1087,180 @@ body.isModal .toast.show { transform: translate(-50%, 0); }
 /* 저녁 오픈(16시 이후 오픈) 구분 — 2026-12-18 몰트바 등록과 함께 추가 */
 .tag--evening { background: #EEF2FF; color: #3730A3; }
 .metaEvening { font-style: normal; font-weight: 700; color: #3730A3; background: #EEF2FF; border-radius: 6px; padding: 1px 6px; }
+
+/* ═════════ PPL 스플래시 — 오후 2시 × 젠니혼주류 「월계관 준마이 750」 (B안 · 잡지 표지형) ═════════
+   설계 기준 390×844. --u(1 설계 px) 로 글자·여백·병을 균등 축소·확대해 화면 비율이 달라도 같은 구도를 유지한다.
+   표시 여부는 index.html 인라인 스크립트가 정한다(세션당 1회 · html.pplSplashOn). */
+@font-face { font-family: 'Owhoo PPL'; src: url('ppl/fonts/pretendard-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Owhoo PPL'; src: url('ppl/fonts/pretendard-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Owhoo PPL'; src: url('ppl/fonts/pretendard-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Owhoo PPL'; src: url('ppl/fonts/pretendard-800.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Owhoo PPL'; src: url('ppl/fonts/pretendard-900.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Owhoo PPL Serif'; src: url('ppl/fonts/notoserifkr-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+#pplSplash {
+  --u: min(0.25641vw, 0.11848vh, 1.3px);
+  --safeT: env(safe-area-inset-top, 0px);
+  --safeB: env(safe-area-inset-bottom, 0px);
+  --pplFootH: calc(92 * var(--u) + var(--safeB));
+  display: none;
+  position: fixed; inset: 0; z-index: 9999;
+  overflow: hidden;
+  background: #F4EEE1;
+  color: #171512;
+  font-family: 'Owhoo PPL', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity .34s ease;
+  user-select: none; -webkit-user-select: none;
+}
+html.pplSplashOn #pplSplash { display: block; }
+#pplSplash.isLeaving { opacity: 0; pointer-events: none; }
+/* 하단 잉크 밴드는 화면 끝까지 (태블릿·PC 에서도 검은 띠가 잘리지 않게), 글자는 .pplStage 폭에 맞춘다 */
+#pplSplash::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  height: var(--pplFootH); background: #171512; pointer-events: none;
+}
+/* 종이 그레인 — 크림 바탕 위에만 (병·글자 위에는 얹지 않는다) */
+#pplSplash::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: url('ppl/grain.webp') repeat;
+  background-size: calc(256 * var(--u)) calc(256 * var(--u));
+  opacity: .55; mix-blend-mode: multiply;
+}
+#pplSplash img { max-width: none; }
+
+.pplStage {
+  position: relative; z-index: 2;
+  width: 100%; max-width: calc(390 * var(--u)); height: 100%;
+  margin: 0 auto;
+  display: flex; flex-direction: column;
+  padding-top: calc(48 * var(--u) + var(--safeT));
+  box-sizing: border-box;
+}
+
+/* ── 그림: 앰버 썬 · 바닥 그림자 · 병 · 세로 문구 ── */
+.pplArt { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.pplSun {
+  position: absolute; right: calc(-62 * var(--u)); bottom: calc(var(--pplFootH) + 150 * var(--u));
+  width: calc(276 * var(--u)); height: calc(276 * var(--u)); border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #F8C77E 0%, #F0A94E 55%, #E5923A 100%);
+}
+.pplSun::after {
+  content: ''; position: absolute; inset: calc(-14 * var(--u)); border-radius: 50%;
+  border: 1px solid rgba(23, 21, 18, .22);
+}
+.pplFloor {
+  position: absolute; right: calc(-8 * var(--u)); bottom: calc(var(--pplFootH) - 10 * var(--u));
+  width: calc(190 * var(--u)); height: calc(30 * var(--u));
+  background: radial-gradient(ellipse at 50% 50%, rgba(23, 21, 18, .4) 0%, rgba(23, 21, 18, .16) 46%, rgba(23, 21, 18, 0) 72%);
+  filter: blur(calc(3 * var(--u)));
+}
+.pplBottle {
+  position: absolute; right: calc(21 * var(--u)); bottom: var(--pplFootH);
+  height: calc(482 * var(--u)); width: auto; max-width: none;
+  filter: drop-shadow(0 calc(18 * var(--u)) calc(16 * var(--u)) rgba(60, 34, 8, .28));
+}
+.pplVlabel {
+  position: absolute; right: calc(11 * var(--u)); bottom: calc(var(--pplFootH) + 175 * var(--u));
+  writing-mode: vertical-rl;
+  font-size: calc(9 * var(--u)); font-weight: 700; line-height: 1;
+  letter-spacing: calc(2.2 * var(--u)); color: #6B6053; white-space: nowrap;
+}
+
+/* ── 상단 마스트헤드 ── */
+.pplMast {
+  position: relative; z-index: 2; flex: none;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 calc(24 * var(--u));
+}
+.pplBrand { display: flex; align-items: center; gap: calc(8 * var(--u)); }
+.pplBrand img { display: block; width: calc(26 * var(--u)); height: calc(26 * var(--u)); border-radius: calc(8 * var(--u)); }
+.pplBrand b { font-size: calc(16 * var(--u)); font-weight: 800; letter-spacing: calc(-.6 * var(--u)); color: #171512; line-height: 1.2; }
+.pplBrand span { margin-left: calc(1 * var(--u)); font-size: calc(9 * var(--u)); font-weight: 700; letter-spacing: calc(1.9 * var(--u)); color: #8A7F6D; line-height: 1.2; }
+.pplAdbadge {
+  display: inline-flex; align-items: center; gap: calc(6 * var(--u));
+  padding: calc(5 * var(--u)) calc(10 * var(--u)) calc(5 * var(--u)) calc(8 * var(--u));
+  border: 1px solid #171512; border-radius: 999px;
+  background: rgba(244, 238, 225, .7);
+  font-size: calc(10.5 * var(--u)); font-weight: 700; letter-spacing: calc(.3 * var(--u)); line-height: 1.2; color: #171512;
+  white-space: nowrap;
+}
+.pplAdbadge i { width: calc(5 * var(--u)); height: calc(5 * var(--u)); border-radius: 50%; background: #EA580C; }
+
+.pplRule {
+  position: relative; z-index: 2; flex: none;
+  margin: calc(14 * var(--u)) calc(24 * var(--u)) 0;
+  height: max(1px, calc(1.5 * var(--u))); background: #171512;
+}
+.pplIssue {
+  position: relative; z-index: 2; flex: none;
+  display: flex; justify-content: space-between; gap: calc(8 * var(--u));
+  margin: calc(6 * var(--u)) calc(24 * var(--u)) 0;
+  font-size: calc(9 * var(--u)); font-weight: 700; letter-spacing: calc(1.6 * var(--u)); line-height: 1.25; color: #8A7F6D;
+  white-space: nowrap;
+}
+.pplIssue b { font-weight: 800; color: #C2410C; }
+
+/* ── 커버 카피 ── */
+.pplCopy {
+  position: relative; z-index: 2; flex: none;
+  margin: calc(21 * var(--u)) calc(24 * var(--u)) 0;
+  width: calc(300 * var(--u));
+}
+.pplKicker { font-size: calc(9.5 * var(--u)); font-weight: 700; letter-spacing: calc(1.8 * var(--u)); line-height: 1.2; color: #1E4B2C; }
+.pplHeadline {
+  margin-top: calc(12 * var(--u));
+  font-size: calc(55 * var(--u)); line-height: 1.0; font-weight: 900;
+  letter-spacing: calc(-2.6 * var(--u)); color: #171512;
+  white-space: nowrap;
+}
+.pplHeadline em { font-style: normal; color: #D9510C; }
+.pplPname {
+  margin-top: calc(17 * var(--u));
+  font-family: 'Owhoo PPL Serif', 'Noto Serif KR', serif; font-weight: 700;
+  font-size: calc(27 * var(--u)); line-height: 1.25; letter-spacing: calc(-.9 * var(--u)); color: #1E4B2C;
+  white-space: nowrap;
+}
+.pplSub { margin-top: calc(9 * var(--u)); font-size: calc(13 * var(--u)); font-weight: 600; line-height: 1.35; letter-spacing: calc(-.2 * var(--u)); color: #6B6053; white-space: nowrap; }
+
+/* ── 하단 잉크 밴드 ── */
+.pplFoot {
+  position: relative; z-index: 3; flex: none; margin-top: auto;
+  height: var(--pplFootH);
+  padding: calc(10 * var(--u)) calc(24 * var(--u)) calc(8 * var(--u) + var(--safeB));
+  background: transparent; color: #F4EEE1;
+  display: flex; flex-direction: column; justify-content: center; gap: calc(7 * var(--u));
+  box-sizing: border-box;
+}
+.pplCollab { display: flex; align-items: center; gap: calc(10 * var(--u)); min-width: 0; }
+.pplCollab img { display: block; flex: none; height: calc(18 * var(--u)); width: auto; }
+.pplDiv { flex: none; width: 1px; height: calc(12 * var(--u)); background: rgba(244, 238, 225, .24); }
+.pplWho { font-size: calc(12 * var(--u)); font-weight: 600; letter-spacing: calc(-.2 * var(--u)); color: #F4EEE1; white-space: nowrap; }
+.pplWho b { font-weight: 800; }
+.pplTag { margin-left: auto; font-size: calc(9 * var(--u)); font-weight: 700; letter-spacing: calc(1.1 * var(--u)); color: #F0C27B; white-space: nowrap; }
+
+.pplEnter { display: flex; align-items: center; gap: calc(9 * var(--u)); min-width: 0; }
+.pplBar { flex: none; width: calc(58 * var(--u)); height: calc(3 * var(--u)); border-radius: 2px; background: rgba(244, 238, 225, .18); overflow: hidden; }
+.pplBar i { display: block; width: 0; height: 100%; border-radius: 2px; background: #F0A94E; }
+#pplSplash.isOn .pplBar i { animation: pplBarFill 2.8s linear forwards; }
+@keyframes pplBarFill { from { width: 0; } to { width: 100%; } }
+.pplEnterText { font-size: calc(11 * var(--u)); font-weight: 500; line-height: 1.2; color: rgba(244, 238, 225, .72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.pplSkip {
+  flex: none; margin-left: auto;
+  display: inline-flex; align-items: center;
+  padding: calc(4 * var(--u)) calc(8 * var(--u));
+  margin-right: calc(-8 * var(--u));
+  border: 0; border-radius: 999px; background: transparent;
+  font-family: inherit; font-size: calc(10.5 * var(--u)); font-weight: 700; line-height: 1.2; letter-spacing: calc(.2 * var(--u));
+  color: rgba(244, 238, 225, .86);
+  cursor: pointer;
+}
+.pplSkip:active { background: rgba(244, 238, 225, .12); }
+.pplAge { font-size: calc(9 * var(--u)); font-weight: 500; line-height: 1.2; letter-spacing: calc(.1 * var(--u)); color: rgba(244, 238, 225, .48); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  #pplSplash { transition: none; }
+}
