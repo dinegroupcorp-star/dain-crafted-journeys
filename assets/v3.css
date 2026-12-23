@@ -1163,8 +1163,8 @@ html.pplSplashOn #pplSplash { display: block; }
 .pplRule { display: block; flex: none; width: calc(26 * var(--u)); height: max(1px, calc(1 * var(--u))); margin: calc(14 * var(--u)) 0; background: var(--pplRule); }
 .pplProduct {
   margin: 0;
-  font-family: 'Owhoo PPL', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-  font-weight: 800; font-size: calc(28 * var(--u)); line-height: 1.16; letter-spacing: calc(-1 * var(--u));
+  font-family: 'Owhoo PPL Serif', serif;
+  font-weight: 700; font-size: calc(28 * var(--u)); line-height: 1.16; letter-spacing: calc(-.5 * var(--u));
   color: var(--pplProduct); white-space: nowrap;
 }
 html.pplSplashD .pplProduct {
