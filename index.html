@@ -292,9 +292,9 @@
           <b id="countNum">0</b><span id="countUnit">곳</span>
           <span id="countSub" class="countSub">지금 영업 0</span>
         </button>
-        <div class="segmented" role="tablist" aria-label="기준 시각">
-          <button class="seg" data-mode="now" role="tab" aria-selected="false" data-i18n="mode.now">지금</button>
-          <button class="seg" data-mode="sim" role="tab" aria-selected="true" data-i18n="mode.sim">오후 2시</button>
+        <div class="segmented" role="tablist" aria-label="기준 시각" data-active="now">
+          <button class="seg isActive" data-mode="now" role="tab" aria-selected="true" data-i18n="mode.now">지금</button>
+          <button class="seg" data-mode="sim" role="tab" aria-selected="false" data-i18n="mode.sim">오후 2시</button>
           <span class="segThumb" aria-hidden="true"></span>
         </div>
       </div>
@@ -488,6 +488,6 @@
 })();
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" src="src/app.js?v=81"></script>
+<script type="module" src="src/app.js?v=82"></script>
 </body>
 </html>

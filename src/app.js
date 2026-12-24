@@ -9,7 +9,7 @@ import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=55';
+} from './i18n.js?v=56';
 import { createOwnerCenter } from './owner.js?v=14';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -65,7 +65,7 @@ const S = {
   stores: DATA.stores.map((s) => Object.assign({}, s)),
   view: [],
   area: 'all',
-  mode: 'sim',
+  mode: 'now',
   filters: { open: false, nobreak: false, terrace: false, evening: false },
   drinks: new Set(),
   q: '',
@@ -803,8 +803,9 @@ function syncFilterInputs() {
 }
 
 /* ───────────── 목록 ───────────── */
-function shortStatus(st) {
-  if (st.code === 'open') return t('status.open');
+function shortStatus(st, mode) {
+  // 오후 2시(기준 시각 14:00) 모드에서는 카드 배지가 '지금 영업중'으로 오해되지 않게 문구를 구분한다
+  if (st.code === 'open') return mode === 'sim' ? t('status.openSim') : t('status.open');
   if (st.code === 'break') return t('status.break');
   if (st.code === 'after') return t('status.after');
   if (st.code === 'dayoff') return t('status.dayoff');
@@ -844,19 +845,19 @@ function renderList() {
       // 혜택이 없는 매장(예: 몰트바)은 카드에 낮술패스 문구를 아예 넣지 않는다
       const benefit = bt ? '<span class="cardBenefit">' + esc(bt) + '</span>' : '';
       return (
-        '<article class="card' + (photo ? '' : ' card--text') + (s.id === S.selectedId ? ' isSelected' : '') + '" data-store="' + s.id + '" tabindex="0" role="button" aria-label="' + esc(s.name + ' · ' + shortStatus(s.st)) + '">' +
+        '<article class="card' + (photo ? '' : ' card--text') + (s.id === S.selectedId ? ' isSelected' : '') + '" data-store="' + s.id + '" tabindex="0" role="button" aria-label="' + esc(s.name + ' · ' + shortStatus(s.st, S.mode)) + '">' +
         (photo
           ? '<div class="cardThumb">' +
             '<img src="' + photo + '" alt="" width="480" height="372" loading="lazy" decoding="async" />' +
             (s.pilot ? '<span class="cardPilot">' + esc(t('card.pick')) + '</span>' : '') +
-            '<span class="cardStatus cardStatus--' + s.st.code + '">' + esc(shortStatus(s.st)) + '</span>' +
+            '<span class="cardStatus cardStatus--' + s.st.code + '">' + esc(shortStatus(s.st, S.mode)) + '</span>' +
             '</div>'
           : '') +
         '<div class="cardBody">' +
         (photo
           ? ''
           : '<div class="cardFlatTop">' +
-            '<span class="cardStatusFlat cardStatusFlat--' + s.st.code + '">' + esc(shortStatus(s.st)) + '</span>' +
+            '<span class="cardStatusFlat cardStatusFlat--' + s.st.code + '">' + esc(shortStatus(s.st, S.mode)) + '</span>' +
             (s.pilot ? '<span class="cardPickFlat">' + esc(t('card.pick')) + '</span>' : '') +
             '</div>') +
         '<h3 class="cardName">' + esc(s.name) + '</h3>' +
@@ -1175,7 +1176,7 @@ function renderDetail(s) {
     '<h2 class="detailName">' + esc(s.name) + '</h2>' +
     '<div class="detailCat">' + esc(placeLabel(s)) + ' · ' + esc(translateCategory(s.category)) + (s.dist != null ? ' · ' + fmtDist(s.dist) : '') + '</div>' +
     '<div class="statusLine"><span class="statusDot statusDot--' + now.dot + '"></span>' +
-    '<span class="statusLabel' + (now.dot === 'open' ? ' statusLabel--open' : '') + '">' + esc(now.dot === 'open' ? t('status.open') : now.label) + '</span>' +
+    '<span class="statusLabel' + (now.dot === 'open' ? ' statusLabel--open' : '') + '">' + esc(now.dot === 'open' ? (S.mode === 'sim' ? t('status.openSim') : t('status.open')) : now.label) + '</span>' +
     '<span class="statusDetail">' + esc(now.detail) + '</span></div>' +
     '<div class="statusAlt"><b>' + esc(altLabel) + '</b> · ' + esc(simTxt) + '</div>' +
     '</div>' +
