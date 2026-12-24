@@ -1,0 +1,483 @@
+/* ═══════════════════════════════════════════════════════════════════
+   오후 2시 — 피클 톤 리뉴얼 시안 1안 (override stylesheet)
+   -------------------------------------------------------------------
+   기준: repo-owhoo2-ghp @ 901ba8a (2026-12-24) · 라이브 미배포 · 로컬 시안
+   레퍼런스: 피클(Pickle) UI — 극도의 여백, 흰색(#FFFFFF) / 옅은 그레이(#F5F5F4)
+             면 대비만으로 구획, 테두리·그림자·주황 박스 제거, 알약(pill) 형태,
+             글래스 블러 상단 바, 차콜 타이포 위계.
+   포인트 컬러: 오후 2시 오렌지(#F26B21)는 로고·점·강조 상태에,
+               글자가 얹히는 활성 탭·핵심 CTA는 딥 오렌지(#C2410C)로 대비 확보.
+   적용: <html> 에 .pk-tone 클래스를 붙인 뒤 이 CSS를 마지막에 로드한다.
+        (pickle.js 가 클래스 부착 + 문구 정리를 담당)
+   ═══════════════════════════════════════════════════════════════════ */
+
+html.pk-tone {
+  /* ── 토큰 ── */
+  --pk-accent: #F26B21;        /* 시그니처 오렌지 — 채움·점·로고 */
+  --pk-accent-deep: #C2410C;   /* 활성 탭·CTA 채움(흰 글자 5.2:1) */
+  --pk-accent-soft: #FFF1E8;
+  --pk-paper: #FFFFFF;
+  --pk-mist: #F5F5F4;          /* 옅은 그레이 면 */
+  --pk-mist-2: #ECECEA;
+  --pk-ink: #18181B;
+  --pk-ink-2: #52525B;
+  --pk-ink-3: #71717A;
+  --pk-line: #EBEBEA;
+  --pk-r-pill: 999px;
+  --pk-r-1: 14px;
+  --pk-r-2: 18px;
+  --pk-r-3: 26px;
+  --pk-shadow-float: 0 1px 2px rgba(24, 24, 27, .05), 0 6px 18px rgba(24, 24, 27, .08);
+  --pk-glass: rgba(255, 255, 255, .86);
+
+  /* 기존 v3 토큰을 중성 톤으로 덮어쓰기 (오렌지 박스 계열이 전부 중성으로) */
+  --amber: var(--pk-accent);
+  --amber-deep: var(--pk-accent-deep);
+  --amber-soft: var(--pk-mist);
+  --cream: #FFFFFF;
+  --cream-2: var(--pk-mist);
+  --ink: var(--pk-ink);
+  --ink-2: var(--pk-ink-2);
+  --ink-3: var(--pk-ink-3);
+  --line: var(--pk-line);
+  --line-2: var(--pk-mist-2);
+  --green: #16A34A;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   1. 손님 첫 화면 — 모바일
+   ═══════════════════════════════════════════════════════════════════ */
+html.pk-tone .topbar { padding: calc(12px + var(--safe-top)) 14px 0; }
+
+html.pk-tone .brand {
+  gap: 9px; padding: 4px 14px 4px 4px;
+  background: var(--pk-glass);
+  box-shadow: var(--pk-shadow-float);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-radius: var(--pk-r-pill);
+}
+html.pk-tone .logoMark {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: none; box-shadow: none;
+}
+html.pk-tone .brandName { font-size: 17px; font-weight: 800; letter-spacing: -.6px; }
+html.pk-tone .brandEn { font-size: 9.5px; font-weight: 700; letter-spacing: .6px; color: #A1A1AA; }
+/* 모바일 헤더는 여백을 위해 한글 워드마크만 (영문 부제는 PC에서만) */
+@media (max-width: 899px) { html.pk-tone .brandEn { display: none; } }
+
+html.pk-tone .brandActions { gap: 6px; }
+html.pk-tone .iconBtn,
+html.pk-tone .langBtn {
+  height: 36px; background: var(--pk-glass); border: 0;
+  box-shadow: var(--pk-shadow-float);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  color: var(--pk-ink-2);
+}
+html.pk-tone .iconBtn { width: 36px; }
+html.pk-tone .langBtn { padding: 0 12px; font-size: 12.5px; font-weight: 700; letter-spacing: .3px; }
+html.pk-tone .iconBtn.isOn,
+html.pk-tone .iconBtn--me.hasUser { background: var(--pk-ink); color: #fff; }
+
+/* 알약형 검색창 + 원형 필터 버튼 */
+html.pk-tone .searchRow { gap: 8px; margin-top: 10px; }
+html.pk-tone .searchBox {
+  height: 48px; padding: 0 18px;
+  background: rgba(255, 255, 255, .94);
+  border: 0; border-radius: var(--pk-r-pill);
+  box-shadow: var(--pk-shadow-float);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+html.pk-tone .searchBox:focus-within { border: 0; box-shadow: 0 0 0 2px var(--pk-ink); }
+html.pk-tone .sIcon { fill: #A1A1AA; }
+html.pk-tone .searchBox input { font-size: 15px; font-weight: 500; letter-spacing: -.2px; }
+html.pk-tone .searchBox input::placeholder { color: #A1A1AA; font-weight: 500; }
+html.pk-tone .filterBtn {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(255, 255, 255, .94); border: 0;
+  box-shadow: var(--pk-shadow-float);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  color: var(--pk-ink);
+}
+html.pk-tone .filterBtn.isOn { background: var(--pk-ink); color: #fff; }
+html.pk-tone .filterBadge { background: var(--pk-accent); }
+
+/* 필터 칩 — 테두리 없는 알약 */
+html.pk-tone .chipRow { gap: 7px; margin: 10px -14px 0; padding: 1px 14px 4px; }
+html.pk-tone .chip {
+  height: 34px; padding: 0 14px;
+  background: rgba(255, 255, 255, .92); border: 0; border-radius: var(--pk-r-pill);
+  box-shadow: 0 1px 3px rgba(24, 24, 27, .06);
+  font-size: 13.5px; font-weight: 600; color: var(--pk-ink-2); letter-spacing: -.2px;
+}
+html.pk-tone .chip.isActive,
+html.pk-tone .chip--filter.isActive,
+html.pk-tone .chip--near.isActive { background: var(--pk-ink); color: #fff; }
+html.pk-tone .chip--near { background: rgba(255, 255, 255, .92); color: var(--pk-ink-2); }
+html.pk-tone .chip.isActive b { color: rgba(255, 255, 255, .65); }
+html.pk-tone .chip--area .chev { color: #A1A1AA; }
+html.pk-tone .chip--area.isActive .chev { color: rgba(255, 255, 255, .7); }
+
+/* 지도 — 톤을 더 가라앉히고, 묶음 핀은 흰 알약으로 */
+html.pk-tone #map.tone-soft .leaflet-tile-pane { filter: grayscale(.92) contrast(1.0) brightness(1.05); }
+html.pk-tone .cluster,
+html.pk-tone .cluster--area {
+  background: rgba(255, 255, 255, .97); color: var(--pk-ink);
+  border-radius: var(--pk-r-pill);
+  box-shadow: 0 0 0 1px rgba(24, 24, 27, .04), 0 1px 2px rgba(24, 24, 27, .06), 0 4px 14px rgba(24, 24, 27, .12);
+}
+html.pk-tone .cluster b,
+html.pk-tone .cluster--area b.clusterName { font-size: 12.5px; font-weight: 800; color: var(--pk-ink); letter-spacing: -.2px; }
+html.pk-tone .cluster span,
+html.pk-tone .cluster--area span { color: #9A9AA1; font-weight: 600; }
+html.pk-tone .pin { background: var(--pk-ink); }
+html.pk-tone .pin--pilot { background: var(--pk-accent); }
+html.pk-tone .pin--after, html.pk-tone .pin--dayoff { background: #fff; }
+
+html.pk-tone .mapBtn {
+  width: 44px; height: 44px;
+  background: rgba(255, 255, 255, .94); border: 0;
+  box-shadow: var(--pk-shadow-float);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+html.pk-tone .mapBtn--ghost { color: var(--pk-ink-3); }
+
+/* 바텀시트 — 흰 면 하나, 테두리·그림자 최소 */
+html.pk-tone #listPanel.listPanel {
+  background: #fff; border-top: 0;
+  border-radius: var(--pk-r-3) var(--pk-r-3) 0 0;
+  box-shadow: 0 -6px 24px rgba(24, 24, 27, .08);
+}
+html.pk-tone .sheetGrip { padding: 10px 0 6px; }
+html.pk-tone .sheetGrip span { width: 36px; height: 4px; background: #E4E4E7; }
+html.pk-tone .sheetHead { padding: 0 20px 10px; }
+html.pk-tone .countPill b { font-size: 26px; font-weight: 800; letter-spacing: -.9px; }
+html.pk-tone .countPill #countUnit { font-size: 13px; font-weight: 600; color: var(--pk-ink-3); }
+html.pk-tone .countSub { font-size: 12.5px; font-weight: 500; color: var(--pk-ink-3); }
+html.pk-tone .sheetMeta { margin-top: 4px; gap: 8px; }
+html.pk-tone .listSub { font-size: 13px; font-weight: 500; color: var(--pk-ink-3); }
+html.pk-tone .basisLabel { font-size: 12.5px; font-weight: 500; color: #A1A1AA; }
+html.pk-tone .modeChip { background: var(--pk-mist); border: 0; color: var(--pk-ink-3); border-radius: var(--pk-r-pill); padding: 2px 7px; font-weight: 700; }
+
+/* 기준 시각 토글 — 회색 트랙 + 활성 알약만 오렌지 */
+html.pk-tone .segmented { background: var(--pk-mist); padding: 3px; }
+html.pk-tone .seg { padding: 7px 14px; font-size: 13px; font-weight: 700; color: var(--pk-ink-3); letter-spacing: -.2px; }
+html.pk-tone .seg.isActive { color: #fff; font-weight: 800; }
+html.pk-tone .segThumb { background: var(--pk-accent-deep); box-shadow: none; }
+
+/* 매장 카드 — 사진 라운드, 배지 박스·주황 테두리 제거 */
+html.pk-tone .listBody { padding: 4px 20px calc(24px + var(--safe-bottom)); }
+html.pk-tone .cardGrid { gap: 18px 12px; }
+html.pk-tone .cardThumb { border-radius: var(--pk-r-1); background: var(--pk-mist); }
+html.pk-tone .cardStatus {
+  left: 8px; top: 8px; padding: 3px 8px; border-radius: var(--pk-r-pill);
+  background: rgba(255, 255, 255, .92); box-shadow: none;
+  font-size: 11.5px; font-weight: 700;
+}
+html.pk-tone .cardStatus--open { color: #15803D; }
+html.pk-tone .cardPilot {
+  right: 8px; top: 8px; padding: 3px 8px; border-radius: var(--pk-r-pill);
+  background: rgba(255, 255, 255, .92); color: var(--pk-accent-deep);
+  font-size: 11px; font-weight: 700;
+}
+html.pk-tone .cardBody { padding-top: 10px; }
+html.pk-tone .cardName { font-size: 16px; font-weight: 700; letter-spacing: -.45px; }
+html.pk-tone .cardMeta { margin-top: 3px; font-size: 12.5px; font-weight: 500; color: var(--pk-ink-3); }
+html.pk-tone .cardBenefit {
+  display: inline-block; margin-top: 7px; padding: 0;
+  border: 0; border-radius: 0; background: none;
+  font-size: 12.5px; font-weight: 600; color: var(--pk-ink-2); letter-spacing: -.2px;
+}
+html.pk-tone .cardBenefit::before {
+  content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--pk-accent); margin-right: 5px; vertical-align: 1px;
+}
+html.pk-tone .cardBenefit--none::before { background: #D4D4D8; }
+html.pk-tone .cardBenefit--none { color: var(--pk-ink-3); border: 0; }
+
+/* 사진 없는 텍스트 카드 */
+html.pk-tone .card--text .cardBody { background: var(--pk-mist); border: 0; border-radius: var(--pk-r-1); }
+html.pk-tone .cardStatusFlat { background: none; border: 0; padding: 0; color: var(--pk-ink-3); font-weight: 600; }
+html.pk-tone .cardStatusFlat--open { background: none; border: 0; color: #15803D; }
+html.pk-tone .cardPickFlat { background: none; color: var(--pk-accent-deep); padding: 0; font-weight: 700; }
+
+/* 목록 끝 안내 */
+html.pk-tone .listPartner { background: var(--pk-mist); border: 0; border-radius: var(--pk-r-2); }
+html.pk-tone .listPartner .chev { color: #A1A1AA; }
+html.pk-tone .listLegal { border-top: 0; }
+html.pk-tone .listLegalLinks a,
+html.pk-tone .listLegalLinks button { border: 0; background: var(--pk-mist); color: var(--pk-ink-2); font-weight: 600; }
+
+/* 기타 패널 공통 (필터·패스·로그인) — 면 대비 톤 */
+html.pk-tone .panel { background: #fff; }
+html.pk-tone .scrim { background: rgba(24, 24, 27, .32); }
+html.pk-tone .closeBtn { background: var(--pk-mist); color: var(--pk-ink-2); }
+html.pk-tone .btn--ghost { background: var(--pk-mist); color: var(--pk-ink-2); }
+html.pk-tone .btn--primary { background: var(--pk-ink); }
+html.pk-tone .btn--amber { background: var(--pk-accent-deep); box-shadow: none; }
+html.pk-tone .toast { background: rgba(24, 24, 27, .92); }
+html.pk-tone .locAsk { border: 0; box-shadow: var(--pk-shadow-float); border-radius: var(--pk-r-2); }
+html.pk-tone .tourBadge { background: var(--pk-mist); border: 0; color: var(--pk-ink-3); }
+html.pk-tone .tourCard { border-radius: var(--pk-r-2); }
+html.pk-tone .areaOpt { border: 0; background: var(--pk-mist); border-radius: var(--pk-r-1); }
+html.pk-tone .areaOpt.isOn { background: var(--pk-ink); }
+html.pk-tone .detailHero { border-radius: 0; }
+html.pk-tone .benefitBox { background: var(--pk-mist); border: 0; border-radius: var(--pk-r-2); }
+html.pk-tone .benefitLabel { border-right: 0; color: var(--pk-accent-deep); }
+html.pk-tone .benefitNote { color: var(--pk-ink-3); }
+html.pk-tone .badge--owner { background: var(--pk-mist); border: 0; color: var(--pk-accent-deep); }
+html.pk-tone .badge--pass { background: var(--pk-mist); border: 0; }
+html.pk-tone .ctaBtn { background: var(--pk-ink); box-shadow: none; border-radius: var(--pk-r-pill); }
+html.pk-tone .passCard { box-shadow: none; border-radius: var(--pk-r-2); }
+html.pk-tone .partnerCard--main { background: var(--pk-mist); border: 0; box-shadow: none; }
+html.pk-tone .partnerCta.partnerCta--main { background: var(--pk-accent-deep); box-shadow: none; }
+html.pk-tone .partnerCta.partnerCta--sub { border: 0; background: var(--pk-mist); }
+html.pk-tone .partnerCard, html.pk-tone .partnerCard--sub { border: 0; box-shadow: none; }
+html.pk-tone .loginCard { border: 0; background: var(--pk-mist); }
+html.pk-tone .passGuide { border: 0; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   2. 사장님 센터 (owner) — 모바일
+   ═══════════════════════════════════════════════════════════════════ */
+html.pk-tone #ownerPanel.panel.ownerPanel {
+  background: var(--pk-mist);
+  box-shadow: 0 -8px 30px rgba(24, 24, 27, .14);
+}
+html.pk-tone .ownerPanel .panelHandle { padding: 10px 0 4px; }
+html.pk-tone .ownerPanel .panelHandle span { background: #D9D9D6; }
+
+html.pk-tone .ownerHead { padding: 4px 20px 10px; background: transparent; }
+html.pk-tone .ownerKicker {
+  display: block; padding: 0; margin-bottom: 7px;
+  background: none; font-size: 11px; font-weight: 700; letter-spacing: .5px;
+  color: var(--pk-ink-3);
+}
+html.pk-tone #ownerHeadTitle.panelTitle { font-size: 27px; font-weight: 800; letter-spacing: -1px; line-height: 1.15; }
+html.pk-tone #ownerHeadSub.panelSub { margin-top: 5px; font-size: 13px; font-weight: 500; color: var(--pk-ink-3); }
+html.pk-tone #ownerHeadSub::before {
+  content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  background: #22C55E; margin-right: 6px; vertical-align: 1px;
+}
+html.pk-tone .ownerHead .closeBtn { width: 34px; height: 34px; line-height: 34px; background: #fff; color: var(--pk-ink-2); }
+
+html.pk-tone .ownerTabs {
+  gap: 3px; margin: 2px 20px 12px; padding: 4px;
+  background: #E9E9E6; border-radius: var(--pk-r-pill);
+}
+html.pk-tone .ownerTab {
+  height: 38px; border-radius: var(--pk-r-pill);
+  font-size: 13.5px; font-weight: 700; letter-spacing: -.2px; color: var(--pk-ink-3);
+  background: transparent; box-shadow: none;
+}
+html.pk-tone .ownerTab.isOn { background: var(--pk-accent-deep); color: #fff; box-shadow: none; font-weight: 800; }
+
+html.pk-tone .ownerBody { padding: 0 16px calc(20px + var(--safe-bottom)); }
+
+/* 중복 매장 요약 줄 제거 (헤더에 이미 이름·지역·확인 표시) */
+html.pk-tone .obStoreRow { display: none; }
+
+/* 카드 — 흰 면, 테두리·그림자 없음 */
+html.pk-tone .obCard {
+  background: #fff; border: 0; border-radius: var(--pk-r-3);
+  padding: 20px 18px 18px; margin-bottom: 12px; box-shadow: none;
+}
+html.pk-tone .obCard--main { background: #fff; border: 0; }
+html.pk-tone .obCardTitle { font-size: 16.5px; font-weight: 800; letter-spacing: -.5px; color: var(--pk-ink); gap: 0; }
+html.pk-tone .obCardTitleHint { display: none; }
+html.pk-tone .obCardDesc { margin-top: 6px; font-size: 13px; font-weight: 500; color: var(--pk-ink-3); line-height: 1.5; }
+
+/* 오늘 영업 상태 — 이모지 대신 작은 상태 점, 선택 = 차콜 */
+html.pk-tone .obStatusRow { gap: 8px; margin-top: 14px; }
+html.pk-tone .obStatus {
+  flex-direction: row; gap: 5px; height: 50px; padding: 0 4px;
+  border: 0; border-radius: var(--pk-r-1); background: var(--pk-mist);
+  font-size: 12.5px; font-weight: 700; color: var(--pk-ink-2); letter-spacing: -.4px;
+  white-space: nowrap;
+}
+html.pk-tone .obStatus > span { display: none; }
+html.pk-tone .obStatus::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #A1A1AA; flex: 0 0 auto; }
+html.pk-tone .obStatus[data-ostatus="normal"]::before { background: #22C55E; }
+html.pk-tone .obStatus[data-ostatus="no_break"]::before { background: var(--pk-accent); }
+html.pk-tone .obStatus.isOn { background: var(--pk-ink); color: #fff; box-shadow: none; }
+
+html.pk-tone .obApplied {
+  margin-top: 14px; padding: 0; background: none; border: 0; border-radius: 0;
+  color: var(--pk-ink-3); font-size: 12.5px; font-weight: 600; letter-spacing: -.1px;
+}
+html.pk-tone .obApplied::before {
+  content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  background: #22C55E; margin-right: 6px; vertical-align: 1px;
+}
+html.pk-tone .obApplied em { color: #A1A1AA; font-weight: 500; margin-left: 4px; }
+
+/* 오늘 손님께 줄 혜택 — 이모지·체크 원 제거, 선택 = 차콜 + 오렌지 점 */
+html.pk-tone .obChipGrid { gap: 8px; margin-top: 14px; }
+html.pk-tone .obChip {
+  min-height: 60px; padding: 0 22px 0 13px; flex-direction: row; align-items: center;
+  border: 0; border-radius: var(--pk-r-1); background: var(--pk-mist);
+}
+html.pk-tone .obChipEmoji { display: none; }
+html.pk-tone .obChip b { font-size: 12.5px; font-weight: 700; color: var(--pk-ink); letter-spacing: -.4px; line-height: 1.35; word-break: keep-all; }
+html.pk-tone .obChipCheck { display: none; }
+html.pk-tone .obChip.isOn { background: var(--pk-ink); border: 0; box-shadow: none; }
+html.pk-tone .obChip.isOn b { color: #fff; }
+html.pk-tone .obChip.isOn .obChipCheck {
+  display: block; top: 7px; right: 7px; width: 18px; height: 18px; line-height: 18px;
+  background: var(--pk-accent); color: #fff; font-size: 11px;
+}
+html.pk-tone .obMiniLabel { margin: 16px 0 8px; font-size: 12px; font-weight: 700; color: var(--pk-ink-3); }
+html.pk-tone .obTimeRow { gap: 6px; }
+html.pk-tone .obTime {
+  height: 38px; border: 0; border-radius: var(--pk-r-pill); background: var(--pk-mist);
+  font-size: 12.5px; font-weight: 700; color: var(--pk-ink-3); letter-spacing: -.2px;
+}
+html.pk-tone .obTime.isOn { background: var(--pk-ink); color: #fff; }
+html.pk-tone .obApplyHint { display: none; }
+html.pk-tone .obCustomInput { border: 0; background: var(--pk-mist); border-radius: var(--pk-r-1); }
+html.pk-tone .obCustomInput:focus { box-shadow: 0 0 0 2px var(--pk-ink); border: 0; }
+
+/* 손님 화면 미리보기 */
+html.pk-tone .obPreview { margin: 0 0 12px; }
+html.pk-tone .obPreviewLabel { margin: 0 4px 8px; font-size: 12px; font-weight: 700; color: var(--pk-ink-3); letter-spacing: 0; }
+html.pk-tone .obPreviewCard { background: #fff; border: 0; border-radius: var(--pk-r-2); padding: 14px 16px; }
+html.pk-tone .obPreviewTop b { font-size: 15px; font-weight: 800; letter-spacing: -.4px; }
+html.pk-tone .obPreviewTop span { background: none; padding: 0; color: #15803D; font-size: 12px; font-weight: 700; }
+html.pk-tone .obPreviewTop span::before {
+  content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+  background: #22C55E; margin-right: 5px; vertical-align: 1px;
+}
+html.pk-tone .obPreviewBenefit { margin-top: 8px; gap: 6px; font-size: 13px; font-weight: 600; color: var(--pk-ink-2); }
+html.pk-tone .obPreviewBenefit::before {
+  content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--pk-accent);
+}
+html.pk-tone .obPreviewBenefit em { border: 0; background: var(--pk-mist); border-radius: var(--pk-r-pill); padding: 2px 7px; font-size: 11px; font-weight: 600; color: var(--pk-ink-3); }
+
+/* 우리 매장 PIN */
+html.pk-tone .obCard--pin { border: 0; }
+html.pk-tone .obPinBig { gap: 8px; margin: 14px 0 12px; }
+html.pk-tone .obPinBig b { height: 60px; border: 0; border-radius: var(--pk-r-2); background: var(--pk-mist); font-size: 30px; font-weight: 800; }
+html.pk-tone .obMiniBtn {
+  height: 34px; padding: 0 12px; border: 0; border-radius: var(--pk-r-pill);
+  background: var(--pk-mist); font-size: 12.5px; font-weight: 700; color: var(--pk-ink-2);
+}
+html.pk-tone .obPinFootText { font-size: 12px; font-weight: 500; color: var(--pk-ink-3); }
+html.pk-tone .obPinWarn { margin-top: 12px; padding: 0; border: 0; background: none; color: var(--pk-accent-deep); font-size: 12px; font-weight: 600; }
+html.pk-tone .obPinInputRow input { border: 0; background: var(--pk-mist); border-radius: var(--pk-r-1); }
+html.pk-tone .obPinCta { border-radius: var(--pk-r-1); background: var(--pk-accent-deep); }
+html.pk-tone .obPinCta--ghost { background: var(--pk-mist); border: 0; color: var(--pk-ink-2); }
+
+/* 오늘 낮술패스 집계 */
+html.pk-tone .obStatGrid { gap: 8px; margin-top: 14px; }
+html.pk-tone .obStat { background: var(--pk-mist); border: 0; border-radius: var(--pk-r-1); padding: 14px 4px 12px; }
+html.pk-tone .obStat--key { background: var(--pk-mist); border: 0; }
+html.pk-tone .obStat b { font-size: 24px; font-weight: 800; letter-spacing: -.6px; }
+html.pk-tone .obStat--key b { color: var(--pk-accent-deep); }
+html.pk-tone .obStat span { font-size: 11px; font-weight: 600; color: var(--pk-ink-3); letter-spacing: -.2px; }
+html.pk-tone .obStatFoot { margin-top: 10px; font-size: 11.5px; font-weight: 500; color: #A1A1AA; }
+
+/* 쿠폰 사용 처리 */
+html.pk-tone .obCouponRow { margin-top: 12px; }
+html.pk-tone .obCouponRow input { height: 46px; padding: 0 14px; border: 0; border-radius: var(--pk-r-1); background: var(--pk-mist); font-size: 14px; }
+html.pk-tone .obCouponRow input:focus { border: 0; box-shadow: 0 0 0 2px var(--pk-ink); }
+html.pk-tone .obCouponBtn { height: 48px; margin-top: 10px !important; border-radius: var(--pk-r-pill); background: var(--pk-ink); font-size: 14.5px; font-weight: 800; }
+
+/* 비어스택스 가입 줄 · 안내문 */
+html.pk-tone .beerJoin { background: #fff; border: 0; border-radius: var(--pk-r-2); padding: 16px; margin-top: 0; }
+html.pk-tone .beerJoinBadge { display: none; }
+html.pk-tone .beerJoinText b { font-size: 13.5px; font-weight: 700; }
+html.pk-tone .beerJoinText em { font-size: 12px; color: var(--pk-ink-3); }
+html.pk-tone .beerJoinChev { color: var(--pk-ink-3); }
+html.pk-tone .obFoot { margin: 16px 4px 4px; font-size: 11.5px; line-height: 1.6; color: #A1A1AA; }
+
+/* 요일별 영업시간 */
+html.pk-tone .obQuickRow { gap: 6px; margin: 14px 0 10px; }
+html.pk-tone .obQuick { height: 34px; padding: 0 14px; border: 0; border-radius: var(--pk-r-pill); background: var(--pk-mist); font-size: 12.5px; font-weight: 600; color: var(--pk-ink-2); }
+html.pk-tone .obHourList { gap: 8px; margin-top: 8px; }
+html.pk-tone .obHourRow { border: 0; border-radius: var(--pk-r-2); background: var(--pk-mist); padding: 12px 12px 12px; }
+html.pk-tone .obHourRow.isClosed { background: var(--pk-mist); }
+html.pk-tone .obHourTop { gap: 8px; }
+html.pk-tone .obHourDay { width: 20px; flex-basis: 20px; font-size: 14px; font-weight: 800; }
+html.pk-tone .obHourToggle {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 28px; padding: 0 10px; border: 0; border-radius: var(--pk-r-pill);
+  background: #E4E4E1; color: var(--pk-ink-3); font-size: 11.5px; font-weight: 700;
+}
+html.pk-tone .obHourRow:not(.isClosed) .obHourToggle { background: #fff; color: var(--pk-ink); border: 0; }
+html.pk-tone .obHourRow:not(.isClosed) .obHourToggle::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%; background: #22C55E;
+}
+html.pk-tone .obHourTime span,
+html.pk-tone .obHourBreak > span { color: #A1A1AA; font-size: 11px; }
+html.pk-tone .obHourTime input[type="time"],
+html.pk-tone .obHourBreak input[type="time"] {
+  height: 32px; padding: 0 4px; border: 0; border-radius: 10px; background: #fff;
+  font-size: 12px; font-weight: 700; color: var(--pk-ink);
+}
+html.pk-tone .obHourBreak { padding-left: 18px; margin-top: 8px; gap: 4px; }
+html.pk-tone .obCheck { gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--pk-ink-2); }
+html.pk-tone .obCheck input[type="checkbox"] { width: 14px; height: 14px; accent-color: var(--pk-accent-deep); }
+html.pk-tone #obSaveHours.btn--amber {
+  height: 50px; margin-top: 14px; border-radius: var(--pk-r-pill);
+  background: var(--pk-accent-deep); box-shadow: none; font-size: 15px; font-weight: 800;
+}
+
+/* 혜택 반영 고정 바 — 글래스 화이트 + 오렌지 알약 CTA */
+html.pk-tone .ownerBar {
+  gap: 12px; border-top: 0; padding: 12px 16px calc(12px + var(--safe-bottom));
+  background: rgba(255, 255, 255, .9);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 -1px 0 rgba(24, 24, 27, .05);
+}
+html.pk-tone .ownerBarInfo b { font-size: 13.5px; font-weight: 700; letter-spacing: -.3px; }
+html.pk-tone .ownerBarInfo span { font-size: 11.5px; font-weight: 500; color: var(--pk-ink-3); }
+html.pk-tone .ownerBarBtn {
+  height: 48px; padding: 0 18px; border-radius: var(--pk-r-pill);
+  background: var(--pk-accent-deep); font-size: 14px; font-weight: 800; letter-spacing: -.2px;
+  box-shadow: none;
+}
+html.pk-tone .ownerBarBtn.isApplied { background: var(--pk-ink); box-shadow: none; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   3. 손님 첫 화면 — 데스크톱 (900px+)
+   ═══════════════════════════════════════════════════════════════════ */
+@media (min-width: 900px) {
+  html.pk-tone { --rail-w: 408px; }
+
+  /* 좌측 리스트 기둥 = 옅은 그레이 면, 지도와는 면 대비로만 구분 */
+  html.pk-tone .sideCol { background: var(--pk-mist); border-right: 0; box-shadow: none; }
+  html.pk-tone .sideCol .topbar { background: transparent; border-bottom: 0; padding: 22px 20px 6px; }
+  html.pk-tone .sideCol .brand { background: transparent; box-shadow: none; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.pk-tone .sideCol .logoMark { width: 36px; height: 36px; }
+  html.pk-tone .sideCol .brandName { font-size: 18px; }
+  html.pk-tone .sideCol .iconBtn,
+  html.pk-tone .sideCol .langBtn { background: #fff; box-shadow: 0 1px 2px rgba(24, 24, 27, .05); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.pk-tone .sideCol .searchRow { margin-top: 16px; }
+  html.pk-tone .sideCol .searchBox { background: #fff; box-shadow: none; height: 48px; }
+  html.pk-tone .sideCol .filterBtn { background: #fff; box-shadow: none; }
+  html.pk-tone .sideCol .chipRow { margin-top: 12px; gap: 7px; }
+  html.pk-tone .sideCol .chip { background: #fff; box-shadow: none; height: 33px; }
+  html.pk-tone .sideCol .chip.isActive { background: var(--pk-ink); color: #fff; }
+
+  html.pk-tone .sideCol #listPanel.listPanel { background: transparent; box-shadow: none; }
+  html.pk-tone .sideCol #listPanel .sheetHead { padding: 16px 20px 6px; }
+  html.pk-tone .sideCol #listPanel .countPill b { font-size: 23px; }
+  html.pk-tone .sideCol #listPanel .listBody { padding: 0 12px 24px; }
+
+  html.pk-tone .card { border: 0; border-radius: var(--pk-r-2); padding: 10px; margin-bottom: 2px; }
+  html.pk-tone .card:hover { background: #fff; border: 0; }
+  html.pk-tone .card.isSelected { background: #fff; border: 0; }
+  html.pk-tone .cardThumb { width: 72px; flex-basis: 72px; border-radius: var(--pk-r-1); }
+  html.pk-tone .cardStatus { left: 5px; top: 5px; padding: 2px 6px; font-size: 10px; }
+  html.pk-tone .cardPilot { display: none; }
+  html.pk-tone .cardName { font-size: 15.5px; font-weight: 700; }
+  html.pk-tone .cardMeta { font-size: 12.5px; }
+  html.pk-tone .cardBenefit { margin-top: 5px; font-size: 12px; }
+
+  /* 하단 사업자 바 — 얇은 흰 면 */
+  html.pk-tone .siteFooter { background: #fff; border-top: 1px solid var(--pk-line); }
+  html.pk-tone .footLink { border: 0; background: none; padding: 4px 6px; color: var(--pk-ink-3); font-weight: 600; }
+  html.pk-tone .footLink--amber { background: none; border: 0; color: var(--pk-accent-deep); }
+  html.pk-tone .footMark { background: none; border-radius: 50%; }
+
+  html.pk-tone .mapTools { bottom: 54px; }
+  html.pk-tone .mapBtn { background: rgba(255, 255, 255, .94); }
+}
