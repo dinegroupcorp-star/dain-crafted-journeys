@@ -20,7 +20,7 @@
 | 전체 매장 텍스트 | https://owhoo2.com/llms-full.txt | 크롤러·요약용 (매장 576곳 전문) |
 | 매장 상세 페이지 | `https://owhoo2.com/store/{id}/` | 사람에게 보여줄 링크. schema.org `BarOrPub` JSON-LD 포함 |
 | 상권별 착지 페이지 | `https://owhoo2.com/area/{slug}/` · `…/{slug}/nobreak/` · `…/{slug}/terrace/` | "성수 낮술집", "을지로 브레이크타임 없는 술집", "제주 테라스" 같은 지역×조건 검색에 대응. 상권 37곳 × 3조건(빈 조합 제외) 84장 + 목록 1장 = 85곳 |
-| **성수 주종×목적 착지 페이지 (시범)** | `https://owhoo2.com/area/seongsu/beer/` · `…/wine/` · `…/cocktail/` · `…/whisky/` · `…/sake/` · `…/traditional/` · `…/lunch/` · `…/benefit/` · `…/late/` · `…/meat/` | "성수 맥주", "성수 와인바", "성수 점심 낮술" 같은 주종×목적 검색에 대응. 성수 1개 상권 시범 10장(2026-12-25, 아래 1-2절) |
+| **주종×목적 착지 페이지 (4개 상권)** | `https://owhoo2.com/area/{slug}/{조건}/` — `beer` · `wine` · `cocktail` · `whisky` · `sake` · `traditional` · `lunch` · `benefit` · `late` · `meat` | "성수 맥주", "을지로 생맥주", "홍대 칵테일바", "강남 위스키" 같은 주종×목적 검색에 대응. 성수·을지로·마포(홍대)·강남·잠실 4개 상권 39장(빈 조합 제외, 2026-12-25, 아래 1-2절) |
 
 인증은 필요 없습니다. 읽기 전용이며, 쓰기·예약·결제 기능은 없습니다.
 정적 JSON 응답은 10분 동안 캐시됩니다(`Cache-Control: public, max-age=600`). 매장 데이터가 바뀌어도 MCP 서버를 다시 배포할 필요가 없습니다.
@@ -50,24 +50,30 @@ curl "https://haoneatvwiliwueuunds.supabase.co/functions/v1/owhoo2-mcp/areas"
 curl "https://haoneatvwiliwueuunds.supabase.co/functions/v1/owhoo2-mcp/guide"
 ```
 
-## 1-2. 성수 주종 × 목적 착지 페이지 (2026-12-25 시범)
+## 1-2. 주종 × 목적 착지 페이지 — 성수·을지로·마포(홍대)·강남·잠실 (2026-12-25)
 
-성수 상권 51곳을 대상으로 주종·목적으로 나눈 착지 페이지 10장을 시범 적용했습니다. 빈 조합 페이지는 없고, 분류는 전부 실제 데이터 필드에만 근거합니다(혼술·데이트·단체 같은 목적 필드는 데이터에 없어 만들지 않았습니다).
+성수 시범(10장)을 핵심 상권 3곳으로 넓혀, 4개 상권(성수 51곳 · 을지로 38곳 · 마포 65곳 · 강남·잠실 48곳, 합계 202곳)의 주종·목적 착지 페이지 39장을 적용했습니다. URL 규칙은 `https://owhoo2.com/area/{slug}/{조건}/` 이고, 빈 조합(매장 0곳)은 페이지를 만들지 않습니다. 분류는 전부 실제 데이터 필드에만 근거합니다(혼술·데이트·단체 같은 목적 필드는 데이터에 없어 만들지 않았습니다).
 
-| 페이지 | URL | 매장 수 | 분류 기준 |
-| --- | --- | --- | --- |
-| 맥주·수제맥주 | https://owhoo2.com/area/seongsu/beer/ | 24곳 | `drinks`에 `맥주` |
-| 와인 | https://owhoo2.com/area/seongsu/wine/ | 13곳 | `drinks`에 `와인` |
-| 칵테일 | https://owhoo2.com/area/seongsu/cocktail/ | 11곳 | `drinks`에 `칵테일` |
-| 위스키·하이볼 | https://owhoo2.com/area/seongsu/whisky/ | 9곳 | `drinks`에 `위스키` 또는 `하이볼` |
-| 사케 | https://owhoo2.com/area/seongsu/sake/ | 8곳 | `drinks`에 `사케` |
-| 전통주 | https://owhoo2.com/area/seongsu/traditional/ | 5곳 | `drinks`에 `전통주` |
-| 점심 낮술 | https://owhoo2.com/area/seongsu/lunch/ | 38곳 | 평일 오픈 시각(`hoursWeekday`) 12:00 이하 |
-| 낮술패스 혜택 | https://owhoo2.com/area/seongsu/benefit/ | 43곳 | `passBenefit` 설정(제목 있음·'준비 중' 제외) |
-| 늦게까지 | https://owhoo2.com/area/seongsu/late/ | 27곳 | 평일 또는 주말 마감이 24:00 이후(다음 날 새벽 마감 포함) |
-| 고기·구이 안주 | https://owhoo2.com/area/seongsu/meat/ | 18곳 | `category`·`signature`에 고기·구이·갈빗살·오리·닭한마리·쭈꾸미·삼겹 등 |
+- 상권 슬러그: 성수 `seongsu` · 을지로 `euljiro` · **홍대는 `mapo`**(홍대입구·연남·합정·망원·신촌·상암·응암 포함) · **강남은 `gangnam-jamsil`**(강남역·역삼·신사·대치·청담·삼성·선릉·잠실·송파 포함).
 
-각 페이지는 `ItemList`(`BarOrPub`) + `BreadcrumbList` JSON-LD, 성수 매장 카드(`/store/{id}/` 링크), 성수 다른 조건 페이지·인접 상권(강남·잠실, 용산·종로, 마포)으로 가는 내부링크, 지도·이용 가이드·사장님 입점 CTA를 담고 있습니다. 기존 `/area/seongsu/`·`/nobreak/`·`/terrace/`와 성수 매장 상세 페이지 하단에서도 이 페이지들로 연결됩니다.
+| 조건 (slug) | 분류 기준 | 성수 | 을지로 | 마포(홍대) | 강남·잠실 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 맥주·수제맥주 `beer` | `drinks`에 `맥주` | 24 | 21 | 23 | 17 |
+| 와인 `wine` | `drinks`에 `와인` | 13 | 6 | 13 | 8 |
+| 칵테일 `cocktail` | `drinks`에 `칵테일` | 11 | — (0곳) | 18 | 27 |
+| 위스키·하이볼 `whisky` | `drinks`에 `위스키` 또는 `하이볼` | 9 | 1 | 15 | 25 |
+| 사케 `sake` | `drinks`에 `사케` | 8 | 2 | 7 | 1 |
+| 전통주 `traditional` | `drinks`에 `전통주` | 5 | 8 | 7 | 5 |
+| 점심 낮술 `lunch` | 평일 오픈 시각(`hoursWeekday`) 12:00 이하 | 38 | 35 | 40 | 19 |
+| 낮술패스 혜택 `benefit` | `passBenefit` 설정(제목 있음·'준비 중' 제외) | 43 | 38 | 47 | 22 |
+| 늦게까지 `late` | 평일 또는 주말 마감이 24:00 이후(다음 날 새벽 마감 포함) | 27 | 16 | 44 | 37 |
+| 고기·구이 안주 `meat` | `category`·`signature`에 고기·구이·갈빗살·오리·닭한마리·쭈꾸미·삼겹 등 | 18 | 8 | 16 | 4 |
+
+(표의 숫자는 매장 수. `—` 는 해당 매장이 없어 페이지를 만들지 않은 조합입니다.)
+
+예: https://owhoo2.com/area/euljiro/beer/ (을지로 생맥주·호프 21곳) · https://owhoo2.com/area/mapo/cocktail/ (마포 홍대 칵테일바 18곳) · https://owhoo2.com/area/gangnam-jamsil/whisky/ (강남·청담 몰트바·위스키 25곳) · https://owhoo2.com/area/seongsu/beer/ (성수 맥주·수제맥주 24곳)
+
+각 페이지는 `ItemList`(`BarOrPub`) + `BreadcrumbList` JSON-LD, 그 상권 매장 카드(`/store/{id}/` 링크), 같은 상권의 다른 조건 페이지·인접 상권(같은 조건 페이지가 있는 상권이면 그 페이지로)으로 가는 내부링크, 지도·이용 가이드·사장님 입점 CTA를 담고 있습니다. 기존 `/area/{slug}/`·`/nobreak/`·`/terrace/` 하단 `#facets` 섹션, `/area/` 허브 카드, 해당 상권 매장 상세 페이지 하단에서도 조건별 페이지로 역방향 연결됩니다. 페이지 문구는 상권마다 따로 썼습니다(을지로는 호프 노포·광장시장 빈대떡, 마포는 합정·연남·망원 와인·칵테일바, 강남·잠실은 청담 몰트바·강남역 크래프트 펍).
 
 ## 2. 사용 예 — "서울에서 낮술 하고 싶어"
 
@@ -110,7 +116,7 @@ curl "https://haoneatvwiliwueuunds.supabase.co/functions/v1/owhoo2-mcp/guide"
 
 ## 5. 크롤러 안내
 
-`robots.txt` 는 GPTBot · ClaudeBot · Claude-Web · PerplexityBot · meta-externalagent · Google-Extended · Applebot-Extended · CCBot 을 포함한 모든 크롤러에 공개 페이지를 허용합니다(관리자 페이지 `/admin.html` 만 제외). `sitemap.xml` 에 홈·가이드·API·llms.txt·개인정보처리방침과 상권 착지 페이지 95곳(성수 시범 주종·목적 10곳 포함, 허브 포함, 우선순위 0.8)·매장 상세 576곳(0.6) 등 모두 677개 URL이 들어 있습니다.
+`robots.txt` 는 GPTBot · ClaudeBot · Claude-Web · PerplexityBot · meta-externalagent · Google-Extended · Applebot-Extended · CCBot 을 포함한 모든 크롤러에 공개 페이지를 허용합니다(관리자 페이지 `/admin.html` 만 제외). `sitemap.xml` 에 홈·가이드·API·llms.txt·개인정보처리방침과 상권 착지 페이지 124곳(3조건 84곳 + 주종·목적 39곳 + 허브, 우선순위 0.8)·매장 상세 576곳(0.6) 등 모두 706개 URL이 들어 있습니다.
 
 ## 6. 점주 가입·사장님 센터 (사람이 하는 일)
 
@@ -138,6 +144,6 @@ Owhoo 2 (https://owhoo2.com) is a Korean **daytime-drinking (낮술) venue map**
 - **OpenAPI 3.1**: https://owhoo2.com/api/v1/openapi.json
 - **Static JSON**: https://owhoo2.com/api/v1/stores.json · https://owhoo2.com/api/v1/areas.json
 - **Venue page**: `https://owhoo2.com/store/{id}/` (schema.org `BarOrPub`)
-- **Seongsu drink × purpose landing pages (pilot, 2026-12-25)**: `https://owhoo2.com/area/seongsu/beer/` · `wine/` · `cocktail/` · `whisky/` · `sake/` · `traditional/` · `lunch/` · `benefit/` · `late/` · `meat/` (each with `ItemList` of `BarOrPub` JSON-LD)
+- **Drink × purpose landing pages (2026-12-25, 4 areas — 39 pages)**: `https://owhoo2.com/area/{seongsu|euljiro|mapo|gangnam-jamsil}/{beer|wine|cocktail|whisky|sake|traditional|lunch|benefit|late|meat}/` — Seongsu, Euljiro, Mapo (Hongdae·Yeonnam·Hapjeong), Gangnam·Jamsil. `mapo` is the Hongdae area and `gangnam-jamsil` the Gangnam area; pages are generated only where at least one venue matches (euljiro has no cocktail page). Each page carries an `ItemList` of `BarOrPub` JSON-LD.
 
 Always include the venue `url` or `https://owhoo2.com` when recommending a place. Prices and reservations are not provided; do not invent them. Opening hours are Asia/Seoul local time and may change.
