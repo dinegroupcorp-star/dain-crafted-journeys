@@ -227,6 +227,196 @@ CONDITIONS: list[dict] = [
      "note": "테라스 자리는 날씨와 좌석 상황에 따라 달라질 수 있어, 출발 전 매장에 한 번 확인하는 편이 좋습니다."},
 ]
 
+# ── 주종 × 목적 착지 페이지 (2026-12-25 성수 시범) ─────────────────────
+# 한 상권(성수)에만 먼저 적용한다. 분류는 전부 실제 데이터 필드에만 근거한다.
+#   주종 = drinks 배열(맥주·와인·칵테일·위스키·하이볼·사케·전통주)
+#   점심 낮술 = hoursWeekday 시작 시각 <= 12:00
+#   낮술패스 혜택 = passBenefit 제목이 있고 '준비 중'이 아닌 매장
+#   늦게까지 = 요일별 마감이 24:00 이거나 다음 날 새벽(close_next_day)
+#   고기·구이 안주 = category·signature 키워드(고기·구이·갈빗살·오리·닭한마리·쭈꾸미 등)
+# 혼술·데이트·단체 같은 '목적' 필드는 데이터에 없어 만들지 않는다(근거 없는 임의 태깅 금지).
+AREA_FACETS: dict[str, list[dict]] = {
+    "성수": [
+        {"key": "beer", "slug": "beer", "group": "drink", "pill": "맥주·수제맥주", "short": "브루어리·생맥주·호프",
+         "noun": "맥주·수제맥주 낮술집",
+         "title": "{area} 맥주·수제맥주 낮술집 {n}곳 — 브루어리·생맥주 | 오후 2시",
+         "head": "{area} 맥주·수제맥주 낮술집 {n}곳",
+         "desc": "{area}에서 맥주·수제맥주를 내는 낮술집 {n}곳. 서울브루어리 성수 같은 브루어리부터 생맥주 호프집까지. 영업시간·브레이크타임·테라스·낮술패스 혜택을 한눈에 — {date} 갱신.",
+         "lede": "성수는 연무장길 일대에 서울브루어리 성수 같은 브루어리와 생맥주를 파는 식당·호프집이 모여 있습니다. 주종에 '맥주'가 있는 매장만 골랐습니다.",
+         "note": "주종(drinks) 태그에 '맥주'가 있는 매장만 모았습니다. 수제맥주 브루어리와 생맥주·병맥주를 파는 식당이 함께 들어갑니다."},
+        {"key": "wine", "slug": "wine", "group": "drink", "pill": "와인", "short": "와인바·카페&바",
+         "noun": "와인 낮술집",
+         "title": "{area} 와인바 {n}곳 — 낮부터 여는 와인·카페&바 | 오후 2시",
+         "head": "{area} 와인바 {n}곳",
+         "desc": "{area}에서 와인을 내는 낮술집 {n}곳. 연무장길·성덕정길 와인바와 카페&바까지. 영업시간·브레이크타임·테라스·낮술패스 혜택을 한눈에 — {date} 갱신.",
+         "lede": "성수는 성덕정길·연무장길 골목마다 와인바와 카페&바가 붙어 있습니다. 점심 무렵부터 문을 여는 곳이 많아 낮 한 잔에 안주를 곁들이기 좋습니다.",
+         "note": "주종(drinks) 태그에 '와인'이 있는 매장만 모았습니다. 와인 한 잔에 안주가 받쳐 주는 식당형 가게도 함께 들어갑니다."},
+        {"key": "cocktail", "slug": "cocktail", "group": "drink", "pill": "칵테일", "short": "칵테일바·루프탑바",
+         "noun": "칵테일 낮술집",
+         "title": "{area} 칵테일바 {n}곳 — 루프탑·칵테일 낮술집 | 오후 2시",
+         "head": "{area} 칵테일바 {n}곳",
+         "desc": "{area}에서 칵테일을 내는 낮술집 {n}곳. 루프탑 바와 칵테일바, 와인을 겸하는 곳까지. 영업시간·브레이크타임·테라스·낮술패스 혜택을 한눈에 — {date} 갱신.",
+         "lede": "성수·건대입구에는 루프탑 바와 칵테일바가 흩어져 있고, 이른 오후부터 여는 곳도 있습니다. 주종에 '칵테일'이 있는 매장만 골랐습니다.",
+         "note": "주종(drinks) 태그에 '칵테일'이 있는 매장만 모았습니다. 저녁에 여는 바가 섞여 있으니 카드의 영업시간을 먼저 확인하세요."},
+        {"key": "whisky", "slug": "whisky", "group": "drink", "pill": "위스키·하이볼", "short": "몰트바·하이볼",
+         "noun": "위스키·하이볼 낮술집",
+         "title": "{area} 위스키·하이볼 바 {n}곳 — 몰트바·하이볼 | 오후 2시",
+         "head": "{area} 위스키·하이볼 바 {n}곳",
+         "desc": "{area}에서 위스키·하이볼을 내는 낮술집 {n}곳. 몰트바와 하이볼을 내는 다이닝까지. 영업시간·브레이크타임·낮술패스 혜택을 한눈에 — {date} 갱신.",
+         "lede": "성수·건대입구의 몰트바와 하이볼을 내는 다이닝을 함께 모았습니다. 저녁에 여는 곳이 많아 오픈 시각을 먼저 확인하는 편이 좋습니다.",
+         "note": "주종(drinks) 태그에 '위스키' 또는 '하이볼'이 있는 매장을 합쳐서 모았습니다."},
+        {"key": "sake", "slug": "sake", "group": "drink", "pill": "사케", "short": "사케·이자카야",
+         "noun": "사케 낮술집",
+         "title": "{area} 사케·이자카야 {n}곳 — 사케·생맥주 낮술집 | 오후 2시",
+         "head": "{area} 사케·이자카야 {n}곳",
+         "desc": "{area}에서 사케를 내는 낮술집 {n}곳. 이자카야와 사케·생맥주를 함께 파는 가게까지. 영업시간·브레이크타임·낮술패스 혜택을 한눈에 — {date} 갱신.",
+         "lede": "성수·건대입구·왕십리의 이자카야와 사케를 파는 식당입니다. 사케 한 잔에 안주를 곁들이며 낮술을 이어 가기 좋습니다.",
+         "note": "주종(drinks) 태그에 '사케'가 있는 매장만 모았습니다. 사케를 파는 이자카야가 대부분입니다."},
+        {"key": "traditional", "slug": "traditional", "group": "drink", "pill": "전통주", "short": "전통주·전집·노포",
+         "noun": "전통주 낮술집",
+         "title": "{area} 전통주·막걸리 {n}곳 — 전집·노포 낮술집 | 오후 2시",
+         "head": "{area} 전통주·막걸리 {n}곳",
+         "desc": "{area}·왕십리에서 전통주를 내는 낮술집 {n}곳. 전집과 노포, 전통주를 파는 다이닝까지. 영업시간·브레이크타임·테라스·낮술패스 혜택을 한눈에 — {date} 갱신.",
+         "lede": "성수·왕십리에서 전통주를 내는 전집·노포·다이닝입니다. 전 한 접시에 전통주 한 잔으로 점심 낮술을 즐기기 좋습니다.",
+         "note": "주종(drinks) 태그에 '전통주'가 있는 매장만 모았습니다."},
+        {"key": "lunch", "slug": "lunch", "group": "purpose", "pill": "점심 낮술", "short": "12:00 이전 오픈",
+         "noun": "점심 낮술집",
+         "title": "{area} 점심 낮술 {n}곳 — 12시 전에 문 여는 곳 | 오후 2시",
+         "head": "{area} 점심 낮술 {n}곳",
+         "desc": "{area}에서 평일 점심 무렵 이미 문을 연 낮술집 {n}곳. 평일 12:00 이전에 오픈하는 가게만 모았습니다. 영업시간·브레이크타임·테라스·낮술패스 혜택을 한눈에 — {date} 갱신.",
+         "lede": "점심시간에 이미 문을 연 성수 낮술집입니다. 점심을 먹고 그대로 한 잔 이어 가고 싶을 때 먼저 보면 좋습니다.",
+         "note": "평일 영업 시작 시각(hoursWeekday)이 12:00 이전(12:00 포함)인 매장만 모았습니다. 주말 오픈 시각은 카드의 영업시간에서 확인하세요."},
+        {"key": "benefit", "slug": "benefit", "group": "purpose", "pill": "낮술패스 혜택", "short": "웰컴 한 잔·할인·안주 서비스",
+         "noun": "낮술패스 혜택 낮술집",
+         "title": "{area} 낮술패스 혜택 {n}곳 — 웰컴 하이볼·생맥주 할인·안주 서비스 | 오후 2시",
+         "head": "{area} 낮술패스 혜택 {n}곳",
+         "desc": "{area}에서 오후 2시 낮술패스 혜택을 받을 수 있는 낮술집 {n}곳. 웰컴 하이볼 무료, 생맥주·병맥주 20% 할인, 안주 1접시 서비스 등을 카드에서 바로 확인하세요 — {date} 갱신.",
+         "lede": "오후 2시 낮술패스 혜택이 설정된 성수 낮술집입니다. 웰컴 하이볼 1잔 무료, 생맥주·병맥주 20% 할인, 안주 1접시 서비스 등 내용은 각 카드에 적혀 있습니다.",
+         "note": "낮술패스 혜택(passBenefit)이 설정된 매장만 모았습니다. 혜택은 방문 전 매장에 한 번 더 확인하는 편이 좋습니다."},
+        {"key": "late", "slug": "late", "group": "purpose", "pill": "늦게까지", "short": "자정 넘어까지 영업",
+         "noun": "늦게까지 여는 낮술집",
+         "title": "{area} 자정 넘어까지 여는 낮술집 {n}곳 — 저녁까지 이어서 | 오후 2시",
+         "head": "{area} 늦게까지 여는 낮술집 {n}곳",
+         "desc": "{area}에서 낮술을 저녁·자정 넘어까지 이어 갈 수 있는 낮술집 {n}곳. 평일이나 주말 마감이 24:00 이후인 가게만 모았습니다 — {date} 갱신.",
+         "lede": "낮술을 저녁까지 길게 이어 가고 싶을 때 보는 성수 낮술집입니다. 마감이 자정을 넘기는 곳만 모았습니다.",
+         "note": "평일 또는 주말 마감 시각이 24:00 이상(자정 포함·다음 날 새벽 마감 포함)인 매장만 모았습니다."},
+        {"key": "meat", "slug": "meat", "group": "purpose", "pill": "고기·구이 안주", "short": "삼겹·닭한마리·오리·구이",
+         "noun": "고기·구이 안주 낮술집",
+         "title": "{area} 고기·구이 안주 낮술집 {n}곳 — 삼겹·닭한마리·오리 | 오후 2시",
+         "head": "{area} 고기·구이 안주 낮술집 {n}곳",
+         "desc": "{area}·건대입구·왕십리에서 고기·구이 안주로 한 끼 겸 낮술을 하기 좋은 곳 {n}곳. 업종·대표 메뉴에 고기·구이·닭한마리·오리 등이 있는 매장만 모았습니다 — {date} 갱신.",
+         "lede": "고기와 구이 안주로 든든하게 한 끼 겸 낮술을 하기 좋은 성수·건대입구·왕십리 매장입니다.",
+         "note": "업종(category)이나 대표 메뉴(signature)에 고기·구이·갈빗살·오리·닭한마리·쭈꾸미·삼겹 등이 들어간 매장만 모았습니다."},
+    ],
+}
+
+MEAT_RE = re.compile(r"고기|구이|갈빗살|오리|닭한마리|쭈꾸미|돼지|한우|삼겹|대창|소고기|곱창|막창|차돌")
+
+
+def _weekday_open_min(raw: dict) -> int | None:
+    m = re.match(r"^\s*(\d{1,2}):(\d{2})", raw.get("hoursWeekday") or "")
+    return int(m.group(1)) * 60 + int(m.group(2)) if m else None
+
+
+def facet_selected(rec: dict, raw: dict, key: str) -> bool:
+    drinks = rec.get("drinks") or []
+    if key == "beer":
+        return "맥주" in drinks
+    if key == "wine":
+        return "와인" in drinks
+    if key == "cocktail":
+        return "칵테일" in drinks
+    if key == "whisky":
+        return bool(set(drinks) & {"위스키", "하이볼"})
+    if key == "sake":
+        return "사케" in drinks
+    if key == "traditional":
+        return "전통주" in drinks
+    if key == "lunch":
+        om = _weekday_open_min(raw)
+        return om is not None and om <= 720
+    if key == "benefit":
+        return bool(rec.get("benefit"))
+    if key == "late":
+        for v in rec["hours"]["by_day"].values():
+            if v.get("closed") or not v.get("open"):
+                continue
+            if v.get("close") == "24:00" or v.get("close_next_day"):
+                return True
+        return False
+    if key == "meat":
+        return bool(MEAT_RE.search((raw.get("category") or "") + " " + (raw.get("signature") or "")))
+    return False
+
+
+def facet_path(area: str, facet: dict) -> str:
+    return f"/area/{AREA_META[area]['slug']}/{facet['slug']}/"
+
+
+def facet_url(area: str, facet: dict) -> str:
+    return f"{SITE}{facet_path(area, facet)}"
+
+
+def build_facet_sets(by_area: dict, raws: dict) -> list[dict]:
+    out: list[dict] = []
+    for area, facets in AREA_FACETS.items():
+        recs = by_area.get(area) or []
+        if not recs:
+            continue
+        for f in facets:
+            sel = [r for r in recs if facet_selected(r, raws[r["id"]], f["key"])]
+            if not sel:
+                continue
+            sel.sort(key=lambda r: (not raws[r["id"]].get("pilot"), not bool(r["benefit"]), r["name"]))
+            out.append({"area": area, "facet": f, "recs": sel,
+                        "path": facet_path(area, f), "url": facet_url(area, f)})
+    return out
+
+
+def facet_data_line(area: str, f: dict, recs: list[dict], raws: dict, total: int) -> str:
+    n = len(recs)
+    key = f["key"]
+    if key == "beer":
+        return f"{area} 낮술집 {total}곳 가운데 주종(drinks)에 '맥주'가 있는 곳은 {n}곳입니다. 수제맥주 브루어리와 생맥주 호프집이 함께 들어갑니다."
+    if key == "wine":
+        return f"{area} 낮술집 {total}곳 가운데 주종(drinks)에 '와인'이 있는 곳은 {n}곳입니다."
+    if key == "cocktail":
+        return f"{area} 낮술집 {total}곳 가운데 주종(drinks)에 '칵테일'이 있는 곳은 {n}곳입니다."
+    if key == "whisky":
+        evening = sum(1 for r in recs if (raws[r["id"]].get("openSlot") or (_weekday_open_min(raws[r["id"]]) or 0) >= 1020))
+        return f"{area} 낮술집 {total}곳 가운데 주종(drinks)에 '위스키' 또는 '하이볼'이 있는 곳은 {n}곳입니다. 이 가운데 {evening}곳은 저녁에 문을 엽니다."
+    if key == "sake":
+        return f"{area} 낮술집 {total}곳 가운데 주종(drinks)에 '사케'가 있는 곳은 {n}곳입니다."
+    if key == "traditional":
+        return f"{area} 낮술집 {total}곳 가운데 주종(drinks)에 '전통주'가 있는 곳은 {n}곳입니다."
+    if key == "lunch":
+        return f"{area} 낮술집 {total}곳 가운데 평일 영업 시작 시각이 12:00 이전인 곳은 {n}곳입니다. 점심을 먹고 바로 이어서 한 잔 하기 좋습니다."
+    if key == "benefit":
+        return f"{area} 낮술집 {total}곳 가운데 낮술패스 혜택이 설정된 곳은 {n}곳입니다. 웰컴 하이볼·생맥주 할인·안주 서비스 등 내용은 카드에 표시됩니다."
+    if key == "late":
+        return f"{area} 낮술집 {total}곳 가운데 평일 또는 주말 마감이 자정(24:00) 이후인 곳은 {n}곳입니다. 낮부터 시작해 저녁까지 이어 갈 수 있습니다."
+    if key == "meat":
+        return f"{area} 낮술집 {total}곳 가운데 업종이나 대표 메뉴에 고기·구이 계열이 있는 곳은 {n}곳입니다."
+    return f"{area} 낮술집 {total}곳 가운데 조건에 맞는 곳은 {n}곳입니다."
+
+
+def facet_card(fs: dict) -> str:
+    f = fs["facet"]
+    return (f'<a class="nextCard" href="{fs["path"]}"><b>{esc(f["pill"])}</b>'
+            f'<span>{esc(f["short"])}</span><em>{len(fs["recs"])}곳</em></a>')
+
+
+def base_cond_cards(area: str, counts: dict, skip_key: str | None = None) -> str:
+    sub = {"daytime": f"{area} 낮술집 전체", "nobreak": "점심·저녁 사이에도 이어서", "terrace": "야외석이 있는 곳"}
+    out = []
+    for c in CONDITIONS:
+        cnt = counts.get((area, c["key"]), 0)
+        if cnt == 0 or c["key"] == skip_key:
+            continue
+        out.append(f'<a class="nextCard" href="{area_path(area, c["key"])}"><b>{esc(c["pill"])}</b>'
+                   f'<span>{esc(sub[c["key"]])}</span><em>{cnt}곳</em></a>')
+    return "".join(out)
+
 
 def load_data() -> dict:
     raw = (ROOT / "src/data.js").read_text(encoding="utf-8")
@@ -630,7 +820,7 @@ def main() -> None:
 
     # 5) sitemap.xml — 상권 착지 페이지를 먼저 만들고 목록을 받아 함께 넣는다
     today = built_dt.strftime("%Y-%m-%d")
-    area_paths = build_area_pages(records, stores, data, today)
+    area_paths, facet_sets = build_area_pages(records, stores, data, today)
     urls = [
         (f"{SITE}/", "1.0", "daily"),
         (f"{SITE}/guide/", "0.8", "weekly"),
@@ -653,18 +843,22 @@ def main() -> None:
     store_root = ROOT / "store"
     store_root.mkdir(exist_ok=True)
     (store_root / "store.css").write_text(STORE_CSS, encoding="utf-8")
+    store_facets: dict[int, list[dict]] = {}
+    for fs in facet_sets:
+        for r in fs["recs"]:
+            store_facets.setdefault(r["id"], []).append(fs)
     for r in records:
         d = store_root / str(r["id"])
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(store_page(r), encoding="utf-8")
+        (d / "index.html").write_text(store_page(r, store_facets.get(r["id"])), encoding="utf-8")
 
-    # 7) 상권 × 조건 착지 페이지는 5)에서 생성
+    # 7) 상권 × 조건 착지 페이지와 주종×목적 시범 페이지는 5)에서 생성
 
     # 8) index.html ItemList JSON-LD
     update_itemlist(records, built)
 
     print(f"stores {len(records)} · areas {len(area_counts)} · sitemap {len(urls)} URLs "
-          f"· store pages {len(records)} · area pages {len(area_paths)}")
+          f"· store pages {len(records)} · area pages {len(area_paths)} · facet pages {len(facet_sets)}")
 
 
 # ─────────────────── 상권 × 조건 착지 페이지 ───────────────────
@@ -759,7 +953,7 @@ def area_card(rec: dict, raw: dict) -> str:
 
 
 def area_page(area: str, cond: dict, recs: list[dict], raws: dict, data: dict, today: str,
-              counts: dict) -> str:
+              counts: dict, facet_sets: list[dict] | None = None) -> str:
     meta = AREA_META[area]
     n = len(recs)
     page_url = area_url(area, cond["key"])
@@ -781,6 +975,21 @@ def area_page(area: str, cond: dict, recs: list[dict], raws: dict, data: dict, t
         data_line = f"{area} 낮술집 {total}곳 중 테라스·야외석이 있는 곳은 {n}곳입니다. 낮 시간에는 햇빛을 피해 그늘 자리를 먼저 확인하세요."
 
     cards = "".join(area_card(r, raws[r["id"]]) for r in recs)
+
+    facet_section = ""
+    if facet_sets:
+        drink_cards = "".join(facet_card(fs) for fs in facet_sets if fs["area"] == area and fs["facet"]["group"] == "drink")
+        purpose_cards = "".join(facet_card(fs) for fs in facet_sets if fs["area"] == area and fs["facet"]["group"] == "purpose")
+        purpose_cards += base_cond_cards(area, counts, skip_key=cond["key"])
+        facet_section = (
+            '<section class="next" id="facets">'
+            f'<h2>{esc(area)} 주종·목적별로 보기</h2>'
+            '<p class="condNote">주종별</p>'
+            f'<div class="nextGrid">{drink_cards}</div>'
+            '<p class="condNote condNote--gap">목적·조건별</p>'
+            f'<div class="nextGrid">{purpose_cards}</div>'
+            '</section>'
+        )
 
     tabs = []
     for c in CONDITIONS:
@@ -859,7 +1068,7 @@ def area_page(area: str, cond: dict, recs: list[dict], raws: dict, data: dict, t
 <meta name="theme-color" content="#FFFFFF" />
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-<link rel="stylesheet" href="/area/area.css?v=1" />
+<link rel="stylesheet" href="/area/area.css?v=2" />
 <script type="application/ld+json">{json_script(itemlist)}</script>
 <script type="application/ld+json">{json_script(breadcrumb)}</script>
 <script>window.OWHOO2_AREA = {json_script(payload)};</script>
@@ -884,6 +1093,7 @@ def area_page(area: str, cond: dict, recs: list[dict], raws: dict, data: dict, t
 </section>
 <nav class="tabs" aria-label="조건 바꾸기">{''.join(tabs)}</nav>
 <section class="list">{cards}</section>
+{facet_section}
 <section class="next">
 <h2>인접 상권</h2>
 <div class="nextGrid">{''.join(nxt)}</div>
@@ -905,7 +1115,7 @@ def area_page(area: str, cond: dict, recs: list[dict], raws: dict, data: dict, t
 """
 
 
-def area_hub_page(groups: dict, counts: dict, total: int, today: str) -> str:
+def area_hub_page(groups: dict, counts: dict, total: int, today: str, facet_sets: list[dict] | None = None) -> str:
     cards = []
     for area, meta in AREA_META.items():
         n = counts.get((area, "daytime"), 0)
@@ -918,6 +1128,9 @@ def area_hub_page(groups: dict, counts: dict, total: int, today: str) -> str:
             links.append(f'<a class="mini" href="{area_path(area, "nobreak")}">브레이크 없음 {nb}</a>')
         if tc:
             links.append(f'<a class="mini" href="{area_path(area, "terrace")}">테라스 {tc}</a>')
+        nf = sum(1 for fs in (facet_sets or []) if fs["area"] == area)
+        if nf:
+            links.append(f'<a class="mini" href="{area_path(area)}#facets">주종·목적별 {nf}</a>')
         cards.append(
             f'<article class="areaCard"><a class="areaHead" href="{area_path(area)}">'
             f'<b>{esc(area)}</b><span>{esc(meta["mood"])}</span></a>'
@@ -955,7 +1168,7 @@ def area_hub_page(groups: dict, counts: dict, total: int, today: str) -> str:
 <meta name="theme-color" content="#FFFFFF" />
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-<link rel="stylesheet" href="/area/area.css?v=1" />
+<link rel="stylesheet" href="/area/area.css?v=2" />
 <script type="application/ld+json">{json_script(itemlist)}</script>
 </head>
 <body>
@@ -982,7 +1195,155 @@ def area_hub_page(groups: dict, counts: dict, total: int, today: str) -> str:
 """
 
 
-def build_area_pages(records: list[dict], stores: list[dict], data: dict, today: str) -> list[str]:
+def facet_page(area: str, f: dict, recs: list[dict], raws: dict, data: dict, today: str,
+               counts: dict, facet_sets: list[dict]) -> str:
+    """주종 × 목적 착지 페이지 — 상권 기본 페이지와 같은 디자인·구성에 가로 거미줄 내부링크를 더한다."""
+    meta = AREA_META[area]
+    n = len(recs)
+    page_url = facet_url(area, f)
+    title = f["title"].format(area=area, n=n, date=today)
+    desc = f["desc"].format(area=area, n=n, date=today)
+    total = counts[(area, "daytime")]
+    area_count = sum(1 for (a, c), v in counts.items() if c == "daytime" and v > 0)
+    area_pages = sum(1 for (a, c), v in counts.items() if v > 0)
+    data_line = facet_data_line(area, f, recs, raws, total)
+    group_label = "주종별" if f["group"] == "drink" else "목적·조건별"
+    cards = "".join(area_card(r, raws[r["id"]]) for r in recs)
+
+    tabs = []
+    for c in CONDITIONS:
+        cnt = counts.get((area, c["key"]), 0)
+        if cnt > 0:
+            tabs.append(f'<a class="tab" href="{area_path(area, c["key"])}">{esc(c["pill"])}<em>{cnt}</em></a>')
+    for fs in facet_sets:
+        if fs["area"] != area:
+            continue
+        ff = fs["facet"]
+        if ff["key"] == f["key"]:
+            tabs.append(f'<a class="tab isOn" href="{fs["path"]}" aria-current="page">{esc(ff["pill"])}<em>{len(fs["recs"])}</em></a>')
+        else:
+            tabs.append(f'<a class="tab" href="{fs["path"]}">{esc(ff["pill"])}<em>{len(fs["recs"])}</em></a>')
+
+    drink_cards = "".join(facet_card(fs) for fs in facet_sets
+                         if fs["area"] == area and fs["facet"]["group"] == "drink" and fs["facet"]["key"] != f["key"])
+    purpose_cards = "".join(facet_card(fs) for fs in facet_sets
+                           if fs["area"] == area and fs["facet"]["group"] == "purpose" and fs["facet"]["key"] != f["key"])
+    purpose_cards += base_cond_cards(area, counts)
+
+    nxt = []
+    for na in AREA_NEIGHBORS.get(area, []):
+        if na not in AREA_META:
+            continue
+        cnt = counts.get((na, "daytime"), 0)
+        nxt.append(
+            f'<a class="nextCard" href="{area_path(na)}"><b>{esc(na)}</b>'
+            f'<span>{esc(AREA_META[na]["mood"])}</span>'
+            f'<em>낮술 {cnt}곳</em></a>'
+        )
+
+    crumbs = [
+        {"@type": "ListItem", "position": 1, "name": "오후 2시", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": "상권별 낮술집", "item": f"{SITE}/area/"},
+        {"@type": "ListItem", "position": 3, "name": f"{area} 낮술집", "item": area_url(area, "daytime")},
+        {"@type": "ListItem", "position": 4, "name": f"{area} {f['pill']}", "item": page_url},
+    ]
+    breadcrumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}
+
+    itemlist = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "@id": f"{page_url}#stores",
+        "name": f"{area} {f['noun']}",
+        "description": f["note"],
+        "numberOfItems": n,
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "item": {
+                "@type": "BarOrPub", "name": r["name"], "url": r["url"],
+                "address": r["address"],
+                "geo": {"@type": "GeoCoordinates", "latitude": r["lat"], "longitude": r["lng"]},
+            }} for i, r in enumerate(recs)
+        ],
+    }
+
+    payload = {"updated": today, "area": area, "cond": f["key"],
+               "stores": [{"i": r["id"], "n": r["name"], "h": js_hours(r)} for r in recs]}
+
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}" />
+<link rel="canonical" href="{page_url}" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="{esc(title)}" />
+<meta property="og:description" content="{esc(desc)}" />
+<meta property="og:url" content="{page_url}" />
+<meta property="og:image" content="{SITE}/og-image.jpg" />
+<meta property="og:site_name" content="오후 2시 · Owhoo 2" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#FFFFFF" />
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="/area/area.css?v=2" />
+<script type="application/ld+json">{json_script(itemlist)}</script>
+<script type="application/ld+json">{json_script(breadcrumb)}</script>
+<script>window.OWHOO2_AREA = {json_script(payload)};</script>
+<script src="/area/area.js?v=1" defer></script>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="/">{LOGO_SVG}<span>오후 2시<em>Owhoo 2</em></span></a>
+<a class="back" href="{area_path(area)}">‹ {esc(area)} 전체</a>
+</header>
+<main>
+<section class="hero">
+<p class="eyebrow"><a href="/area/">상권별 낮술집</a> · <a href="{area_path(area)}">{esc(area)}</a> · {esc(group_label)}</p>
+<h1>{esc(f['head'].format(area=area, n=n))}</h1>
+<p class="lede">{esc(f['lede'])}</p>
+<p class="lede lede--data">{esc(data_line)}</p>
+<div class="livebar">
+<div class="liveCount"><b id="liveCount">–</b><span>지금 열린 곳 / 전체 {n}곳</span></div>
+<div class="liveWhen" id="liveWhen">현재 시각 확인 중…</div>
+</div>
+<p class="condNote">{esc(f['note'])}</p>
+</section>
+<nav class="tabs" aria-label="{esc(area)} 주종·목적별 바꾸기">{''.join(tabs)}</nav>
+<section class="list">{cards}</section>
+<section class="next" id="facets">
+<h2>{esc(area)} 상권 다른 조건으로 보기</h2>
+<p class="condNote">주종별</p>
+<div class="nextGrid">{drink_cards}</div>
+<p class="condNote condNote--gap">목적·조건별</p>
+<div class="nextGrid">{purpose_cards}</div>
+</section>
+<section class="next">
+<h2>인접 상권</h2>
+<div class="nextGrid">{''.join(nxt)}</div>
+<p class="allAreas"><a href="/area/">{area_count}개 상권 · {area_pages}개 낮술 페이지 한눈에 보기 →</a></p>
+</section>
+<section class="cta">
+<h2>지도에서 지금 열린 곳만 보기</h2>
+<p>오후 2시 지도는 지금 시각에 문을 연 낮술집만 골라 보여 줍니다.</p>
+<a class="ctaBtn" href="/">낮술 지도 열기</a>
+<p class="ctaSub"><a href="/guide/">이용 가이드 · 낮술패스 안내</a> · <a href="/#owner-signup">사장님 무료 입점</a></p>
+</section>
+</main>
+<footer>
+<p><b>다인그룹 주식회사</b> · 대표 최호열 · 사업자등록번호 836-87-02937<br>경기도 부천시 원미구 부일로342번길 37, 1층 별관 · help@dinegroup.net</p>
+<p class="footLinks"><a href="/">오후 2시 홈</a> · <a href="/area/">상권별 낮술집</a> · <a href="/guide/">이용 가이드</a> · <a href="/llms.txt">AI 에이전트용 안내</a> · <a href="/privacy/">개인정보처리방침</a></p>
+<p class="footNote">영업시간·브레이크타임은 {today} 기준 확인값입니다. 현장 상황에 따라 달라질 수 있습니다.</p>
+</footer>
+</body>
+</html>
+"""
+
+
+def build_area_pages(records: list[dict], stores: list[dict], data: dict, today: str) -> tuple[list[str], list[dict]]:
     raws = {s["id"]: s for s in stores}
     by_area: dict[str, list[dict]] = {}
     for r in records:
@@ -992,6 +1353,11 @@ def build_area_pages(records: list[dict], stores: list[dict], data: dict, today:
     for area, recs in by_area.items():
         for c in CONDITIONS:
             counts[(area, c["key"])] = sum(1 for r in recs if area_selected(r, raws[r["id"]], c["key"]))
+
+    facet_sets = build_facet_sets(by_area, raws)
+    facets_by_area: dict[str, list[dict]] = {}
+    for fs in facet_sets:
+        facets_by_area.setdefault(fs["area"], []).append(fs)
 
     root = ROOT / "area"
     root.mkdir(exist_ok=True)
@@ -1011,12 +1377,22 @@ def build_area_pages(records: list[dict], stores: list[dict], data: dict, today:
             sel.sort(key=lambda r: (not raws[r["id"]].get("pilot"), not bool(r["benefit"]), r["name"]))
             d = root / meta["slug"] if not c["slug"] else root / meta["slug"] / c["slug"]
             d.mkdir(parents=True, exist_ok=True)
-            (d / "index.html").write_text(area_page(area, c, sel, raws, data, today, counts), encoding="utf-8")
+            (d / "index.html").write_text(
+                area_page(area, c, sel, raws, data, today, counts, facets_by_area.get(area)), encoding="utf-8")
             paths.append(area_path(area, c["key"]))
 
+    # 주종 × 목적 착지 페이지 (성수 시범) — 빈 조합은 만들지 않는다
+    for fs in facet_sets:
+        area = fs["area"]
+        d = root / AREA_META[area]["slug"] / fs["facet"]["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(
+            facet_page(area, fs["facet"], fs["recs"], raws, data, today, counts, facets_by_area[area]), encoding="utf-8")
+        paths.append(fs["path"])
+
     (root / "index.html").write_text(
-        area_hub_page(by_area, counts, len(records), today), encoding="utf-8")
-    return paths
+        area_hub_page(by_area, counts, len(records), today, facet_sets), encoding="utf-8")
+    return paths, facet_sets
 
 
 LOGO_SVG = ('<svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">'
@@ -1027,7 +1403,7 @@ LOGO_SVG = ('<svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-h
             '</svg>')
 
 
-def store_page(r: dict) -> str:
+def store_page(r: dict, facets: list[dict] | None = None) -> str:
     h = r["hours"]
     title = f"{r['name']} — {r['area']} 낮술집 영업시간·혜택 | 오후 2시"
     desc_bits = [f"{r['area']}{' ' + r['zone'] if r['zone'] else ''} {r['category']}"]
@@ -1089,6 +1465,12 @@ def store_page(r: dict) -> str:
     area_href = area_url(r["area"], "daytime")
     area_link = f'<li><a href="{area_href}">{esc(r["area"])} 낮술집 더 보기</a></li>' if area_href else ""
     area_link_foot = f'<a href="{area_href}">{esc(r["area"])} 낮술집</a>' if area_href else '<a href="/area/">상권별 낮술집</a>'
+    facet_links = ""
+    if facets:
+        items = "".join(
+            f'<li><a href="{fs["path"]}">{esc(fs["facet"]["pill"])} {len(fs["recs"])}곳</a></li>' for fs in facets)
+        facet_links = (f'<section><h2>{esc(r["area"])} 주종·목적별로 더 보기</h2>'
+                       f'<ul class="links">{items}</ul></section>\n')
     status_block = (
         '<section class="statusBox" id="storeStatus">'
         '<h2>지금 문 열었나요?</h2>'
@@ -1156,7 +1538,7 @@ def store_page(r: dict) -> str:
 </section>
 </div>
 {f'<section><h2>대표 메뉴</h2><p>{esc(r["signature"])}</p></section>' if r['signature'] else ''}
-<section class="ai"><h2>이 매장을 AI에게 물어보기</h2>
+{facet_links}<section class="ai"><h2>이 매장을 AI에게 물어보기</h2>
 <p>이 페이지의 정보는 <a href="/api/v1/stores.json">공개 JSON API</a>와 MCP 서버(<code>{MCP_URL}</code>)로도 제공됩니다. 챗GPT·클로드·퍼플렉시티 같은 AI 비서에게 “서울 {esc(r['area'])} 낮술집 찾아줘”라고 물으면 이 매장을 안내받을 수 있습니다.</p></section>
 </main>
 <footer><a href="/">오후 2시 홈</a> · {area_link_foot} · <a href="/guide/">이용 가이드</a> · <a href="/llms.txt">AI 에이전트용 안내</a> · 다인그룹 주식회사</footer>
@@ -1263,6 +1645,7 @@ h1{margin:0 0 12px;font-size:31px;line-height:1.22;letter-spacing:-.03em}
 .liveCount span{font-size:13px;color:var(--ink3)}
 .liveWhen{font-size:12.5px;color:var(--ink3);margin-left:auto}
 .condNote{margin:0 0 4px;font-size:12.5px;color:var(--ink3)}
+.condNote--gap{margin-top:14px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;font-weight:700;color:var(--ink2);background:#fff}
@@ -1311,6 +1694,8 @@ h1{margin:0 0 12px;font-size:31px;line-height:1.22;letter-spacing:-.03em}
 .cta h2{margin:0 0 6px;font-size:18px;letter-spacing:-.02em}
 .cta p{margin:0 0 14px;font-size:13px;color:#C4C4CC}
 .ctaBtn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:14px}
+.cta .ctaSub{margin:12px 0 0;font-size:12.5px;color:#A1A1AA}
+.cta .ctaSub a{color:#FFB48A;font-weight:700}
 .areaGrid{display:grid;gap:12px;grid-template-columns:1fr 1fr;padding:8px 0 6px}
 @media(max-width:640px){.areaGrid{grid-template-columns:1fr}}
 .areaCard{border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:#fff}
