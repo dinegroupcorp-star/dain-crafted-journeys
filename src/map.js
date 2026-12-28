@@ -212,13 +212,14 @@ class LeafletEngine {
       if (byArea && m.keys.length === 1) {
         // 권역(성수·을지로·마포…) 하나만 모인 묶음은 시·도 이름 대신 그 권역 이름으로
         label = translateArea(m.keys[0]);
+      } else if (byArea) {
+        // 같은 시·도 안의 여러 권역이 합쳐질 때는 시·도 이름(예: 서울) 대신 가장 큰 권역 +N
+        const biggest = m.keys.slice().sort((a, b) => m.items.filter((i) => i.store.area === b).length - m.items.filter((i) => i.store.area === a).length)[0];
+        label = translateArea(biggest) + ' +' + (m.keys.length - 1);
       } else if (regions.size === 1) {
         label = translateRegion(regionList[0]);
       } else if (regionList.every((r) => r === '서울' || r === '수도권')) {
         label = translateRegion('수도권');
-      } else if (byArea) {
-        const biggest = m.keys.slice().sort((a, b) => m.items.filter((i) => i.store.area === b).length - m.items.filter((i) => i.store.area === a).length)[0];
-        label = translateArea(biggest) + ' +' + (m.keys.length - 1);
       } else {
         const count = (r) => m.items.filter((i) => (REGION_OF[i.store.area] || i.store.area) === r).length;
         const top = regionList.slice().sort((a, b) => count(b) - count(a))[0];
@@ -570,13 +571,14 @@ class KakaoEngine {
       if (byArea && m.keys.length === 1) {
         // 권역(성수·을지로·마포…) 하나만 모인 묶음은 시·도 이름 대신 그 권역 이름으로
         label = translateArea(m.keys[0]);
+      } else if (byArea) {
+        // 같은 시·도 안의 여러 권역이 합쳐질 때는 시·도 이름(예: 서울) 대신 가장 큰 권역 +N
+        const biggest = m.keys.slice().sort((a, b) => m.items.filter((i) => i.store.area === b).length - m.items.filter((i) => i.store.area === a).length)[0];
+        label = translateArea(biggest) + ' +' + (m.keys.length - 1);
       } else if (regions.size === 1) {
         label = translateRegion(regionList[0]);
       } else if (regionList.every((r) => r === '서울' || r === '수도권')) {
         label = translateRegion('수도권');
-      } else if (byArea) {
-        const biggest = m.keys.slice().sort((a, b) => m.items.filter((i) => i.store.area === b).length - m.items.filter((i) => i.store.area === a).length)[0];
-        label = translateArea(biggest) + ' +' + (m.keys.length - 1);
       } else {
         const count = (r) => m.items.filter((i) => (REGION_OF[i.store.area] || i.store.area) === r).length;
         const top = regionList.slice().sort((a, b) => count(b) - count(a))[0];
