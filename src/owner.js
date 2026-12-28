@@ -512,7 +512,7 @@ export function createOwnerCenter(ctx) {
 
   function tabDefs() {
     const tabs = [
-      { k: 'benefit', label: '혜택·영업상태' },
+      { k: 'benefit', label: '혜택·상태' },
       { k: 'hours', label: '영업시간' },
       { k: 'photos', label: '사진' },
       { k: 'access', label: '♿ 배리어프리' },

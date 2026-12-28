@@ -32,7 +32,7 @@ const DICT = {
     'zone.수원역': '수원역', 'zone.행궁동': '행궁동', 'zone.인계동': '인계동', 'zone.광교': '광교',
     'zone.유성': '유성', 'zone.탄방동': '탄방동',
     'areaShort.종각·명동': '종각', 'areaShort.구로·가산': '구디', 'areaShort.마곡·발산': '마곡', 'areaShort.강남·잠실': '강남', 'areaShort.여의도': '여의도', 'areaShort.영등포': '영등포', 'areaShort.사당': '사당', 'areaShort.선릉': '선릉', 'areaShort.용산·종로': '용산', 'areaShort.분당·판교': '분당', 'areaShort.일산·파주': '일산', 'areaShort.인천·송도': '인천', 'areaShort.대전·세종': '대전', 'areaShort.광주·전주': '광주',
-    'region.서울': '서울', 'region.수도권': '수도권', 'region.충청': '충청', 'region.영남': '영남', 'region.호남': '호남', 'region.강원': '강원', 'region.제주': '제주',
+    'region.서울': '서울', 'region.수도권': '수도권', 'region.충청': '충청', 'region.경상': '경상', 'region.전라': '전라', 'region.강원': '강원', 'region.제주': '제주',
     'area.여의도': '여의도', 'area.영등포': '영등포', 'area.사당': '사당', 'area.선릉': '선릉',
     'zone.여의도역': '여의도역', 'zone.영등포역': '영등포역', 'zone.사당역': '사당역', 'zone.선릉역': '선릉역',
     'zone.홍대입구역': '홍대입구역', 'zone.신촌역': '신촌역', 'zone.건대입구역': '건대입구역', 'zone.왕십리역': '왕십리역', 'zone.혜화역': '혜화역',
@@ -275,7 +275,7 @@ const DICT = {
     'zone.수원역': 'Suwon Stn.', 'zone.행궁동': 'Haenggung-dong', 'zone.인계동': 'Ingye-dong', 'zone.광교': 'Gwanggyo',
     'zone.유성': 'Yuseong', 'zone.탄방동': 'Tanbang-dong',
     'areaShort.강남·잠실': 'Gangnam', 'areaShort.마곡·발산': 'Magok', 'areaShort.여의도': 'Yeouido', 'areaShort.영등포': 'Yeongdeungpo', 'areaShort.사당': 'Sadang', 'areaShort.선릉': 'Seolleung', 'areaShort.용산·종로': 'Yongsan', 'areaShort.분당·판교': 'Bundang', 'areaShort.일산·파주': 'Ilsan', 'areaShort.인천·송도': 'Incheon', 'areaShort.대전·세종': 'Daejeon', 'areaShort.광주·전주': 'Gwangju',
-    'region.서울': 'Seoul', 'region.수도권': 'Greater Seoul', 'region.충청': 'Chungcheong', 'region.영남': 'Yeongnam', 'region.호남': 'Honam', 'region.강원': 'Gangwon', 'region.제주': 'Jeju',
+    'region.서울': 'Seoul', 'region.수도권': 'Greater Seoul', 'region.충청': 'Chungcheong', 'region.경상': 'Gyeongsang', 'region.전라': 'Jeolla', 'region.강원': 'Gangwon', 'region.제주': 'Jeju',
     'area.여의도': 'Yeouido', 'area.영등포': 'Yeongdeungpo', 'area.사당': 'Sadang', 'area.선릉': 'Seolleung',
     'zone.여의도역': 'Yeouido Stn.', 'zone.영등포역': 'Yeongdeungpo Stn.', 'zone.사당역': 'Sadang Stn.', 'zone.선릉역': 'Seolleung Stn.',
     'zone.홍대입구역': 'Hongik Univ. Stn.', 'zone.신촌역': 'Sinchon Stn.', 'zone.건대입구역': 'Konkuk Univ. Stn.', 'zone.왕십리역': 'Wangsimni Stn.', 'zone.혜화역': 'Hyehwa Stn.',
@@ -516,7 +516,7 @@ const DICT = {
     'zone.수원역': '水原駅', 'zone.행궁동': 'ヘングンドン', 'zone.인계동': 'インゲドン', 'zone.광교': 'クァンギョ',
     'zone.유성': '儒城', 'zone.탄방동': '炭坊洞',
     'areaShort.강남·잠실': '江南', 'areaShort.마곡·발산': '麻谷', 'areaShort.여의도': '汝矣島', 'areaShort.영등포': '永登浦', 'areaShort.사당': '舎堂', 'areaShort.선릉': '宣陵', 'areaShort.용산·종로': '龍山', 'areaShort.분당·판교': '盆唐', 'areaShort.일산·파주': '一山', 'areaShort.인천·송도': '仁川', 'areaShort.대전·세종': '大田', 'areaShort.광주·전주': '光州',
-    'region.서울': 'ソウル', 'region.수도권': '首都圏', 'region.충청': '忠清', 'region.영남': '嶺南', 'region.호남': '湖南', 'region.강원': '江原', 'region.제주': '済州',
+    'region.서울': 'ソウル', 'region.수도권': '首都圏', 'region.충청': '忠清', 'region.경상': '慶尚', 'region.전라': '全羅', 'region.강원': '江原', 'region.제주': '済州',
     'area.여의도': '汝矣島', 'area.영등포': '永登浦', 'area.사당': '舎堂', 'area.선릉': '宣陵',
     'zone.여의도역': '汝矣島駅', 'zone.영등포역': '永登浦駅', 'zone.사당역': '舎堂駅', 'zone.선릉역': '宣陵駅',
     'zone.홍대입구역': '弘大入口駅', 'zone.신촌역': '新村駅', 'zone.건대입구역': '建大入口駅', 'zone.왕십리역': '往十里駅', 'zone.혜화역': '恵化駅',
@@ -757,7 +757,7 @@ const DICT = {
     'zone.수원역': '水原站', 'zone.행궁동': '行宫洞', 'zone.인계동': '仁溪洞', 'zone.광교': '光教',
     'zone.유성': '儒城', 'zone.탄방동': '炭坊洞',
     'areaShort.강남·잠실': '江南', 'areaShort.마곡·발산': '麻谷', 'areaShort.여의도': '汝矣岛', 'areaShort.영등포': '永登浦', 'areaShort.사당': '舎堂', 'areaShort.선릉': '宣陵', 'areaShort.용산·종로': '龙山', 'areaShort.분당·판교': '盆唐', 'areaShort.일산·파주': '一山', 'areaShort.인천·송도': '仁川', 'areaShort.대전·세종': '大田', 'areaShort.광주·전주': '光州',
-    'region.서울': '首尔', 'region.수도권': '首都圈', 'region.충청': '忠清', 'region.영남': '岭南', 'region.호남': '湖南', 'region.강원': '江原', 'region.제주': '济州',
+    'region.서울': '首尔', 'region.수도권': '首都圈', 'region.충청': '忠清', 'region.경상': '庆尚', 'region.전라': '全罗', 'region.강원': '江原', 'region.제주': '济州',
     'area.여의도': '汝矣岛', 'area.영등포': '永登浦', 'area.사당': '舍堂', 'area.선릉': '宣陵',
     'zone.여의도역': '汝矣岛站', 'zone.영등포역': '永登浦站', 'zone.사당역': '舍堂站', 'zone.선릉역': '宣陵站',
     'zone.홍대입구역': '弘大入口站', 'zone.신촌역': '新村站', 'zone.건대입구역': '建大入口站', 'zone.왕십리역': '往十里站', 'zone.혜화역': '惠化站',
@@ -1073,11 +1073,24 @@ export function t(key, vars) {
   return s;
 }
 
+/* 상권(area) → 대권역(시·도 묶음) — data.js 의 37개 상권 전부를 빠짐없이 매핑한다.
+ * 하나라도 빠지면 전국 축소(z<9)에서 그 상권이 대권역이 아닌 동네 이름(예: '김포') 알약으로 따로 뜬다. */
 export const REGION_OF = {
-  '성수': '서울', '을지로': '서울', '마포': '서울', '강남·잠실': '서울', '용산·종로': '서울',
-  '안양': '수도권', '수원': '수도권', '분당·판교': '수도권', '일산·파주': '수도권', '인천·송도': '수도권', '동탄': '수도권',
-  '대전·세종': '충청', '부산': '영남', '대구': '영남', '광주·전주': '호남', '강원': '강원', '제주': '제주',
-  '울산': '영남', '경북': '영남', '경남': '영남', '충남': '충청', '청주': '충청', '전남': '호남',
+  /* 서울 (15) */
+  '성수': '서울', '을지로': '서울', '종각·명동': '서울', '마포': '서울', '용산·종로': '서울', '강남·잠실': '서울',
+  '구로·가산': '서울', '마곡·발산': '서울', '여의도': '서울', '영등포': '서울', '사당': '서울', '관악': '서울',
+  '선릉': '서울', '서초': '서울', '동대문·중랑': '서울',
+  /* 수도권 (10) */
+  '안양': '수도권', '군포': '수도권', '수원': '수도권', '광명': '수도권', '부천': '수도권', '김포': '수도권',
+  '분당·판교': '수도권', '일산·파주': '수도권', '인천·송도': '수도권', '동탄': '수도권',
+  /* 충청 (3) */
+  '대전·세종': '충청', '충남': '충청', '청주': '충청',
+  /* 경상 (5) */
+  '부산': '경상', '대구': '경상', '울산': '경상', '경북': '경상', '경남': '경상',
+  /* 전라 (2) */
+  '광주·전주': '전라', '전남': '전라',
+  /* 강원·제주 (각 1) */
+  '강원': '강원', '제주': '제주',
 };
 
 export function shortArea(a) { const v = t('areaShort.' + a); return v === 'areaShort.' + a ? translateArea(a) : v; }

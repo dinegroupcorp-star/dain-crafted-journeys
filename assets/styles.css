@@ -1298,7 +1298,8 @@ img.footMark { display: block; background: none; padding: 0; object-fit: cover; 
 }
 .ownerTabs[hidden] { display: none; }
 .ownerTab {
-  flex: 1; height: 36px; border-radius: 9px;
+  /* 탭 이름 길이에 맞춰 너비를 나누고(flex-basis: auto) 한 줄 고정 — 좁은 화면에서 '♿ 배리어프리'가 깨지거나 잘리지 않게 */
+  flex: 1 1 auto; min-width: 0; padding: 0 8px; white-space: nowrap; height: 36px; border-radius: 9px;
   font-size: 13.5px; font-weight: 900; letter-spacing: -.3px; color: var(--ink-3);
 }
 .ownerTab.isOn { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(60, 38, 12, .1); }
