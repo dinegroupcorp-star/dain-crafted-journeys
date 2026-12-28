@@ -441,6 +441,7 @@ class KakaoEngine {
     this._raf = null;
     this._idleTimer = null;
     this._progAt = 0; // 앱이 프로그램으로 지도를 옮긴 시각
+    this._lastClampAt = -1e9; // 마지막으로 남한 범위로 되돌린 시각
     kakao.maps.event.addListener(this.map, 'idle', () => {
       if (this._animating) return;
       clearTimeout(this._idleTimer);
@@ -456,22 +457,41 @@ class KakaoEngine {
   _emitMove() {
     if (this._moveCb) this._moveCb({ user: performance.now() - this._progAt > 1500 });
   }
-  /** 지도 중심을 남한 범위 안으로 되돌린다 (카카오 SDK 에는 범위 제한이 없다) */
+  /** 지도 중심을 남한 범위 안으로 되돌린다 (카카오 SDK 에는 범위 제한이 없다)
+   *  화면(넓은 PC 창)이 남한 전체보다 넓게 보이면 가장자리를 맞출 수 없다 —
+   *  위쪽 끝을 맞추면 아래쪽이, 아래쪽 끝을 맞추면 위쪽이 넘쳐 panTo 가 무한 왕복한다.
+   *  이때는 가장자리 대신 중심을 남한 한가운데에 고정하고, 이동은 애니메이션 없는 setCenter 로 한다. */
   _keepInSouthKorea() {
     if (!this.map) return false;
     const b = this.map.getBounds();
     const ne = b.getNorthEast();
     const sw = b.getSouthWest();
+    const c = this.map.getCenter();
+    const midLat = (SOUTH_KOREA.north + SOUTH_KOREA.south) / 2;
+    const midLng = (SOUTH_KOREA.east + SOUTH_KOREA.west) / 2;
+    const maxLatSpan = SOUTH_KOREA.north - SOUTH_KOREA.south;
+    const maxLngSpan = SOUTH_KOREA.east - SOUTH_KOREA.west;
+    const latSpan = ne.getLat() - sw.getLat();
+    const lngSpan = ne.getLng() - sw.getLng();
     let dLat = 0;
     let dLng = 0;
-    if (ne.getLat() > SOUTH_KOREA.north) dLat -= ne.getLat() - SOUTH_KOREA.north;
+    if (latSpan >= maxLatSpan) dLat = midLat - c.getLat();
+    else if (ne.getLat() > SOUTH_KOREA.north) dLat -= ne.getLat() - SOUTH_KOREA.north;
     else if (sw.getLat() < SOUTH_KOREA.south) dLat += SOUTH_KOREA.south - sw.getLat();
-    if (ne.getLng() > SOUTH_KOREA.east) dLng -= ne.getLng() - SOUTH_KOREA.east;
+    if (lngSpan >= maxLngSpan) dLng = midLng - c.getLng();
+    else if (ne.getLng() > SOUTH_KOREA.east) dLng -= ne.getLng() - SOUTH_KOREA.east;
     else if (sw.getLng() < SOUTH_KOREA.west) dLng += SOUTH_KOREA.west - sw.getLng();
-    if (Math.abs(dLat) < 0.0015 && Math.abs(dLng) < 0.0015) return false;
-    const c = this.map.getCenter();
-    this._progAt = performance.now(); // 범위 밖으로 나가 되돌리는 이동은 사용자 조작이 아니다
-    this.map.panTo(new kakao.maps.LatLng(c.getLat() + dLat, c.getLng() + dLng));
+    // 위경도 약 0.003°(300m) 이내 오차는 되돌리지 않는다.
+    // 되돌린 직후에는 카카오가 다시 쏘는 idle 에서 미세 오차로 또 움직이지 않게 더 넓게 봐준다.
+    const now = performance.now();
+    const eps = now - this._lastClampAt < 400 ? 0.05 : 0.003;
+    if (Math.abs(dLat) < eps) dLat = 0;
+    if (Math.abs(dLng) < eps) dLng = 0;
+    if (!dLat && !dLng) return false;
+    this._lastClampAt = now;
+    // _progAt 은 건드리지 않는다 — 사용자가 줌아웃·드래그한 결과를 가장자리로 맞춘 것이라
+    // 다음 idle 에서도 사용자 이동으로 이어져 목록·개수가 새 화면에 맞게 갱신된다.
+    this.map.setCenter(new kakao.maps.LatLng(c.getLat() + dLat, c.getLng() + dLng));
     return true;
   }
   /** 현재 Leaflet 등가 줌(연속값) */
