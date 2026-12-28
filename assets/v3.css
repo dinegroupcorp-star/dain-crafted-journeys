@@ -1202,3 +1202,57 @@ html.pplSplashD .pplPartner--blue { display: none; }
 @media (prefers-reduced-motion: reduce) {
   #pplSplash { transition: none; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   ♿ 배리어프리 (이동약자 접근성) — 점주가 체크한 항목만 표시
+   ═══════════════════════════════════════════════════════════════════ */
+/* 목록 카드 — 항목이 하나라도 체크된 매장만 작은 파란 배지 */
+.cardAccRow { margin-top: 6px; }
+.card--text .cardBody > .cardAccRow { align-self: flex-start; }
+.cardAcc {
+  display: inline-block;
+  font-size: 11.5px; font-weight: 700; letter-spacing: -.2px;
+  color: #1D4ED8; background: #EFF6FF; border: 1px solid #DBEAFE;
+  border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+}
+/* 상세 패널 — 체크된 항목만 한 줄로 */
+.accBox {
+  display: flex; align-items: flex-start; gap: 8px 10px; flex-wrap: wrap;
+  margin-top: 12px; padding: 11px 14px;
+  background: #F5F9FF; border: 1px solid #DBEAFE; border-radius: 12px;
+  font-size: 13.5px; font-weight: 600; color: var(--ink-2); line-height: 1.5; letter-spacing: -.2px;
+}
+.accBoxHead { font-weight: 800; color: #1D4ED8; white-space: nowrap; }
+.accBoxList { flex: 1 1 auto; min-width: 0; word-break: keep-all; }
+
+/* 사장님 센터 — 체크 카드 */
+.obAccList { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.obAccRow {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  padding: 14px 14px; background: #FAFAFA; border: 1.5px solid var(--line);
+  border-radius: 14px; cursor: pointer;
+  font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -.2px;
+}
+.obAccRow input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.obAccRow .obAccCheck {
+  margin-left: auto; width: 24px; height: 24px; flex: 0 0 auto;
+  border-radius: 8px; border: 1.5px solid var(--line-2); background: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-style: normal; font-size: 14px; font-weight: 800; color: transparent;
+}
+.obAccRow.isOn { background: #EFF6FF; border-color: #BFDBFE; color: #1E40AF; }
+.obAccRow.isOn .obAccCheck { background: #2563EB; border-color: #2563EB; color: #fff; }
+.obAccRow input:focus-visible ~ .obAccCheck { outline: 2px solid var(--amber); outline-offset: 2px; }
+.obAccNudge {
+  margin: 12px 0 0; padding: 11px 13px;
+  background: var(--amber-soft, #FFF4EC); border-radius: 12px;
+  font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.55; letter-spacing: -.2px; word-break: keep-all;
+}
+.obAccPreview {
+  margin-top: 12px; padding: 12px 14px;
+  border: 1px dashed var(--line-2); border-radius: 12px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+}
+.obAccPreviewLabel { width: 100%; font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+.obAccPreviewItems { width: 100%; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.obAccPreview--none .obAccPreviewLabel { width: auto; font-weight: 600; }

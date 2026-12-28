@@ -28,6 +28,14 @@ export function createOwnerCenter(ctx) {
     { key: 'custom', emoji: '✏️', title: '직접 입력' },
   ];
   const TIMES = ['12:00~17:00', '14:00~17:00', '상시'];
+  /* 배리어프리(이동약자 접근성) — 점주가 해당되는 항목만 자율적으로 체크한다 */
+  const ACC_ITEMS = [
+    { key: 'no_step', label: '입구 단차 없음' },
+    { key: 'ramp', label: '입구 경사로 있음' },
+    { key: 'elevator', label: '엘리베이터 있음' },
+  ];
+  const ACC_NOTE = '체크하시면 배리어프리 필터와 매장 카드에 표시돼, 유모차·어르신·휠체어 손님께 더 잘 노출돼요.';
+  const ACC_PREVIEW_BADGE = '배리어프리';
   const STATUS_OPTS = [
     { key: 'normal', emoji: '🟢', label: '정상영업' },
     { key: 'closed', emoji: '⚪', label: '오늘 휴무' },
@@ -85,6 +93,10 @@ export function createOwnerCenter(ctx) {
     ownerCheck: null,
     ownerCheckFor: null,
     justApproved: false,
+    access: {},          // 이 매장의 배리어프리 체크 상태 {no_step, ramp, elevator}
+    accessFor: null,
+    accessDirty: false,
+    accessBusy: false,
   };
 
   /* ───────────── 실서버(Supabase) ───────────── */
@@ -499,9 +511,15 @@ export function createOwnerCenter(ctx) {
   }
 
   function tabDefs() {
-    if (st.demo) return [{ k: 'benefit', label: '혜택·영업상태' }, { k: 'hours', label: '영업시간' }, { k: 'photos', label: '사진' }];
+    const tabs = [
+      { k: 'benefit', label: '혜택·영업상태' },
+      { k: 'hours', label: '영업시간' },
+      { k: 'photos', label: '사진' },
+      { k: 'access', label: '♿ 배리어프리' },
+    ];
+    if (st.demo) return tabs;
     if (!logged() || !st.stores.length) return [];
-    return [{ k: 'benefit', label: '혜택·영업상태' }, { k: 'hours', label: '영업시간' }, { k: 'photos', label: '사진' }];
+    return tabs;
   }
 
   /* ───────────── ① 로그인 안내 ───────────── */
@@ -587,6 +605,7 @@ export function createOwnerCenter(ctx) {
     if (demo && !localStore(s.id)) return linkHtml();
     if (st.tab === 'hours') return hoursHtml(s, demo);
     if (st.tab === 'photos') return photosHtml(s, demo);
+    if (st.tab === 'access') return accessHtml(s, demo);
     return benefitHtml(s, demo);
   }
 
@@ -685,6 +704,116 @@ export function createOwnerCenter(ctx) {
     const user = (S.backend && S.backend.user) || {};
     const email = String(user.email || '').trim();
     return '점주 전용 화면 · 수정한 내용은 매장 정보(stores)에 저장되고 손님 화면에 바로 반영돼요.<br>로그인 계정 ' + (email ? esc(email) : '소셜 계정 연결됨');
+  }
+
+  /* ───────────── ♿ 배리어프리 (이동약자 접근성) ─────────────
+   * 점주가 매장 입구·이동 편의를 직접 확인해 해당 항목만 체크한다.
+   * 확인되지 않은 매장은 손님 화면에 아무것도 표시되지 않는다(추측으로 채우지 않는다).
+   */
+  function accOf(src) {
+    const a = (src && src.accessibility) || {};
+    const out = {};
+    ACC_ITEMS.forEach((i) => { out[i.key] = a[i.key] === true; });
+    return out;
+  }
+  function readAccessForm() {
+    const out = {};
+    ACC_ITEMS.forEach((i) => { out[i.key] = !!st.access[i.key]; });
+    return out;
+  }
+  function ensureAccess(s) {
+    const id = s.id;
+    if (st.accessFor === id) return;
+    st.accessFor = id;
+    const row = activeRow();
+    const src = st.demo ? localStore(id) : (row && row.store_id === id ? row : null);
+    st.access = accOf(src);
+    st.accessDirty = false;
+  }
+  /** 이 매장의 접근성 값을 손님 화면 매장 객체에 바로 반영 */
+  function applyAccessToStore(id, acc) {
+    const s = localStore(id);
+    if (!s) return;
+    const next = {};
+    ACC_ITEMS.forEach((i) => { next[i.key] = !!(acc && acc[i.key]); });
+    s.accessibility = next;
+  }
+  function accessHtml(s, demo) {
+    ensureAccess(s);
+    const on = ACC_ITEMS.filter((i) => st.access[i.key]);
+    return (
+      (demo ? demoBanner() : '') +
+      storeRowHtml(s, demo) +
+      '<div class="obCard obCard--main">' +
+      '<div class="obCardTitle">♿ 배리어프리 <span class="obCardTitleHint">' + (demo ? '체험' : '직접 체크') + '</span></div>' +
+      '<p class="obCardDesc">우리 매장 입구·이동 편의를 직접 확인해 주세요. 해당되는 항목만 체크하시면 돼요.</p>' +
+      '<div class="obAccList">' +
+      ACC_ITEMS.map(
+        (i) =>
+          '<label class="obAccRow' + (st.access[i.key] ? ' isOn' : '') + '">' +
+          '<input type="checkbox" data-acc="' + i.key + '"' + (st.access[i.key] ? ' checked' : '') + ' />' +
+          '<b>' + esc(i.label) + '</b>' +
+          '<i class="obAccCheck" aria-hidden="true">✓</i>' +
+          '</label>'
+      ).join('') +
+      '</div>' +
+      '<p class="obAccNudge">' + esc(ACC_NOTE) + '</p>' +
+      (on.length
+        ? '<div class="obAccPreview"><span class="obAccPreviewLabel">손님 화면에 이렇게 표시돼요</span>' +
+          '<span class="cardAcc">♿ ' + esc(ACC_PREVIEW_BADGE) + '</span>' +
+          '<span class="obAccPreviewItems">' + on.map((i) => '✓ ' + esc(i.label)).join(' · ') + '</span></div>'
+        : '<div class="obAccPreview obAccPreview--none"><span class="obAccPreviewLabel">지금은 손님 화면에 표시되지 않아요</span></div>') +
+      '<div class="obApplyHint" id="obAccHint">' +
+      (demo ? '체험 모드예요.' : st.accessDirty ? '체크를 바꿨어요. 저장을 눌러 손님 화면에 반영하세요.' : '체크 후 저장을 누르면 손님 화면에 바로 반영돼요.') +
+      '</div>' +
+      '<button class="btn btn--amber" id="obSaveAcc"' + (st.accessBusy ? ' disabled' : '') + '>' +
+      (st.accessBusy ? '저장 중…' : demo ? '체험 — 손님 화면에 미리보기' : '배리어프리 저장') +
+      '</button>' +
+      '</div>' +
+      '<div class="obFoot">' + footNote(s, demo) + '</div>'
+    );
+  }
+  function accFailText(e) {
+    const m = String((e && e.message) || e);
+    if (/owner_update_accessibility|Could not find the function|schema cache|does not exist/i.test(m)) {
+      return '배리어프리 저장 기능이 아직 서버에 준비되지 않았어요. 잠시 후 다시 시도해 주세요.';
+    }
+    return failText(e);
+  }
+  async function saveAccessibility() {
+    if (st.demo) return demoToast();
+    const row = activeRow();
+    if (!row) return;
+    if (!st.accessDirty) {
+      toast('바꾼 내용이 없어요');
+      return;
+    }
+    st.accessBusy = true;
+    render();
+    const payload = readAccessForm();
+    try {
+      const res = await sbRpcAuth('owner_update_accessibility', { p_store_id: row.store_id, p_accessibility: payload });
+      if (res && res.ok) {
+        const saved = res.accessibility && typeof res.accessibility === 'object' ? res.accessibility : payload;
+        row.accessibility = saved;
+        applyAccessToStore(row.store_id, saved);
+        st.access = accOf(row);
+        st.accessDirty = false;
+        refreshAll();
+        if (S.selectedId) {
+          const sel = storeById(S.selectedId);
+          if (sel) renderDetail(sel);
+        }
+        toast('배리어프리를 저장했어요 · 손님 화면에 바로 반영');
+      } else {
+        toast(CLAIM_REASON[res && res.reason] || '저장하지 못했어요', 3000);
+      }
+    } catch (e) {
+      toast(accFailText(e), 3600);
+    } finally {
+      st.accessBusy = false;
+      render();
+    }
   }
 
   /* ───────────── 우리 매장 PIN 카드 ───────────── */
@@ -1368,6 +1497,29 @@ export function createOwnerCenter(ctx) {
     });
     const saveH = $('#obSaveHours');
     if (saveH) saveH.onclick = saveHours;
+
+    // ♿ 배리어프리 — 항목별 체크. 체험 모드에서는 바로 손님 화면 매장에 반영해 미리 보여준다.
+    $$('#ownerBody [data-acc]').forEach((cb) => {
+      cb.onchange = () => {
+        const k = cb.getAttribute('data-acc');
+        st.access[k] = cb.checked;
+        st.accessDirty = true;
+        if (st.demo) {
+          const s = activeStore();
+          if (s) {
+            applyAccessToStore(s.id, st.access);
+            refreshAll();
+            if (S.selectedId) {
+              const sel = storeById(S.selectedId);
+              if (sel) renderDetail(sel);
+            }
+          }
+        }
+        render();
+      };
+    });
+    const saveAcc = $('#obSaveAcc');
+    if (saveAcc) saveAcc.onclick = saveAccessibility;
 
     // 사진 — 빈 슬롯마다 고유 id(obPhotoFile1~3)라 각각 파일을 고를 수 있다
     $$('#ownerBody [data-photo-input]').forEach((inp) => {

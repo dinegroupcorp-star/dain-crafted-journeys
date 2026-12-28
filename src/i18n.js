@@ -250,6 +250,10 @@ const DICT = {
     'benefit.웰컴 하이볼 1잔 무료': '웰컴 하이볼 1잔 무료',
     'benefit.병맥주 1병 20% 할인': '병맥주 1병 20% 할인',
     'benefit.전통주 1잔 서비스': '전통주 1잔 서비스',
+    'chip.acc': '♿ 배리어프리', 'filter.acc': '♿ 배리어프리',
+    'acc.badge': '배리어프리', 'acc.title': '접근성',
+    'acc.no_step': '입구 단차 없음', 'acc.ramp': '입구 경사로 있음', 'acc.elevator': '엘리베이터 있음',
+    'list.emptyAcc': '아직 배리어프리 정보가 확인된 매장이 없어요. 점주님이 체크한 매장부터 표시돼요.',
   },
   en: {
     'app.title': 'Owhoo 2 — Seoul day-drinking map · 318 daytime bars nationwide',
@@ -487,6 +491,10 @@ const DICT = {
     'benefit.웰컴 하이볼 1잔 무료': 'One free welcome highball',
     'benefit.병맥주 1병 20% 할인': '20% off one bottled beer',
     'benefit.전통주 1잔 서비스': 'One free glass of traditional liquor',
+    'chip.acc': '♿ Accessible', 'filter.acc': '♿ Accessible',
+    'acc.badge': 'Accessible', 'acc.title': 'Accessibility',
+    'acc.no_step': 'Step-free entrance', 'acc.ramp': 'Entrance ramp', 'acc.elevator': 'Elevator',
+    'list.emptyAcc': 'No accessibility info has been confirmed yet. Venues appear once their owner checks the items.',
   },
   ja: {
     'app.title': '午後2時（Owhoo 2）— ソウル昼飲みマップ・全国の昼飲み店576軒',
@@ -724,6 +732,10 @@ const DICT = {
     'benefit.웰컴 하이볼 1잔 무료': 'ウェルカムハイボール1杯無料',
     'benefit.병맥주 1병 20% 할인': '瓶ビール1本20%オフ',
     'benefit.전통주 1잔 서비스': '伝統酒1杯サービス',
+    'chip.acc': '♿ バリアフリー', 'filter.acc': '♿ バリアフリー',
+    'acc.badge': 'バリアフリー', 'acc.title': 'アクセシビリティ',
+    'acc.no_step': '入口に段差なし', 'acc.ramp': '入口にスロープあり', 'acc.elevator': 'エレベーターあり',
+    'list.emptyAcc': 'バリアフリー情報が確認された店舗はまだありません。オーナーがチェックした店舗から表示されます。',
   },
   zh: {
     'app.title': '下午2点（Owhoo 2）— 首尔白天小酌地图·全国 576家',
@@ -961,6 +973,10 @@ const DICT = {
     'benefit.웰컴 하이볼 1잔 무료': '赠送1杯欢迎Highball',
     'benefit.병맥주 1병 20% 할인': '瓶啤1瓶8折',
     'benefit.전통주 1잔 서비스': '赠送1杯传统酒',
+    'chip.acc': '♿ 无障碍', 'filter.acc': '♿ 无障碍',
+    'acc.badge': '无障碍', 'acc.title': '无障碍设施',
+    'acc.no_step': '入口无台阶', 'acc.ramp': '入口有坡道', 'acc.elevator': '有电梯',
+    'list.emptyAcc': '目前还没有已确认无障碍信息的店铺。店主勾选后即可显示。',
   },
 };
 

@@ -4,13 +4,13 @@
 import DATA from './data.js?v=35';
 import { statusAt, parseHours, parseBreak, dayHours, hm, hasBreakToday, hoursLines, applyHoursToStore, photoUrl } from './hours.js?v=27';
 import { createBackend, REASON_TEXT } from './backend.js?v=30';
-import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=37';
+import { createMapEngine, openNaverMap, openKakaoMap, directionLinks } from './map.js?v=38';
 import { CONFIG, APP, isSupabaseConfigured, isNaverConfigured, saveConfig } from './config.js?v=31';
 import {
   t, getLang, setLang, LANGS, langLabel, applyStaticI18n, isKo,
   translateArea, translateZone, shortArea, translateDrink, translateCategory, localizeDays, benefitTitle, benefitNote,
-} from './i18n.js?v=56';
-import { createOwnerCenter } from './owner.js?v=14';
+} from './i18n.js?v=57';
+import { createOwnerCenter } from './owner.js?v=15';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -66,7 +66,7 @@ const S = {
   view: [],
   area: 'all',
   mode: 'now',
-  filters: { open: false, nobreak: false, terrace: false, evening: false },
+  filters: { open: false, nobreak: false, terrace: false, benefit: false, evening: false, acc: false },
   drinks: new Set(),
   q: '',
   user: null,
@@ -398,6 +398,7 @@ function applyFilters() {
     if (S.filters.terrace && s.terrace !== 'O') return false;
     if (S.filters.benefit && !cardBenefit(s)) return false;
     if (S.filters.evening && !s.evening) return false;
+    if (S.filters.acc && !hasAcc(s)) return false;
     if (!drinkMatch(s)) return false;
     if (!textMatch(s)) return false;
     return true;
@@ -436,6 +437,20 @@ function inRect(s, r) {
   return !!r && s.lat >= r.south && s.lat <= r.north && s.lng >= r.west && s.lng <= r.east;
 }
 
+/* ───────────── 배리어프리(이동약자 접근성) ─────────────
+ * 점주가 사장님 센터에서 직접 체크한 항목만 보여준다. 확인되지 않은 매장은 아무것도 표시하지 않는다.
+ *   no_step 입구 단차 없음 / ramp 입구 경사로 있음 / elevator 엘리베이터 있음
+ */
+const ACC_KEYS = ['no_step', 'ramp', 'elevator'];
+function accItems(s) {
+  const a = (s && s.accessibility) || null;
+  if (!a || typeof a !== 'object') return [];
+  return ACC_KEYS.filter((k) => a[k] === true);
+}
+function hasAcc(s) {
+  return accItems(s).length > 0;
+}
+
 /** 내 주변 반경 — 가까운 곳 몇 곳은 반드시 보이도록 넓힌다 */
 function nearRadiusFor(list) {
   if (!S.me) return 0;
@@ -456,6 +471,7 @@ function activeFilterCount() {
   if (S.filters.terrace) n++;
   if (S.filters.benefit) n++;
   if (S.filters.evening) n++;
+  if (S.filters.acc) n++;
   n += S.drinks.size;
   if (S.area !== 'all') n++;
   return n;
@@ -494,19 +510,29 @@ function applyStoreOverride(s, row) {
   if (row.verified_at && (!s.verifiedAt || String(row.verified_at) > String(s.verifiedAt))) {
     s.verifiedAt = String(row.verified_at);
   }
+  if (row.accessibility && typeof row.accessibility === 'object') {
+    const acc = {};
+    ACC_KEYS.forEach((k) => { acc[k] = row.accessibility[k] === true; });
+    s.accessibility = acc;
+    if (ACC_KEYS.some((k) => acc[k])) changed = true;
+  }
   return changed;
 }
 async function loadStoreOverrides() {
   if (!isSupabaseConfigured()) return 0;
   try {
     const base = String(CONFIG.SUPABASE_URL || '').trim().replace(/\/+$/, '');
-    const r = await fetch(
-      base + '/rest/v1/stores?select=id,hours_json,photos,pass_benefit_title,pass_benefit_note,pass_enabled,verified_at&limit=1000',
-      {
-        cache: 'no-store', // 점주가 방금 고친 값이 브라우저 캐시에 가리지 않게
-        headers: { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + CONFIG.SUPABASE_ANON_KEY },
-      }
-    );
+    const headers = { apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + CONFIG.SUPABASE_ANON_KEY };
+    const baseCols = 'id,hours_json,photos,pass_benefit_title,pass_benefit_note,pass_enabled,verified_at';
+    // 접근성(accessibility) 컬럼은 2026-12-28 마이그레이션으로 추가된다.
+    // 아직 적용 전인 DB에서는 컬럼이 없다고 400이 오므로, 그때는 접근성 없이 다시 읽어 기존 값이 끊기지 않게 한다.
+    let r = await fetch(base + '/rest/v1/stores?select=' + baseCols + ',accessibility&limit=1000', {
+      cache: 'no-store', // 점주가 방금 고친 값이 브라우저 캐시에 가리지 않게
+      headers,
+    });
+    if (!r.ok) {
+      r = await fetch(base + '/rest/v1/stores?select=' + baseCols + '&limit=1000', { cache: 'no-store', headers });
+    }
     if (!r.ok) return 0;
     const rows = await r.json();
     let n = 0;
@@ -680,6 +706,9 @@ function renderQuickChips() {
     '<button class="chip' + (S.filters.evening ? ' isActive' : '') + '" data-quick="evening" aria-pressed="' + (S.filters.evening ? 'true' : 'false') + '">' +
     esc(t('chip.evening')) + '</button>';
   html +=
+    '<button class="chip chip--acc' + (S.filters.acc ? ' isActive' : '') + '" data-quick="acc" aria-pressed="' + (S.filters.acc ? 'true' : 'false') + '">' +
+    esc(t('chip.acc')) + '</button>';
+  html +=
     '<button id="areaChip" class="chip chip--area' + (S.area !== 'all' ? ' isActive' : '') + '" data-area-pick="1" aria-haspopup="dialog" aria-label="' + esc(t('chip.areaAria')) + '">' +
     esc(S.area === 'all' ? t('chip.area') : shortArea(S.area)) +
     '<span class="chev" aria-hidden="true">▾</span></button>';
@@ -692,7 +721,7 @@ function renderQuickChips() {
     b.onclick = () => {
       const k = b.getAttribute('data-quick');
       if (k === 'clear') {
-        S.filters = { open: false, nobreak: false, terrace: false, benefit: false, evening: false };
+        S.filters = { open: false, nobreak: false, terrace: false, benefit: false, evening: false, acc: false };
         S.drinks.clear();
         S.area = 'all';
       } else {
@@ -750,6 +779,8 @@ function renderFilterPanel() {
   if (fBenefit) fBenefit.textContent = t('unit.places', { n: base.filter((s) => !!cardBenefit(s)).length });
   const fEvening = $('#fEveningCount');
   if (fEvening) fEvening.textContent = t('unit.places', { n: base.filter((s) => s.evening).length });
+  const fAcc = $('#fAccCount');
+  if (fAcc) fAcc.textContent = t('unit.places', { n: base.filter((s) => hasAcc(s)).length });
   const counts = {};
   base.forEach((s) => s.drinks.forEach((x) => (counts[x] = (counts[x] || 0) + 1)));
   $('#drinkGrid').innerHTML = DATA.drinks
@@ -829,8 +860,9 @@ function renderList() {
   const subEl = $('#listSub');
   if (subEl) subEl.textContent = sub;
   if (!S.view.length) {
+    const emptyTitle = S.filters.acc && !S.stores.some((s) => hasAcc(s)) ? t('list.emptyAcc') : '';
     $('#listBody').innerHTML =
-      '<div class="empty">' + esc(t('list.empty')) + '<br><b>' + esc(t(mapOn ? 'list.emptyMapHint' : 'list.emptyHint')) + '</b></div>' +
+      '<div class="empty">' + esc(emptyTitle || t('list.empty')) + '<br><b>' + esc(t(mapOn ? 'list.emptyMapHint' : 'list.emptyHint')) + '</b></div>' +
       listLegalHtml();
     bindListFoot();
     return;
@@ -844,6 +876,8 @@ function renderList() {
       const photo = storeImage(s, 480);
       // 혜택이 없는 매장(예: 몰트바)은 카드에 낮술패스 문구를 아예 넣지 않는다
       const benefit = bt ? '<span class="cardBenefit">' + esc(bt) + '</span>' : '';
+      // 배리어프리: 점주가 항목을 하나라도 체크한 매장만 작은 배지를 보여준다
+      const accBadge = hasAcc(s) ? '<div class="cardAccRow"><span class="cardAcc">♿ ' + esc(t('acc.badge')) + '</span></div>' : '';
       return (
         '<article class="card' + (photo ? '' : ' card--text') + (s.id === S.selectedId ? ' isSelected' : '') + '" data-store="' + s.id + '" tabindex="0" role="button" aria-label="' + esc(s.name + ' · ' + shortStatus(s.st, S.mode)) + '">' +
         (photo
@@ -863,6 +897,7 @@ function renderList() {
         '<h3 class="cardName">' + esc(s.name) + '</h3>' +
         '<div class="cardMeta">' + meta.map((x) => (String(x).indexOf('<span') === 0 ? x : '<i>' + esc(x) + '</i>')).join(' · ') + '</div>' +
         benefit +
+        accBadge +
         '</div></article>'
       );
     })
@@ -1118,6 +1153,7 @@ function renderDetail(s) {
   const brkTag = brkRaw
     ? t('status.breakRange', { from: brkRaw.split('~')[0].trim(), to: (brkRaw.split('~')[1] || '').trim() })
     : t('detail.noBreak');
+  const accOn = accItems(s); // 점주가 체크한 접근성 항목만 — 하나도 없으면 상세에서 아예 숨김
   const tags =
     s.drinks.map((d) => '<span class="tag">' + esc(translateDrink(d)) + '</span>').join('') +
     (s.evening ? '<span class="tag tag--evening">' + esc(t('tag.evening')) + '</span>' : '') +
@@ -1213,6 +1249,10 @@ function renderDetail(s) {
         '</div>'
       : '') +
     '</div>' +
+    (accOn.length
+      ? '<div class="accBox"><span class="accBoxHead">♿ ' + esc(t('acc.title')) + '</span>' +
+        '<span class="accBoxList">' + accOn.map((k) => '✓ ' + esc(t('acc.' + k))).join(' · ') + '</span></div>'
+      : '') +
     '<div class="tagRow">' + tags + '</div>' +
     '<div class="pointBox"><b>' + esc(t('detail.point')) + '</b>' + esc(isKo() ? s.point : hoursSummary(s)) + '</div>' +
     (isSupabaseConfigured()
@@ -2437,7 +2477,7 @@ function bindUI() {
     };
   });
   $('#filterReset').onclick = () => {
-    S.filters = { open: false, nobreak: false, terrace: false, benefit: false, evening: false };
+    S.filters = { open: false, nobreak: false, terrace: false, benefit: false, evening: false, acc: false };
     S.drinks.clear();
     S.area = 'all';
     syncFilterInputs();
