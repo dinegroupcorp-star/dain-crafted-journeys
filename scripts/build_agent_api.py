@@ -23,6 +23,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from collections import Counter
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -36,6 +37,12 @@ DAY_KO = {"mon": "월", "tue": "화", "wed": "수", "thu": "목", "fri": "금", 
 DAY_EN = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday",
           "fri": "Friday", "sat": "Saturday", "sun": "Sunday"}
 DAY_INDEX = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
+
+# 2026-12-30 — 점주 가입(owner-app)으로 새 매장 신청이 다시 들어와 생긴 중복 번호.
+#   #580 '주도락마곡발산점'은 이미 공개된 #320 '주도락 마곡발산점'과 같은 가게(같은 주소·같은 상호)이고,
+#   Supabase 실서버에서도 status=pending / area='신규' / 좌표·영업시간·주종 없음이라
+#   새 매장 페이지를 만들 공개 데이터가 없다(추측 금지). 그래서 /store/580/은 #320으로 안내만 한다.
+DUPLICATE_STORE_IDS = {580: 320}
 
 # 앱(src/app.js)이 실사 사진을 가진 매장으로 쓰는 목록과 같아야 한다.
 PHOTO_IDS = [1, 2, 4, 12, 14, 21, 44, 87, 94, 208, 209, 220, 228, 231, 237, 238, 243, 245, 249, 250, 254, 256, 259, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318]
@@ -1034,8 +1041,6 @@ def main() -> None:
     urls = [
         (f"{SITE}/", "1.0", "daily"),
         (f"{SITE}/guide/", "0.8", "weekly"),
-        (f"{SITE}/api/v1/stores.json", "0.5", "daily"),
-        (f"{SITE}/api/v1/openapi.json", "0.4", "weekly"),
         (f"{SITE}/llms.txt", "0.4", "weekly"),
         (f"{SITE}/privacy/", "0.3", "yearly"),
     ]
@@ -1061,6 +1066,15 @@ def main() -> None:
         d = store_root / str(r["id"])
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(store_page(r, store_facets.get(r["id"])), encoding="utf-8")
+
+    # 6-b) 중복 신청 번호는 기존 공개 매장으로 안내만 한다(가짜 데이터로 페이지를 만들지 않는다)
+    by_id = {r["id"]: r for r in records}
+    for dup_id, target_id in DUPLICATE_STORE_IDS.items():
+        if dup_id in by_id or target_id not in by_id:
+            continue
+        d = store_root / str(dup_id)
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(_store_redirect_page(by_id[target_id]), encoding="utf-8")
 
     # 7) 상권 × 조건 착지 페이지와 주종×목적 시범 페이지는 5)에서 생성
 
@@ -1162,13 +1176,95 @@ def area_card(rec: dict, raw: dict) -> str:
     )
 
 
+def _area_facts(recs: list[dict], raws: dict) -> dict:
+    """상권 페이지 제목·설명에 쓰는 실제 데이터 수치만 계산한다."""
+    n = len(recs)
+    nb = sum(1 for r in recs if r["hours"]["no_break"])
+    tc = sum(1 for r in recs if (raws[r["id"]].get("terrace") or "") == "O")
+    ben = sum(1 for r in recs if r["benefit"])
+    lunch = sum(1 for r in recs
+                if (_weekday_open_min(raws[r["id"]]) is not None and _weekday_open_min(raws[r["id"]]) <= 720))
+    dc: Counter = Counter()
+    for r in recs:
+        for d in (r.get("drinks") or []):
+            dc[d] += 1
+    top = [d for d, _ in dc.most_common(2)]
+    return {"n": n, "nb": nb, "tc": tc, "ben": ben, "lunch": lunch, "top": top}
+
+
+def area_title_desc(area: str, cond: dict, recs: list[dict], raws: dict, counts: dict,
+                    stats: dict, meta: dict, today: str) -> tuple[str, str]:
+    """상권 착지 페이지 <title>·<meta description> — 검색 결과에서 바로 눌리도록
+    상권명 + 낮술 + 실제 매장 수 + 브레이크타임 없는 곳 + 대표 주종/시간대 힌트 + 브랜드명.
+    수치는 전부 데이터에서 계산한 값만 쓴다."""
+    n = len(recs)
+    mood = meta["mood"]
+    if cond["key"] == "daytime":
+        nb, lunch, top = stats["nb"], stats["lunch"], "·".join(stats["top"])
+        if nb == n and n >= 3:
+            hook = "모두 브레이크 없음"
+        elif nb == n:
+            hook = "브레이크 없음"
+        elif nb:
+            hook = f"브레이크 없음 {nb}곳"
+        else:
+            hook = "낮부터 여는 곳"
+        head = f"{area} 낮술집 {n}곳 — {hook}"
+        if top:
+            head += f"·{top}"
+        if lunch >= max(3, round(n * 0.5)):
+            cand = f"{head}·12시 전 오픈 {lunch}곳"
+            if len(cand) <= 40:
+                head = cand
+        title = f"{head} | 오후 2시"
+        desc = f"{area} 낮술집 {n}곳 가운데 브레이크타임 없이 이어서 여는 곳 {nb}곳"
+        if lunch:
+            desc += f", 평일 12시 전에 문을 여는 곳 {lunch}곳"
+        if stats["tc"]:
+            desc += f", 테라스·야외석 {stats['tc']}곳"
+        desc += f". {mood}. "
+        if stats["ben"]:
+            desc += f"낮술패스 혜택 {stats['ben']}곳의 영업시간·혜택을 {today} 기준으로 정리했습니다."
+        else:
+            desc += f"영업시간·브레이크타임·테라스를 {today} 기준으로 정리했습니다."
+        return title, desc
+
+    f = _area_facts(recs, raws)
+    total = stats["n"]
+    if cond["key"] == "nobreak":
+        if f["lunch"]:
+            title = f"{area} 브레이크타임 없는 술집 {n}곳 — 12시 전 오픈 {f['lunch']}곳 | 오후 2시"
+        else:
+            title = f"{area} 브레이크타임 없는 술집 {n}곳 — 낮술 내내 이어서 | 오후 2시"
+        desc = (f"{area} 낮술집 {total}곳 가운데 브레이크타임 없이 오픈부터 마감까지 이어서 영업하는 곳 {n}곳. "
+                f"{mood}.")
+        if f["lunch"]:
+            desc += f" 평일 12시 전에 문을 여는 곳 {f['lunch']}곳."
+        if f["ben"]:
+            desc += f" 낮술패스 혜택 {f['ben']}곳."
+        desc += f" {today} 기준."
+        return title, desc
+
+    title = f"{area} 테라스 술집 {n}곳 — 낮에 앉기 좋은 야외석 | 오후 2시"
+    if f["lunch"]:
+        cand = f"{area} 테라스 술집 {n}곳 — 12시 전 오픈 {f['lunch']}곳·야외석 | 오후 2시"
+        if len(cand) <= 42:
+            title = cand
+    desc = f"{area} 낮술집 {total}곳 가운데 테라스·야외석이 있는 곳 {n}곳. {mood}."
+    if f["nb"]:
+        desc += f" 이 가운데 브레이크타임이 없는 곳 {f['nb']}곳."
+    desc += f" {today} 기준."
+    return title, desc
+
+
 def area_page(area: str, cond: dict, recs: list[dict], raws: dict, data: dict, today: str,
-              counts: dict, facet_sets: list[dict] | None = None) -> str:
+              counts: dict, facet_sets: list[dict] | None = None, stats: dict | None = None) -> str:
     meta = AREA_META[area]
     n = len(recs)
     page_url = area_url(area, cond["key"])
-    title = cond["title"].format(area=area, n=n)
-    desc = cond["desc"].format(area=area, n=n, mood=meta["mood"], date=today)
+    if stats is None:
+        stats = _area_facts(recs, raws)
+    title, desc = area_title_desc(area, cond, recs, raws, counts, stats, meta, today)
     total = counts[(area, "daytime")]
     area_count = sum(1 for (a, c), v in counts.items() if c == "daytime" and v > 0)
     area_pages = sum(1 for (a, c), v in counts.items() if v > 0) + len(facet_sets or [])
@@ -1581,6 +1677,7 @@ def build_area_pages(records: list[dict], stores: list[dict], data: dict, today:
     facets_by_area: dict[str, list[dict]] = {}
     for fs in facet_sets:
         facets_by_area.setdefault(fs["area"], []).append(fs)
+    stats_by_area = {area: _area_facts(recs, raws) for area, recs in by_area.items()}
 
     root = ROOT / "area"
     root.mkdir(exist_ok=True)
@@ -1601,7 +1698,7 @@ def build_area_pages(records: list[dict], stores: list[dict], data: dict, today:
             d = root / meta["slug"] if not c["slug"] else root / meta["slug"] / c["slug"]
             d.mkdir(parents=True, exist_ok=True)
             (d / "index.html").write_text(
-                area_page(area, c, sel, raws, data, today, counts, facet_sets), encoding="utf-8")
+                area_page(area, c, sel, raws, data, today, counts, facet_sets, stats_by_area[area]), encoding="utf-8")
             paths.append(area_path(area, c["key"]))
 
     # 주종 × 목적 착지 페이지 (성수 시범) — 빈 조합은 만들지 않는다
@@ -1626,17 +1723,91 @@ LOGO_SVG = ('<svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-h
             '</svg>')
 
 
+def _store_open_time(r: dict) -> tuple[str | None, bool]:
+    """평일(없으면 주말) 영업 시작 시각 'HH:MM'과 24시간 영업 여부 — 데이터에 있는 값만."""
+    for key in ("weekday", "weekend"):
+        rg = parse_range(r["hours"].get(key) or "")
+        if rg:
+            return min_to_clock(rg["open"]), (rg["open"] == 0 and rg["close"] == 1440)
+    return None, False
+
+
+def _store_break_text(h: dict) -> str | None:
+    """브레이크타임이 있으면 '15:00~17:00' 같은 텍스트, 없으면 None."""
+    if h["no_break"]:
+        return None
+    wd = (h["break"].get("weekday") or "").replace(" ", "")
+    we = (h["break"].get("weekend") or "").replace(" ", "")
+    if wd and we and wd != we:
+        return f"평일 {wd}·주말 {we}"
+    return wd or we or None
+
+
+def _store_hook(r: dict) -> str:
+    """제목 앞에 붙는 사실 훅: '11:30 오픈·브레이크 없음' / '브레이크 15:00~17:00' / '24시간 영업·브레이크 없음'."""
+    h = r["hours"]
+    open_t, is24 = _store_open_time(r)
+    if is24:
+        t = "24시간 영업"
+    elif open_t:
+        t = f"{open_t} 오픈"
+    else:
+        t = ""
+    if h["no_break"]:
+        b = "브레이크 없음"
+    else:
+        wd = (h["break"].get("weekday") or h["break"].get("weekend") or "").replace(" ", "")
+        b = f"브레이크 {wd}" if wd else ""
+    return "·".join(x for x in (t, b) if x)
+
+
+def _store_redirect_page(target: dict) -> str:
+    """중복 신청 번호 → 기존 공개 매장 페이지로 안내(색인 제외·리다이렉트)."""
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, follow" />
+<meta http-equiv="refresh" content="0; url=/store/{target['id']}/" />
+<link rel="canonical" href="{target['url']}" />
+<title>{esc(target['name'])} — 오후 2시</title>
+</head>
+<body>
+<p style="font-family:sans-serif;padding:24px">이 주소의 매장은 <a href="/store/{target['id']}/">{esc(target['name'])}</a> 페이지로 안내합니다.</p>
+<script>location.replace('/store/{target['id']}/');</script>
+</body>
+</html>
+"""
+
+
 def store_page(r: dict, facets: list[dict] | None = None) -> str:
     h = r["hours"]
-    title = f"{r['name']} — {r['area']} 낮술집 영업시간·혜택 | 오후 2시"
-    desc_bits = [f"{r['area']}{' ' + r['zone'] if r['zone'] else ''} {r['category']}"]
-    desc_bits.append(f"평일 {h['weekday']}" if h["weekday"] else "")
-    desc_bits.append(f"주말 {h['weekend']}" if h["weekend"] else "")
-    desc_bits.append("브레이크타임 없음" if h["no_break"] else "")
-    desc = " · ".join(b for b in desc_bits if b)
+    hook = _store_hook(r)
+    cat_area = f"{r['area']} {r['category']}".strip()
+    title = (f"{r['name']} {hook} — {cat_area} 낮술·영업시간 | 오후 2시" if hook
+             else f"{r['name']} — {cat_area} 낮술·영업시간 | 오후 2시")
+    desc_bits = []
+    if h["weekday"] and h["weekend"] and h["weekday"] == h["weekend"]:
+        desc_bits.append(f"매일 {h['weekday']}")
+    else:
+        if h["weekday"]:
+            desc_bits.append(f"평일 {h['weekday']}")
+        if h["weekend"]:
+            desc_bits.append(f"주말 {h['weekend']}")
+    if h["no_break"]:
+        desc_bits.append("브레이크타임 없음")
+    else:
+        bt = _store_break_text(h)
+        if bt:
+            desc_bits.append(f"브레이크타임 {bt}")
     if r["benefit"]:
-        desc += f" · 낮술패스 {r['benefit']['title']}"
-    desc = f"{r['name']}은 오후 2시에 등록된 {r['address']}의 낮술 매장입니다. {desc}. 지도에서 위치와 영업 중 여부를 확인하세요."
+        desc_bits.append(f"낮술패스 {r['benefit']['title']}")
+    loc = f"{r['area']}{' ' + r['zone'] if r['zone'] else ''}"
+    desc = f"{r['name']}, {r['address']}의 {loc} {r['category']} 낮술집. " + " · ".join(b for b in desc_bits if b) + "."
+    basis = r.get("verified_at") or r.get("basis_at")
+    if basis:
+        desc += f" 영업시간 {basis} 기준."
+    desc += " 지도에서 지금 영업 중인지 확인하세요."
 
     hours_rows = "".join(
         f'<tr><th>{DAY_KO[d]}</th><td>{esc("휴무" if v.get("closed") else (v.get("raw") or "—"))}'
@@ -1716,7 +1887,7 @@ def store_page(r: dict, facets: list[dict] | None = None) -> str:
 <link rel="canonical" href="{r['url']}" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta property="og:type" content="place" />
-<meta property="og:title" content="{esc(r['name'])} — {esc(r['area'])} 낮술집 | 오후 2시" />
+<meta property="og:title" content="{esc(title)}" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{r['url']}" />
 <meta property="og:image" content="{r['photo_url'] or f'{SITE}/og-image.jpg'}" />
@@ -1773,6 +1944,30 @@ def store_page(r: dict, facets: list[dict] | None = None) -> str:
 def update_itemlist(records: list[dict], built: str) -> None:
     path = ROOT / "index.html"
     html = path.read_text(encoding="utf-8")
+    # 홈 <title>·설명도 데이터 수치로 갱신한다 — '서울 낮술'·'전국 낮술 성지'·'오후 2시' 검색 의도에 맞게
+    total = len(records)
+    areas = len({r["area"] for r in records})
+    nb = sum(1 for r in records if r["hours"]["no_break"])
+    ben = sum(1 for r in records if r["benefit"])
+    home_title = f"서울 낮술 성지 — 전국 낮술집 {total}곳 지금 문 연 곳 지도 | 오후 2시"
+    home_desc = (f"서울 성수·을지로·마포·강남·잠실·용산부터 부산·대구·제주까지 전국 {areas}개 상권 낮술집 {total}곳. "
+                 f"브레이크타임 없는 곳 {nb}곳·낮술패스 혜택 {ben}곳을 지금 열린 지도에서 한눈에 보고 영업시간·대표 메뉴까지 확인하세요.")
+    html = re.sub(r"<title>[^<]*</title>", f"<title>{esc(home_title)}</title>", html, count=1)
+    html = re.sub(r'<meta name="description" content="[^"]*" />',
+                  f'<meta name="description" content="{esc(home_desc)}" />', html, count=1)
+    html = re.sub(r'<meta property="og:title" content="[^"]*" />',
+                  f'<meta property="og:title" content="{esc(home_title)}" />', html, count=1)
+    html = re.sub(r'<meta property="og:description" content="[^"]*" />',
+                  f'<meta property="og:description" content="{esc(home_desc)}" />', html, count=1)
+    html = re.sub(r'<meta name="twitter:title" content="[^"]*" />',
+                  f'<meta name="twitter:title" content="{esc(home_title)}" />', html, count=1)
+    html = re.sub(r'<meta name="twitter:description" content="[^"]*" />',
+                  f'<meta name="twitter:description" content="{esc(home_desc)}" />', html, count=1)
+    ld_desc = f"서울 낮술 성지, 지금 열려 있는 낮술집을 지도에서 찾는 오후 2시. 전국 {areas}개 상권 낮술집 {total}곳 수록."
+    html = re.sub(r'("description": ")[^"]*상권 낮술집 \d+곳 수록\.(")',
+                  lambda m: m.group(1) + ld_desc + m.group(2), html, count=1)
+    html = re.sub(r'"낮술집 지도 \(전국 \d+개 상권 \d+곳\)"',
+                  f'"낮술집 지도 (전국 {areas}개 상권 {total}곳)"', html, count=1)
     start_marker = "<!-- build:itemlist:start -->"
     end_marker = "<!-- build:itemlist:end -->"
     if start_marker not in html or end_marker not in html:
